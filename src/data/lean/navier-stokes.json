@@ -1,0 +1,231 @@
+{
+ "title": "Navier–Stokes: problem map",
+ "note": "Map of the problem: pink nodes are what is still missing",
+ "nodes": [
+  {
+   "id": "fderiv",
+   "label": "fderiv / lineDeriv",
+   "kind": "mathlib",
+   "plain": "Derivatives of functions between normed spaces, the raw material for partial derivatives such as ∂u_i/∂x_j. Mathlib has them, but it has no ready-made divergence or curl of a vector field that I could confirm; OpenAI's Lean file defines its own.",
+   "ref": "fderiv"
+  },
+  {
+   "id": "contdiff",
+   "label": "ContDiff",
+   "kind": "mathlib",
+   "plain": "Smoothness: a function is C^k or C^∞. The Clay problem asks for smooth solutions, so this is the notion of smoothness behind 'no blow-up'.",
+   "ref": "ContDiff"
+  },
+  {
+   "id": "sobolev",
+   "label": "MemSobolev",
+   "kind": "mathlib",
+   "plain": "Sobolev spaces (H^s, Lp-based) defined through the Fourier transform on a normed vector space, in Mathlib.Analysis.Distribution.Sobolev. This is the closest thing Mathlib has to the function spaces that weak solutions live in. There is no Navier–Stokes in Mathlib.",
+   "ref": "TemperedDistribution.MemSobolev"
+  },
+  {
+   "id": "vf",
+   "label": "Velocity field u",
+   "kind": "def",
+   "plain": "A time-dependent vector field u(x,t) on R^3 or on the torus R^3/Z^3, smooth and divergence-free: ∂_1u_1 + ∂_2u_2 + ∂_3u_3 = 0, which says the fluid cannot be compressed. A formal statement must also fix decay or periodicity. Not in Mathlib: a formal statement would have to define it."
+  },
+  {
+   "id": "nssol",
+   "label": "NS solution (u, p)",
+   "kind": "def",
+   "plain": "A pair of smooth functions u (velocity) and p (pressure) on [0, ∞) with ∂_t u + (u·∇)u = νΔu − ∇p + f and ∇·u = 0, plus bounded energy. The Clay statement has four versions: R^3 or the torus, with zero force or with force. Not in Mathlib: a formal statement would have to define it."
+  },
+  {
+   "id": "weak",
+   "label": "Leray–Hopf weak solution",
+   "kind": "def",
+   "plain": "A solution in a weak (integrated against test functions) sense, with finite energy and the energy inequality. Weak solutions always exist, but nobody knows if they are smooth or unique. Not in Mathlib: a formal statement would have to define it."
+  },
+  {
+   "id": "blowup",
+   "label": "Finite-time blow-up",
+   "kind": "def",
+   "plain": "A smooth solution that stops existing at a finite time T because some derivative of u becomes unbounded as t → T. Option C and D of the Clay statement ask for exactly this to happen for some data. Not in Mathlib: a formal statement would have to define it."
+  },
+  {
+   "id": "leray",
+   "label": "Leray 1934: weak solutions",
+   "kind": "theorem",
+   "plain": "For any finite-energy data there is a global weak solution satisfying the energy inequality (Hopf 1951 for bounded domains). Peer reviewed classical result, no Lean formalization that I know of.",
+   "ref": "Leray 1934"
+  },
+  {
+   "id": "reg2d",
+   "label": "2D regularity",
+   "kind": "theorem",
+   "plain": "In two dimensions smooth solutions stay smooth forever (Ladyzhenskaya). The reason is that vorticity is only carried and smoothed, never stretched. Classical, peer reviewed, not formalized in Lean that I know of.",
+   "ref": "Ladyzhenskaya"
+  },
+  {
+   "id": "ckn",
+   "label": "CKN partial regularity",
+   "kind": "theorem",
+   "plain": "Caffarelli–Kohn–Nirenberg 1982: for suitable weak solutions the set of singular points in space-time is small (zero one-dimensional parabolic Hausdorff measure), so a singularity cannot sit on a curve. Peer reviewed, not formalized in Lean that I know of.",
+   "ref": "Caffarelli–Kohn–Nirenberg 1982"
+  },
+  {
+   "id": "ess",
+   "label": "ESS L^3 criterion",
+   "kind": "theorem",
+   "plain": "Escauriaza–Seregin–Šverák 2003: if the L^3 norm of u in space stays bounded up to time T, there is no blow-up at T. It shows that any blow-up must make the L^3 norm unbounded, but nobody can prove that it stays bounded. Peer reviewed, not formalized in Lean that I know of.",
+   "ref": "Escauriaza–Seregin–Šverák 2003"
+  },
+  {
+   "id": "bv",
+   "label": "Buckmaster–Vicol 2019",
+   "kind": "theorem",
+   "plain": "Non-uniqueness of very weak solutions (finite energy, but too rough to satisfy the energy inequality), by convex integration (Annals of Mathematics 2019). It shows that weak-solution methods alone cannot give regularity. It does not contradict smooth solutions being unique. Peer reviewed.",
+   "ref": "Buckmaster–Vicol 2019"
+  },
+  {
+   "id": "tao",
+   "label": "Tao 2016: averaged NS",
+   "kind": "theorem",
+   "plain": "Tao built an averaged Navier–Stokes equation with the same energy identity and a smooth solution that blows up in finite time. Using a 'fluid computer' to do the same for the true equation was suggested as a route. Peer reviewed (J. Amer. Math. Soc. 2016); about a modified equation, not the real one.",
+   "ref": "arXiv:1402.0290"
+  },
+  {
+   "id": "chenhou",
+   "label": "Chen–Hou: Euler blow-up",
+   "kind": "theorem",
+   "plain": "Computer-assisted proof of finite-time blow-up for 2D Boussinesq and 3D axisymmetric Euler with smooth data in a domain with boundary. A related equation with no viscosity, so it does not settle Navier–Stokes. Posted on arXiv; check the journal status before citing it as published.",
+   "ref": "arXiv:2210.07191"
+  },
+  {
+   "id": "oai",
+   "label": "OpenAI 2026: computation",
+   "kind": "theorem",
+   "plain": "Manuscripts dated 2026-09-27 and 2026-10-06 plus Lean statements (family 376 of openai/math): smooth forced Navier–Stokes flows in which a particle detects whether any given Turing machine halts. The solutions stay smooth, so this is not blow-up. Lean-checked as a formalization, but the repository marks it as not yet reviewed by the community.",
+   "ref": "family 376, openai/math"
+  },
+  {
+   "id": "gapblow",
+   "label": "Genuine blow-up construction",
+   "kind": "gap",
+   "plain": "Missing: a blow-up proof for the real 3D Navier–Stokes equations (options C or D). Known blow-ups are for modified equations (Tao), for Euler (no viscosity), or for Euler with boundary or low regularity. Tao's idea of turning a fluid computer into blow-up is not carried out for any real flow."
+  },
+  {
+   "id": "gapreg",
+   "label": "Global regularity proof",
+   "kind": "gap",
+   "plain": "Missing: a proof that every smooth, finite-energy initial velocity in 3D leads to a solution that stays smooth for all time (options A or B). The obstacle is that the energy is supercritical in 3D: the controlled quantities are too weak to control stretching of vorticity."
+  },
+  {
+   "id": "main",
+   "label": "Navier–Stokes problem",
+   "kind": "main",
+   "plain": "Prove one of: global smooth solutions exist for all smooth, divergence-free initial data on R^3 (A) or on the torus (B), or find data and a force that give a breakdown (C on R^3, D on the torus). Open; Clay Millennium Prize."
+  }
+ ],
+ "edges": [
+  {
+   "from": "fderiv",
+   "to": "vf"
+  },
+  {
+   "from": "contdiff",
+   "to": "vf"
+  },
+  {
+   "from": "vf",
+   "to": "nssol"
+  },
+  {
+   "from": "contdiff",
+   "to": "nssol"
+  },
+  {
+   "from": "sobolev",
+   "to": "weak"
+  },
+  {
+   "from": "nssol",
+   "to": "weak"
+  },
+  {
+   "from": "nssol",
+   "to": "blowup"
+  },
+  {
+   "from": "weak",
+   "to": "leray"
+  },
+  {
+   "from": "nssol",
+   "to": "reg2d"
+  },
+  {
+   "from": "leray",
+   "to": "ckn"
+  },
+  {
+   "from": "leray",
+   "to": "ess"
+  },
+  {
+   "from": "blowup",
+   "to": "ess"
+  },
+  {
+   "from": "weak",
+   "to": "bv"
+  },
+  {
+   "from": "blowup",
+   "to": "tao"
+  },
+  {
+   "from": "blowup",
+   "to": "chenhou"
+  },
+  {
+   "from": "nssol",
+   "to": "oai"
+  },
+  {
+   "from": "reg2d",
+   "to": "gapreg"
+  },
+  {
+   "from": "ckn",
+   "to": "gapreg"
+  },
+  {
+   "from": "ess",
+   "to": "gapreg"
+  },
+  {
+   "from": "bv",
+   "to": "gapreg"
+  },
+  {
+   "from": "tao",
+   "to": "gapblow"
+  },
+  {
+   "from": "chenhou",
+   "to": "gapblow"
+  },
+  {
+   "from": "oai",
+   "to": "gapblow"
+  },
+  {
+   "from": "gapreg",
+   "to": "main"
+  },
+  {
+   "from": "gapblow",
+   "to": "main"
+  },
+  {
+   "from": "nssol",
+   "to": "main"
+  }
+ ]
+}
