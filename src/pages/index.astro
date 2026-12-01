@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProblemCard from '../components/ProblemCard.astro';
+import TierGrid from '../components/TierGrid.astro';
 import FeedList from '../components/FeedList.astro';
 import feedRaw from '../data/feed.json';
 import watch from '../data/watch.json';
@@ -37,6 +38,12 @@ const pending = Object.keys(W)
       <a class="card" href={url('/repos#openai')}><b class="mono">{openai.stats.families}</b><span>families in openai/math ({openai.stats.withLean} with Lean)</span></a>
       <a class="card" href={url('/repos#anthropic')}><b class="mono">{anthropic.projects.length}</b><span>verified projects in anthropics/formal-math</span></a>
     </div>
+  </section>
+
+  <section>
+    <h2>What breaks if it falls</h2>
+    <p class="muted">Every watched problem, grouped by what would happen if it were solved or broken, and coloured by where it stands today.</p>
+    <TierGrid />
   </section>
 
   <section>

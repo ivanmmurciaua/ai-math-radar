@@ -45,10 +45,11 @@ const nav = [
 <style>
   .top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); z-index: 10; }
   .row { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 1rem; }
-  .brand { color: var(--text); font-family: var(--mono); font-size: .95rem; }
+  .brand { color: var(--text); font-family: var(--mono); font-size: .95rem; white-space: nowrap; flex: none; }
   .brand b { color: var(--accent); font-weight: 600; }
   .sigma { color: var(--accent); margin-right: .3em; }
-  nav { display: flex; gap: 1.2rem; font-size: .9rem; overflow-x: auto; }
+  nav { display: flex; gap: 1.2rem; font-size: .9rem; overflow-x: auto; white-space: nowrap; }
+  @media (max-width: 520px) { .row { gap: .6rem; } nav { gap: .8rem; font-size: .8rem; } .brand { font-size: .85rem; } }
   nav a { color: var(--muted); }
   nav a.on, nav a:hover { color: var(--text); text-decoration: none; }
   main { padding: 2.5rem 1.25rem 4rem; min-height: 70vh; }

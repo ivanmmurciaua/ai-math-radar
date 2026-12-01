@@ -11,22 +11,29 @@
       "landau-siegel",
       "quasi-riemann"
     ],
-    "arxiv": "abs:\"Riemann hypothesis\" OR ti:\"zeta function\" AND ti:zeros"
+    "arxiv": "abs:\"Riemann hypothesis\" OR ti:\"zeta function\" AND ti:zeros",
+    "tier": 5,
+    "order": 0,
+    "symbol": "\\zeta(s) = 0",
+    "status": "open",
+    "verification": "none"
   },
   "p-vs-np": {
     "title": "P vs NP",
     "match": [
       "p vs np",
       "p versus np",
+      "p = np",
       "p ≠ np",
       "p != np",
-      "vp ≠ vnp",
-      "vp and vnp",
-      "vnp",
-      "exponential time hypothesis",
-      "circuit lower bound"
+      "np-complete in polynomial time"
     ],
-    "arxiv": "ti:\"P vs NP\" OR ti:\"P versus NP\" OR ti:\"VP\" AND ti:\"VNP\" OR ti:\"Exponential Time Hypothesis\""
+    "arxiv": "ti:\"P vs NP\" OR ti:\"P versus NP\" OR ti:\"P = NP\" OR ti:\"P != NP\"",
+    "tier": 1,
+    "order": 2,
+    "symbol": "\\mathrm{SAT} \\in \\mathrm{P}",
+    "status": "open",
+    "verification": "none"
   },
   "bsd": {
     "title": "Birch and Swinnerton-Dyer Conjecture",
@@ -39,7 +46,13 @@
       "tate-shafarevich",
       "selmer"
     ],
-    "arxiv": "ti:\"Birch and Swinnerton-Dyer\" OR ti:\"Birch-Swinnerton-Dyer\""
+    "arxiv": "ti:\"Birch and Swinnerton-Dyer\" OR ti:\"Birch-Swinnerton-Dyer\"",
+    "tier": 5,
+    "order": 4,
+    "symbol": "L(E, 1)",
+    "status": "partial",
+    "verification": "manuscript",
+    "note": "openai/math family 2: full BSD formula when some Selmer corank is ≤ 1. Manuscript only."
   },
   "hodge": {
     "title": "Hodge Conjecture",
@@ -48,7 +61,13 @@
       "hodge class",
       "hodge classes"
     ],
-    "arxiv": "ti:\"Hodge conjecture\""
+    "arxiv": "ti:\"Hodge conjecture\"",
+    "tier": 5,
+    "order": 3,
+    "symbol": "H^{p,p}",
+    "status": "partial",
+    "verification": "lean-partial",
+    "note": "openai/math family 32: rational Hodge conjecture for CM abelian varieties, with Lean formalization; the general conjecture is open."
   },
   "navier-stokes": {
     "title": "Navier–Stokes",
@@ -58,7 +77,12 @@
       "euler equations blow-up",
       "finite-time blow-up"
     ],
-    "arxiv": "ti:\"Navier-Stokes\" AND (ti:regularity OR ti:\"blow-up\" OR ti:singularity)"
+    "arxiv": "ti:\"Navier-Stokes\" AND (ti:regularity OR ti:\"blow-up\" OR ti:singularity)",
+    "tier": 5,
+    "order": 1,
+    "symbol": "\\nabla \\cdot u = 0",
+    "status": "open",
+    "verification": "none"
   },
   "yang-mills": {
     "title": "Yang–Mills and the mass gap",
@@ -67,7 +91,12 @@
       "yang-mills",
       "mass gap"
     ],
-    "arxiv": "ti:\"Yang-Mills\" AND ti:\"mass gap\""
+    "arxiv": "ti:\"Yang-Mills\" AND ti:\"mass gap\"",
+    "tier": 5,
+    "order": 2,
+    "symbol": "\\Delta > 0",
+    "status": "open",
+    "verification": "none"
   },
   "poincare": {
     "title": "Poincaré Conjecture",
@@ -87,14 +116,24 @@
       "3n+1",
       "syracuse problem"
     ],
-    "arxiv": "ti:Collatz OR ti:\"3x+1\""
+    "arxiv": "ti:Collatz OR ti:\"3x+1\"",
+    "tier": 6,
+    "order": 1,
+    "symbol": "3n + 1",
+    "status": "open",
+    "verification": "none"
   },
   "goldbach": {
     "title": "Goldbach Conjecture",
     "match": [
       "goldbach"
     ],
-    "arxiv": "ti:Goldbach"
+    "arxiv": "ti:Goldbach",
+    "tier": 6,
+    "order": 2,
+    "symbol": "2n = p + q",
+    "status": "open",
+    "verification": "none"
   },
   "twin-primes": {
     "title": "Twin primes",
@@ -103,7 +142,12 @@
       "prime gaps",
       "bounded gaps between primes"
     ],
-    "arxiv": "ti:\"twin prime\" OR ti:\"bounded gaps between primes\""
+    "arxiv": "ti:\"twin prime\" OR ti:\"bounded gaps between primes\"",
+    "tier": 6,
+    "order": 3,
+    "symbol": "p,\\ p + 2",
+    "status": "open",
+    "verification": "none"
   },
   "matrix-multiplication": {
     "title": "Matrix multiplication exponent (ω)",
@@ -112,7 +156,13 @@
       "fast matrix multiplication",
       "multiplication exponent"
     ],
-    "arxiv": "ti:\"matrix multiplication\" AND (ti:exponent OR ti:omega)"
+    "arxiv": "ti:\"matrix multiplication\" AND (ti:exponent OR ti:omega)",
+    "tier": 4,
+    "order": 1,
+    "symbol": "n^{\\omega}",
+    "status": "claimed",
+    "verification": "lean-partial",
+    "note": "openai/math families 107 and 379 claim ω = 9/4, with Lean formalization; community review unchecked."
   },
   "linear-programming": {
     "title": "Strongly polynomial linear programming (Smale's 9th problem)",
@@ -123,7 +173,13 @@
       "smale’s ninth",
       "polytope diameter"
     ],
-    "arxiv": "ti:\"strongly polynomial\" AND ti:\"linear programming\" OR ti:\"Hirsch conjecture\""
+    "arxiv": "ti:\"strongly polynomial\" AND ti:\"linear programming\" OR ti:\"Hirsch conjecture\"",
+    "tier": 4,
+    "order": 2,
+    "symbol": "\\max c^{\\top} x",
+    "status": "claimed",
+    "verification": "lean-partial",
+    "note": "openai/math family 380 claims a strongly polynomial LP algorithm (Smale's 9th problem), with Lean formalization; community review unchecked."
   },
   "hadwiger": {
     "title": "Hadwiger Conjecture",
@@ -131,5 +187,231 @@
       "hadwiger"
     ],
     "arxiv": "ti:Hadwiger"
+  },
+  "factoring-rsa": {
+    "title": "Integer factoring / RSA",
+    "match": [
+      "integer factorization",
+      "factoring",
+      "rsa-2048",
+      "rsa-896",
+      "rsa number",
+      "number field sieve",
+      "shor's algorithm"
+    ],
+    "arxiv": "ti:\"integer factorization\" OR ti:RSA OR ti:\"number field sieve\"",
+    "tier": 1,
+    "order": 0,
+    "symbol": "N = pq",
+    "status": "open",
+    "verification": "none"
+  },
+  "ecdlp": {
+    "title": "Elliptic-curve discrete logarithm",
+    "match": [
+      "ecdlp",
+      "elliptic curve discrete log",
+      "elliptic-curve discrete log",
+      "secp256k1",
+      "ecdsa",
+      "curve25519"
+    ],
+    "arxiv": "ti:\"elliptic curve discrete logarithm\" OR ti:ECDLP OR ti:secp256k1",
+    "tier": 1,
+    "order": 1,
+    "symbol": "y^2 = x^3 + 7",
+    "status": "open",
+    "verification": "none"
+  },
+  "sha-256": {
+    "title": "SHA-256",
+    "match": [
+      "sha-256",
+      "sha256",
+      "sha-2 "
+    ],
+    "arxiv": "ti:\"SHA-256\" OR ti:SHA256",
+    "tier": 1,
+    "order": 3,
+    "symbol": "H^{-1}(y)",
+    "status": "open",
+    "verification": "none"
+  },
+  "aes": {
+    "title": "AES",
+    "match": [
+      " aes ",
+      "aes-128",
+      "aes-192",
+      "aes-256",
+      "(aes)",
+      "advanced encryption standard",
+      "rijndael"
+    ],
+    "arxiv": "ti:AES AND (ti:attack OR ti:cryptanalysis)",
+    "tier": 1,
+    "order": 4,
+    "symbol": "E_k(m)",
+    "status": "open",
+    "verification": "none"
+  },
+  "lattices": {
+    "title": "Lattice cryptography (LWE, ML-KEM, ML-DSA)",
+    "match": [
+      "learning with errors",
+      "module-lwe",
+      "module lwe",
+      "ring-lwe",
+      "ml-kem",
+      "ml-dsa",
+      "kyber",
+      "dilithium",
+      "shortest vector problem",
+      "lattice-based crypto",
+      "lattice cryptography"
+    ],
+    "arxiv": "ti:\"learning with errors\" OR ti:\"Module-LWE\" OR ti:ML-KEM OR ti:Kyber",
+    "tier": 2,
+    "order": 0,
+    "symbol": "As + e",
+    "status": "partial",
+    "verification": "lean-verified",
+    "note": "2026: quasi-polynomial quantum algorithms for Module-LWE and related problems (anthropics/formal-math/lattices, Lean). Asymptotic and galactic: not practical for ML-KEM/ML-DSA parameters."
+  },
+  "code-based": {
+    "title": "Code-based cryptography (McEliece, HQC)",
+    "match": [
+      "mceliece",
+      "hqc",
+      "goppa code",
+      "syndrome decoding",
+      "code-based crypto"
+    ],
+    "arxiv": "ti:McEliece OR ti:\"syndrome decoding\" OR ti:\"Goppa codes\"",
+    "tier": 2,
+    "order": 1,
+    "symbol": "mG + e",
+    "status": "open",
+    "verification": "none"
+  },
+  "sha-3": {
+    "title": "SHA-3 / Keccak",
+    "match": [
+      "sha-3",
+      "sha3",
+      "keccak"
+    ],
+    "arxiv": "ti:SHA-3 OR ti:Keccak",
+    "tier": 2,
+    "order": 2,
+    "symbol": "f[1600]",
+    "status": "open",
+    "verification": "none"
+  },
+  "chacha20": {
+    "title": "ChaCha20",
+    "match": [
+      "chacha",
+      "salsa20"
+    ],
+    "arxiv": "ti:ChaCha OR ti:Salsa20",
+    "tier": 2,
+    "order": 3,
+    "symbol": "x \\lll 16",
+    "status": "open",
+    "verification": "none"
+  },
+  "pairings": {
+    "title": "Pairing-based cryptography (zk-SNARKs)",
+    "match": [
+      "bilinear pairing",
+      "pairing-based",
+      "bls12",
+      "bn254",
+      "pairing-friendly"
+    ],
+    "arxiv": "ti:\"pairing-based\" OR ti:\"pairing-friendly\" OR ti:BLS12",
+    "tier": 3,
+    "order": 0,
+    "symbol": "e(P, Q)",
+    "status": "open",
+    "verification": "none"
+  },
+  "isogenies": {
+    "title": "Isogeny-based cryptography",
+    "match": [
+      "isogeny",
+      "isogenies",
+      "csidh",
+      "sqisign",
+      "sidh"
+    ],
+    "arxiv": "ti:isogeny OR ti:isogenies OR ti:CSIDH OR ti:SQIsign",
+    "tier": 3,
+    "order": 1,
+    "symbol": "E \\to E'",
+    "status": "open",
+    "verification": "none"
+  },
+  "hawk": {
+    "title": "HAWK signatures",
+    "match": [
+      "hawk signature",
+      "hawk-256",
+      "hawk-512",
+      "lattice isomorphism problem"
+    ],
+    "arxiv": "ti:HAWK AND (ti:signature OR ti:lattice)",
+    "tier": 3,
+    "order": 2,
+    "symbol": "U^{\\top} Q U",
+    "status": "open",
+    "verification": "none"
+  },
+  "eth": {
+    "title": "Exponential Time Hypothesis",
+    "match": [
+      "exponential time hypothesis",
+      "strong exponential time hypothesis"
+    ],
+    "arxiv": "ti:\"Exponential Time Hypothesis\"",
+    "tier": 4,
+    "order": 0,
+    "symbol": "2^{o(n)}",
+    "status": "disproved",
+    "verification": "lean-verified",
+    "note": "Refuted in 2026: anthropics/formal-math/eth (Lean, comparator) and openai/math family 378 (Lean)."
+  },
+  "unique-games": {
+    "title": "Unique Games Conjecture",
+    "match": [
+      "unique games"
+    ],
+    "arxiv": "ti:\"Unique Games\"",
+    "tier": 4,
+    "order": 3,
+    "symbol": "x_i - x_j \\equiv c",
+    "status": "claimed",
+    "verification": "lean-partial",
+    "note": "openai/math family 102 claims a proof of the Unique Games Conjecture, with Lean formalization; community review unchecked."
+  },
+  "vp-vnp": {
+    "title": "VP vs VNP (permanent vs determinant)",
+    "match": [
+      "vp ≠ vnp",
+      "vp and vnp",
+      "vp vs vnp",
+      "vnp",
+      "permanent versus determinant",
+      "permanent vs determinant",
+      "determinantal complexity"
+    ],
+    "arxiv": "ti:VNP OR ti:\"permanent versus determinant\" OR ti:\"determinantal complexity\"",
+    "tier": 6,
+    "order": 0,
+    "symbol": "\\mathrm{perm} \\neq \\det",
+    "status": "solved",
+    "verification": "lean-verified",
+    "note": "VP ≠ VNP proved in 2026: anthropics/formal-math/vp-vnp (Lean, comparator); also openai/math family 379. Not peer reviewed; does not settle P vs NP."
   }
 }
