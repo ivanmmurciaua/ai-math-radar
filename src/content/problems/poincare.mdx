@@ -1,0 +1,184 @@
+---
+title: "Poincaré conjecture"
+short: "If every loop in a closed 3-manifold can be shrunk to a point, the manifold is a sphere. Proved by Perelman using Ricci flow."
+kind: millennium
+area: "Geometric topology"
+status: solved
+verification: peer-reviewed
+breakRisk: 100
+riskNote: "Solved: Perelman (2002–2003), verified by several independent teams (Kleiner–Lott, Morgan–Tian, Cao–Zhu). Not formalized in Lean."
+year:
+  posed: 1904
+  solved: 2003
+solvers:
+  - "Grigori Perelman"
+  - "Richard Hamilton (Ricci flow)"
+leanGraph: poincare
+tags: ["topology", "Ricci flow", "3-manifolds", "Perelman", "Clay"]
+timeline:
+  - date: "1904"
+    text: "Henri Poincaré poses the question at the end of a paper on topology (the fifth supplement to Analysis Situs)."
+  - date: "1961"
+    text: "Stephen Smale proves the analogue for dimension n ≥ 5."
+  - date: "1982"
+    text: "Michael Freedman settles dimension 4. That same year, Hamilton introduces Ricci flow and Thurston formulates his geometrization conjecture."
+  - date: "2000"
+    text: "The Clay Institute includes the conjecture among the seven Millennium Prize Problems."
+  - date: "Nov 2002 – Jul 2003"
+    text: "Perelman posts three papers on arXiv (math/0211159, math/0303109, math/0307245) outlining the complete proof."
+  - date: "2006"
+    text: "Perelman is announced as a Fields Medal winner and declines it. Several teams (Kleiner–Lott, Morgan–Tian, Cao–Zhu) fill in the details."
+  - date: "2010"
+    text: "The Clay Institute awards him the Millennium Prize and Perelman declines it. It remains the only Millennium Problem solved."
+sources:
+  - label: "Clay Mathematics Institute: Poincaré conjecture"
+    url: "https://www.claymath.org/millennium/poincare-conjecture/"
+  - label: "Perelman, The entropy formula for the Ricci flow (arXiv:math/0211159)"
+    url: "https://arxiv.org/abs/math/0211159"
+  - label: "Perelman, Ricci flow with surgery on three-manifolds (arXiv:math/0303109)"
+    url: "https://arxiv.org/abs/math/0303109"
+  - label: "Perelman, Finite extinction time (arXiv:math/0307245)"
+    url: "https://arxiv.org/abs/math/0307245"
+  - label: "Morgan–Tian, Ricci Flow and the Poincaré Conjecture (arXiv:math/0607607)"
+    url: "https://arxiv.org/abs/math/0607607"
+  - label: "Wikipedia: Poincaré conjecture"
+    url: "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture"
+---
+import PoincareViz from '../../components/viz/PoincareViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/poincare.json';
+
+<PoincareViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+
+Imagine wrapping a rubber band around a ball. If the band is loose, you can keep tightening it, and it ends up shrunk to a single point without leaving the ball or breaking. On a sphere, *any* rubber band shrinks this way.
+
+Now do the same with a donut. If you pass the band through the hole, it gets stuck as you tighten it: it can't close up completely without cutting through the donut. That is the difference between a sphere and a donut, and you can detect it using loops alone.
+
+Poincaré asked something more ambitious. Consider three-dimensional spaces, like possible shapes of the universe, that have no edge and don't go on forever. If every rubber band in such a space shrinks to a point, does the space have to be a (three-dimensional) sphere? No other space passes the loop test.
+
+It took almost a hundred years to answer. Grigori Perelman did it, using an idea from the physics of heat: let the shape "smooth itself out" over time, like a lump of dough spreading evenly.
+
+  </Level>
+
+  <Level id="eli18">
+
+A manifold is a space that, up close, looks like Euclidean space: the surface of the Earth is a 2-dimensional manifold. We say it is closed if it is compact and has no boundary, and simply connected if it is connected and every loop can be continuously deformed to a point. The sphere $S^2$ is simply connected; the torus (the donut) is not.
+
+In dimension 2, the classification of closed surfaces already tells us that the sphere is the only simply connected one. Poincaré wondered whether the same holds in dimension 3:
+
+> Every closed, simply connected 3-manifold is homeomorphic to the sphere $S^3 = \{x\in\mathbb R^4 : |x|=1\}$.
+
+The curious thing is that the 3D case turned out to be the hardest, not the easiest.
+
+- Dimension $n\ge 5$: Smale (1961) proved it using Morse theory and the h-cobordism theorem. There is "plenty of room" to move the pieces around without tangling them.
+- Dimension 4: Freedman (1982) solved the topological case. The smooth case is still open.
+- Dimension 3: there is little room to maneuver, and the high-dimensional surgery techniques don't work. A completely different method was needed, one from analysis.
+
+That method is Richard Hamilton's Ricci flow: you start from any shape equipped with a metric and let it deform according to an equation similar to the heat equation, which spreads curvature out. The catch is that singularities sometimes form, and Perelman learned to tame them by cutting and capping.
+
+The proof closes a bigger circle: Thurston's geometrization conjecture says that every closed 3-manifold decomposes into pieces with homogeneous geometries, and Poincaré is a special case. Perelman declined the Fields Medal (2006) and the Clay prize (2010).
+
+  </Level>
+
+  <Level id="tech">
+
+## Statement
+
+Let $M$ be a connected, compact, boundaryless topological 3-manifold with $\pi_1(M)=1$. Then $M\cong S^3$ (homeomorphic; in dimension 3, by Moise, there is no distinction between the topological, piecewise-linear and smooth categories, so it is also diffeomorphic).
+
+## Geometrization
+
+Thurston conjectured (1982) that every closed, orientable, irreducible 3-manifold is split, along incompressible spheres and tori, into pieces that admit one of eight model geometries: $S^3$, $\mathbb E^3$, $\mathbb H^3$, $S^2\times\mathbb R$, $\mathbb H^2\times\mathbb R$, $\widetilde{SL_2\mathbb R}$, Nil and Sol. Poincaré is the case where trivial $\pi_1$ forces $S^3$ with its spherical geometry.
+
+## Ricci flow
+
+Hamilton (1982) considers, for a Riemannian metric $g(t)$ on $M$,
+
+$$\partial_t g = -2\,\mathrm{Ric}(g).$$
+
+It is a weakly parabolic PDE: the Ricci tensor contains a Laplacian of the metric in harmonic coordinates, and the flow tends to even out the curvature. Hamilton proved local existence and uniqueness, and that if $\mathrm{Ric}>0$ the normalized flow converges to a metric of constant positive curvature, so $M$ is a quotient of $S^3$. But in general singularities appear in finite time: the scalar curvature $R$ becomes unbounded.
+
+## Singularities and necks
+
+One model is the cylindrical neck $S^2\times\mathbb R$: here $\mathrm{Ric}=\tfrac1{r^2}g_{S^2}$, so the radius satisfies $\tfrac{d}{dt}r^2=-2$ and vanishes in finite time. A dumbbell (two balls joined by a thin neck) pinches off at the neck and disconnects. Hamilton proposed a program of analyzing these singularities by rescaling and taking limits, but he was missing two ingredients, which Perelman supplied.
+
+## Perelman's contributions
+
+First, an energy functional. For an auxiliary function $f$,
+
+$$\mathcal F(g,f)=\int_M (R+|\nabla f|^2)\,e^{-f}\,dV,$$
+
+which is nondecreasing when $g$ evolves by Ricci flow and $f$ by a conjugate heat equation. This gives the flow a gradient structure. Next, the entropy functional
+
+$$\mathcal W(g,f,\tau)=\int_M\big[\tau(R+|\nabla f|^2)+f-n\big]\,(4\pi\tau)^{-n/2}e^{-f}\,dV,$$
+
+with $\mu(g,\tau)=\inf_f\mathcal W$, which is monotone. From this monotonicity comes the $\kappa$-noncollapsing theorem: if $|\mathrm{Rm}|\le r^{-2}$ on a ball $B(x,r)$, then $\mathrm{vol}\,B(x,r)\ge\kappa r^3$, with $\kappa$ controlled by the initial condition and the time. Without this, one could not extract limits from the regions of high curvature.
+
+With noncollapsing one proves that regions of large curvature are, after rescaling, canonical models: $\varepsilon$-necks ($\approx S^2\times I$) and caps.
+
+## Surgery
+
+When $R$ becomes very large on a neck, one cuts along an $S^2$ in the middle of the neck, glues in a ball on each side with a suitable metric, and restarts the flow. Perelman proves that the number of surgeries is finite on any time interval, and that the solution with surgery exists for all $t\ge0$ with geometric control. For full geometrization, Perelman sketches that at long times the thick part becomes hyperbolic and the thin part is a graph manifold; this part was left less detailed and was completed later (Morgan–Tian, Cao–Zhu, Bamler).
+
+## Finite-time extinction
+
+For Poincaré a shorter result suffices. If $M$ is simply connected, the flow with surgery goes extinct in finite time: the whole manifold disappears. Perelman sketches this in math/0307245 with an argument about the width of $M$, and Colding and Minicozzi gave another proof (arXiv:math/0308090). Before going extinct, each piece is nearly round, hence diffeomorphic to $S^3$, and $M$ is rebuilt by joining the balls and adding handles. Simple connectivity rules out essential handles, so $M\cong S^3$.
+
+## Status of the verification
+
+Perelman posted on arXiv rather than in a journal, and his exposition is very compact. Kleiner–Lott, Morgan–Tian and Cao–Zhu wrote detailed versions, and the community accepts the proof as correct.
+
+  </Level>
+
+  <Level id="lean">
+
+## Status in Lean
+
+The Poincaré conjecture is not formalized in Lean or in Mathlib, and I'm not aware of an active project to formalize Perelman's proof. The road is long because the foundations are missing.
+
+## What does exist in Mathlib
+
+- Topological spaces and homeomorphisms (`Homeomorph`, notation `≃ₜ`).
+- The fundamental group and simply connected spaces (`FundamentalGroup`, `SimplyConnectedSpace`).
+- Manifolds: `ChartedSpace`, `ModelWithCorners` and smooth manifolds (`IsManifold`).
+- Spheres inside normed spaces (`Metric.sphere`).
+
+With this you can already write the statement.
+
+## What is missing
+
+- Riemannian geometry in depth: the Levi-Civita connection, Riemann and Ricci curvature.
+- PDEs on manifolds: existence and regularity of solutions of parabolic equations.
+- Ricci flow, Perelman's functionals, limits of flows and surgery theory.
+- Classification of singularity models and geometrization theory.
+
+## An illustrative statement
+
+This snippet is a sketch to illustrate the shape of the statement. It has not been checked with the compiler, and the exact names of the manifold classes may not match current Mathlib.
+
+```lean
+-- ILLUSTRATIVE SKETCH: does not compile and is not proved.
+theorem poincare_conjecture
+    (M : Type*) [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [CompactSpace M] [ConnectedSpace M]
+    [SimplyConnectedSpace M] :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
+  sorry
+```
+
+Notice that the statement needs nothing from Riemannian geometry. All the hard work is in the proof.
+
+## Map of the proof
+
+The graph below is a teaching sketch of how the proof fits together. The gray pieces exist in Mathlib, and the pink ones are gaps that would have to be built first.
+
+<LeanGraph client:visible data={graph} />
+
+  </Level>
+</Levels>

@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { url } from '../components/url';
+interface Props { title: string; description?: string }
+const { title, description = 'Solved and open math problems, explained visually and tracked daily.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length) || '/';
+const nav = [
+  { href: '/', label: 'Radar' },
+  { href: '/problems', label: 'Problems' },
+  { href: '/feed', label: 'Daily feed' },
+  { href: '/repos', label: 'AI repos' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <title>{title} · AI Math Radar</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap row">
+        <a href={url('/')} class="brand"><span class="sigma">∎</span> ai-math-<b>radar</b></a>
+        <nav>
+          {nav.map((n) => (
+            <a href={url(n.href)} class:list={[{ on: n.href === '/' ? path === '/' : path.startsWith(n.href) }]}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap muted">
+      <p>
+        Every claim carries its verification level. "Manuscript only" means nobody has formally checked it:
+        treat it as raw data, not as a theorem. Code and texts under CC0.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); z-index: 10; }
+  .row { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 1rem; }
+  .brand { color: var(--text); font-family: var(--mono); font-size: .95rem; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  .sigma { color: var(--accent); margin-right: .3em; }
+  nav { display: flex; gap: 1.2rem; font-size: .9rem; overflow-x: auto; }
+  nav a { color: var(--muted); }
+  nav a.on, nav a:hover { color: var(--text); text-decoration: none; }
+  main { padding: 2.5rem 1.25rem 4rem; min-height: 70vh; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 3rem; font-size: .85rem; }
+</style>

@@ -1,0 +1,152 @@
+{
+ "title": "Collatz Conjecture: problem map",
+ "note": "Problem map: pink nodes are what remains to be proved",
+ "nodes": [
+  {
+   "id": "iterate",
+   "label": "Nat.iterate",
+   "kind": "mathlib",
+   "plain": "Apply a function k times. In the verified file we write it by hand (iter) to avoid depending on Mathlib.",
+   "ref": "Nat.iterate"
+  },
+  {
+   "id": "step",
+   "label": "collatz",
+   "kind": "def",
+   "plain": "One step of the game: if n is even, n/2; if it is odd, 3n+1.",
+   "lean": "/-- One Collatz step: n/2 if n is even, 3n+1 if n is odd. -/\ndef collatz (n : Nat) : Nat :=\n  if n % 2 == 0 then n / 2 else 3 * n + 1"
+  },
+  {
+   "id": "iter",
+   "label": "iter",
+   "kind": "def",
+   "plain": "Apply the step k times in a row: the orbit of n is n, collatz n, collatz (collatz n)…",
+   "lean": "/-- Apply `collatz` k times (written by hand, without Mathlib). -/\ndef iter (k : Nat) (n : Nat) : Nat :=\n  match k with\n  | 0 => n\n  | k + 1 => iter k (collatz n)"
+  },
+  {
+   "id": "conj_def",
+   "label": "CollatzConjecture",
+   "kind": "def",
+   "plain": "The statement as a Lean proposition: for every n ≥ 1 there is a k with iter k n = 1.",
+   "lean": "/-- The conjecture: every orbit starting at n ≥ 1 reaches 1. -/\ndef CollatzConjecture : Prop :=\n  ∀ n : Nat, n ≥ 1 → ∃ k : Nat, iter k n = 1"
+  },
+  {
+   "id": "steps",
+   "label": "steps / orbit",
+   "kind": "def",
+   "plain": "Stopping time and orbit computed with fuel, so they can be evaluated without assuming the conjecture.",
+   "lean": "/-- Total stopping time, with fuel so it does not depend on the conjecture. -/\ndef steps (fuel n : Nat) : Option Nat :=\n  match fuel with\n  | 0 => none\n  | fuel + 1 => if n == 1 then some 0 else (steps fuel (collatz n)).map (· + 1)\n\n/-- Orbit of n (up to `fuel` steps). -/\ndef orbit (fuel n : Nat) : List Nat :=\n  match fuel with\n  | 0 => [n]\n  | fuel + 1 => if n == 1 then [1] else n :: orbit fuel (collatz n)"
+  },
+  {
+   "id": "c27",
+   "label": "collatz_27",
+   "kind": "theorem",
+   "plain": "A concrete case proved with decide: 27 reaches 1 in 111 steps. It is the only real proof in the file.",
+   "lean": "/-- Concrete case: 27 reaches 1 in 111 steps. -/\ntheorem collatz_27 : iter 111 27 = 1 := by\n  set_option maxRecDepth 100000 in decide"
+  },
+  {
+   "id": "verif",
+   "label": "Computer verification",
+   "kind": "theorem",
+   "plain": "Massive computation has checked that every n below 2^71 reaches 1 (Barina, 2025). It is a computation, not a proof, and it is not in Lean."
+  },
+  {
+   "id": "terras",
+   "label": "Terras 1976",
+   "kind": "theorem",
+   "plain": "Almost all numbers (in density) eventually drop below their starting value. A result from analytic theory, not formalized in Lean."
+  },
+  {
+   "id": "tao",
+   "label": "Tao 2019",
+   "kind": "theorem",
+   "plain": "Almost all orbits (in logarithmic density) reach values as close to bounded as you like. The strongest known result in that direction; not formalized in Lean."
+  },
+  {
+   "id": "conway",
+   "label": "Conway 1972",
+   "kind": "theorem",
+   "plain": "Generalized Collatz-type problems (with different rules per residue class) are undecidable. A side branch: it does not settle the original conjecture."
+  },
+  {
+   "id": "gap_div",
+   "label": "No divergent orbits",
+   "kind": "gap",
+   "plain": "It remains to prove that no orbit grows without bound. Terras and Tao give the 'almost all' case, not 'all'."
+  },
+  {
+   "id": "gap_cyc",
+   "label": "No nontrivial cycles",
+   "kind": "gap",
+   "plain": "It remains to prove that the only cycle is 4 → 2 → 1. All we know is that any other cycle would have to be enormous."
+  },
+  {
+   "id": "main",
+   "label": "Collatz Conjecture",
+   "kind": "main",
+   "plain": "Every orbit starting at a positive integer reaches 1. Open since 1937."
+  }
+ ],
+ "edges": [
+  {
+   "from": "iterate",
+   "to": "iter"
+  },
+  {
+   "from": "step",
+   "to": "iter"
+  },
+  {
+   "from": "iter",
+   "to": "conj_def"
+  },
+  {
+   "from": "iter",
+   "to": "steps"
+  },
+  {
+   "from": "iter",
+   "to": "c27"
+  },
+  {
+   "from": "steps",
+   "to": "verif"
+  },
+  {
+   "from": "c27",
+   "to": "verif"
+  },
+  {
+   "from": "conj_def",
+   "to": "main"
+  },
+  {
+   "from": "step",
+   "to": "terras"
+  },
+  {
+   "from": "step",
+   "to": "conway"
+  },
+  {
+   "from": "terras",
+   "to": "tao"
+  },
+  {
+   "from": "tao",
+   "to": "gap_div"
+  },
+  {
+   "from": "verif",
+   "to": "gap_cyc"
+  },
+  {
+   "from": "gap_div",
+   "to": "main"
+  },
+  {
+   "from": "gap_cyc",
+   "to": "main"
+  }
+ ]
+}

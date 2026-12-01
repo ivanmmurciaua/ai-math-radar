@@ -1,0 +1,135 @@
+{
+  "riemann": {
+    "title": "Riemann Hypothesis",
+    "match": [
+      "riemann hypothesis",
+      "riemann zeta",
+      "zeta function",
+      "zero-free",
+      "critical line",
+      "landau–siegel",
+      "landau-siegel",
+      "quasi-riemann"
+    ],
+    "arxiv": "abs:\"Riemann hypothesis\" OR ti:\"zeta function\" AND ti:zeros"
+  },
+  "p-vs-np": {
+    "title": "P vs NP",
+    "match": [
+      "p vs np",
+      "p versus np",
+      "p ≠ np",
+      "p != np",
+      "vp ≠ vnp",
+      "vp and vnp",
+      "vnp",
+      "exponential time hypothesis",
+      "circuit lower bound"
+    ],
+    "arxiv": "ti:\"P vs NP\" OR ti:\"P versus NP\" OR ti:\"VP\" AND ti:\"VNP\" OR ti:\"Exponential Time Hypothesis\""
+  },
+  "bsd": {
+    "title": "Birch and Swinnerton-Dyer Conjecture",
+    "match": [
+      "birch–swinnerton-dyer",
+      "birch-swinnerton-dyer",
+      "birch and swinnerton-dyer",
+      "bsd",
+      "tate–shafarevich",
+      "tate-shafarevich",
+      "selmer"
+    ],
+    "arxiv": "ti:\"Birch and Swinnerton-Dyer\" OR ti:\"Birch-Swinnerton-Dyer\""
+  },
+  "hodge": {
+    "title": "Hodge Conjecture",
+    "match": [
+      "hodge conjecture",
+      "hodge class",
+      "hodge classes"
+    ],
+    "arxiv": "ti:\"Hodge conjecture\""
+  },
+  "navier-stokes": {
+    "title": "Navier–Stokes",
+    "match": [
+      "navier–stokes",
+      "navier-stokes",
+      "euler equations blow-up",
+      "finite-time blow-up"
+    ],
+    "arxiv": "ti:\"Navier-Stokes\" AND (ti:regularity OR ti:\"blow-up\" OR ti:singularity)"
+  },
+  "yang-mills": {
+    "title": "Yang–Mills and the mass gap",
+    "match": [
+      "yang–mills",
+      "yang-mills",
+      "mass gap"
+    ],
+    "arxiv": "ti:\"Yang-Mills\" AND ti:\"mass gap\""
+  },
+  "poincare": {
+    "title": "Poincaré Conjecture",
+    "match": [
+      "poincaré conjecture",
+      "poincare conjecture",
+      "ricci flow",
+      "geometrization"
+    ],
+    "arxiv": "ti:\"Poincare conjecture\" OR ti:\"Ricci flow\" AND ti:surgery"
+  },
+  "collatz": {
+    "title": "Collatz Conjecture",
+    "match": [
+      "collatz",
+      "3x+1",
+      "3n+1",
+      "syracuse problem"
+    ],
+    "arxiv": "ti:Collatz OR ti:\"3x+1\""
+  },
+  "goldbach": {
+    "title": "Goldbach Conjecture",
+    "match": [
+      "goldbach"
+    ],
+    "arxiv": "ti:Goldbach"
+  },
+  "twin-primes": {
+    "title": "Twin primes",
+    "match": [
+      "twin prime",
+      "prime gaps",
+      "bounded gaps between primes"
+    ],
+    "arxiv": "ti:\"twin prime\" OR ti:\"bounded gaps between primes\""
+  },
+  "matrix-multiplication": {
+    "title": "Matrix multiplication exponent (ω)",
+    "match": [
+      "matrix multiplication exponent",
+      "fast matrix multiplication",
+      "multiplication exponent"
+    ],
+    "arxiv": "ti:\"matrix multiplication\" AND (ti:exponent OR ti:omega)"
+  },
+  "linear-programming": {
+    "title": "Strongly polynomial linear programming (Smale's 9th problem)",
+    "match": [
+      "strongly polynomial",
+      "hirsch conjecture",
+      "smale's ninth",
+      "smale’s ninth",
+      "polytope diameter"
+    ],
+    "arxiv": "ti:\"strongly polynomial\" AND ti:\"linear programming\" OR ti:\"Hirsch conjecture\""
+  },
+  "hadwiger": {
+    "title": "Hadwiger Conjecture",
+    "match": [
+      "hadwiger"
+    ],
+    "arxiv": "ti:Hadwiger"
+  }
+}

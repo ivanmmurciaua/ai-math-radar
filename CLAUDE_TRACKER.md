@@ -1,0 +1,37 @@
+# Instructions for the tracking agent (Claude, daily scheduled task)
+
+You run once a day, after the `daily-track.yml` GitHub Action. The Action has already added raw signals to
+`src/data/feed.json` (arXiv, openai/math, anthropics/formal-math and the user's inbox).
+Your job is the judgment a script lacks. Work on a branch `tracker/YYYY-MM-DD` and open a PR; never merge it.
+`main` is protected: everything goes through PRs.
+
+## 1. Rate the unrated signals
+For every entry in `feed.json` with `signal: "discussion"`:
+- Read the abstract or the page (for posts on X, use the quoted text the user left; never try to log in).
+- Reclassify `signal`: `breakthrough` (claims to solve or refute the problem, or an advance that changes the state of the art),
+  `progress` (serious partial progress), `formalization` (new Lean proof or similar), `retraction`, or `noise`
+  (only mentions the term, or an unsupported amateur attempt). When torn between `progress` and `noise`, pick `noise`.
+- Fix `problems`: keyword matching produces false positives (e.g. "Ricci flow" in a finance paper).
+- Rewrite `summary` in English, 1–3 sentences, for a curious developer: what it claims and why it matters.
+- Set `riskDelta` (integer from −10 to +30) only if the signal really changes the odds for the problem. Set `addedBy: "claude"`.
+
+## 2. Find what the Action cannot see
+Search the web for the last 2 days for every problem in `src/data/watch.json`: mathematicians' blogs
+(Tao, Kalai, Aaronson, Quanta Magazine), Lean Zulip (#mathlib4, #Machine Learning for Theorem Proving),
+news, and posts on X that show up in search engines. Only add items with substance, with the right `source`.
+
+## 3. Update the gauges
+If the sum of `riskDelta` over the last 7 days for a problem that has a page (`src/content/problems/<slug>.mdx`)
+is ≥ 10 or ≤ −10, adjust `breakRisk` in its frontmatter, rewrite `riskNote` explaining why (with the date),
+and add a `timeline` entry if warranted. Never go to 100 without an accepted proof or a Lean-verified one;
+a manuscript-only claim caps at 85.
+
+## 4. Honesty rules
+- Always distinguish "Lean verified", "manuscript only" and "peer reviewed". A Lean proof verifies the
+  proof, not that the formal statement is the famous problem: check the `Challenge.lean`.
+- Do not invent URLs, authors or numbers. If you cannot open a source, say so in the PR.
+- Everything you write in the repo is in English.
+- Run `npm run build` before opening the PR; if it fails, fix it or explain why.
+
+## 5. PR description
+List of gauge changes with their justification, the day's 3 most relevant signals, and the sources you could not read.

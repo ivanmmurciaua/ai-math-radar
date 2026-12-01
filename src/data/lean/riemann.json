@@ -1,0 +1,201 @@
+{
+ "title": "Riemann Hypothesis: problem map",
+ "note": "Map of the problem: pink nodes are what is still missing",
+ "nodes": [
+  {
+   "id": "zeta",
+   "label": "riemannZeta",
+   "kind": "mathlib",
+   "plain": "The Riemann zeta function as a function on all of the complex plane (with its pole at s = 1), already defined in Mathlib.",
+   "ref": "riemannZeta"
+  },
+  {
+   "id": "completed",
+   "label": "completedRiemannZeta",
+   "kind": "mathlib",
+   "plain": "The completed zeta function, the version with the extra Gamma factors that makes the functional equation s ↔ 1 − s clean.",
+   "ref": "completedRiemannZeta"
+  },
+  {
+   "id": "euler",
+   "label": "Euler product",
+   "kind": "mathlib",
+   "plain": "For Re s > 1, zeta(s) equals the product over primes of 1/(1 − p^(−s)). This is the link between zeta and the primes.",
+   "ref": "riemannZeta_eulerProduct_tprod"
+  },
+  {
+   "id": "aorder",
+   "label": "analyticOrderAt",
+   "kind": "mathlib",
+   "plain": "The order of vanishing of an analytic function at a point. It is what lets you say that a zero is simple (order exactly 1).",
+   "ref": "analyticOrderAt"
+  },
+  {
+   "id": "nonvanish",
+   "label": "zeta ≠ 0 for Re s ≥ 1",
+   "kind": "mathlib",
+   "plain": "Zeta has no zeros on or to the right of the line Re s = 1. This is the key input of the prime number theorem, and it is in Mathlib.",
+   "ref": "riemannZeta_ne_zero_of_one_le_re"
+  },
+  {
+   "id": "hardyz",
+   "label": "hardyZ",
+   "kind": "mathlib",
+   "plain": "Hardy's Z function: a real-valued function on the real line whose absolute value equals |zeta(1/2 + it)|. Its sign changes are zeros on the critical line.",
+   "ref": "hardyZ"
+  },
+  {
+   "id": "rhdef",
+   "label": "RiemannHypothesis",
+   "kind": "mathlib",
+   "plain": "Mathlib already states the hypothesis as a proposition: every zero of zeta that is not a trivial one (and not s = 1) has real part 1/2. There is no proof of it.",
+   "lean": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
+   "ref": "RiemannHypothesis"
+  },
+  {
+   "id": "ncount",
+   "label": "Ncount / N0simple",
+   "kind": "def",
+   "plain": "The two counting functions of the zeta23 formalization: the number of zeros with height in an interval, and the number of those that are simple and on the critical line.",
+   "ref": "zeta23 (anthropics/formal-math)"
+  },
+  {
+   "id": "pnt",
+   "label": "Prime number theorem",
+   "kind": "theorem",
+   "plain": "Hadamard and de la Vallée Poussin, 1896: pi(x) is asymptotic to x/log x. Proved on paper from the absence of zeros on Re s = 1. Not part of this formalization."
+  },
+  {
+   "id": "classic",
+   "label": "Classical zero-free region",
+   "kind": "theorem",
+   "plain": "De la Vallée Poussin: there are no zeros with sigma > 1 − c/log t. On paper only here; the region shrinks to the line Re s = 1 as t grows."
+  },
+  {
+   "id": "hardy",
+   "label": "Hardy 1914",
+   "kind": "theorem",
+   "plain": "Infinitely many zeros lie on the critical line. A classical paper result; it proves infinitely many, not all."
+  },
+  {
+   "id": "prop",
+   "label": "Proportions on the line",
+   "kind": "theorem",
+   "plain": "Selberg 1942 (a positive proportion), Levinson 1974 (more than 1/3), Conrey 1989 (more than 2/5). Classical paper results, built on the Riemann–Siegel and mollifier machinery."
+  },
+  {
+   "id": "oai",
+   "label": "Re s > 7/8 (OpenAI, 2026)",
+   "kind": "theorem",
+   "plain": "Every Dirichlet L-function, including zeta, has no zeros with Re s > 7/8. Manuscript plus a Lean comparator statement (openai/math 003); the formalization review status is unchecked by the community.",
+   "lean": "theorem riemannZeta_ne_zero_of_seven_eighths_lt_re\n    {s : ℂ} (hs : (7 / 8 : ℝ) < s.re) : riemannZeta s ≠ 0"
+  },
+  {
+   "id": "af",
+   "label": "Over 2/3 simple on the line",
+   "kind": "theorem",
+   "plain": "Alpöge and Furman (arXiv:2608.13637): more than two thirds of the zeros are simple and on the critical line. Fully formalized in Lean 4 with Mathlib by Anthropic (anthropics/formal-math, zeta23), with no sorry.",
+   "lean": "theorem two_thirds_simple_on_critical_line :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T)"
+  },
+  {
+   "id": "gaphalf",
+   "label": "Zero-free for Re s > 1/2",
+   "kind": "gap",
+   "plain": "Open. Going from 7/8 down to 1/2 is exactly the missing distance. By the functional equation this is equivalent to RH."
+  },
+  {
+   "id": "gap100",
+   "label": "100% of zeros on the line",
+   "kind": "gap",
+   "plain": "Open. The best known proportion is about 0.6725 (2026, Lean-verified). Showing that all of them are on the line is RH itself."
+  },
+  {
+   "id": "main",
+   "label": "Riemann Hypothesis",
+   "kind": "main",
+   "plain": "Every nontrivial zero of zeta has real part 1/2. Open since 1859."
+  }
+ ],
+ "edges": [
+  {
+   "from": "zeta",
+   "to": "completed"
+  },
+  {
+   "from": "zeta",
+   "to": "euler"
+  },
+  {
+   "from": "zeta",
+   "to": "rhdef"
+  },
+  {
+   "from": "zeta",
+   "to": "ncount"
+  },
+  {
+   "from": "aorder",
+   "to": "ncount"
+  },
+  {
+   "from": "euler",
+   "to": "nonvanish"
+  },
+  {
+   "from": "nonvanish",
+   "to": "pnt"
+  },
+  {
+   "from": "nonvanish",
+   "to": "classic"
+  },
+  {
+   "from": "classic",
+   "to": "oai"
+  },
+  {
+   "from": "completed",
+   "to": "hardyz"
+  },
+  {
+   "from": "hardyz",
+   "to": "hardy"
+  },
+  {
+   "from": "hardy",
+   "to": "prop"
+  },
+  {
+   "from": "completed",
+   "to": "af"
+  },
+  {
+   "from": "ncount",
+   "to": "af"
+  },
+  {
+   "from": "prop",
+   "to": "af"
+  },
+  {
+   "from": "oai",
+   "to": "gaphalf"
+  },
+  {
+   "from": "af",
+   "to": "gap100"
+  },
+  {
+   "from": "gaphalf",
+   "to": "main"
+  },
+  {
+   "from": "gap100",
+   "to": "main"
+  },
+  {
+   "from": "rhdef",
+   "to": "main"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badges from './Badges.astro';
+import RiskMeter from './RiskMeter.astro';
+import { url } from './url';
+interface Props { p: CollectionEntry<'problems'> }
+const { p } = Astro.props;
+---
+<a class="card pc" href={url(`/problems/${p.id}`)}>
+  <div class="eyebrow">{p.data.area}</div>
+  <h3>{p.data.title}</h3>
+  <p class="muted">{p.data.short}</p>
+  <Badges status={p.data.status} verification={p.data.verification} />
+  <RiskMeter value={p.data.breakRisk} compact />
+</a>
+<style>
+  .pc { display: grid; gap: .55rem; color: var(--text); transition: border-color .15s, transform .15s; }
+  .pc:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+  .pc h3 { margin: 0; }
+  .pc p { margin: 0; font-size: .9rem; }
+</style>

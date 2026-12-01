@@ -1,0 +1,10 @@
+---
+interface Props { id: 'eli5' | 'eli18' | 'tech' | 'lean' }
+const { id } = Astro.props;
+---
+<section data-level={id} class="level"><slot /></section>
+<style>
+  /* text reads better narrow; islands (Lean graph, visualizations) use the full width */
+  .level > :global(*:not(astro-island)) { max-width: 760px; }
+  .level :global(p) { font-size: 1.04rem; }
+</style>

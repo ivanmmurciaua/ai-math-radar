@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import openai from '../data/repos/openai.json';
+import anthropic from '../data/repos/anthropic.json';
+import { mathText } from '../components/mathText';
+const short = (sha: string) => sha.slice(0, 7);
+---
+<Base title="AI math repos">
+  <h1>AI math repos</h1>
+  <p class="lede">
+    Two sources that are shaking up the board. They do not offer the same level of assurance: an unformalized manuscript is
+    <em>raw data</em>, while a project that passes the Lean comparator has a machine-checked proof (what remains is
+    checking that the statement says what we think it says).
+  </p>
+
+  <section id="anthropic">
+    <h2>anthropics/formal-math <span class="pill" style="color:var(--v-lean)">Lean verified</span></h2>
+    <p class="muted mono">commit {short(anthropic.sha)} · fetched {anthropic.fetchedAt.slice(0, 10)}</p>
+    <div class="grid">
+      {anthropic.projects.map((pr) => {
+        const withDoc = pr.theorems.filter((t) => t.doc);
+        return (
+          <article class="card proj">
+            <div class="eyebrow">{pr.dir}/ · {pr.theorems.length} statements</div>
+            <p>{pr.statement}</p>
+            {withDoc.slice(0, 2).map((t) => (
+              <details><summary class="mono">{t.name}</summary><p class="muted">{t.doc}</p></details>
+            ))}
+            <a href={pr.url}>View project →</a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="openai">
+    <h2>openai/math</h2>
+    <p class="muted mono">commit {short(openai.sha)} · {openai.stats.families} families · {openai.stats.manuscripts} manuscripts · {openai.stats.withLean} families with Lean · review: <span style="color:var(--v-manuscript)">unchecked</span></p>
+
+    <h3>History</h3>
+    <ul class="hist">{openai.history.slice(0, 6).map((h) => (
+      <li><span class="mono">{h.date}</span><span>{(h.text.match(/\*\*(.+?)\*\*/) ?? [, ''])[1]}</span></li>
+    ))}</ul>
+
+    <h3>Families</h3>
+    <div class="search">
+      <input type="search" placeholder="Search: riemann, navier, hadwiger, ETH…" data-q aria-label="Search families" />
+      <label><input type="checkbox" data-lean /> Lean only</label>
+      <span class="muted mono" data-count></span>
+    </div>
+    <ol class="fams">
+      {openai.families.map((f) => (
+        <li data-text={`${f.n} ${f.title} ${f.summary}`.toLowerCase()} data-lean={f.lean ? '1' : '0'}>
+          <details>
+            <summary>
+              <span class="mono n">{String(f.n).padStart(3, '0')}</span>
+              <span set:html={mathText(f.title)} />
+              {f.lean
+                ? <span class="pill" style="color:var(--v-lean-partial)">Lean</span>
+                : <span class="pill" style="color:var(--v-manuscript)">manuscript</span>}
+            </summary>
+            <p set:html={mathText(f.summary)} />
+            <ul>{f.manuscripts.map((m) => <li><a href={m.url} set:html={mathText(m.title)} /> <span class="muted mono">{m.date}</span></li>)}</ul>
+            {f.lean && <p><a href={f.lean}>Formalization →</a></p>}
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<script>
+  const q = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const lean = document.querySelector<HTMLInputElement>('[data-lean]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.fams > li')];
+  const apply = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const r of rows) {
+      const ok = words.every((w) => r.dataset.text!.includes(w)) && (!lean.checked || r.dataset.lean === '1');
+      r.hidden = !ok; if (ok) n++;
+    }
+    count.textContent = `${n} families`;
+  };
+  q.addEventListener('input', apply); lean.addEventListener('change', apply); apply();
+</script>
+
+<style>
+  .lede { font-family: var(--serif); font-size: 1.15rem; color: var(--muted); max-width: 760px; }
+  h2 { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+  .proj { display: grid; gap: .5rem; align-content: start; }
+  .proj p { margin: 0; font-size: .9rem; }
+  .proj summary { cursor: pointer; font-size: .8rem; color: var(--accent-2); }
+  .hist { list-style: none; padding: 0; }
+  .hist li { display: grid; grid-template-columns: 110px 1fr; padding: .25rem 0; }
+  .search { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .search input[type=search] { flex: 1; min-width: 240px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); padding: .6rem .8rem; border-radius: var(--radius); font: inherit; }
+  .fams { list-style: none; padding: 0; }
+  .fams > li { border-bottom: 1px solid var(--line); }
+  .fams summary { cursor: pointer; padding: .55rem 0; display: flex; gap: .8rem; align-items: baseline; }
+  .fams summary .pill { margin-left: auto; }
+  .fams .n { color: var(--muted); }
+  .fams details p, .fams details ul { font-size: .9rem; }
+</style>

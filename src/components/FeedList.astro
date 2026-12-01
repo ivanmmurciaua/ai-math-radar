@@ -1,0 +1,43 @@
+---
+import type { FeedItem } from '../data/types';
+import watch from '../data/watch.json';
+import { mathText } from './mathText';
+import { url } from './url';
+interface Props { items: FeedItem[]; slugsWithPage: string[] }
+const { items, slugsWithPage } = Astro.props;
+const SRC: Record<string, string> = {
+  arxiv: 'arXiv', github: 'GitHub', 'openai-math': 'openai/math', 'anthropic-formal-math': 'anthropic/formal-math',
+  'lean-zulip': 'Lean Zulip', web: 'web', x: 'X', inbox: 'inbox',
+};
+const SIG: Record<string, [string, string]> = {
+  breakthrough: ['breakthrough', 'var(--claimed)'], progress: ['progress', 'var(--partial)'],
+  formalization: ['formalization', 'var(--v-lean)'], retraction: ['retraction', 'var(--disproved)'],
+  discussion: ['unrated', 'var(--muted)'], noise: ['noise', 'var(--v-none)'],
+};
+const W = watch as Record<string, { title: string }>;
+---
+<ul class="feed">
+  {items.map((f) => (
+    <li data-source={f.source} data-signal={f.signal}>
+      <div class="m mono">
+        <span>{f.date}</span>
+        <span class="muted">{SRC[f.source] ?? f.source}</span>
+        <span class="pill" style={`color:${SIG[f.signal][1]}`}>{SIG[f.signal][0]}</span>
+        {typeof f.riskDelta === 'number' && f.riskDelta !== 0 && <span style={`color:${f.riskDelta > 0 ? 'var(--claimed)' : 'var(--partial)'}`}>risk {f.riskDelta > 0 ? '+' : ''}{f.riskDelta}</span>}
+      </div>
+      <a href={f.url} class="t" set:html={mathText(f.title)} />
+      <p class="muted" set:html={mathText(f.summary)} />
+      {f.problems.length > 0 && <div class="tags">{f.problems.map((s) => slugsWithPage.includes(s)
+        ? <a href={url(`/problems/${s}`)}>#{W[s]?.title ?? s}</a>
+        : <span class="muted">#{W[s]?.title ?? s}</span>)}</div>}
+    </li>
+  ))}
+</ul>
+<style>
+  .feed { list-style: none; padding: 0; margin: 0; }
+  .feed li { padding: .9rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .25rem; }
+  .m { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; font-size: .75rem; }
+  .t { color: var(--text); font-weight: 500; }
+  .feed p { margin: 0; font-size: .88rem; }
+  .tags { display: flex; gap: .6rem; flex-wrap: wrap; font-size: .8rem; font-family: var(--mono); }
+</style>

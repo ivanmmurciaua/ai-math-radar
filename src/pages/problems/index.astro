@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProblemCard from '../../components/ProblemCard.astro';
+const all = (await getCollection('problems')).sort((a, b) => b.data.breakRisk - a.data.breakRisk);
+const groups = [
+  { title: 'Millennium Prize Problems', items: all.filter((p) => p.data.kind === 'millennium') },
+  { title: 'Famous conjectures', items: all.filter((p) => p.data.kind === 'famous') },
+  { title: 'Algorithms and complexity', items: all.filter((p) => p.data.kind === 'algorithm' || p.data.kind === 'complexity') },
+].filter((g) => g.items.length);
+---
+<Base title="Problems">
+  <h1>Catalog</h1>
+  <p class="muted">Sorted by break risk: the ones moving the most are on top.</p>
+  {groups.map((g) => (<section><h2>{g.title}</h2><div class="grid">{g.items.map((p) => <ProblemCard p={p} />)}</div></section>))}
+</Base>

@@ -1,0 +1,20 @@
+---
+/** Gauge for "how likely is this to break soon" (0–100). */
+interface Props { value: number; note?: string; compact?: boolean }
+const { value, note, compact = false } = Astro.props;
+const color = value >= 100 ? 'var(--solved)' : value >= 70 ? 'var(--claimed)' : value >= 35 ? 'var(--partial)' : 'var(--open)';
+const word = value >= 100 ? 'broken' : value >= 70 ? 'hot' : value >= 35 ? 'warm' : 'cold';
+---
+<div class:list={['risk', { compact }]} title={note}>
+  <div class="head"><span class="eyebrow">Break risk</span><span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
+  <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
+  {!compact && note && <p class="muted note">{note}</p>}
+</div>
+<style>
+  .risk { display: grid; gap: .35rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .bar { height: 6px; background: var(--bg-3); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 99px; }
+  .note { margin: .2rem 0 0; font-size: .85rem; }
+  .compact .head .mono { font-size: .75rem; }
+</style>

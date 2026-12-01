@@ -1,0 +1,77 @@
+name: Daily tracking
+
+# main is protected by a ruleset (everything goes through PRs). This workflow:
+#   1. tracks and, if anything changed, opens a PR from tracking/YYYY-MM-DD
+#   2. merges it only if the PR touches nothing but src/data/ and inbox/ (data, not code or pages)
+#   3. deploys, because a merge made with GITHUB_TOKEN does not trigger deploy.yml
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # 06:17 UTC every day (before the Claude agent runs)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days back to search on arXiv'
+        default: '7'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: { group: daily-track, cancel-in-progress: false }
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Inbox
+        run: npm run inbox
+      - name: AI repos + arXiv
+        run: npm run track
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # only ever sent to api.github.com / raw.githubusercontent.com
+          TRACK_DAYS: ${{ inputs.days || '7' }}
+      - name: Check that it builds
+        run: npm run build
+      - name: Open PR
+        id: pr
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          git add src/data inbox
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          branch="tracking/$(date -u +%F)-${{ github.run_id }}"
+          git config user.name "daily-tracking"
+          git config user.email "actions@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "tracking: $(date -u +%F)"
+          git push -u origin "$branch"
+          url=$(gh pr create --base main --head "$branch" --title "tracking: $(date -u +%F)" \
+            --body "Automatic data update (feed, AI repos, inbox). Merges itself only if it touches nothing but \`src/data/\` and \`inbox/\`.")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Automerge only if data-only
+        id: merge
+        if: steps.pr.outputs.url != ''
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          other=$(gh pr view "${{ steps.pr.outputs.url }}" --json files --jq '.files[].path' | grep -Ev '^(src/data/|inbox/)' || true)
+          if [ -n "$other" ]; then
+            echo "The PR touches files outside data; leaving it for review:"; echo "$other"
+            exit 0
+          fi
+          gh pr merge "${{ steps.pr.outputs.url }}" --squash --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: track
+    if: needs.track.outputs.merged == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

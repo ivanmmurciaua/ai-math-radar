@@ -1,0 +1,75 @@
+@import 'katex/dist/katex.min.css';
+
+:root {
+  --bg: #0e1116;
+  --bg-2: #151a22;
+  --bg-3: #1c2330;
+  --line: #2a3342;
+  --text: #e6e9ef;
+  --muted: #8a94a6;
+  --accent: #f5c451;      /* yellow chalk */
+  --accent-2: #7cc4ff;    /* blue chalk */
+
+  /* status */
+  --solved: #4ade80;
+  --open: #94a3b8;
+  --claimed: #f59e0b;
+  --partial: #60a5fa;
+  --disproved: #f472b6;
+
+  /* verification */
+  --v-peer: #4ade80;
+  --v-lean: #34d399;
+  --v-lean-partial: #60a5fa;
+  --v-manuscript: #f59e0b;
+  --v-none: #64748b;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius: 10px;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 .4em; }
+h2 { font-size: 1.6rem; margin: 2em 0 .6em; }
+h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
+code, kbd, pre { font-family: var(--mono); font-size: .9em; }
+pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; overflow-x: auto; }
+:not(pre) > code { background: var(--bg-3); padding: .1em .35em; border-radius: 4px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.eyebrow { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .35em;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .04em;
+  padding: .15em .6em; border-radius: 999px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.pill::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3em 0; }

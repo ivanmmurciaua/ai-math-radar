@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Badges from '../../components/Badges.astro';
+import RiskMeter from '../../components/RiskMeter.astro';
+import feed from '../../data/feed.json';
+import type { FeedItem } from '../../data/types';
+import { mathText } from '../../components/mathText';
+import { url } from '../../components/url';
+
+export async function getStaticPaths() {
+  const all = await getCollection('problems');
+  return all.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+// Problem pages only show rated signals (by the agent or by hand); raw search hits stay in the feed.
+const mine = (feed as FeedItem[]).filter((f) => f.problems.includes(p.id));
+const news = mine.filter((f) => f.signal !== 'discussion' && f.signal !== 'noise').sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+const unrated = mine.filter((f) => f.signal === 'discussion').length;
+const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
+---
+<Base title={d.title} description={d.short}>
+  <article>
+    <header class="hero">
+      <div class="eyebrow">{KIND[d.kind]} · {d.area} · posed in {d.year.posed}{d.year.solved && ` · solved in ${d.year.solved}`}</div>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.short}</p>
+      <div class="meta">
+        <Badges status={d.status} verification={d.verification} />
+        {d.solvers.length > 0 && <span class="muted">by {d.solvers.join(', ')}</span>}
+      </div>
+      <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} /></div>
+    </header>
+
+    <div class="body"><Content /></div>
+
+    {d.timeline.length > 0 && (
+      <section>
+        <h2>Timeline</h2>
+        <ol class="tl">
+          {d.timeline.map((t) => <li><span class="mono">{t.date}</span><span>{t.text}</span></li>)}
+        </ol>
+      </section>
+    )}
+
+    <section>
+      <h2>Latest signals</h2>
+      {unrated > 0 && <p class="muted">{unrated} raw {unrated === 1 ? 'signal' : 'signals'} waiting to be rated in the <a href={url('/feed')}>daily feed</a>.</p>}
+      {news.length === 0
+        ? <p class="muted">No rated signals for this problem yet.</p>
+        : <ul class="news">{news.map((n) => (
+            <li><span class="mono muted">{n.date}</span> <a href={n.url} set:html={mathText(n.title)} /><p class="muted" set:html={mathText(n.summary)} /></li>
+          ))}</ul>}
+    </section>
+
+    {d.sources.length > 0 && (
+      <section>
+        <h2>Sources</h2>
+        <ul>{d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .hero { display: grid; gap: .6rem; margin-bottom: 1rem; }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 720px; margin: 0; font-family: var(--serif); }
+  .meta { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; font-size: .9rem; }
+  .risk { max-width: 560px; margin-top: .6rem; }
+  .tl { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: .4rem; }
+  .tl li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; padding: .35rem 0 .35rem 1rem; position: relative; }
+  .tl li::before { content: ''; position: absolute; left: -6px; top: .85rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .news { list-style: none; padding: 0; }
+  .news li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .news p { margin: .2rem 0 0; font-size: .9rem; }
+</style>

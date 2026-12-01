@@ -1,0 +1,57 @@
+---
+/**
+ * Level tabs container. Usage in MDX:
+ * <Levels><Level id="eli5">…</Level><Level id="eli18">…</Level>…</Levels>
+ */
+const tabs = [
+  { id: 'eli5', label: 'ELI5', hint: 'like you are five' },
+  { id: 'eli18', label: 'ELI18', hint: 'high school / curious dev' },
+  { id: 'tech', label: 'Technical', hint: 'the real math' },
+  { id: 'lean', label: 'Lean 4', hint: 'how it is formalized' },
+];
+---
+<div class="levels" data-levels>
+  <div class="tabs" role="tablist">
+    {tabs.map((t, i) => (
+      <button role="tab" data-tab={t.id} aria-selected={i === 0 ? 'true' : 'false'}>
+        <span>{t.label}</span><small>{t.hint}</small>
+      </button>
+    ))}
+  </div>
+  <div class="panels"><slot /></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-levels]').forEach((root) => {
+    const show = (id: string) => {
+      root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+      root.querySelectorAll<HTMLElement>('[data-level]').forEach((p) => (p.hidden = p.dataset.level !== id));
+      // visualizations inside a hidden panel need to know they are visible now
+      window.dispatchEvent(new Event('resize'));
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      show(b.dataset.tab!);
+      history.replaceState(null, '', `#${b.dataset.tab}`);
+    }));
+    const fromHash = location.hash.slice(1);
+    show(['eli5', 'eli18', 'tech', 'lean'].includes(fromHash) ? fromHash : 'eli5');
+  });
+</script>
+
+<style>
+  .levels { margin: 2rem 0; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; position: sticky; top: 56px; background: var(--bg); padding: .5rem 0; z-index: 5; }
+  .tabs button {
+    all: unset; cursor: pointer; text-align: left;
+    padding: .6rem .8rem; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--bg-2);
+    display: grid; gap: .1rem;
+  }
+  .tabs button span { font-family: var(--mono); font-weight: 600; }
+  .tabs button small { color: var(--muted); font-size: .72rem; }
+  .tabs button[aria-selected='true'] { border-color: var(--accent); background: var(--bg-3); }
+  .tabs button[aria-selected='true'] span { color: var(--accent); }
+  .tabs button:focus-visible { outline: 2px solid var(--accent-2); }
+  .panels { padding-top: 1rem; }
+  @media (max-width: 640px) { .tabs small { display: none; } }
+</style>

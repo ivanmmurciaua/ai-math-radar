@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProblemCard from '../components/ProblemCard.astro';
+import FeedList from '../components/FeedList.astro';
+import feedRaw from '../data/feed.json';
+import watch from '../data/watch.json';
+import openai from '../data/repos/openai.json';
+import anthropic from '../data/repos/anthropic.json';
+import type { FeedItem } from '../data/types';
+import { url } from '../components/url';
+
+const problems = (await getCollection('problems')).sort((a, b) => b.data.breakRisk - a.data.breakRisk);
+const slugs = problems.map((p) => p.id);
+const feed = (feedRaw as FeedItem[]).filter((f) => f.signal !== 'noise');
+const latest = feed.slice(0, 8);
+
+// Watched problems without a page yet, sorted by signal count: the "what to write next" list.
+const W = watch as Record<string, { title: string }>;
+const pending = Object.keys(W)
+  .filter((s) => !slugs.includes(s))
+  .map((s) => ({ s, title: W[s].title, n: feed.filter((f) => f.problems.includes(s)).length }))
+  .filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n);
+---
+<Base title="Radar">
+  <section class="hero">
+    <div class="eyebrow">Radar · updated {feed[0]?.date ?? '—'}</div>
+    <h1>Which problem breaks <span class="hl">today</span>?</h1>
+    <p class="lede">
+      The big math problems, solved and open, explained at four levels (ELI5, ELI18, technical and Lean)
+      and watched daily across arXiv, the OpenAI and Anthropic math repos, and whatever else shows up.
+    </p>
+    <div class="stats">
+      <div class="card"><b class="mono">{problems.length}</b><span>problem pages</span></div>
+      <div class="card"><b class="mono">{feed.length}</b><span>signals tracked</span></div>
+      <a class="card" href={url('/repos#openai')}><b class="mono">{openai.stats.families}</b><span>families in openai/math ({openai.stats.withLean} with Lean)</span></a>
+      <a class="card" href={url('/repos#anthropic')}><b class="mono">{anthropic.projects.length}</b><span>verified projects in anthropics/formal-math</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Problems by break risk</h2>
+    <div class="grid">{problems.map((p) => <ProblemCard p={p} />)}</div>
+  </section>
+
+  {pending.length > 0 && (
+    <section>
+      <h2>Watched, no page yet</h2>
+      <p class="muted">They have signals but no explainer yet. This is the work queue.</p>
+      <div class="pending">{pending.map((x) => <span class="card"><span>{x.title}</span><b class="mono">{x.n}</b></span>)}</div>
+    </section>
+  )}
+
+  <section>
+    <h2>Latest signals</h2>
+    <FeedList items={latest} slugsWithPage={slugs} />
+    <p><a href={url('/feed')}>See the full feed →</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 1.5rem 0 1rem; }
+  .hl { color: var(--accent); font-style: italic; }
+  .lede { font-family: var(--serif); font-size: 1.2rem; color: var(--muted); max-width: 720px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-top: 1.5rem; }
+  .stats .card { display: grid; gap: .1rem; color: var(--text); }
+  .stats b { font-size: 1.8rem; color: var(--accent); }
+  .stats span { font-size: .82rem; color: var(--muted); }
+  .pending { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pending .card { display: inline-flex; gap: .8rem; padding: .45rem .8rem; font-size: .9rem; }
+  .pending b { color: var(--accent); }
+</style>

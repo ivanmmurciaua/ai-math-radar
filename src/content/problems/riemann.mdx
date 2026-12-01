@@ -1,0 +1,165 @@
+---
+title: "Riemann Hypothesis"
+short: "All the nontrivial zeros of the zeta function should sit on one vertical line. That single fact would pin down how regularly the primes are spread."
+kind: millennium
+area: "Analytic number theory"
+status: partial
+verification: lean-verified
+breakRisk: 25
+riskNote: "Still open: nobody has shown that all nontrivial zeros lie on Re s = 1/2. But in 2026 two Lean-checked results moved the frontier: a zero-free half-plane Re s > 7/8 (OpenAI, manuscript plus Lean, not yet community-reviewed) and more than two thirds of the zeros simple and on the critical line (Alpöge and Furman, Lean-verified by Anthropic). Neither implies RH. The verification badge refers to these partial results, not to RH itself."
+year:
+  posed: 1859
+solvers: []
+leanGraph: riemann
+sources:
+  - label: "Clay Mathematics Institute: Riemann Hypothesis (Millennium Prize Problem)"
+    url: "https://www.claymath.org/millennium/riemann-hypothesis/"
+  - label: "Wikipedia: Riemann hypothesis"
+    url: "https://en.wikipedia.org/wiki/Riemann_hypothesis"
+  - label: "Alpöge and Furman, More than two thirds of the zeta zeros are simple and on the critical line (arXiv:2608.13637)"
+    url: "https://arxiv.org/abs/2608.13637"
+  - label: "anthropics/formal-math, zeta23: Lean 4 formalization of the two-thirds theorem"
+    url: "https://github.com/anthropics/formal-math/tree/main/zeta23"
+  - label: "openai/math, family 003: The Quasi-Riemann Hypothesis, a zero-free half-plane Re s > 7/8"
+    url: "https://github.com/openai/math/blob/main/lean/docs/003.md"
+  - label: "openai/math, CONTENTS.md (index of families and review status)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md"
+timeline:
+  - date: "1859"
+    text: "Bernhard Riemann publishes his paper on the number of primes below a given size, and states the hypothesis almost in passing."
+  - date: "1896"
+    text: "Hadamard and de la Vallée Poussin prove the prime number theorem by showing that zeta has no zeros on Re s = 1, with a zero-free region of the form σ > 1 − c/log t."
+  - date: "1900"
+    text: "Hilbert includes the problem in his list as part of the 8th problem."
+  - date: "1914"
+    text: "Hardy proves that infinitely many zeros lie on the critical line."
+  - date: "1942"
+    text: "Selberg shows that a positive proportion of the zeros lie on the critical line."
+  - date: "1974"
+    text: "Levinson improves the proportion to more than one third."
+  - date: "1989"
+    text: "Conrey improves the proportion to more than two fifths."
+  - date: "2000"
+    text: "The Clay Mathematics Institute lists the Riemann Hypothesis as a Millennium Prize Problem."
+  - date: "2026-08"
+    text: "Alpöge and Furman post arXiv:2608.13637: more than two thirds of the zeros are simple and on the critical line. Anthropic publishes a sorry-free Lean 4 formalization (zeta23)."
+  - date: "2026-09-30"
+    text: "OpenAI posts a manuscript with a Lean comparator statement: no zeros of zeta in Re s > 7/8 (a companion note is dated 2026-10-01). It is raw research data, unchecked by the community."
+tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
+---
+import RiemannViz from '../../components/viz/RiemannViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/riemann.json';
+
+<RiemannViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Prime numbers (2, 3, 5, 7, 11, 13…) look random. There is no formula that tells you where the next one is. Zoom out, though, and they follow a clear trend: about one number in three near 20 is prime, one in thirteen near 400,000, and so on.
+
+In 1859 Bernhard Riemann noticed something strange. The way the primes deviate from that smooth trend can be written as a sum of waves, like a chord played by an orchestra. The "notes" of that chord are a list of special numbers, called the zeros of the zeta function. Each zero is a point on a flat map, and each one adds one wave to the sound of the primes.
+
+Riemann guessed that every one of those notes sits on a single vertical line of the map, perfectly tuned. If that is true, the primes are as well behaved as they can possibly be, and the waves stay small. If a single note were off the line, it would play too loudly and the primes would be lumpier than anyone expects.
+
+Computers have checked trillions of notes and every one of them is on the line. Nobody can prove that all of them are, and the question has been open for more than 160 years.
+  </Level>
+
+  <Level id="eli18">
+For a complex number $s$ with real part greater than 1, the zeta function is $\zeta(s) = \sum_{n \ge 1} n^{-s}$. Euler noticed that it also equals a product over the primes, $\prod_p (1 - p^{-s})^{-1}$. This is the bridge: unique factorization turns a sum over integers into a product over primes.
+
+Riemann showed that $\zeta$ extends (analytic continuation) to every complex $s$ except a pole at $s = 1$. The extended function has zeros at the negative even integers $-2, -4, -6, \dots$, called the trivial zeros. All other zeros, the nontrivial ones, lie in the critical strip $0 < \operatorname{Re} s < 1$. The Riemann Hypothesis (RH) says that every nontrivial zero has real part exactly $1/2$, that is, lies on the critical line. The first one is at $s = 1/2 + 14.1347\ldots i$.
+
+What it buys you: the prime counting function $\pi(x)$ is close to the smooth curve $\operatorname{li}(x) \approx x/\log x$. RH is equivalent to saying the error is as small as it could be,
+
+$$|\pi(x) - \operatorname{li}(x)| = O(\sqrt{x}\,\log x).$$
+
+Without RH, the best proven error is noticeably worse.
+
+Why developers should care, accurately:
+
+- Many algorithms have unconditional versions that are slower, and faster ones that are proved only if the Generalized Riemann Hypothesis (GRH, the same statement for all Dirichlet L-functions) holds. Miller's primality test is the classic example: under GRH, testing a small set of bases (of order $\log^2 n$) makes it deterministic. In practice people use the randomized version or the unconditional AKS or ECPP methods.
+- It is folklore that RH is "about cryptography". It is not. RH does not break RSA, and a proof would not give a factoring algorithm. At most it would tighten bounds on how primes are distributed, for example how far you must search to find a prime of a given size.
+
+Small things worth knowing: more than $10^{13}$ zeros have been computed, all on the line, and that is evidence, not proof.
+  </Level>
+
+  <Level id="tech">
+## Definitions
+
+For $\operatorname{Re} s > 1$, $\zeta(s) = \sum_{n\ge1} n^{-s} = \prod_p (1-p^{-s})^{-1}$. It continues meromorphically to $\mathbb{C}$ with a single simple pole at $s=1$. With $\Lambda(s) = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ one has the functional equation $\Lambda(s) = \Lambda(1-s)$. Equivalently, the entire function
+
+$$\xi(s) = \tfrac12\, s(s-1)\,\pi^{-s/2}\Gamma(s/2)\,\zeta(s)$$
+
+satisfies $\xi(s) = \xi(1-s)$, and its zeros are exactly the nontrivial zeros $\rho$ of $\zeta$, all of them in $0 < \operatorname{Re}\rho < 1$. They are symmetric under $\rho \mapsto 1-\rho$ and $\rho \mapsto \bar\rho$. Writing $N(T)$ for the number of zeros with $0 < \operatorname{Im}\rho \le T$, one has $N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$.
+
+RH: every $\rho$ satisfies $\operatorname{Re}\rho = \tfrac12$. By the functional equation this is the same as: $\zeta(s) \ne 0$ for every $\operatorname{Re} s > 1/2$.
+
+## The explicit formula
+
+With Chebyshev's $\psi(x) = \sum_{p^k \le x} \log p$, for $x > 1$ not a prime power,
+
+$$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).$$
+
+The sum over zeros is taken in conjugate pairs. Each zero contributes an oscillation of size $x^{\operatorname{Re}\rho}$ and frequency $\operatorname{Im}\rho$ in $\log x$. If RH holds all terms have size $\sqrt{x}$ and one gets $\psi(x) = x + O(\sqrt{x}\log^2 x)$. A single zero with real part $\beta > 1/2$ would force an error of size at least $x^{\beta - \varepsilon}$ infinitely often.
+
+## Zero-free regions
+
+- 1896, Hadamard and de la Vallée Poussin: no zeros on $\operatorname{Re} s = 1$, and indeed none with $\sigma > 1 - c/\log t$. This gives the prime number theorem with error $\pi(x) - \operatorname{li}(x) = O(x\,e^{-c\sqrt{\log x}})$.
+- 1958, Vinogradov and Korobov: none with $\sigma > 1 - c\,(\log t)^{-2/3}(\log\log t)^{-1/3}$. This is still the best known classical shape. The boundary approaches $1$ as $t\to\infty$.
+- 2026 claim (manuscript plus Lean-checked statement, not yet community-reviewed): OpenAI states $\zeta(s) \ne 0$ for $\operatorname{Re} s > 7/8$, and the same for every Dirichlet L-function, with a companion note excluding Landau–Siegel zeros uniformly (one constant $c>0$ with $1-\beta \ge c/\log q$). An alternate proof is said to give $11/12$ in place of $7/8$. If correct, it is a qualitative change: the zero-free region stops shrinking toward the line $\operatorname{Re} s = 1$ and becomes a fixed half-plane.
+
+Why this is not RH: RH is the zero-free half-plane $\operatorname{Re} s > 1/2$. The claim stops at $7/8$, so the strip $1/2 < \operatorname{Re} s \le 7/8$ would still be unexplored. Hence the name "quasi-Riemann Hypothesis" in the manuscript title.
+
+## Proportion of zeros on the line
+
+Write $N_0(T)$ for the number of zeros on the critical line with height up to $T$.
+
+- Hardy (1914): infinitely many.
+- Selberg (1942): $N_0(T) \ge c\,N(T)$ for some $c > 0$.
+- Levinson (1974): $c > 1/3$. Conrey (1989): $c > 2/5$. Further mollifier work reached about $0.41$.
+- 2026, Alpöge and Furman (arXiv:2608.13637), Lean-verified by Anthropic: for every $\varepsilon > 0$, a proportion at least $2/3 - \varepsilon$ of the zeros in $(T, 2T]$ are simple and on the line, with the proportion improved to $2 - 1/c_1^* \approx 0.6725$ (a Montgomery–Taylor constant $c_1^* \approx 0.75330$), and at least $5/6$ of the zeros are distinct.
+
+## What remains open
+
+A positive proportion on the line, even $99.9\%$, leaves room for zeros off the line. Both 2026 results are partial: the first excludes zeros near $\operatorname{Re} s = 1$ but says nothing in $1/2 < \sigma \le 7/8$, the second counts zeros on the line but does not bound those off it. Neither implies the other, and neither implies RH. Also open: whether all zeros are simple.
+
+## Why it resists
+
+Zeros are controlled through the behavior of $\zeta$ on the line $\operatorname{Re} s = 1$ and to its right, where the Euler product holds. On the other side of the strip there is no product and no sum that converges. Everything below $\sigma = 1$ relies on delicate estimates of exponential sums, and these have so far stopped at fixed distances from $1/2$.
+  </Level>
+
+  <Level id="lean">
+Mathlib has the zeta function, `riemannZeta`, its completed version `completedRiemannZeta`, the functional equation (for example `riemannZeta_one_sub`), the Euler product (`riemannZeta_eulerProduct_tprod`), non-vanishing on `Re s ≥ 1` (`riemannZeta_ne_zero_of_one_le_re`) and Hardy's function `hardyZ`. It also states the hypothesis itself, as a definition with no proof:
+
+```lean
+def RiemannHypothesis : Prop :=
+  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
+```
+
+Two partial results from 2026 come with Lean statements. The first is the comparator statement of the OpenAI manuscript (family 003 in openai/math):
+
+```lean
+theorem riemannZeta_ne_zero_of_seven_eighths_lt_re
+    {s : ℂ} (hs : (7 / 8 : ℝ) < s.re) : riemannZeta s ≠ 0
+```
+
+The second is Theorem B of the zeta23 formalization by Anthropic (anthropics/formal-math), a complete, sorry-free Lean 4 and Mathlib proof of the Alpöge–Furman theorem:
+
+```lean
+theorem two_thirds_simple_on_critical_line :
+    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T)
+```
+
+The comparator idea: a trusted file, the Challenge, holds the statement to be proved, written by humans and read by humans. An untrusted file, the Solution, claims to prove it. A machine checks that the Solution compiles, that it proves a statement identical to the Challenge, and that it relies only on Lean's three standard axioms. Nobody has to read the proof, but somebody does have to read the statement. The zeta23 formalization is reported to use only those three standard axioms.
+
+What "Lean verified" guarantees: if the statement matches the Challenge, the proof is logically correct relative to Lean's kernel and Mathlib. It does not guarantee that the statement says what you think. It does not tell you whether a surrounding paper claim goes beyond the formal statement, and a definition such as `Ncount` still has to be reviewed by a human. The openai/math repository labels its formalization review status as unchecked by the community and its contents as raw research data.
+
+Neither theorem implies `RiemannHypothesis`. Both are far from it, which is why the map is not closed: the `7/8` result leaves the strip between `1/2` and `7/8`, and the two-thirds result leaves a third of the zeros unlocated.
+
+In the map below, gray nodes are in Mathlib, green ones are results on paper or with a Lean statement (the labels say who verified what), and pink ones are what is still missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+  </Level>
+</Levels>
