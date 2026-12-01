@@ -1,17 +1,30 @@
 ---
 title: "Riemann Hypothesis"
-short: "All the nontrivial zeros of the zeta function should sit on one vertical line. That single fact would pin down how regularly the primes are spread."
+short: "Proved in 2026 and verified in Lean: every nontrivial zero of the zeta function sits on one vertical line. That fact pins down how regularly the primes are spread."
 kind: millennium
 area: "Analytic number theory"
-status: partial
+status: solved
 verification: lean-verified
-breakRisk: 25
-riskNote: "Still open: nobody has shown that all nontrivial zeros lie on Re s = 1/2. But in 2026 two Lean-checked results moved the frontier: a zero-free half-plane Re s > 7/8 (OpenAI, manuscript plus Lean, not yet community-reviewed) and more than two thirds of the zeros simple and on the critical line (Alpöge and Furman, Lean-verified by Anthropic). Neither implies RH. The verification badge refers to these partial results, not to RH itself."
+breakRisk: 100
+riskNote: "Updated 2026-12-01: proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The claim also covers the generalized RH for Dirichlet L-functions, but only RH itself was certified. No decision about the Clay Millennium Prize is known."
 year:
   posed: 1859
-solvers: []
+  solved: 2026
+solvers: ["Levent Alpöge (with an internal version of Claude)"]
 leanGraph: riemann
 sources:
+  - label: "Lean FRO and Mathlib Initiative, joint statement on the Riemann Hypothesis (2026-11-21)"
+    url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  - label: "Wikipedia: Alpöge’s proof of the Riemann hypothesis"
+    url: "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"
+  - label: "Overview of the proof and the Generalized Riemann Hypothesis (MIT, linked by the Lean statement)"
+    url: "https://math.mit.edu/~drew/grh/"
+  - label: "Schiller, Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An independent build and dependency audit (arXiv:2611.37492)"
+    url: "https://arxiv.org/abs/2611.37492"
+  - label: "Takamatsu, Murakami et al., Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof (arXiv:2611.38669)"
+    url: "https://arxiv.org/abs/2611.38669"
+  - label: "Scientific American: Anthropic mathematician claims to prove the Riemann hypothesis"
+    url: "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"
   - label: "Clay Mathematics Institute: Riemann Hypothesis (Millennium Prize Problem)"
     url: "https://www.claymath.org/millennium/riemann-hypothesis/"
   - label: "Wikipedia: Riemann hypothesis"
@@ -42,9 +55,19 @@ timeline:
   - date: "2000"
     text: "The Clay Mathematics Institute lists the Riemann Hypothesis as a Millennium Prize Problem."
   - date: "2026-08"
-    text: "Alpöge and Furman post arXiv:2608.13637: more than two thirds of the zeros are simple and on the critical line. Anthropic publishes a sorry-free Lean 4 formalization (zeta23)."
+    text: "Alpöge and Furman post arXiv:2608.13637: more than two thirds of the zeros are simple and on the critical line. Anthropic publishes a sorry-free Lean 4 formalization (zeta23). Earlier partial progress."
   - date: "2026-09-30"
-    text: "OpenAI posts a manuscript with a Lean comparator statement: no zeros of zeta in Re s > 7/8 (a companion note is dated 2026-10-01). It is raw research data, unchecked by the community."
+    text: "OpenAI posts a manuscript with a Lean comparator statement: no zeros of zeta in Re s > 7/8 (a companion note is dated 2026-10-01). It is raw research data, unchecked by the community. Earlier partial progress."
+  - date: "2026-11-20"
+    text: "Levent Alpöge releases a proof of the Riemann Hypothesis as a Lean library of 17 million lines, depending directly only on Mathlib."
+  - date: "2026-11-21"
+    text: "The Lean FRO and the Mathlib Initiative certify that both the statement and the proof are correct. The statement is exactly Mathlib’s RiemannHypothesis, compared with two independent tools, and the proof export is checked by several independent proof checkers."
+  - date: "2026-11-25"
+    text: "Anthropic researcher Luke Sernau publishes a more efficient version of the proof, about 300,000 lines."
+  - date: "2026-11-27"
+    text: "Eryk Schiller posts an independent build and dependency audit of the Lean archive (arXiv:2611.37492), answering an objection that a trivially true predicate invalidates the proof."
+  - date: "2026-11-28"
+    text: "Takamatsu, Murakami and coauthors post arXiv:2611.38669, tracing declarations across three versions of the Lean proof to see whether the shrinking came from pruning or rewriting."
 tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
 ---
 import RiemannViz from '../../components/viz/RiemannViz.tsx';
@@ -63,7 +86,11 @@ In 1859 Bernhard Riemann noticed something strange. The way the primes deviate f
 
 Riemann guessed that every one of those notes sits on a single vertical line of the map, perfectly tuned. If that is true, the primes are as well behaved as they can possibly be, and the waves stay small. If a single note were off the line, it would play too loudly and the primes would be lumpier than anyone expects.
 
-Computers have checked trillions of notes and every one of them is on the line. Nobody can prove that all of them are, and the question has been open for more than 160 years.
+For more than 160 years nobody could show it, even though computers checked trillions of notes and every one was on the line. In November 2026 that changed. Levent Alpöge, a number theorist at Anthropic, released a proof, written with the help of an internal version of Claude. It is not a paper you can read in an evening. It is a computer program, 17 million lines long, written in a language called Lean.
+
+Why believe a program? Lean is a proof checker: it accepts a step only if it follows from the rules of logic, with no room for "it looks right". The Lean developers and the Mathlib community checked two things. First, that the statement the program proves is exactly the standard statement of Riemann's guess, not a cousin of it. Second, that the proof is valid, using several different checkers, some written by other people in other languages. They all agreed.
+
+What is still missing is understanding. Nobody has yet written an account that a person can read and follow, and no journal has reviewed it. So the situation is odd and new: we know the answer is yes, and we are still working out why.
   </Level>
 
   <Level id="eli18">
@@ -75,14 +102,30 @@ What it buys you: the prime counting function $\pi(x)$ is close to the smooth cu
 
 $$|\pi(x) - \operatorname{li}(x)| = O(\sqrt{x}\,\log x).$$
 
-Without RH, the best proven error is noticeably worse.
+Before 2026, the best proven error was noticeably worse.
+
+## What happened
+
+On 20 November 2026 Levent Alpöge released a proof of RH as a Lean library of 17 million lines of code that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative published a joint statement certifying that both the statement and the proof are correct. Alpöge is a number theorist employed by Anthropic since 2024 and used an internal version of Claude to develop the argument.
+
+Why a computer-checked proof is trustworthy:
+
+- The statement is checked separately. The community isolated Mathlib's definition of `RiemannHypothesis` in a small file that imports only Mathlib, and compared it with Alpöge's theorem using two independent tools. It is exactly Mathlib's statement.
+- The proof is checked by several programs. Dozens of people reproduced the compilation and the same raw proof export, and the export was verified by Lean's official kernel and by other checkers, including independent ones in other languages. The checking ran on an inert export, so even hypothetical malicious code in the library could not interfere.
+- Those checkers are small. Two of them, con-leche and con-ron, come with a formal proof, relative to set theory, that they cannot accept a false proof.
+
+What remains:
+
+- Understanding. As of December 2026 there is no complete human-readable account of the proof. Early reviewers say it draws on a wide swath of modern number theory, and a core idea is to transport methods from the Weil conjectures to the integers.
+- Peer review. There is no peer-reviewed paper yet.
+- A claim beyond RH. The claim also covers the generalized RH for Dirichlet L-functions (reported by Scientific American). That part was not certified by the Lean FRO, which certified RH only.
 
 Why developers should care, accurately:
 
-- Many algorithms have unconditional versions that are slower, and faster ones that are proved only if the Generalized Riemann Hypothesis (GRH, the same statement for all Dirichlet L-functions) holds. Miller's primality test is the classic example: under GRH, testing a small set of bases (of order $\log^2 n$) makes it deterministic. In practice people use the randomized version or the unconditional AKS or ECPP methods.
-- It is folklore that RH is "about cryptography". It is not. RH does not break RSA, and a proof would not give a factoring algorithm. At most it would tighten bounds on how primes are distributed, for example how far you must search to find a prime of a given size.
+- Many algorithms have unconditional versions that are slower, and faster ones that are proved only if the Generalized Riemann Hypothesis (GRH, the same statement for all Dirichlet L-functions) holds. Miller's primality test is the classic example: under GRH, testing a small set of bases (of order $\log^2 n$) makes it deterministic. GRH is claimed but not certified, so those conditional results are not yet unconditional. In practice people use the randomized version or the unconditional AKS or ECPP methods.
+- It is folklore that RH is "about cryptography". It is not. RH does not break RSA, and the proof does not give a factoring algorithm. What it settles is how primes are distributed, for example how far you must search to find a prime of a given size.
 
-Small things worth knowing: more than $10^{13}$ zeros have been computed, all on the line, and that is evidence, not proof.
+Small things worth knowing: more than $10^{13}$ zeros had been computed, all on the line, and that was evidence, not proof. The 2026 Lean library is the proof.
   </Level>
 
   <Level id="tech">
@@ -94,7 +137,7 @@ $$\xi(s) = \tfrac12\, s(s-1)\,\pi^{-s/2}\Gamma(s/2)\,\zeta(s)$$
 
 satisfies $\xi(s) = \xi(1-s)$, and its zeros are exactly the nontrivial zeros $\rho$ of $\zeta$, all of them in $0 < \operatorname{Re}\rho < 1$. They are symmetric under $\rho \mapsto 1-\rho$ and $\rho \mapsto \bar\rho$. Writing $N(T)$ for the number of zeros with $0 < \operatorname{Im}\rho \le T$, one has $N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$.
 
-RH: every $\rho$ satisfies $\operatorname{Re}\rho = \tfrac12$. By the functional equation this is the same as: $\zeta(s) \ne 0$ for every $\operatorname{Re} s > 1/2$.
+RH: every $\rho$ satisfies $\operatorname{Re}\rho = \tfrac12$. By the functional equation this is the same as: $\zeta(s) \ne 0$ for every $\operatorname{Re} s > 1/2$. Proved in 2026 (Alpöge, Lean-verified).
 
 ## The explicit formula
 
@@ -102,43 +145,90 @@ With Chebyshev's $\psi(x) = \sum_{p^k \le x} \log p$, for $x > 1$ not a prime po
 
 $$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).$$
 
-The sum over zeros is taken in conjugate pairs. Each zero contributes an oscillation of size $x^{\operatorname{Re}\rho}$ and frequency $\operatorname{Im}\rho$ in $\log x$. If RH holds all terms have size $\sqrt{x}$ and one gets $\psi(x) = x + O(\sqrt{x}\log^2 x)$. A single zero with real part $\beta > 1/2$ would force an error of size at least $x^{\beta - \varepsilon}$ infinitely often.
+The sum over zeros is taken in conjugate pairs. Each zero contributes an oscillation of size $x^{\operatorname{Re}\rho}$ and frequency $\operatorname{Im}\rho$ in $\log x$. Since RH holds, all terms have size $\sqrt{x}$ and $\psi(x) = x + O(\sqrt{x}\log^2 x)$. A single zero with real part $\beta > 1/2$ would have forced an error of size at least $x^{\beta - \varepsilon}$ infinitely often.
 
-## Zero-free regions
+## The run-up: zero-free regions
 
 - 1896, Hadamard and de la Vallée Poussin: no zeros on $\operatorname{Re} s = 1$, and indeed none with $\sigma > 1 - c/\log t$. This gives the prime number theorem with error $\pi(x) - \operatorname{li}(x) = O(x\,e^{-c\sqrt{\log x}})$.
-- 1958, Vinogradov and Korobov: none with $\sigma > 1 - c\,(\log t)^{-2/3}(\log\log t)^{-1/3}$. This is still the best known classical shape. The boundary approaches $1$ as $t\to\infty$.
-- 2026 claim (manuscript plus Lean-checked statement, not yet community-reviewed): OpenAI states $\zeta(s) \ne 0$ for $\operatorname{Re} s > 7/8$, and the same for every Dirichlet L-function, with a companion note excluding Landau–Siegel zeros uniformly (one constant $c>0$ with $1-\beta \ge c/\log q$). An alternate proof is said to give $11/12$ in place of $7/8$. If correct, it is a qualitative change: the zero-free region stops shrinking toward the line $\operatorname{Re} s = 1$ and becomes a fixed half-plane.
+- 1958, Vinogradov and Korobov: none with $\sigma > 1 - c\,(\log t)^{-2/3}(\log\log t)^{-1/3}$. This was the best classical shape. The boundary approaches $1$ as $t\to\infty$.
+- 2026-09-30, OpenAI (manuscript plus Lean comparator statement, not reviewed by the community): $\zeta(s) \ne 0$ for $\operatorname{Re} s > 7/8$, and the same for every Dirichlet L-function, with a companion note excluding Landau–Siegel zeros uniformly (one constant $c>0$ with $1-\beta \ge c/\log q$). An alternate proof is said to give $11/12$ in place of $7/8$. It would have been a qualitative change: the zero-free region stops shrinking toward the line $\operatorname{Re} s = 1$ and becomes a fixed half-plane.
 
-Why this is not RH: RH is the zero-free half-plane $\operatorname{Re} s > 1/2$. The claim stops at $7/8$, so the strip $1/2 < \operatorname{Re} s \le 7/8$ would still be unexplored. Hence the name "quasi-Riemann Hypothesis" in the manuscript title.
+That result was a "quasi-Riemann Hypothesis": the strip $1/2 < \operatorname{Re} s \le 7/8$ remained. The November 2026 proof removes the gap entirely.
 
-## Proportion of zeros on the line
+## The run-up: proportion of zeros on the line
 
 Write $N_0(T)$ for the number of zeros on the critical line with height up to $T$.
 
 - Hardy (1914): infinitely many.
 - Selberg (1942): $N_0(T) \ge c\,N(T)$ for some $c > 0$.
 - Levinson (1974): $c > 1/3$. Conrey (1989): $c > 2/5$. Further mollifier work reached about $0.41$.
-- 2026, Alpöge and Furman (arXiv:2608.13637), Lean-verified by Anthropic: for every $\varepsilon > 0$, a proportion at least $2/3 - \varepsilon$ of the zeros in $(T, 2T]$ are simple and on the line, with the proportion improved to $2 - 1/c_1^* \approx 0.6725$ (a Montgomery–Taylor constant $c_1^* \approx 0.75330$), and at least $5/6$ of the zeros are distinct.
+- 2026-08, Alpöge and Furman (arXiv:2608.13637), Lean-verified by Anthropic: for every $\varepsilon > 0$, a proportion at least $2/3 - \varepsilon$ of the zeros in $(T, 2T]$ are simple and on the line, with the proportion improved to $2 - 1/c_1^* \approx 0.6725$ (a Montgomery–Taylor constant $c_1^* \approx 0.75330$), and at least $5/6$ of the zeros are distinct.
 
-## What remains open
+A positive proportion on the line, even $99.9\%$, leaves room for zeros off the line, so neither of these partial results implied RH.
 
-A positive proportion on the line, even $99.9\%$, leaves room for zeros off the line. Both 2026 results are partial: the first excludes zeros near $\operatorname{Re} s = 1$ but says nothing in $1/2 < \sigma \le 7/8$, the second counts zeros on the line but does not bound those off it. Neither implies the other, and neither implies RH. Also open: whether all zeros are simple.
+## The proof: what is publicly known
 
-## Why it resists
+Alpöge released the proof on 20 November 2026 as a Lean library of 17 million lines, depending directly only on Mathlib. Early reviewers say it draws on a wide swath of modern number theory, and a core idea is to transport methods from the Weil conjectures to the integers. As of December 2026 there is no complete human-readable account, so this page does not describe the argument further. An overview is linked from the Lean statement (see sources).
 
-Zeros are controlled through the behavior of $\zeta$ on the line $\operatorname{Re} s = 1$ and to its right, where the Euler product holds. On the other side of the strip there is no product and no sum that converges. Everything below $\sigma = 1$ relies on delicate estimates of exponential sums, and these have so far stopped at fixed distances from $1/2$.
+Versions and size, within a week of release:
+
+- 2026-11-25: Luke Sernau (Anthropic) publishes a more efficient version of about 300,000 lines.
+- arXiv:2611.38669 (Takamatsu, Murakami and coauthors) traces declarations across three versions of the Lean proof and asks whether the reduction came from pruning or from rewriting. Per its abstract, the condensed version has 802 files and 0.48 million lines, and the reduction is almost entirely due to rewriting.
+
+## What the Lean certification establishes, and what it does not
+
+Established (joint statement of the Lean FRO and the Mathlib Initiative, 2026-11-21):
+
+- The statement is Mathlib's. The community added a file isolating `RiemannHypothesis`, importing only Mathlib, and compared it with Alpöge's theorem using two independent tools (comparator and con-leche with `--compare`). They match exactly. This is the step that needs human eyes: the definition must say what we mean by RH.
+- The proof is valid. Dozens of people reproduced the compilation and the same raw proof export. The export was checked by Lean's official kernel, by con-leche and con-ron (which come with a formal proof, relative to set theory, that they cannot accept a false proof), and by independent third-party checkers in other languages. The checks ran on an inert export, out of reach of hypothetical malicious code.
+- Axioms. The independent build and audit by Eryk Schiller (arXiv:2611.37492) reports that the theorem's axiom dependencies are exactly `propext`, `Classical.choice` and `Quot.sound`, the standard ones.
+
+Not established:
+
+- No human explanation. Nobody can yet say, in a paper, why the proof works. The certification says the proof is correct, not that it is understood.
+- No peer review. No journal has refereed it.
+- GRH is not certified. The claim also covers the generalized RH for Dirichlet L-functions (reported by Scientific American), but the Lean FRO certified only Mathlib's `RiemannHypothesis`.
+- The meaning of intermediate objects. Schiller's audit addresses an objection that a trivially true predicate in the proof invalidates it. He separates two questions: what the intermediate constructions mean, and whether the closed formal derivation is valid. His result addresses that specific logical objection; the paper states it is not itself a certification of the proof, and that he did not identify the proof's mathematical mechanism.
+- The Clay Millennium Prize: no decision is known, and this page does not speculate.
+
+## Why it resisted for so long
+
+Zeros are controlled through the behavior of $\zeta$ on the line $\operatorname{Re} s = 1$ and to its right, where the Euler product holds. On the other side of the strip there is no product and no sum that converges. Everything below $\sigma = 1$ relied on delicate estimates of exponential sums, and these had stopped at fixed distances from $1/2$.
   </Level>
 
   <Level id="lean">
-Mathlib has the zeta function, `riemannZeta`, its completed version `completedRiemannZeta`, the functional equation (for example `riemannZeta_one_sub`), the Euler product (`riemannZeta_eulerProduct_tprod`), non-vanishing on `Re s ≥ 1` (`riemannZeta_ne_zero_of_one_le_re`) and Hardy's function `hardyZ`. It also states the hypothesis itself, as a definition with no proof:
+Mathlib has the zeta function, `riemannZeta`, its completed version `completedRiemannZeta`, the functional equation (for example `riemannZeta_one_sub`), the Euler product (`riemannZeta_eulerProduct_tprod`), non-vanishing on `Re s ≥ 1` (`riemannZeta_ne_zero_of_one_le_re`) and Hardy's function `hardyZ`. It also states the hypothesis itself, as a definition:
 
 ```lean
 def RiemannHypothesis : Prop :=
   ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
 ```
 
-Two partial results from 2026 come with Lean statements. The first is the comparator statement of the OpenAI manuscript (family 003 in openai/math):
+Mathlib contains no proof of it. The proof is Alpöge's library, 17 million lines, which depends directly only on Mathlib. The shape of its final theorem is:
+
+```lean
+-- illustrative: the actual declaration name in Alpöge's library may differ
+theorem riemannHypothesis : RiemannHypothesis
+```
+
+## The certification pipeline
+
+The idea behind the comparator: a trusted file, the Challenge, holds the statement to be proved, written by humans and read by humans. An untrusted file, the Solution, claims to prove it. A machine checks that the Solution compiles and that it proves a statement identical to the Challenge. Nobody has to read the proof, but somebody does have to read the statement. For RH the Challenge is Mathlib's own `RiemannHypothesis`.
+
+The steps reported in the joint statement of the Lean FRO and the Mathlib Initiative (2026-11-21):
+
+1. Isolate the statement. The community added a file stating `RiemannHypothesis` that imports only Mathlib.
+2. Compare. Two independent tools, comparator and con-leche (with `--compare`), checked that Alpöge's theorem is exactly Mathlib's statement.
+3. Reproduce. Dozens of people compiled the library and obtained the same raw proof export.
+4. Re-check the export. Lean's official kernel, con-leche and con-ron (which come with a formal proof, relative to set theory, that they cannot accept a false proof), and independent third-party checkers in other languages all checked it. This ran on an inert export, out of reach of hypothetical malicious code in the library.
+
+An independent audit (Schiller, arXiv:2611.37492) built the archive from source and reports that the statement is Mathlib's `RiemannHypothesis` and that the theorem depends on exactly `propext`, `Classical.choice` and `Quot.sound`. A companion paper (arXiv:2611.38669) compares three versions of the library: the original, a volunteer-consolidated branch and a condensed rewrite. Anthropic's Luke Sernau also published a version of about 300,000 lines on 2026-11-25.
+
+What "Lean verified" guarantees: given that the statement matches Mathlib's definition, the proof is logically correct relative to Lean's kernel and Mathlib. It does not explain the proof, and it does not cover claims outside that statement: the generalized RH for Dirichlet L-functions is claimed, but only RH was certified.
+
+## Earlier partial results
+
+Two partial results from 2026 came with Lean statements, and they are the run-up rather than the proof. The first is the comparator statement of the OpenAI manuscript (family 003 in openai/math):
 
 ```lean
 theorem riemannZeta_ne_zero_of_seven_eighths_lt_re
@@ -152,13 +242,7 @@ theorem two_thirds_simple_on_critical_line :
     ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T)
 ```
 
-The comparator idea: a trusted file, the Challenge, holds the statement to be proved, written by humans and read by humans. An untrusted file, the Solution, claims to prove it. A machine checks that the Solution compiles, that it proves a statement identical to the Challenge, and that it relies only on Lean's three standard axioms. Nobody has to read the proof, but somebody does have to read the statement. The zeta23 formalization is reported to use only those three standard axioms.
-
-What "Lean verified" guarantees: if the statement matches the Challenge, the proof is logically correct relative to Lean's kernel and Mathlib. It does not guarantee that the statement says what you think. It does not tell you whether a surrounding paper claim goes beyond the formal statement, and a definition such as `Ncount` still has to be reviewed by a human. The openai/math repository labels its formalization review status as unchecked by the community and its contents as raw research data.
-
-Neither theorem implies `RiemannHypothesis`. Both are far from it, which is why the map is not closed: the `7/8` result leaves the strip between `1/2` and `7/8`, and the two-thirds result leaves a third of the zeros unlocated.
-
-In the map below, gray nodes are in Mathlib, green ones are results on paper or with a Lean statement (the labels say who verified what), and pink ones are what is still missing. Click a node to see its explanation.
+In the map below, gray nodes are in Mathlib, green ones are theorems (the labels say who verified what, and the Alpöge node is the 2026 proof), and the blue node is a definition used by the zeta23 counting functions. Click a node to see its explanation.
 
 <LeanGraph client:visible data={graph} />
   </Level>
