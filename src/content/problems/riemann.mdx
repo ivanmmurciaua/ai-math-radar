@@ -5,8 +5,8 @@ kind: millennium
 area: "Analytic number theory"
 status: partial
 verification: lean-verified
-breakRisk: 25
-riskNote: "Still open: nobody has shown that all nontrivial zeros lie on Re s = 1/2. But in 2026 two Lean-checked results moved the frontier: a zero-free half-plane Re s > 7/8 (OpenAI, manuscript plus Lean, not yet community-reviewed) and more than two thirds of the zeros simple and on the critical line (Alpöge and Furman, Lean-verified by Anthropic). Neither implies RH. The verification badge refers to these partial results, not to RH itself."
+breakRisk: 100
+riskNote: "Updated 2026-12-01: broken, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a 17-million-line Lean proof whose headline theorem is Mathlib's RiemannHypothesis. On 21 November the Lean FRO and the Mathlib Initiative certified both the statement and the proof, and an independent rebuild (Schiller, arXiv:2611.37492) found only the standard axioms propext, Classical.choice and Quot.sound. A critique by Nielsen says some geometric witnesses in the proof are trivial; that does not break a kernel-checked theorem, but it shows nobody yet has a human-readable explanation of why the proof works. There is no paper and no journal review yet. Earlier in 2026: a zero-free half-plane Re s > 7/8 (OpenAI, manuscript plus Lean) and more than two thirds of the zeros simple and on the critical line (Alpöge and Furman, Lean-verified by Anthropic)."
 year:
   posed: 1859
 solvers: []
@@ -45,6 +45,10 @@ timeline:
     text: "Alpöge and Furman post arXiv:2608.13637: more than two thirds of the zeros are simple and on the critical line. Anthropic publishes a sorry-free Lean 4 formalization (zeta23)."
   - date: "2026-09-30"
     text: "OpenAI posts a manuscript with a Lean comparator statement: no zeros of zeta in Re s > 7/8 (a companion note is dated 2026-10-01). It is raw research data, unchecked by the community."
+  - date: "2026-11-20"
+    text: "Levent Alpöge releases a Lean 4 library of about 175,000 files and 17 million lines whose headline theorem is Mathlib's RiemannHypothesis, with a short note instead of a paper."
+  - date: "2026-11-21"
+    text: "The Lean FRO and the Mathlib Initiative certify that both the statement and the proof are correct. Volunteers later condense the proof into an 802-file rewrite (arXiv:2611.38669). Lean verified; no peer-reviewed paper yet."
 tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
 ---
 import RiemannViz from '../../components/viz/RiemannViz.tsx';

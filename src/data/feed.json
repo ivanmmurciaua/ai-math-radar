@@ -1,5 +1,19 @@
 [
   {
+    "id": "de6a6b768afb",
+    "date": "2026-12-01",
+    "problems": [
+      "riemann"
+    ],
+    "source": "web",
+    "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "title": "Lean FRO and Mathlib Initiative: Lean verification of the Riemann Hypothesis",
+    "summary": "Joint statement dated 21 November 2026: the Lean FRO and the Mathlib Initiative certify that both the statement and the proof in Levent Alpöge's 17-million-line Lean library (released 20 November; per news reports, found working with Claude) are correct, with comparison tools confirming the theorem is exactly Mathlib's RiemannHypothesis. Lean verified, but there is no human-readable paper and no peer review yet.",
+    "signal": "breakthrough",
+    "riskDelta": 30,
+    "addedBy": "claude"
+  },
+  {
     "id": "262373a8ab69",
     "date": "2026-12-01",
     "problems": [
@@ -63,15 +77,13 @@
   {
     "id": "7c4bc2c9091e",
     "date": "2026-11-29",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.40082",
     "title": "Simultaneous Fermat pseudoprimes with two prime factors: rank-dependent logarithmic savings and sifted base-3 proportions",
-    "summary": "We count products of two distinct primes up to $X$ that pass the Fermat test in prescribed bases. For base 2 and for bases 2 and 3 we obtain rank-dependent logarithmic savings at the respective powers $X^{3/4}$ and $X^{2/3}$. Under the generalized Riemann hypothesis for the associated Kummer fields, the two-base bound improves to $O_\\varepsilon(X^{13/20+\\varepsilon})$ for every $\\varepsilon>0$. A…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Counts two-prime Fermat pseudoprimes to bases 2 and 3, with a sharper bound if the generalized Riemann hypothesis holds for certain Kummer fields. It uses GRH as an assumption and says nothing about whether RH is true.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3e69f3013932",
@@ -82,36 +94,33 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.39845",
     "title": "Arithmetic truncations of a theta correlation: Fourier positivity and localization of critical-line zeros",
-    "summary": "We truncate a weighted correlation of the Riemann theta kernel by retaining the pairs of theta indices with product at most $N$. For each tilt $0<τ\\le\\tfrac12$, every mode of the tilt derivative with index $k\\ge2$ has a strictly positive Fourier transform. For each fixed $N\\ge1$, the transform of the sum over $1\\le k\\le N$ is negative for all sufficiently large $\\lvert t\\rvert$. At tilt…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies truncated versions of a theta-kernel correlation and proves positivity facts about their Fourier transforms, as a tool to locate zeros on the critical line. A technical approach with no new bound on zeta zeros.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ad3278d3eb8a",
     "date": "2026-11-29",
     "problems": [
-      "riemann",
       "collatz"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.39424",
     "title": "Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps",
-    "summary": "We study balanced coalescence for generalized Collatz maps with coprime parameters $\\ell,m\\ge2$. For canonical residue systems satisfying $m^{\\ell-1}<\\ell^\\ell$, let $f_n(c)$ denote the probability that two trajectories initially separated by $c\\ne0$ have not merged at a common time with equal counts of nonzero branches. We prove, uniformly in $c$ and $n\\ge1$,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves bounds on how fast two orbits of generalized Collatz-type maps merge, and natural-density results for their invariant sets. Interesting dynamics for a family of maps, but no new progress on the 3x+1 conjecture itself; the Riemann tag was a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3b3e7e2b9453",
     "date": "2026-11-29",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.40068",
     "title": "On Exact Hadwiger-Debrunner Numbers",
-    "summary": "Hadwiger and Debrunner proved in 1957 that a finite family of compact convex sets in $\\mathbb{R}^d$ with the $(p,q)$-property can be pierced by $p-q+1$ points whenever $q>(d-1)p/d+1$. The bound $p-q+1$ is optimal. We prove that this optimal piercing bound is obtained already whenever $q\\ge p^{1/3+\\varepsilon}$ in the plane or $q\\ge p^{\\sqrt{1-2/d}+\\varepsilon}$ in high dimensions. This is the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "About Hadwiger–Debrunner piercing numbers for families of convex sets, a different problem from the Hadwiger graph-coloring conjecture on the watch list (name-match false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1e41fd4ccbd5",
@@ -122,22 +131,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38669",
     "title": "Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof of the Riemann Hypothesis, Based on Eduinformatics",
-    "summary": "A Lean 4 proof of the Riemann Hypothesis was released on 20 November 2026 with 175,187 files and 17.4 million lines. Within a week it existed in three versions: the original release, a branch consolidated by volunteers (47,885 modules, 14.6 million lines), and a condensed rewriting that became the community's main line (802 files, 0.48 million lines, 2.8% of the original). We ask whether the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Compares three versions of the 17-million-line Lean proof of RH released on 20 November 2026: the original, a volunteer-consolidated branch, and an 802-file condensed rewrite (about 0.48 million lines) that became the community main line. The condensed version was almost entirely rewritten rather than pruned, so the community now has an independent, much shorter formal proof.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 5
   },
   {
     "id": "c62f2eacd793",
     "date": "2026-11-28",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38650",
     "title": "Small Central $L$-Values of Prime Quadratic Twists of Elliptic Curves under the Generalized Riemann Hypothesis",
-    "summary": "Let $E/\\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\\frac12$. Using a long resonator method, we prove that for every fixed $0<c<\\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\\le |d|\\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows, assuming the generalized Riemann hypothesis, that some prime quadratic twists of an elliptic curve have unusually small central L-values. Uses GRH as an assumption; not about RH or BSD directly.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "91191233e432",
@@ -148,22 +156,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38553",
     "title": "The Referee Was Right, and So Was Lean: Proof, Peer Review, and the Machine, 1665--2026",
-    "summary": "Mathematics has repeatedly rebuilt the way it decides that a proof is correct: by correspondence and public challenge, by academies and journals, by refereeing, and by the slow consensus of a community. On 20 November 2026 a proof of the Riemann Hypothesis was released as seventeen million lines of Lean, written by Levent Alpöge with Claude and accompanied by a four-page note rather than a paper.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An unrefereed essay on how mathematics decides a proof is correct, from 17th-century correspondence to the Lean-certified RH proof of November 2026. Commentary, no new mathematics.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d8926829efca",
     "date": "2026-11-28",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38530",
     "title": "The Variance of Isobaric Automorphic Coefficients in Arithmetic Progressions",
-    "summary": "Let $π$ be a fixed isobaric representation of $\\mathrm{GL}_m(\\mathbb A_{\\mathbb Q})$ whose $r$ unitary cuspidal constituents have degree at least two and are pairwise inequivalent up to twists by $|\\det|^{it}$, $t\\in\\mathbb R$. For normalized smooth weights $Φ,Ψ$, the variance of the coefficients $λ_π(n)$ in reduced residue classes satisfies…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Computes the variance of automorphic coefficients in arithmetic progressions. Standard analytic number theory; the Riemann tag was a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bb145fd18124",
@@ -174,9 +180,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.39042",
     "title": "Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings",
-    "summary": "The mass gap problem for the lattice Yang--Mills model at any inverse couplings $β$ is so far an open problem. For dimensions three or higher, it was proved only in the strong coupling regime, namely for $β\\ge 0$ small. In this paper we introduce the anisotropic lattice Yang--Mills model, with a parameter $β_{ij}\\ge 0$ for each plaquette direction $i<j$. We first show that in 3D, mass gap holds…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Introduces an anisotropic lattice Yang–Mills model and proves a mass gap at \"semi-strong\" couplings, beyond the strong-coupling regime where it was known in 3D and higher. It is a lattice result, still far from the continuum mass gap the Millennium problem asks for.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "910b992ae085",
@@ -187,9 +193,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38910",
     "title": "An Explicit All-Range Reduction for the Linnik--Goldbach Problem with Eighteen Powers of Two",
-    "summary": "We present a constructive reduction for representing every even integer as two primes and at most eighteen positive powers of two. A parameterized binary bridge extends a Goldbach verification through $B$ to exact $r$-power representations through $B+(2^{r+1}-2)2^E$, whenever $1\\leq r\\leq E$ and $2^E\\leq B-4$. For $B=4\\cdot10^{18}$, $E=61$, and $r=18$, the resulting endpoint is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An explicit computational reduction showing every even integer is a sum of two primes and at most eighteen powers of two (the Linnik–Goldbach problem), using the verified Goldbach range up to 4·10^18. A neat variant, but no progress on binary Goldbach.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1160b48a5a63",
@@ -200,9 +206,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.37492",
     "title": "Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis",
-    "summary": "On 20 November 2026 L. Alpöge released a Lean 4 archive of 175,187 source files whose headline theorem has type RiemannHypothesis. A critique by Nielsen argues that the formalization fails because its geometric witnesses are trivial or degenerate and several associated equalities hold by definition. The geometry predicate on the theorem's dependency route is the constant predicate True. We report…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An independent rebuild of Alpöge's Lean archive: it compiles with the pinned toolchain, the headline theorem is Mathlib's RiemannHypothesis, and it depends only on the standard axioms propext, Classical.choice and Quot.sound (no sorry, no custom axioms). It answers Nielsen's critique that a geometry predicate is trivially True by arguing this does not invalidate a kernel-checked theorem, while stating it is not itself a certification. Preprint, not peer reviewed.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 30
   },
   {
     "id": "ca51c5a1b687",
@@ -213,22 +220,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.37167",
     "title": "\"Not Used Elsewhere\" Is Not \"Unused\" in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics",
-    "summary": "On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward links it is built from. From the compiled files of the consolidated branch (commit e497a66) we built a forward and reverse…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A tooling study on safely deleting unused declarations while volunteers pruned the 175,000-file Lean proof of RH. Useful for the clean-up effort, but it does not affect whether the proof is correct.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "01f6e36e4458",
     "date": "2026-11-26",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.36069",
     "title": "The signs of products of central $L$-values of twists of modular forms",
-    "summary": "Let $f,g$ be distinct weight $2$ newforms of fixed level whose product of root numbers equals $1$ and $χ$ be a Dirichlet character modulo a prime $q$. We study the sign of the product of the central $L$-values of $f$ twisted by $χ$ and $g$ twisted by $\\overline χ$. We prove that the number of twists for which the product of the two central $L$-values is positive tends to infinity with $q$ and the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies the signs of products of twisted central L-values of modular forms. Not about RH; keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4dee1f54d9a9",
@@ -239,9 +244,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38082",
     "title": "The Landau-Rayshudhuri equation and the geometry of finite-time singularities in Navier-Stokes flows",
-    "summary": "We investigate the geometry of the unit velocity direction in the finite-time blowup solution of the forced three-dimensional incompressible Navier-Stokes equations constructed by OpenAI in September 2026. Using the spatial Landau-Raychaudhuri equation and the preserved axial data of that construction, we obtain exact rates of divergence of transverse rotation and expansion at the singular point.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Analyzes the geometry of OpenAI's September 2026 finite-time blow-up construction for the forced 3D Navier–Stokes equations, computing exact divergence rates of rotation and expansion at the singular point. Independent study of the forced blow-up; the unforced problem is untouched.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "5512d88142cc",
@@ -252,9 +257,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.34546",
     "title": "Simple zeros of the Riemann zeta-function: a local multiplicity test and long mixed moments",
-    "summary": "Assuming the Riemann Hypothesis, we show that at least 71.274066\\% of the nontrivial zeros of $ζ(s)$ are simple, and at least 85.368230% are distinct. The previous bounds were 19/27 $\\approx$ 70.37%, due to Conrey, Ghosh and Gonek and to Bui and Heath-Brown (2013), and 84.77\\%, due to Chirre, Gonçalves and de Laat (2020). The method combines the two classical approaches to simple zeros.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Assuming RH, at least 71.27% of zeta zeros are simple and 85.37% are distinct, improving the previous 70.37% and 84.77%. A conditional improvement, so it does not change the odds for RH itself.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "2ea890e17ab8",
@@ -265,9 +270,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.34704",
     "title": "On the equivariant Heegner point main conjecture and refined conjectures of Birch-Swinnerton-Dyer type",
-    "summary": "In 1992, Darmon formulated refined conjectures of Birch and Swinnerton-Dyer type for Heegner points, and proved the ``order of vanishing'' part of his conjectures by a development of Kolyvagin's Euler system arguments. In this paper, for good ordinary primes split in the underlying imaginary quadratic field, we prove the $p$-part of the ``leading coefficient formula'' conjectured by Darmon, as…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves the p-part of the leading-coefficient formula in Darmon's refined BSD-type conjectures for Heegner points, for good ordinary primes split in the imaginary quadratic field. Serious progress on refined BSD-type statements, not on BSD itself.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "b9da173be30a",
@@ -293,74 +298,64 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.33001",
     "title": "The local Weil explicit formula and related structures",
-    "summary": "We study the reproducing kernel Hilbert spaces constructed from the local Weil quadratic form associated with the Riemann zeta function. Wherever this form is positive definite, we prove a local explicit formula expressing the Weil distribution in terms of the discrete spectra of self-adjoint extensions of the differentiation operator. We characterize the Riemann hypothesis by the uniform…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Builds Hilbert spaces from the local Weil quadratic form and characterizes RH through a uniform positivity condition. A reformulation of RH, not progress toward it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "05167d0f75b6",
     "date": "2026-11-24",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32862",
     "title": "On the Fujii conjectures",
-    "summary": "Using the Riemann hypothesis for the nonprincipal character modulo four, we disprove Fujii's first conjecture on exponential weights and prove his second conjecture on iterated weights by Mellin convolution [Proc. Japan Acad. Ser. A Math. Sci. 64 (1988), 260--263]. Further, we unify the two conjectures through a two-parameter family of Mellin kernels and prove that the prime race exhibits a phase…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Settles two 1988 conjectures of Fujii on weighted prime races mod 4, assuming RH for the character mod 4. Uses RH as an assumption.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b1958964ccdf",
     "date": "2026-11-24",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32537",
     "title": "The centre of mass of the primes and a reflection of Chebyshev's bias",
-    "summary": "For $x\\ge2$ we place a unit mass at $\\log p$ for each prime $p\\le x$, and let $D(x)$ be the distance from the centre of mass of this system to $\\log x$; thus $D(p_n)=\\log(p_n/G_n)$, where $G_n$ is the geometric mean of the first $n$ primes. Let $D_0(x)$ be the distance obtained when $π$ is replaced by $\\mathrm{Li}(x)=\\int_2^x dt/\\log t$. We prove that $D(x)-D_0(x)\\ll x^{Θ-1+\\varepsilon}$, where…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Places a unit mass at log p for each prime and relates the centre of mass to Chebyshev's bias; the error term depends on the supremum of the real parts of zeta zeros. A curiosity that uses, not advances, zero bounds.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "50250d725002",
     "date": "2026-11-24",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32154",
     "title": "Gaps between zeros of Epstein zeta-functions of binary quadratic forms on the critical line",
-    "summary": "We prove that for every integral binary quadratic form $Q$ whose discriminant is, up to sign, not a perfect square, the Epstein zeta-function of $Q$ has a zero $\\frac12+iγ$ with $|γ-T|\\le T^{2/5+ε}$ for all large $T$. For indefinite $Q$, that is, for zeta-functions of ideal classes of real quadratic orders, this is the first exponent below the classical barrier $1/2$. For positive definite $Q$ it…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows that Epstein zeta functions of binary quadratic forms have critical-line zeros in short intervals of length T^(2/5+ε). A result about other zeta functions, not the Riemann zeta function.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e50eb2eb9fe5",
     "date": "2026-11-24",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32334",
     "title": "Hadwiger's Covering Conjecture in Three Dimensions",
-    "summary": "Let $K \\subset \\R^3$ be an arbitrary convex body. We prove that $K$ can be covered by eight smaller positive homothetic copies of itself: there exist a scalar $λ\\in (0, 1)$ and translation vectors $v_1, \\dots, v_8 \\in \\R^3$ such that \\begin{equation*} K \\subseteq \\bigcup_{i=1}^{8} (λK + v_i). \\end{equation*} This resolves Hadwiger's covering conjecture in three dimensions.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Claims that every 3D convex body can be covered by eight smaller homothetic copies of itself, resolving Hadwiger's covering conjecture in dimension three. This is a different conjecture from the Hadwiger graph-coloring conjecture on the watch list, so it is not linked to that problem.",
+    "signal": "breakthrough",
+    "addedBy": "claude"
   },
   {
     "id": "a2b8c75a0655",
     "date": "2026-11-24",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32244",
     "title": "A sharp polygonal Finsler-Hadwiger inequality",
-    "summary": "For every simple $n$-gon of area $A$ with side lengths $a_1,\\ldots,a_n$, we prove $ \\sum_{i=1}^n a_i^2 \\ge 4\\tan\\fracπ{n}\\,A +c_n\\sum_{i<j}(a_i-a_j)^2, \\qquad c_n=1-\\frac{\\tan(π/n)}{\\tan(π/(n-1))}, $ with the convention $c_3=1$, so that the case $n=3$ is exactly the Finsler-Hadwiger inequality. The coefficient $c_n$ cannot be improved, and equality holds only for regular polygons. The extremal…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A sharp polygon version of the Finsler–Hadwiger triangle inequality. Unrelated to the Hadwiger coloring conjecture (name-match false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "62c654ee0593",
@@ -384,9 +379,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.31565",
     "title": "Local Reynolds number criteria for the regularity of the three-dimensional Navier-Stokes equations, and their consistency with forced finite-time blow-up",
-    "summary": "We give four regularity criteria for the forced Navier-Stokes equations in $\\mathbb{R}^3$. The first is an $\\dot H^1$ estimate: a strong solution cannot blow up while the local Reynolds number $|v|^2/(ν|ω|)$ stays below $4/(3\\sqrt3)$ wherever the vorticity exceeds a threshold $M(t)$ with $\\int M^{6/5}\\,dt<\\infty$. It rests on an exact identity that gives the cubic vorticity term a favorable sign.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Gives four regularity criteria for the forced 3D Navier–Stokes equations based on a local Reynolds number, and checks that they are consistent with the known forced finite-time blow-up. Useful constraints on where a singularity can form; the unforced problem stays open.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "852cb61eabb5",
@@ -397,48 +392,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.29641",
     "title": "The Birch and Swinnerton-Dyer formula for CM elliptic curves of analytic rank one",
-    "summary": "In this article, we prove the Birch and Swinnerton-Dyer formula for elliptic curves over the field of rational numbers with complex multiplication and analytic rank one.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Claims the full Birch and Swinnerton-Dyer formula (not only the rank part) for elliptic curves over Q with complex multiplication and analytic rank one. A meaningful case of the refined conjecture; general BSD stays open.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "9d517a6d6219",
     "date": "2026-11-22",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.29707",
     "title": "Leray's Problem for the Stationary Navier-Stokes Equations with Low-Regularity Data in Planar and Three-Dimensional Axisymmetric Lipschitz Domains",
-    "summary": "In this paper, we study the steady Navier-Stokes Dirichlet problem in bounded planar and three-dimensional axisymmetric domains with finitely many disjoint Lipschitz boundary components. For prescribed velocities in $H^{1/2}(\\partialΩ)$ and forces in the dual of the solenoidal energy space $V=H_0^1(\\operatorname{div}0,Ω)$, we establish finite-energy solvability under the sole compatibility…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Solves Leray's stationary Navier–Stokes boundary problem in planar and axisymmetric Lipschitz domains with rough data. Unrelated to the time-dependent regularity question of the Millennium problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d378b5aed7f8",
     "date": "2026-11-22",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.29521",
     "title": "A Goldbach-Type Problem for Random Multiplicative Functions",
-    "summary": "We study the counts of the four sign patterns of a random multiplicative function on ordered decompositions $a+b=N$ into positive integers. The main term is $N/4$ in the nonvanishing model and $F(N)/4$ in the squarefree-supported model, where $F(N)$ counts the pairs with both summands squarefree and has asymptotic main term $\\mathfrak S_{\\mathrm{sf}}(N)N$. Let $ρ_q$ be the probability of a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Counts sign patterns of a random multiplicative function on pairs a+b=N. A probabilistic analogue, not about Goldbach's conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "396b5efd2102",
     "date": "2026-11-22",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.29166",
     "title": "Improved Lower Bound on the Hadwiger-Debrunner Numbers",
-    "summary": "The celebrated $(p,q)$-theorem of Alon and Kleitman asserts that for any $d \\in \\mathbb{N}$ and any $p \\geq q \\geq d+1$, every family of convex sets in $\\mathbb{R}^d$ in which among any $p$ sets, some $q$ intersect, can be pierced by $c(p,q,d)$ points. The minimum numbers $c(p,q,d)$ are called the Hadwiger-Debrunner numbers and denoted $\\mathrm{HD}_d(p,q)$ and determining them is a longstanding…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Improves lower bounds for Hadwiger–Debrunner piercing numbers of convex sets. Different from the Hadwiger coloring conjecture (name-match false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "8212b6e4c36c",
@@ -449,61 +438,53 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.26898",
     "title": "On a potential type II singular model of the Navier Stokes equations",
-    "summary": "It is shown that a particular class of partial type I or type II functions are not singularity models for the three dimensional Navier-Stokes equations with or without smooth, compactly supported forces. This extends part of the results for the axially symmetric case to the full three dimension case. Some connections to the recent literature are also discussed.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Rules out a class of partial type I/type II profiles as singularity models for 3D Navier–Stokes, extending axisymmetric results. A technical constraint on possible singularities, not a step that changes the odds.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4f0fee05898e",
     "date": "2026-11-19",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.25645",
     "title": "Nonlinear stability of viscous shock waves for the one--dimensional Navier--Stokes equations with singular viscosity",
-    "summary": "We study the nonlinear stability of viscous shock waves for the one--dimensional isentropic Navier--Stokes system with fast diffusion and singular viscosity. The waves connect a positive left state to zero specific volume at the right far field, where the density becomes unbounded and the viscous coefficient is singular. Under a vanishing--stress condition, we first establish the existence and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Stability of viscous shock waves for the 1D compressible Navier–Stokes system with singular viscosity. Not the 3D incompressible regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1a172fa50b63",
     "date": "2026-11-19",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.25442",
     "title": "Blow-up suppression for the Patlak--Keller--Segel--Navier--Stokes system by Taylor--Couette flow outside a disk",
-    "summary": "Taylor--Couette devices have been investigated for enzymatic reactions and cell culture, where cylinder rotation provides a means of controlling mixing and mass transfer (Schrimpf et al., AIChE J., 2021). Motivated by these applications, this paper studies blow-up suppression in the two-dimensional Patlak--Keller--Segel--Navier--Stokes system outside the unit disk. We prove that sufficiently…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows that a Taylor–Couette flow suppresses blow-up in a 2D chemotaxis model coupled with Navier–Stokes. Not about Navier–Stokes regularity itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4a83b81c249d",
     "date": "2026-11-19",
-    "problems": [
-      "poincare"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.25860",
     "title": "Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225",
-    "summary": "We study the intrinsic geometry of the Nikkei-225 through the discrete Ollivier-Ricci curvature (ORC) of its empirical correlation graph, using the graph Ricci flow and surgery methodology of arXiv:2510.15942. The 226-node correlation graph, built from daily returns between January 2020 and June 2026, is ORC-spherical: every edge has strictly positive curvature before any flow, close to the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Applies a discrete graph Ricci flow with surgery to stock correlations in the Nikkei-225. A finance paper; the Poincaré tag was a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cd5b6882a049",
     "date": "2026-11-17",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.22072",
     "title": "Singular layer neural networks for the Navier-Stokes equations at small viscosity",
-    "summary": "We develop neural network methods for the two-dimensional incompressible Navier-Stokes equations at a small viscosity $\\varepsilon > 0$, whose accuracy is uniform in $\\varepsilon$ and whose residual is evaluated on a grid that does not resolve the vorticity boundary layer. In the vorticity-stream function formulation with the slip boundary conditions, a vorticity layer of width…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Neural-network solvers for 2D Navier–Stokes at small viscosity. Numerical methods, not the regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "63173114c753",
@@ -514,87 +495,75 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.20344",
     "title": "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph",
-    "summary": "For a set $S$ of positive integers let $T_S$ send $x$ to $\\lceil 3x/2\\rceil$ if $x\\in S$ and to $\\lceil x/2\\rceil$ otherwise. The odd numbers give the Collatz map, the even numbers give it again after a shift by one, and $S=\\mathbb{N}$ gives Mahler's map $x\\mapsto\\lceil 3x/2\\rceil$. All these maps are subgraphs of the up-down graph $G$, in which every $x$ has the edges $x\\to\\lceil x/2\\rceil$ and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies a family of up/down maps that includes the Collatz map and organizes them into an \"up-down graph\". Structural observations, no progress on the conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "03419d4725fc",
     "date": "2026-11-15",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.19834",
     "title": "Asymptotics of the three-color Hadwiger-Ramsey numbers",
-    "summary": "The Hadwiger-Ramsey number $R_h(k;\\ell)$ is defined as the smallest integer $n$ such that for any edge coloring of a complete graph on $n$ vertices in $\\ell$ colors at least one of the color classes induces a graph with a $K_k$ minor. We show that $R_h(k;3) = \\left(β^{-1} + o(1)\\right)k \\sqrt{\\ln k}$, where $β^{-1} = 2/\\sqrt{-\\ln(10-4\\sqrt6)} = 1.58149\\ldots$. This resolves the first open case of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Determines the asymptotics of three-color Hadwiger–Ramsey numbers (the size forcing a K_k minor in some color class). A Ramsey-type cousin of Hadwiger's conjecture that does not bear on the conjecture itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e63bdb1024c9",
     "date": "2026-11-14",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.19281",
     "title": "Hadwiger-Debrunner numbers from rainbow Turán numbers and beyond",
-    "summary": "The Hadwiger-Debrunner number $\\operatorname{HD}_d(p,q)$ is defined as the maximum piercing number over all finite families of compact convex sets in $\\mathbb R^d$ in which among every $p$ sets, some $q$ have non-empty intersection. We develop three complementary constructions that improve lower bounds for Hadwiger-Debrunner numbers. For any fixed $q>d\\ge 2$, a randomly sparsified family of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "New lower-bound constructions for Hadwiger–Debrunner piercing numbers. Different from the Hadwiger coloring conjecture (name-match false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "45f9e68b5547",
     "date": "2026-11-11",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.15201",
     "title": "Sparse Matrix Multiplication Exponent 1.5 in the Low-bandwidth Model",
-    "summary": "We study sparse matrix multiplication in the low-bandwidth model: $n$ computers multiply two $n\\times n$ matrices, and each computer can send and receive one $O(\\log n)$-bit message per round. The input matrices are uniformly sparse, meaning that there are at most $d$ nonzero entries in each row and column, and the task is to compute a uniformly sparse part of their product. In prior work, Gupta…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Sparse matrix multiplication in a distributed low-bandwidth model, reaching round exponent 1.5. Not about the algebraic exponent ω.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6b21de7a38ba",
     "date": "2026-11-10",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.14580",
     "title": "Additive Relations and Betti Growth in Goldbach Rings",
-    "summary": "The binary Goldbach ring over a field $k$ is the quotient of $R=k[x_p:p\\text{ an odd prime}]$ by the relations $x_px_q=x_{p'}x_{q'}$ whenever $p+q=p'+q'$, with $\\mathrm{deg}( x_p )=(p,1)$. We prove that if $g$ is a map from the odd primes to an abelian group and $g(p)+g(q)$ depends only on $p+q$, then $g(p)=g(3)+\\frac{p-3}{2}(g(5)-g(3))$ for every odd prime $p$. This settles Kátai and Phong's…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Commutative algebra of \"Goldbach rings\" built from additive relations among primes, settling a question of Kátai and Phong. Not progress on Goldbach's conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c5eb9f6a08d7",
     "date": "2026-11-10",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.14579",
     "title": "Random Chowla and Goldbach Conjectures",
-    "summary": "We prove that for a Rademacher random multiplicative function $(f(n))_{n\\in\\mathbb{N}}$ and any non-linear polynomial $P\\in\\mathbb{Z}[x]$ admitting a positive constant $κ_P$ such that $\\lim_{N\\rightarrow\\infty} \\frac{\\#\\{n\\in\\left[N\\right]:P(n)\\text{ is square-free}\\}}{N} =κ_P,$ we have $ \\frac{1}{\\sqrt{κ_PN}}\\sum_{n\\leqslant N}f(P(n)) \\xrightarrow[]{d}\\mathcal{N}(0,1), $ as $N\\rightarrow\\infty…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Central limit theorems for random multiplicative functions at polynomial values, a random model of the Chowla and Goldbach conjectures. Not about the actual conjectures.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "526ae6f223e0",
     "date": "2026-11-10",
-    "problems": [
-      "hadwiger"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.14070",
     "title": "Treewidth versus Hadwiger number: Graph classes with dominated balanced separators are quasi-linearly treewidth-Hadwiger bounded",
-    "summary": "In a hereditary graph class $\\mathcal{G}$, the treewidth of a graph in $\\mathcal{G}$ is bounded by a function of the size of a largest clique minor of the graph if and only if the class $\\mathcal{G}$ excludes some planar graph as an induced minor. Campbell et al. (arXiv 2024) conjectured that such a bounding function can always be chosen to be linear. We verify this conjecture for several classes…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Bounds treewidth linearly or quasi-linearly by the Hadwiger number (largest clique minor) in some graph classes. A structural graph theory result that does not address Hadwiger's coloring conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4a102d59bfff",
@@ -605,35 +574,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.13263",
     "title": "Global regularity of axisymmetric Navier--Stokes equations under total slip and critical smallness",
-    "summary": "We study the axisymmetric incompressible Navier--Stokes equations in a finite cylinder subject to the Navier--total--slip boundary condition, that is, the Navier slip condition with zero friction. We prove that the solution remains smooth for all time provided that the initial swirl $Γ_0 = r v_{θ,0}$ has zero mean and an explicit smallness condition on the initial data holds. The condition…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global regularity for axisymmetric Navier–Stokes in a cylinder with total-slip boundary, under explicit smallness of the initial data. A small-data special case.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7d64a3e95214",
     "date": "2026-11-09",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.12862",
     "title": "Quantitative global regularity for Navier--Stokes equations with odd viscosity on the cubic three-torus",
-    "summary": "We study the three-dimensional incompressible Navier--Stokes equation on the cubic torus with a constant odd-viscosity operator given by the vertical derivative of the curl. Arbitrary real, mean-zero, divergence-free initial data and an independent steady force, both in the second-order Sobolev space, admit a unique global strong solution when the magnitude of one fixed odd-viscosity coefficient…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global regularity for 3D Navier–Stokes with an added odd-viscosity term, when that coefficient is large. A modified equation, not the original problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "49d17d87b2a4",
     "date": "2026-11-09",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.12759",
     "title": "On regularity and stability results of global weak solutions to two-dimensional Navier-Stokes equations with density-dependent viscosity and vacuum",
-    "summary": "For the initial and initial-boundary value problems of the two-dimensional (2D) incompressible Navier-Stokes equations with density-dependent viscosity and vacuum, Lions' global weak solutions are shown to possess additional regularity, via establishing some key a priori decay-in-time rates for the approximate problem, under suitable smallness condition on the density-dependent viscosity. In…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Extra regularity for weak solutions of 2D density-dependent Navier–Stokes with vacuum. Two-dimensional and a different model.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "2b5f27efce89",
@@ -644,22 +609,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.14569",
     "title": "Divergent Trajectories in the $3x+1$ Problem and a $S$- Units Equation",
-    "summary": "In this note we assume the existence of divergent trajectories (if any) under the Collatz map and investigate the consequences of this assumption, even though the Conjecture of Collatz seems to be true. In a trajectory we show that the Diophantine exponential equation $x + y = w 2^n$ in the integers $x, y, w, n$ plays an important role. In this context the recent strong finiteness theorem of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Explores what divergent Collatz trajectories would imply, linking them to an S-unit equation. A short note with no new bound.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "671399a30ea4",
     "date": "2026-11-07",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.10499",
     "title": "A Goldbach-Type Problem for the Unitary Möbius Function",
-    "summary": "Let $g(n)=(-1)^{ω(n)}$, where $ω(n)$ denotes the number of distinct prime factors of $n$. We prove that, for every sufficiently large integer $N$, each ordered additive sign pattern $(g(a),g(N-a))=(s,t)$ occurs at least $N/(128(\\log N)^3)$ times. We also prove that, for every $N\\ge18$ and every $s,t\\in\\sgnset$, there is at least one integer $1\\le a<N$ such that $(g(a),g(N-a))=(s,t)$. In addition,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows every sign pattern of the unitary Möbius function occurs on pairs a+N−a. Not about Goldbach's conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5ff804c14686",
@@ -670,22 +633,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.09192",
     "title": "Elliptic units, derived Heegner classes and the p-adic Birch and Swinnerton-Dyer quotient of CM elliptic curves of rank two",
-    "summary": "Let $E\\colon y^2=x^3-Dx$ have rank two and let $p\\equiv1\\pmod4$ be a prime of good reduction. We study the conjecture that the $p$-adic quotient $q_p$, the leading coefficient of the cyclotomic $p$-adic $L$-function divided by the Euler factor and the $p$-adic regulator, equals the complex quotient $q_\\infty=L''(E,1)/(2Ω_E\\mathrm{Reg}_\\infty)$, and that the latter is rational. In rank one the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies a p-adic BSD-type quotient for rank-two CM curves y^2 = x^3 − Dx via elliptic units and derived Heegner classes. Specialist work on a narrow family; no change to the odds for BSD.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5842f9930c6a",
     "date": "2026-11-06",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.09289",
     "title": "Single-scale regularity from Dirichlet energy for the five-dimensional stationary Navier--Stokes equations",
-    "summary": "We establish an interior $\\varepsilon$-regularity criterion for suitable weak solutions of the unforced stationary Navier--Stokes equations in an open set $Ω\\subset\\mathbb R^5$. There exists a universal constant $\\varepsilon_\\ast>0$ such that $x_0$ is regular if, for some ball $B_R(x_0)\\subsetΩ$ with $R>0$, $ \\frac1R\\int_{B_R(x_0)}|\\nabla u|^2\\,dx \\leq \\varepsilon_\\ast^2. $ The main difficulty is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An ε-regularity criterion for stationary Navier–Stokes in five dimensions. Not the 3D time-dependent problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "030f83ca4bc3",
@@ -696,9 +657,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.10311",
     "title": "Up or down by half: a family of Collatz-type maps",
-    "summary": "Each Collatz step changes a positive integer by roughly half: odd inputs go up and even inputs go down. We vary the directions while keeping the step size. Write x=2^m k (k odd), and let S be a set of positive integers. Define T_S(x)=(3x+1)/2 if m=0, 3x/2 if m is in S, and k otherwise. The map T_S^- differs only at odd x, which it sends to (x+1)/2. The usual Collatz map is T_emptyset. Assuming…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Varies the up/down directions of Collatz steps to define a family of related maps and studies their behavior. No progress on the original conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "68d25a4205f3",
@@ -709,9 +670,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.09386",
     "title": "The exceptional set of Goldbach numbers among polynomial values",
-    "summary": "Let $φ$ be a fixed polynomial with integer coefficients, positive leading coefficient and degree $k\\geq2$. We prove that the values $2φ(n)$, $1\\leq n\\leq N$, can be written as the sum of two primes, apart from at most $N^{α_k+o(1)}$ exceptional indices, where $α_k<1$. For quadratic polynomials the exponent is $1/2$, for cubic polynomials $5/8$, for quartic polynomials $3/4$, and for $k>4$ it is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows that 2φ(n) is a sum of two primes for all but N^(α_k) of the n ≤ N, for integer polynomials φ. An exceptional-set result in a thin sequence, not a step toward full Goldbach.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b8b9f190f62b",
@@ -722,22 +683,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.09007",
     "title": "An Elementary Proof of the Binary Goldbach Conjecture",
-    "summary": "We establish the binary Goldbach conjecture which asserts that every even positive integer greater than four can be expressed as a sum of two odd primes. This goal is achieved by proving that the number of ordered Goldbach pairs that add up to $2n$ is an $\\mathcal{O}\\left(\\frac{n}{\\ln^{2} n}\\right)$ function. As an application, we provide a simpler verification of the ternary Goldbach conjecture…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Claims an elementary proof of binary Goldbach via an O(n/ln² n) estimate for Goldbach pairs. An upper-bound estimate cannot show a pair exists, so this is treated as an unsupported claim.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "643d02998103",
     "date": "2026-11-05",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.07790",
     "title": "Singular viscosity-exponent limit for one-dimensional compressible Navier-Stokes equations with far field vacuum",
-    "summary": "We consider the limit $δ\\to1^+$ for the one-dimensional compressible Navier-Stokes equations with viscosity $μ(ρ)=ρ^δ$ and far field vacuum. To the best of our knowledge, this is the first result on the viscosity-exponent limit $δ\\to1^+$ for strong solutions with far field vacuum. With far field vacuum, the diffusion coefficient $ρ^{δ-1}$ does not converge uniformly to $1$ on $\\mathbb R$ as…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A singular viscosity-exponent limit for 1D compressible Navier–Stokes with far-field vacuum. Not the 3D regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d9e12007c38c",
@@ -748,22 +707,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.04175",
     "title": "Semidirect sums of tensors and the matrix multiplication exponent",
-    "summary": "This note is an exposition of the recent preprints from OpenAI that establish the bound $ω\\leq 9/4$ on the matrix multiplication exponent. We argue that the heart of these preprints is a new technique, which we formulate as the untwisting lemma for semidirect sums of tensors. This gives a generally applicable method for analyzing tensors. We also discuss further consequences of this method, as…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An expository note by outside authors on OpenAI's preprints claiming ω ≤ 9/4, isolating the key new tool as an \"untwisting lemma\" for semidirect sums of tensors. Independent engagement with the method, not a verification of the claim.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "c0a525e6bf27",
     "date": "2026-11-02",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.02557",
     "title": "Regularizing the Navier-Stokes Equations by One Noise Component",
-    "summary": "We study the three-dimensional incompressible Navier--Stokes equations on the torus with multiplicative Itô noise which is driven by a single Brownian motion and acts only through the vertical velocity component. Such a noise is strongly degenerate: An infinite-dimensional part of the velocity field is not forced at all. We show that it nevertheless has a regularizing effect. For a linear noise,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows a single degenerate multiplicative noise regularizes 3D Navier–Stokes on the torus. A stochastic variant, not the deterministic problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c39bf6c9921c",
