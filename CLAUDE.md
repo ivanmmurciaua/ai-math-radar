@@ -13,7 +13,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - `src/data/watch.json`: watched problems with keywords and arXiv query. `src/data/feed.json`: the daily feed. `src/data/repos/*.json`: snapshots of the AI math repos.
 - `scripts/track.mjs`, `scripts/ingest-repos.mjs`, `scripts/inbox.mjs`, `scripts/lib.mjs`: ingest, tracking and inbox (`npm run track`, `npm run inbox`).
 - `.github/workflows/daily-track.yml` (daily: track, open PR, automerge if data-only, deploy) and `deploy.yml` (GitHub Pages on push to main).
-- `CLAUDE_TRACKER.md`: instructions for the scheduled Claude agent that rates signals and adjusts gauges.
+- `CLAUDE_TRACKER.md`: instructions for the Claude agent that rates signals and adjusts gauges. It runs locally on the owner's machine, never in the cloud: a systemd user timer (`~/.config/systemd/user/ai-math-radar-tracker.timer`, daily 07:30 UTC, `Persistent=true`) runs `~/.local/share/ai-math-radar-tracker/run.sh` on a dedicated clone with `claude -p --model opus`, restricted tools, and opens a PR; logs in `~/.local/share/ai-math-radar-tracker/logs/`.
 
 ## Rules
 
@@ -21,6 +21,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Every claim shows its verification level: peer reviewed, Lean verified, partly in Lean, manuscript only, or no proof.
 - A manuscript-only claim caps the break risk at 85; 100 needs an accepted or Lean-verified proof.
 - The GitHub token is only ever sent to api.github.com and raw.githubusercontent.com.
+- The tracking agent runs locally, never as a cloud scheduled task.
 - `main` only changes through pull requests; the daily PR merges itself only if it touches nothing but `src/data/` and `inbox/`.
 - Internal links go through `url()` so the site works under the GitHub Pages base path.
 - Do not invent URLs, authors, numbers or Mathlib names; check sources before citing them (Mathlib names against leanprover-community/mathlib4).
@@ -32,20 +33,18 @@ A static site that explains the big math problems, solved and open, at four leve
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.
 - Riemann page: critical strip with zero-free regions (classical, the 2026 Re s > 7/8 claim, what RH claims), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.
+- Navier–Stokes page: real 2D pseudo-spectral vorticity solver, vortex-stretching cartoon, and a cartoon of the 2026 forced Navier–Stokes computation result (computation, not blow-up).
 - Four-level tabs and a Lean dependency graph on every page.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
 - Tracker for openai/math, anthropics/formal-math and arXiv, with deduplication and LaTeX cleanup; inbox for hand-added links and posts on X.
 - Daily GitHub Action with automerge of data-only PRs, plus Pages deployment.
+- Published at https://github.com/ivanmmurciaua/ai-math-radar (public, CC0) and https://ivanmmurciaua.github.io/ai-math-radar/; `main` has the same ruleset as R1DO-tools.
 
 ## Pending
 
-- Review the project locally and approve publishing it.
-- Create the public GitHub repo `ai-math-radar` (CC0) and push the first commit.
-- Copy the R1DO-tools ruleset to `main`, enable Pages (source: GitHub Actions) and allow Actions to create pull requests.
-- Schedule the Claude tracking agent using `CLAUDE_TRACKER.md`.
-- Write the next page: Navier–Stokes has the most signals among problems without a page.
+- Write the next page: pick the watched problem with the most signals and no page yet (see the radar queue).
 
 ## History
 
-- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added.
+- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2).
