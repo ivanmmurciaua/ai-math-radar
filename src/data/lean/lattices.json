@@ -1,0 +1,240 @@
+{
+  "title": "Lattice cryptography: problem map",
+  "note": "Map of the problem: pink nodes are what is still missing",
+  "nodes": [
+    {
+      "id": "zmod",
+      "label": "ZMod",
+      "kind": "mathlib",
+      "plain": "Integers modulo q. LWE lives in (Z/qZ)^n, and ML-KEM uses q = 3329. Mathlib has ZMod; the cryptographic problems themselves are not in Mathlib.",
+      "ref": "ZMod"
+    },
+    {
+      "id": "zlat",
+      "label": "IsZLattice",
+      "kind": "mathlib",
+      "plain": "Mathlib has a notion of a Z-lattice: a discrete subgroup of a real vector space that spans it. This is the geometric object behind everything on this page, though Mathlib has no SVP, CVP or LWE.",
+      "ref": "IsZLattice"
+    },
+    {
+      "id": "cyclo",
+      "label": "Polynomial.cyclotomic",
+      "kind": "mathlib",
+      "plain": "Cyclotomic polynomials. ML-KEM and ML-DSA work in the ring Z_q[x]/(x^256 + 1), and x^256 + 1 is the cyclotomic polynomial of index 512. The power-of-two cyclotomic rings in the 2026 papers are of this form.",
+      "ref": "Polynomial.cyclotomic"
+    },
+    {
+      "id": "lat",
+      "label": "Lattice, SVP, CVP",
+      "kind": "def",
+      "plain": "A lattice is all integer combinations of some basis vectors. SVP asks for the shortest nonzero vector, CVP for the lattice point closest to a given target. Both are believed hard in high dimension, and their approximate versions are what cryptography leans on. The formal-math repo defines these problems inside its own machine model (CryptoDefs), not in Mathlib."
+    },
+    {
+      "id": "lwe",
+      "label": "LWE",
+      "kind": "def",
+      "plain": "Learning with errors (Regev 2005): given many noisy equations <a_i, s> + e_i = b_i mod q with small errors e_i, find the secret s. Without errors this is linear algebra."
+    },
+    {
+      "id": "mlwe",
+      "label": "Module-LWE",
+      "kind": "def",
+      "plain": "LWE with the integers replaced by a ring such as Z_q[x]/(x^n + 1) and vectors of rank k over it. The structure makes keys and ciphertexts small, and it is the problem behind ML-KEM (rank 2, 3, 4) and the lattice problems behind ML-DSA. The formal name in the repo is moduleLWE.",
+      "lean": "moduleLWE A noise"
+    },
+    {
+      "id": "qram",
+      "label": "Quantum word RAM",
+      "kind": "def",
+      "plain": "The machine model of the formalization: about 1,000 lines in CryptoDefs. An algorithm is a quantum program, and time is the number of its steps. The model also defines the standard P, BPP, PSPACE and BQP, with simulations and oracles, checked against Turing machines and circuits."
+    },
+    {
+      "id": "regev",
+      "label": "Regev 2005 reduction",
+      "kind": "theorem",
+      "plain": "Regev (2005): solving LWE on average, with the right noise, would give a quantum algorithm for worst-case approximate lattice problems. Peer reviewed (STOC 2005, J. ACM 2009). Peikert (2009) and others made parts of it classical. I did not find a Lean version of it separate from the 2026 repo."
+    },
+    {
+      "id": "comp",
+      "label": "Comparator check",
+      "kind": "lemma",
+      "plain": "Comparator verifies that the Solution files prove exactly the Challenge statements, from only propext, Classical.choice and Quot.sound, and replays the proofs in Lean and in the independent kernel nanoda. It checks 132 main statements, 190 intermediate ones and 63 machine theorems."
+    },
+    {
+      "id": "p01",
+      "label": "Paper 1: quasi-polynomial Module-LWE",
+      "kind": "theorem",
+      "plain": "Galactic quasi-polynomial quantum algorithms for integral and module lattices. Solves random search Module-LWE (short secret and error) in time 2^(c·rank^8·(log n)^2) for every fixed rank, large power-of-two degrees, moduli above a polynomial bound and almost all matrices. 81 main statements, all Lean-checked.",
+      "lean": "def ModuleLWETheorem : Prop :=\n  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ rank ≥ (1 : ℕ),\n    ∀ᶠ n : ℕ in largePowersOfTwo, ∀ noise ≥ 1, ∀ q ∈ Set.Icc (11 * rank * noise ^ 2 * n) (2 ^ n),\n      ForAllButFraction (2 ^ (-(n : ℝ) / (240 * rank))) fun A : Fin rank → Fin rank → Fin n → Fin q =>\n        program.SolvesEveryInstance (moduleLWE A noise) (told := [n, rank, rank])\n          (time := 2 ^ (c * rank ^ 8 * n.log2 ^ 2))",
+      "ref": "ModuleLWETheorem"
+    },
+    {
+      "id": "p02",
+      "label": "Paper 2: SVP, SIS and LWE",
+      "kind": "theorem",
+      "plain": "Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP (the title of paper 2). 24 main statements. The README gives no further detail, and I do not summarise results it does not state."
+    },
+    {
+      "id": "p03",
+      "label": "Paper 3: converse of the dual attack",
+      "kind": "theorem",
+      "plain": "A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates (the title of paper 3). 19 main statements."
+    },
+    {
+      "id": "p04",
+      "label": "Paper 4: PKE from GapSVP",
+      "kind": "theorem",
+      "plain": "Public-key encryption from GapSVP within a factor of about n, classically, by an adaptive reduction to decision LWE in dimension kn with exponential modulus (the title of paper 4). 8 main statements."
+    },
+    {
+      "id": "mlkem",
+      "label": "ML-KEM and ML-DSA",
+      "kind": "def",
+      "plain": "NIST standards FIPS 203 (ML-KEM, from Kyber, ranks 2, 3, 4 for the 512, 768 and 1024 parameter sets) and FIPS 204 (ML-DSA, from Dilithium), published in 2024. Their security is related to Module-LWE and to related lattice problems. Not formalized in the repo."
+    },
+    {
+      "id": "gapprac",
+      "label": "Practical attack on ML-KEM",
+      "kind": "gap",
+      "plain": "Missing: any attack on the real parameter sets. The papers say the algorithms are galactic and not practical for ML-KEM and ML-DSA. No one has shown a faster-than-expected attack on the standards."
+    },
+    {
+      "id": "gapclass",
+      "label": "Classical attack",
+      "kind": "gap",
+      "plain": "Missing: a classical (non-quantum) algorithm of this kind. The 2026 algorithms are quantum. Paper 4 is classical, but it is about building encryption from GapSVP, not breaking Module-LWE."
+    },
+    {
+      "id": "main",
+      "label": "Is Module-LWE hard?",
+      "kind": "main",
+      "plain": "Open question: is Module-LWE hard for the parameters used in ML-KEM and ML-DSA? The 2026 papers give a quasi-polynomial quantum algorithm for search Module-LWE in the regime they state (fixed rank, large degree, moduli above a polynomial bound, almost all matrices), so the asymptotic assumption is no longer safe as stated. Whether the actual parameter sets fall remains open, and nothing here breaks them."
+    }
+  ],
+  "edges": [
+    {
+      "from": "zlat",
+      "to": "lat"
+    },
+    {
+      "from": "zmod",
+      "to": "lwe"
+    },
+    {
+      "from": "lat",
+      "to": "lwe"
+    },
+    {
+      "from": "lwe",
+      "to": "mlwe"
+    },
+    {
+      "from": "cyclo",
+      "to": "mlwe"
+    },
+    {
+      "from": "lat",
+      "to": "regev"
+    },
+    {
+      "from": "lwe",
+      "to": "regev"
+    },
+    {
+      "from": "mlwe",
+      "to": "mlkem"
+    },
+    {
+      "from": "regev",
+      "to": "mlkem"
+    },
+    {
+      "from": "qram",
+      "to": "p01"
+    },
+    {
+      "from": "qram",
+      "to": "p02"
+    },
+    {
+      "from": "qram",
+      "to": "p03"
+    },
+    {
+      "from": "qram",
+      "to": "p04"
+    },
+    {
+      "from": "mlwe",
+      "to": "p01"
+    },
+    {
+      "from": "lwe",
+      "to": "p02"
+    },
+    {
+      "from": "lwe",
+      "to": "p03"
+    },
+    {
+      "from": "lwe",
+      "to": "p04"
+    },
+    {
+      "from": "lat",
+      "to": "p02"
+    },
+    {
+      "from": "p01",
+      "to": "comp"
+    },
+    {
+      "from": "p02",
+      "to": "comp"
+    },
+    {
+      "from": "p03",
+      "to": "comp"
+    },
+    {
+      "from": "p04",
+      "to": "comp"
+    },
+    {
+      "from": "p01",
+      "to": "gapprac"
+    },
+    {
+      "from": "mlkem",
+      "to": "gapprac"
+    },
+    {
+      "from": "mlwe",
+      "to": "gapclass"
+    },
+    {
+      "from": "p01",
+      "to": "gapclass"
+    },
+    {
+      "from": "comp",
+      "to": "main"
+    },
+    {
+      "from": "gapprac",
+      "to": "main"
+    },
+    {
+      "from": "gapclass",
+      "to": "main"
+    },
+    {
+      "from": "mlkem",
+      "to": "main"
+    },
+    {
+      "from": "regev",
+      "to": "main"
+    }
+  ]
+}
