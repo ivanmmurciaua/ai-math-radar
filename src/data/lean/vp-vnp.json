@@ -1,0 +1,226 @@
+{
+ "title": "VP vs VNP: problem map",
+ "note": "Map of the problem: how the 2026 separation sits on earlier results",
+ "nodes": [
+  {
+   "id": "det",
+   "label": "Matrix.det",
+   "kind": "mathlib",
+   "plain": "The determinant of a square matrix over a commutative ring, in Mathlib, with the Leibniz formula as Matrix.det_apply: a signed sum over all permutations.",
+   "ref": "Matrix.det"
+  },
+  {
+   "id": "sign",
+   "label": "Equiv.Perm.sign",
+   "kind": "mathlib",
+   "plain": "The sign (+1 or -1) of a permutation. It is the only difference between the determinant and the permanent: the permanent drops it.",
+   "ref": "Equiv.Perm.sign"
+  },
+  {
+   "id": "mvpoly",
+   "label": "MvPolynomial",
+   "kind": "mathlib",
+   "plain": "Polynomials in several variables over a commutative ring, with totalDegree, aeval (substitute values) and C (constants). Anthropic's statement lives entirely in this type.",
+   "ref": "MvPolynomial"
+  },
+  {
+   "id": "laurent",
+   "label": "LaurentSeries",
+   "kind": "mathlib",
+   "plain": "Formal Laurent series in one variable over a field. Used for the variable epsilon in approximating circuits (border complexity).",
+   "ref": "LaurentSeries"
+  },
+  {
+   "id": "perm",
+   "label": "perm F m",
+   "kind": "def",
+   "plain": "The permanent of the generic m x m matrix of variables, as an element of MvPolynomial (Fin m x Fin m) F: the sum over all permutations of the product of the entries x_(sigma(i), i), with no signs. Defined in Anthropic's Statement.lean; Mathlib has no permanent that I could find.",
+   "lean": "noncomputable def perm (F : Type u) [CommSemiring F] (m : ℕ) : MvPolynomial (Fin m × Fin m) F :=\n  ∑ σ : Equiv.Perm (Fin m), ∏ i, X (σ i, i)"
+  },
+  {
+   "id": "hc",
+   "label": "hc F m",
+   "kind": "def",
+   "plain": "The Hamiltonian cycle polynomial: the same sum, restricted to the permutations that form one single cycle through all m points. Defined in Statement.lean using Equiv.Perm.IsCycleOn.",
+   "lean": "noncomputable def hc (F : Type u) [CommSemiring F] (m : ℕ) : MvPolynomial (Fin m × Fin m) F :=\n  ∑ σ : Equiv.Perm (Fin m) with σ.IsCycleOn Set.univ, ∏ i, X (i, σ i)"
+  },
+  {
+   "id": "computes",
+   "label": "Computes f s",
+   "kind": "def",
+   "plain": "f has an arithmetic circuit with at most s gates: a list of s polynomials that contains f, where each entry is a variable, a constant, or the sum or product of two earlier entries. Variables and constants count as gates.",
+   "lean": "def Computes {R : Type u} {V : Type} [CommSemiring R] (f : MvPolynomial V R) (s : ℕ) : Prop :=\n  ∃ l : ℕ → MvPolynomial V R,\n    (∀ k < s, (∃ v : V, l k = X v) ∨ (∃ a : R, l k = C a) ∨\n      (∃ i < k, ∃ j < k, l k = l i + l j) ∨ (∃ i < k, ∃ j < k, l k = l i * l j)) ∧\n    ∃ k < s, l k = f"
+  },
+  {
+   "id": "approx",
+   "label": "Approximates f s",
+   "kind": "def",
+   "plain": "A circuit over Laurent series in epsilon computes f + epsilon*g with g having power-series coefficients. It captures polynomials that are limits of polynomials with small circuits (border complexity)."
+  },
+  {
+   "id": "vp",
+   "label": "VP, VPBar",
+   "kind": "def",
+   "plain": "Families whose number of variables, degree and circuit size are all polynomial in n (VP), and the same with approximating circuits (VPBar, the closure of VP)."
+  },
+  {
+   "id": "vnp",
+   "label": "VNP",
+   "kind": "def",
+   "plain": "Families that sum a VP family over all Boolean vectors of r(n) witness bits: f_n(x) = sum over e in {0,1}^r(n) of g_n(x, e). The algebraic analogue of NP."
+  },
+  {
+   "id": "bound",
+   "label": "Beyond c m s",
+   "kind": "def",
+   "plain": "The size threshold: m^(c * (log2 m)^(1/3)) < s. Superpolynomial (the exponent grows) but far below exponential.",
+   "lean": "def Beyond (c : ℝ) (m s : ℕ) : Prop := (m : ℝ) ^ (c * Real.logb 2 m ^ (1 / 3 : ℝ)) < s"
+  },
+  {
+   "id": "valiant",
+   "label": "Valiant 1979: perm is VNP-complete",
+   "kind": "theorem",
+   "plain": "The permanent is complete for VNP in every field where 2 is not zero (the Hamiltonian cycle polynomial in every field). Peer-reviewed classical result; I know of no Lean formalization of it. So circuits for perm that are small would put all of VNP in VP.",
+   "ref": "Valiant 1979"
+  },
+  {
+   "id": "detvp",
+   "label": "det is in VP",
+   "kind": "theorem",
+   "plain": "The determinant has circuits of polynomial size (Berkowitz 1984), so the det side of the comparison is easy. Classical, peer reviewed, not in Lean here."
+  },
+  {
+   "id": "main",
+   "label": "mainTheorem / separation",
+   "kind": "main",
+   "plain": "Over every field, circuits for hc and, outside characteristic 2, for perm need more than m^(c (log2 m)^(1/3)) gates for large m. Hence VP is a proper subset of VNP (Statement.Separation). Stated in Challenge.lean with sorry for the Comparator check; proved in Solution.lean by Anthropic. Lean-verified, written by AI, not reviewed by humans.",
+   "ref": "Solution.mainTheorem"
+  },
+  {
+   "id": "mainapprox",
+   "label": "mainTheoremApprox / separationClosure",
+   "kind": "main",
+   "plain": "The same bound for approximating circuits, so VNP is not contained in the closure of VP over any field (Statement.SeparationClosure). Lean-verified under the same caveats."
+  },
+  {
+   "id": "real",
+   "label": "permanent_over_real",
+   "kind": "theorem",
+   "plain": "The real-number case, stated directly: there are c > 0 and m0 such that for all m >= m0, every circuit computing perm over the reals with s gates has Beyond c m s. One of the five theorems that Comparator checks."
+  },
+  {
+   "id": "cubic",
+   "label": "Cubic dc bound (OpenAI, family 108)",
+   "kind": "theorem",
+   "plain": "OpenAI's manuscript with Lean statements: the border determinantal complexity of the complex m x m permanent is at least of order m^3. It improves the earlier quadratic bounds and is a different, smaller statement than VP != VNP. Unchecked by the community."
+  },
+  {
+   "id": "pnp",
+   "label": "P vs NP (Boolean)",
+   "kind": "gap",
+   "plain": "Still open. Algebraic circuits must work for all field elements, not only 0 and 1, so the 2026 bound does not apply to Boolean circuits. A Boolean separation would imply VP != VNP under assumptions (Burgisser 2000); no implication is known from VP != VNP to P != NP."
+  }
+ ],
+ "edges": [
+  {
+   "from": "det",
+   "to": "perm"
+  },
+  {
+   "from": "sign",
+   "to": "perm"
+  },
+  {
+   "from": "mvpoly",
+   "to": "perm"
+  },
+  {
+   "from": "mvpoly",
+   "to": "hc"
+  },
+  {
+   "from": "mvpoly",
+   "to": "computes"
+  },
+  {
+   "from": "laurent",
+   "to": "approx"
+  },
+  {
+   "from": "computes",
+   "to": "approx"
+  },
+  {
+   "from": "computes",
+   "to": "vp"
+  },
+  {
+   "from": "approx",
+   "to": "vp"
+  },
+  {
+   "from": "vp",
+   "to": "vnp"
+  },
+  {
+   "from": "perm",
+   "to": "main"
+  },
+  {
+   "from": "hc",
+   "to": "main"
+  },
+  {
+   "from": "computes",
+   "to": "main"
+  },
+  {
+   "from": "bound",
+   "to": "main"
+  },
+  {
+   "from": "vnp",
+   "to": "main"
+  },
+  {
+   "from": "perm",
+   "to": "valiant"
+  },
+  {
+   "from": "vnp",
+   "to": "valiant"
+  },
+  {
+   "from": "main",
+   "to": "mainapprox"
+  },
+  {
+   "from": "approx",
+   "to": "mainapprox"
+  },
+  {
+   "from": "main",
+   "to": "real"
+  },
+  {
+   "from": "det",
+   "to": "detvp"
+  },
+  {
+   "from": "vp",
+   "to": "detvp"
+  },
+  {
+   "from": "mainapprox",
+   "to": "pnp"
+  },
+  {
+   "from": "main",
+   "to": "pnp"
+  },
+  {
+   "from": "perm",
+   "to": "cubic"
+  }
+ ]
+}

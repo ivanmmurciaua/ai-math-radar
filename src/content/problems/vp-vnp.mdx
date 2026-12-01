@@ -1,0 +1,193 @@
+---
+title: "VP vs VNP (permanent vs determinant)"
+short: "The determinant and the permanent differ only by a sign in each term, yet one is cheap to compute and the other, a 2026 AI-written, Lean-checked proof says, is not. It is the algebraic cousin of P vs NP, and it does not settle P vs NP."
+kind: complexity
+area: "Algebraic complexity"
+status: solved
+verification: lean-verified
+breakRisk: 100
+riskNote: "Anthropic's research Claude model proved VP ≠ VNP over every field, with a Lean 4 development whose statements are checked by Comparator (anthropics/formal-math, vp-vnp). The paper and the Lean code were written by AI and no human mathematician has checked the proof; it is not peer reviewed. OpenAI's family 379 contains a related result (the ‘VP and VNP are different’ manuscript of 2026-11-23, later subsumed), review status unchecked. The Lean statement is the main thing to audit: Lean checks proofs, not that the statement says what is claimed."
+year:
+  posed: 1979
+  solved: 2026
+solvers: ["Claude (Anthropic research model)", "OpenAI (related manuscripts, family 379)"]
+leanGraph: vp-vnp
+sources:
+  - label: "anthropics/formal-math, vp-vnp: README (the result, how to check the Lean proof)"
+    url: "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
+  - label: "Claude (Anthropic), VP ≠ VNP over every field (paper.pdf)"
+    url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf"
+  - label: "anthropics/formal-math, vp-vnp/Statement.lean (all definitions and statements, Mathlib only)"
+    url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean"
+  - label: "anthropics/formal-math, vp-vnp/Challenge.lean (the five theorems, with sorry, for Comparator)"
+    url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Challenge.lean"
+  - label: "openai/math, family 379: Euclidean tensor geometry and its applications (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+  - label: "openai/math, VPVNP.lean (comparator statement, exact VP and VNP)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/VPVNP.lean"
+  - label: "openai/math, family 108: A cubic permanent–determinant lower bound (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/108.md"
+  - label: "openai/math, PermanentCubic.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/PermanentCubic.lean"
+  - label: "openai/math, CONTENTS.md (index of families and review status)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md"
+  - label: "leanprover/comparator (the tool that checks Lean statements and proofs)"
+    url: "https://github.com/leanprover/comparator"
+  - label: "Wikipedia: Permanent (mathematics)"
+    url: "https://en.wikipedia.org/wiki/Permanent_(mathematics)"
+  - label: "Wikipedia: Arithmetic circuit complexity (VP, VNP, Valiant's conjecture)"
+    url: "https://en.wikipedia.org/wiki/Arithmetic_circuit_complexity"
+  - label: "Wikipedia: Geometric complexity theory"
+    url: "https://en.wikipedia.org/wiki/Geometric_complexity_theory"
+  - label: "Wikipedia: #P-complete"
+    url: "https://en.wikipedia.org/wiki/Sharp-P-complete"
+  - label: "Mathlib: Matrix.det (Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean"
+timeline:
+  - date: "1963"
+    text: "Ryser gives a formula that computes the permanent of an n×n matrix with about 2^n · n operations instead of n! · n."
+  - date: "1973, 1983"
+    text: "Strassen, and Baur and Strassen, prove the best general lower bound known for explicit polynomials: Ω(n log d) gates. For the permanent that is barely more than the number of variables."
+  - date: "1979"
+    text: "Valiant proves that computing the permanent of a 0–1 matrix is #P-complete, and defines the algebraic classes VP and VNP with the permanent complete for VNP (in fields where 2 is not zero). He conjectures VP ≠ VNP, the algebraic analogue of P ≠ NP."
+  - date: "1984"
+    text: "Berkowitz gives polynomial-size arithmetic circuits for the determinant, so the determinant is in VP."
+  - date: "2001"
+    text: "Mulmuley and Sohoni start geometric complexity theory: use representation theory to show the permanent is not in the closure of small determinants."
+  - date: "2004"
+    text: "Mignon and Ressayre prove a quadratic lower bound on the determinantal complexity of the m×m permanent. Later work (Cai–Chen–Li 2010, Yabe 2015, and Landsberg–Manivel–Ressayre 2013 for the border version) keeps it quadratic."
+  - date: "2017–2019"
+    text: "Ikenmeyer–Panova and Bürgisser–Ikenmeyer–Panova show that occurrence obstructions, which the original GCT plan relied on, cannot give superpolynomial lower bounds."
+  - date: "2026-09-24"
+    text: "OpenAI posts a manuscript (family 108) with Lean statements: the border determinantal complexity of the complex m×m permanent is Ω(m^3). Review status: unchecked."
+  - date: "2026-11-23"
+    text: "OpenAI releases the ‘VP and VNP are different’ manuscript (openai/math). The next day, family 379 (Euclidean tensor geometry) is added with papers that subsume it."
+  - date: "2026"
+    text: "Anthropic publishes anthropics/formal-math/vp-vnp: the paper ‘VP ≠ VNP over every field’ by Claude, found by an internal research Claude model, and its Lean 4 formalization. Written by AI models; no human mathematician has checked the proof."
+tags: ["complexity", "permanent", "determinant", "arithmetic circuits", "Valiant", "Lean 4", "AI-written"]
+---
+import VpVnpViz from '../../components/viz/VpVnpViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/vp-vnp.json';
+
+<VpVnpViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine a recipe for a cake. Some recipes are short: a few steps and you are done, even for a giant cake. Other recipes get longer and longer as the cake grows, until you would need more steps than there are grains of sand.
+
+Now take a square grid of numbers. There are two famous ways to turn it into one number. Both start the same way: pick one number from every row and every column, multiply them, and add up all the ways to do that. The first way, the determinant, flips the sign of some of those products. The second way, the permanent, never flips anything.
+
+That one small difference makes a huge gap. For the determinant, there is a short recipe, and computers use it all the time. For the permanent, nobody ever found a short recipe, and many people tried for almost 50 years.
+
+In 2026, an AI system wrote a proof that no short recipe exists, at least for recipes made only of adding and multiplying. A computer program checked the proof, but humans have not yet checked what the program was told to check. This does not tell us whether ordinary computers can solve every hard puzzle quickly. That bigger question is still open.
+  </Level>
+
+  <Level id="eli18">
+Take an $n\times n$ matrix of numbers. Its determinant and its permanent are built from the same ingredients: for every way $\sigma$ of choosing one entry in each row and each column, multiply the chosen entries, then add everything up. The determinant multiplies each term by the sign of the choice, $+1$ or $-1$. The permanent leaves the signs out.
+
+Signs make the determinant easy because they let terms cancel. Gaussian elimination, the row-reduction you learn in linear algebra, exploits that cancellation and finishes in about $n^3$ steps, while the formula has $n!$ terms. Without signs there is no cancellation to exploit. The best known method for the permanent, Ryser's formula, takes about $2^n\cdot n$ steps. That is far better than $n!$ but still exponential.
+
+To say "no fast method exists" precisely, you need a model of computation. Here it is an arithmetic circuit: a recipe that starts from the matrix entries and some constants, and in each step adds or multiplies two earlier results. The size of the circuit is the number of steps. A circuit does not look at the digits of a number or branch on a comparison. It must work for every number you could put in, including fractions and complex numbers, because it computes the polynomial itself.
+
+VP is the class of polynomial families (in $n$ variables of polynomial degree) that have circuits of polynomial size. VNP is the algebraic analogue of NP: families that you get by summing a VP family over all yes/no choices of some extra variables. Valiant showed in 1979 that the permanent is the hardest problem in VNP (outside fields where $2=0$), and he conjectured that it needs superpolynomial circuits. The determinant is known to be in VP, so VP vs VNP asks exactly whether the one sign makes all the difference.
+
+The 2026 result says yes. For the permanent over the real numbers, and over any field where $2\neq 0$, circuits need more than $m^{c(\log m)^{1/3}}$ gates for large $m$. That is superpolynomial, but still far below exponential. A caveat that is easy to miss: the proof is about arithmetic circuits only. It says nothing about Boolean circuits or Turing machines, so P vs NP stays open.
+  </Level>
+
+  <Level id="tech">
+## Setting
+
+Fix a field $k$. An arithmetic circuit over $k$ is a finite list of polynomials in $k[x_1,\dots,x_N]$ in which each entry is a variable, a constant of $k$, or the sum or product of two earlier entries. Its size is the length of the list (in Anthropic's convention variables and constants count as gates). Counting only additions and multiplications changes the size by at most a constant factor. A circuit computes a polynomial as a formal object, not just on $\{0,1\}$ inputs, and its constants may be any field elements.
+
+A family $(f_n)$ is in $\mathsf{VP}$ if the number of variables, the degree and the circuit size of $f_n$ are all bounded by polynomials in $n$. It is in $\mathsf{VNP}$ if there is a family $(g_n)\in\mathsf{VP}$ with
+
+$$f_n(x)=\sum_{e\in\{0,1\}^{r(n)}} g_n(x,e),$$
+
+with $r$ polynomially bounded. Clearly $\mathsf{VP}\subseteq\mathsf{VNP}$, and Valiant's conjecture (1979) is $\mathsf{VP}\neq\mathsf{VNP}$.
+
+## Permanent, determinant, Hamiltonian cycles
+
+For an $m\times m$ matrix of variables $X=(x_{ij})$,
+
+$$\det_m=\sum_{\sigma\in S_m}\mathrm{sgn}(\sigma)\prod_{i=1}^m x_{i,\sigma(i)},\qquad \mathrm{perm}_m=\sum_{\sigma\in S_m}\prod_{i=1}^m x_{i,\sigma(i)}.$$
+
+The Hamiltonian cycle polynomial $\mathrm{HC}_m$ is the same sum over the $(m-1)!$ permutations that are one cycle through all $m$ points. Facts:
+
+- $(\det_m)\in\mathsf{VP}$: Berkowitz (1984) gives polynomial-size circuits. Gaussian elimination needs division, which circuits can avoid at polynomial cost.
+- $(\mathrm{perm}_m)\in\mathsf{VNP}$, for example from Ryser's formula $\mathrm{perm}(X)=(-1)^m\sum_{S\subseteq[m]}(-1)^{|S|}\prod_{i}\sum_{j\in S}x_{ij}$, which evaluates in about $2^m\cdot m$ operations.
+- Valiant (1979): $(\mathrm{perm}_m)$ is $\mathsf{VNP}$-complete when $\mathrm{char}\,k\neq2$, and $(\mathrm{HC}_m)$ is $\mathsf{VNP}$-complete over every field. In characteristic 2 the permanent equals the determinant, so it is in $\mathsf{VP}$ there.
+- Evaluating the permanent of a $0$–$1$ matrix is $\#\mathsf{P}$-complete (Valiant 1979, a Boolean-computation statement).
+
+Hence $\mathsf{VP}\neq\mathsf{VNP}$ is equivalent to: $(\mathrm{perm}_m)$ has no polynomial-size circuits (char $\neq2$).
+
+## The 2026 theorem
+
+Anthropic's paper ‘VP ≠ VNP over every field’ (by Claude) proves: there is an absolute constant $c>0$ such that for every characteristic $p$ (zero or prime) there is $m_0$ with the property that over every field of characteristic $p$ and for all $m\ge m_0$, every circuit for $\mathrm{HC}_m$, and for $\mathrm{perm}_m$ if $p\neq2$, has more than
+
+$$m^{\,c\,(\log_2 m)^{1/3}}=2^{\,c\,(\log_2 m)^{4/3}}$$
+
+gates. Consequently $\mathsf{VP}\subsetneq\mathsf{VNP}$ over every field. The exponent $1/3$ is not claimed to be optimal. The bound is superpolynomial (the exponent $c(\log m)^{1/3}$ is unbounded) and subexponential, while the best known upper bound is $2^{O(m)}$ (Ryser and its improvements). Before it, the best general lower bound was $\Omega(n\log d)$ for $n$ variables and degree $d$ (Strassen; Baur–Strassen), so no bound larger than order $m^2\log m$ was known for $\mathrm{perm}_m$, which has $m^2$ variables and degree $m$.
+
+## Border complexity and the closure of VP
+
+A circuit over the Laurent series $k((\varepsilon))$ approximates $f$ if it computes $f+\varepsilon g$ with $g$ having coefficients in $k[[\varepsilon]]$. Over $\mathbb{R}$ or $\mathbb{C}$ this captures polynomials that are limits of polynomials with small circuits, although small circuits for the limit itself need not exist because constants like $1/\varepsilon$ blow up. The class of families with approximating circuits of polynomial size is $\overline{\mathsf{VP}}$, the closure of $\mathsf{VP}$. The paper proves the same bound for approximating circuits, so $\mathsf{VNP}\not\subseteq\overline{\mathsf{VP}}$ over every field.
+
+## Geometric complexity theory and determinantal complexity
+
+The determinantal complexity $\mathrm{dc}(f)$ is the smallest $n$ such that $f$ is the determinant of an $n\times n$ matrix whose entries are affine-linear in the variables. Valiant's conjecture is equivalent to $\mathrm{dc}(\mathrm{perm}_m)$ being superpolynomial in $m$. The classical lower bound is quadratic (Mignon–Ressayre 2004; improved constants, and the border version, by later work). OpenAI's family 108 (2026, manuscript, Lean statements, review status unchecked) claims $\Omega(m^3)$ for the border version over $\mathbb{C}$. Mulmuley and Sohoni's geometric complexity theory asks to show that the padded permanent is not in the orbit closure of the determinant of polynomial size, using representation-theoretic obstructions. Anthropic's paper notes its bound for approximating circuits implies that the permanent is not approximated by determinants of polynomial size, the statement GCT aims at, but the proof uses no representation theory and no orbit closures (and this one consequence is the single numbered statement in the paper not formalized in Lean). Occurrence obstructions cannot prove superpolynomial bounds (Ikenmeyer–Panova; Bürgisser–Ikenmeyer–Panova).
+
+## Proof idea, in one paragraph
+
+The paper gives only the shape here: the proof splits into a contracting case and a flat case, according to two hypotheses on the field. It works with functionals on tensors, a variant of Strassen's asymptotic spectrum (‘spectral points’), whose existence comes from Zorn's lemma and which are not explicit, and ends with a diagonalization. Anthropic states that the argument applies neither to the determinant nor to Boolean circuits. I have not checked the proof itself; no human has, according to the repository.
+
+## What it does and does not say
+
+Algebraic circuits must work for all inputs in the field and its extensions, while Boolean circuits and Turing machines may inspect bits. So the result says nothing about whether NP-complete problems have fast algorithms. The known relationship is one-directional: proving $\mathsf{VP}=\mathsf{VNP}$ over an appropriate field would give $\mathsf{P/poly}=\mathsf{NP/poly}$ (Bürgisser 2000), so, for example, $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ would imply $\mathsf{VP}\neq\mathsf{VNP}$ over $\mathbb{C}$ under the Riemann hypothesis for Dedekind zeta functions. No implication is known from $\mathsf{VP}\neq\mathsf{VNP}$ to $\mathsf{P}\neq\mathsf{NP}$. P vs NP is still open.
+
+## Relation to OpenAI's results
+
+OpenAI's family 379 (papers dated 2026-11-24, Lean scope in `lean/docs/379.md`) states $\mathsf{VF}\subsetneq\mathsf{VBP}\subsetneq\mathsf{VP}\subsetneq\mathsf{VNP}$ over every field, and that for every fixed exponent $C$ the Hamiltonian cycle polynomial (and the permanent outside characteristic 2) needs more than $N^C$ gates over fields of a given characteristic. Their ‘VP and VNP are different’ manuscript was released on 2026-11-23, and the family 379 papers subsume it. The two results (Anthropic's and OpenAI's) are independent write-ups from different labs; I have not compared the proofs. Both are research artifacts not yet reviewed by the community.
+  </Level>
+
+  <Level id="lean">
+Mathlib has the determinant, `Matrix.det`, with the Leibniz formula `Matrix.det_apply`, and signs of permutations, `Equiv.Perm.sign`. I did not find a permanent in Mathlib, and it has no arithmetic circuits or Valiant classes, so Anthropic's file `vp-vnp/Statement.lean` (which imports only Mathlib) defines everything itself, on top of `MvPolynomial`.
+
+Circuits are a list of polynomials. This is Anthropic's definition, copied from the file:
+
+```lean
+def Computes {R : Type u} {V : Type} [CommSemiring R] (f : MvPolynomial V R) (s : ℕ) : Prop :=
+  ∃ l : ℕ → MvPolynomial V R,
+    (∀ k < s, (∃ v : V, l k = X v) ∨ (∃ a : R, l k = C a) ∨
+      (∃ i < k, ∃ j < k, l k = l i + l j) ∨ (∃ i < k, ∃ j < k, l k = l i * l j)) ∧
+    ∃ k < s, l k = f
+```
+
+The permanent is `∑ σ : Equiv.Perm (Fin m), ∏ i, X (σ i, i)`, the Hamiltonian cycle polynomial `hc` sums over the permutations with `σ.IsCycleOn Set.univ`, and the bound is `Beyond c m s : (m : ℝ) ^ (c * Real.logb 2 m ^ (1 / 3 : ℝ)) < s`. Approximate circuits use `LaurentSeries F` and `Approximates`. VP, `VPBar` and VNP are `Set`s of `Family F`.
+
+`Challenge.lean` states five theorems, whose propositions are defined in `Statement.lean`:
+
+```lean
+theorem mainTheorem : MainTheorem.{u}
+theorem mainTheoremApprox : MainTheoremApprox.{u}
+theorem separation : Separation.{u}              -- ∀ F [Field F], VP F ⊂ VNP F
+theorem separationClosure : SeparationClosure.{u} -- ∀ F [Field F], ¬ VNP F ⊆ VPBar F
+theorem permanent_over_real : ∃ c : ℝ, 0 < c ∧ ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ s : ℕ,
+    Computes (perm ℝ m) s → Beyond c m s
+```
+
+In `Challenge.lean` the proofs are `sorry`, on purpose: it is the file that states what is claimed. `Solution.lean` holds the proofs.
+
+How it is checked. Comparator, with the configuration `comparator.json`, takes `Challenge` and `Solution`, checks that the statements of the five theorems are the same, and re-checks the proofs with a second, independent kernel, nanoda, allowing only the axioms `propext`, `Quot.sound` and `Classical.choice`. Anyone can also run `lake build` and `lake env lean scripts/PrintAxioms.lean`.
+
+What is trusted, and what is not. If Comparator passes, the proof is correct for exactly those statements, relative to Lean's kernel and Mathlib. It does not check that `Computes`, `VNP` or `Beyond` mean what the paper says. That is the human review that has not happened: the repository itself says that no machine checks that the statement file says what is claimed, and that no human mathematician has checked the proof. Appendix Q of the paper has a table of how each numbered statement maps to Lean and where they differ, and one consequence in the paper (the permanent is not approximated by polynomial-size determinants) is not formalized.
+
+OpenAI's formalization is a separate Lean development, with its own definition of circuits (`OAI.Computability.VPVNP.Valiant.Project.Computes`, which allows subtraction as a gate) in `ComparatorChallenges/VPVNP.lean` and, for the cubic permanent bound, `PermanentCubic.lean`. Its review status is unchecked.
+
+In the map below, gray nodes are in Mathlib, blue nodes are definitions from Anthropic's `Statement.lean`, green ones are results (Lean-verified in the repository, or classical peer-reviewed results without Lean) and the pink node is what is still open: P vs NP. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+  </Level>
+</Levels>

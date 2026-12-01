@@ -29,22 +29,31 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Features built
 
-- Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals.
+- Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme; sober labels chosen by the owner) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals.
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.
 - Riemann page: critical strip with zero-free regions (classical, the 2026 Re s > 7/8 claim, what RH claims), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.
 - Navier–Stokes page: real 2D pseudo-spectral vorticity solver, vortex-stretching cartoon, and a cartoon of the 2026 forced Navier–Stokes computation result (computation, not blow-up).
+- Lattices page: good vs bad basis with Babai rounding, a tiny LWE instance with and without noise, and how "galactic" the 2026 quantum Module-LWE bound is.
+- ETH page: brute force vs DPLL counting run live, exponential vs subexponential growth, and the ETH-based lower bounds the 2026 refutation removes.
+- VP vs VNP page: determinant vs permanent with exact BigInt/Ryser computation, growth rates, and 2×2 arithmetic circuits.
 - Four-level tabs and a Lean dependency graph on every page.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
 - Tracker for openai/math, anthropics/formal-math, arXiv and IACR ePrint (RSS), with deduplication and LaTeX cleanup; inbox for hand-added links and posts on X.
-- Daily GitHub Action with automerge of data-only PRs, plus Pages deployment.
+- Daily GitHub Action with automerge of data-only PRs, plus Pages deployment; actions on Node 24 versions (checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5).
 - Published at https://github.com/ivanmmurciaua/ai-math-radar (public, CC0) and https://ivanmmurciaua.github.io/ai-math-radar/; `main` has the same ruleset as R1DO-tools.
 
 ## Pending
 
-- Write the next pages, starting with the 2026 claims: lattices (quantum Module-LWE), ETH (refuted), Unique Games, matrix multiplication (ω = 9/4), Smale's 9th, Hodge; then the crypto tiers.
+- Unique Games page: the openai/math family 102 claim; read its Lean scope document before writing.
+- Matrix multiplication page: the ω = 9/4 claim (openai/math families 107 and 379); read the Lean scope first.
+- Smale 9th problem page (strongly polynomial linear programming): openai/math family 380; read the Lean scope first.
+- Hodge page: the CM abelian varieties result (openai/math family 32); the general conjecture stays open.
+- Classical crypto pages: integer factoring / RSA, elliptic-curve discrete log, SHA-256, AES.
+- Post-quantum and niche crypto pages: code-based, SHA-3, ChaCha20, pairings, isogenies, HAWK.
+- Remaining open-problem pages: P vs NP, Yang–Mills, Birch and Swinnerton-Dyer, Goldbach, twin primes.
 
 ## History
 
-- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify.
+- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify. Pending work split into concrete tasks; Lattices, ETH and VP vs VNP pages; GitHub Actions on Node 24; Navier–Stokes references verified.

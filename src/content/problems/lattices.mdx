@@ -1,0 +1,144 @@
+---
+title: "Lattice cryptography (LWE, ML-KEM, ML-DSA)"
+short: "The math under the new post-quantum standards. In 2026 a Lean-checked quantum algorithm cut the asymptotic hardness of Module-LWE to quasi-polynomial time, but it is galactic and the standards stand."
+kind: algorithm
+area: "Cryptography / lattices"
+status: partial
+verification: lean-verified
+breakRisk: 30
+riskNote: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone."
+year:
+  posed: 2005
+solvers:
+  - "Anthropic internal research Claude model (2026); formalization written by AI models"
+leanGraph: lattices
+sources:
+  - label: "anthropics/formal-math, lattices/README.md (four papers and their Lean 4 formalization)"
+    url: "https://github.com/anthropics/formal-math/blob/main/lattices/README.md"
+  - label: "Paper 1: Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF, November 2026)"
+    url: "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+  - label: "anthropics/formal-math, PaperDefs/P01/Cases.lean (eight results of paper 1, including ModuleLWETheorem)"
+    url: "https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean"
+  - label: "anthropics/formal-math, docs/departures.md (where the Lean statements differ from the papers)"
+    url: "https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md"
+  - label: "Comparator (Lean statement checker used by the repository)"
+    url: "https://github.com/leanprover/comparator"
+  - label: "Regev, On lattices, learning with errors, random linear codes, and cryptography (STOC 2005)"
+    url: "https://doi.org/10.1145/1060590.1060603"
+  - label: "Lyubashevsky, Peikert and Regev, On ideal lattices and learning with errors over rings (ePrint 2012/230)"
+    url: "https://eprint.iacr.org/2012/230"
+  - label: "Langlois and Stehlé, Worst-case to average-case reductions for module lattices (ePrint 2012/090)"
+    url: "https://eprint.iacr.org/2012/090"
+  - label: "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)"
+    url: "https://csrc.nist.gov/pubs/fips/203/final"
+  - label: "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)"
+    url: "https://csrc.nist.gov/pubs/fips/204/final"
+  - label: "Bernstein, Understanding lattice risks (blog post, 2026-06-30; background on lattice risk, written before the 2026 papers)"
+    url: "https://blog.cr.yp.to/20260630-risk.html"
+timeline:
+  - date: "1996"
+    text: "Miklós Ajtai shows that the average case of a lattice problem is as hard as a worst case: the first worst-case to average-case connection for lattices, and the start of lattice-based cryptography."
+  - date: "2005"
+    text: "Oded Regev introduces learning with errors (LWE) and proves a quantum reduction from worst-case approximate lattice problems to it (STOC 2005)."
+  - date: "2010"
+    text: "Lyubashevsky, Peikert and Regev introduce Ring-LWE, which uses polynomial rings to get much smaller keys (the journal version is ePrint 2012/230)."
+  - date: "2012"
+    text: "Langlois and Stehlé post worst-case to average-case reductions for module lattices (ePrint 2012/090), the setting of Module-LWE."
+  - date: "2022"
+    text: "NIST selects Kyber for key encapsulation and Dilithium for signatures."
+  - date: "2024"
+    text: "NIST publishes FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), standards based on Kyber and Dilithium."
+  - date: "2026-06"
+    text: "Bernstein publishes Understanding lattice risks, a post on the gap between the marketing and the reality of lattice security claims."
+  - date: "2026-11"
+    text: "Four papers on lattices appear in anthropics/formal-math with a Lean 4 formalization. Paper 1 gives galactic quasi-polynomial quantum algorithms, including one for search Module-LWE. The README says the algorithms are not practical for ML-KEM and ML-DSA parameters."
+tags: ["post-quantum", "LWE", "Module-LWE", "ML-KEM", "ML-DSA", "lattices", "quantum algorithms", "Lean 4"]
+---
+import LatticesViz from '../../components/viz/LatticesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/lattices.json';
+
+<LatticesViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine an endless grid of dots, and a hidden secret that you can only read if you find the dot closest to a given spot. With a good ruler, the grid is easy to read. With a bad, tilted ruler, the very same grid looks like a mess and the answer is hard to find.
+
+The new locks that protect messages from future quantum computers work like this, in hundreds of dimensions and with a little random noise on top. Nobody knows a fast way to undo them.
+
+In 2026, a Claude research model found a quantum recipe that, on paper, is much faster than anyone had shown for one version of this problem. But the recipe is so huge that no real machine could run it at today's sizes. It is like a map that proves a road exists, when the road is longer than the universe. Nothing is broken. A safety argument people relied on just got weaker.
+  </Level>
+
+  <Level id="eli18">
+A lattice is the set of all integer combinations of a few vectors. In 2D, picture graph paper that has been stretched and slanted: the corners of the cells form a lattice. You can describe the same lattice with many different sets of vectors (bases). A good basis is short and nearly perpendicular, and with it a question like "which lattice point is closest to this spot?" is easy. A bad basis is long and nearly parallel, and with it the same question seems hopeless. In hundreds of dimensions, nobody knows how to turn a bad basis into a good one quickly.
+
+Learning with errors (LWE), introduced by Oded Regev in 2005, wraps this in algebra. A secret vector $s$ is hidden. You are given many equations $\langle a_i, s\rangle + e_i = b_i \pmod q$, where each $e_i$ is a small random error. Without the errors, Gaussian elimination recovers $s$ at once. With them, every step of the elimination blows the errors up, and recovering $s$ amounts to finding the closest lattice point to a noisy one. Regev also proved that being able to do this on average would solve hard lattice problems in the worst case, which is rare in cryptography: usually you only hope that random instances are hard. Ajtai had proved the first connection of this kind in 1996.
+
+Why is it believed to be quantum-safe? Shor's algorithm breaks factoring and discrete logarithms because they have a hidden periodic structure. No such structure is known for lattices, and the best known attacks, classical or quantum, take exponential time. The standards ML-KEM (FIPS 203, key exchange) and ML-DSA (FIPS 204, signatures) use the module version of LWE, which is faster and smaller. NIST standardized them in 2024.
+
+What changed in 2026: a set of four papers in anthropics/formal-math, whose results were discovered by an internal research Claude model, gives a quantum algorithm that solves search Module-LWE in quasi-polynomial time, for every fixed rank and large enough degree. That is far below the exponential time everyone expected, in that regime.
+
+What did not change: the algorithm is galactic. The bound has the rank in the exponent to the eighth power and an unspecified constant, and it only holds asymptotically. The authors say it is not practical for the ML-KEM and ML-DSA parameters. The standards are not broken, but the neat argument that they rest on a problem that is hard for large sizes is now in doubt.
+  </Level>
+
+  <Level id="tech">
+## LWE and its relatives
+
+Fix a modulus $q$, a dimension $n$ and a number of samples $m$. The search LWE problem: given $A\in\mathbb{Z}_q^{m\times n}$ uniform and $b = As + e \bmod q$, where $s$ is a secret and $e$ is a short error vector (small entries from a discrete Gaussian or a narrow binomial distribution), find $s$. The decision version asks to tell $(A, As+e)$ from $(A, u)$ with $u$ uniform. Both are lattice problems: the set $\{x \in \mathbb{Z}^m : x \equiv Ay \bmod q \text{ for some } y\}$ is a lattice, and $b$ is a target close to it, so finding $s$ is a bounded-distance decoding problem, a case of CVP.
+
+Ring-LWE (Lyubashevsky, Peikert and Regev) replaces $\mathbb{Z}$ by $R = \mathbb{Z}[x]/(x^n+1)$ with $n$ a power of two, and $R_q = R/qR$. One ring sample $(a, as+e)$ gives $n$ scalar samples with a structured matrix, which shrinks keys by a factor $n$. Module-LWE, with $A\in R_q^{k\times k}$, $s,e\in R_q^k$ and rank $k$, interpolates between LWE ($n=1$) and Ring-LWE ($k=1$). ML-KEM fixes $n=256$, $q=3329$ and uses $k=2,3,4$ for the 512, 768 and 1024 parameter sets, so the secret has $256k$ coefficients.
+
+## Worst case to average case
+
+Ajtai (1996) showed that a random instance of the short integer solution problem (SIS) is as hard as worst-case approximate lattice problems. Regev (2005) gave a quantum reduction from worst-case approximate $\mathrm{SIVP}$ and $\mathrm{GapSVP}$ to LWE; Peikert (2009) later gave a classical one for exponentially large moduli. Langlois and Stehlé extended the picture to module lattices. Read forward, these results say: if average-case Module-LWE were easy, some worst-case problem on module lattices would be easy, with a polynomial approximation factor. Read backward, they are the reason designers trust the average case. They are asymptotic statements, with polynomial losses in the parameters, and they say little about the exact cost at $n=256$: concrete security is estimated by studying the best known attacks (lattice reduction such as BKZ, sieving), not by the reductions.
+
+## What the 2026 papers do
+
+Paper 1 (title: Galactic quasi-polynomial quantum algorithms for integral and module lattices) says in its abstract that it samples discrete Gaussians on the dual of any integral lattice of rank $m$, at widths down to $O(\sqrt m)$, and uses this to find an orthonormal basis of any rotation of $\mathbb{Z}^m$, to decompose lattices into orthogonal summands, and to approximate shortest vectors in ideals of cyclotomic fields within polynomial factors. For module lattices of polylogarithmic rank over power-of-two cyclotomic rings it approximates SVP, SIVP and CVP within a factor linear in the dimension, and solves random instances of search Module-LWE with short secret and error, for suitable moduli of polynomial size. The README formalizes one headline form: one quantum program solves search Module-LWE for every fixed rank, all large degrees $n$ (powers of two), noise $\ge 1$, moduli $q$ between $11\cdot\mathrm{rank}\cdot\mathrm{noise}^2\cdot n$ and $2^n$, and all square matrices except a fraction $2^{-n/(240\,\mathrm{rank})}$, in time
+
+$$T(n,k) = 2^{\,c\,k^{8}\,(\log_2 n)^{2}},$$
+
+where $k$ is the rank and $c$ is a constant that the statement leaves existential (a natural number). Other results in the four papers, on search SVP reducing to SIS, SIVP and LWE, a converse of the dual attack, and public-key encryption from GapSVP, are listed in the README by title only; I do not summarize them beyond that.
+
+## Quasi-polynomial, and why $k^8$ makes it galactic
+
+For fixed $k$, $T = 2^{c' (\log_2 n)^2} = n^{c'\log_2 n}$: quasi-polynomial, $n^{O(\log n)}$. It grows faster than any polynomial $n^d$ but slower than any subexponential $2^{n^\varepsilon}$. That is the asymptotic point: for fixed rank, the best generic attacks on LWE-type problems were widely believed to cost exponential time in $n$, and here is a quantum algorithm that is exponentially better in $n$.
+
+A galactic algorithm is one whose asymptotics beat everything else, but only at sizes beyond any real input. Here the culprits are the constants hidden in the exponent. At $n=256$, $(\log_2 n)^2=64$ and $k^8 = 256,\ 6561,\ 65536$ for $k=2,3,4$, so the exponent is $64c$ times $256$, $6561$ or $65536$: already $16384$ bits for $k=2$ if $c=1$, versus the $128$ to $256$ bits of classical security the standards target. Doubling the rank from 2 to 4 multiplies the exponent by $256$. In addition, the theorem holds for all large enough $n$, with a threshold the statement does not make explicit, so it does not directly apply to the specific pair $(n=256,k)$. The tab above lets you move an illustrative $c$; the README does not give one.
+
+## Reading it correctly
+
+The result does not say that ML-KEM or ML-DSA can be attacked, and the authors say it cannot be used that way. It says that the hope that Module-LWE needs exponential time for fixed rank and growing degree is false in the stated regime, against quantum algorithms. Bernstein's post of 2026-06-30 (tagged asymptotics and worst-case) predates the papers and discusses differences between marketing and reality in lattice security claims. Whether the techniques (Gaussian sampling on duals, canonical filtrations of module lattices) can be pushed to practical sizes is open.
+  </Level>
+
+  <Level id="lean">
+The formalization lives in `anthropics/formal-math/lattices`, as a Lean 4 project on Mathlib. The README says the results were discovered by an internal research Claude model and the formalization was written by AI models. It is a research artifact, not maintained.
+
+The model of computation is a quantum word RAM, defined in about 1,000 lines in `CryptoDefs/`. An algorithm is a program of that machine, and its time is the number of steps. The machine also defines the standard P, BPP, PSPACE and BQP, with simulations and oracles; 63 theorems in `Challenge/Machine.lean` relate it to Turing machines and circuits.
+
+The headline statement, quoted from the README, is in `PaperDefs/P01/Cases.lean`:
+
+```lean
+def ModuleLWETheorem : Prop :=
+  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ rank ≥ (1 : ℕ),
+    ∀ᶠ n : ℕ in largePowersOfTwo, ∀ noise ≥ 1, ∀ q ∈ Set.Icc (11 * rank * noise ^ 2 * n) (2 ^ n),
+      ForAllButFraction (2 ^ (-(n : ℝ) / (240 * rank))) fun A : Fin rank → Fin rank → Fin n → Fin q =>
+        program.SolvesEveryInstance (moduleLWE A noise) (told := [n, rank, rank])
+          (time := 2 ^ (c * rank ^ 8 * n.log2 ^ 2))
+```
+
+Reading it: one `program` and one natural number `c` exist, uniform in everything else. For every `rank ≥ 1`, eventually along powers of two `n`, for every `noise ≥ 1` and every modulus `q` in the range, the program solves every instance of `moduleLWE A noise`, except for a fraction `2 ^ (-n / (240 * rank))` of matrices `A`. The time bound is the one in the technical level. Note that `c` is quantified before `rank`, so it does not depend on the rank, and that `∀ᶠ ... in largePowersOfTwo` hides the threshold on `n`.
+
+The checks: 132 main statements are checked by Comparator, plus 190 intermediate ones and the 63 machine theorems. Comparator verifies that `Solution/` proves exactly the statements in `Challenge/` (where the proofs are `sorry` on purpose), from only `propext`, `Classical.choice` and `Quot.sound`, and replays the proofs in Lean's kernel and in the independent kernel `nanoda`. The statements assume no conjecture and no published theorem: the cited results are formalized as well.
+
+What a reader has to trust: the statements and the definitions they use (`CryptoDefs/`, `PaperDefs/`, `PaperDetails/`, `ConsistencyDefs/`, Mathlib), `Challenge/`, the configuration files and the checkers. That the statements say what the papers say is for the reader to judge. Also, running times count machine steps, so some bounds differ from the printed ones by logarithmic factors (`docs/departures.md`), and two remarks are not formalized.
+
+A Lean proof does not say that the model matches real quantum hardware, or that the result is practical. The README adds, in plain words, that the results are asymptotic and the algorithms are not practical for the ML-KEM and ML-DSA parameter sets.
+
+In the map below, gray nodes are in Mathlib (`ZMod`, `IsZLattice`, `Polynomial.cyclotomic`), green ones are results (Regev's reduction is peer reviewed, the four papers are Lean checked), and pink ones are what is still missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+  </Level>
+</Levels>

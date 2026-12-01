@@ -1,0 +1,138 @@
+{
+  "title": "Exponential Time Hypothesis: problem map",
+  "note": "Map of the problem: how the 2026 refutation sits on earlier results",
+  "nodes": [
+    {
+      "id": "fintm2",
+      "label": "Turing.FinTM2",
+      "kind": "mathlib",
+      "plain": "Mathlib's model of a deterministic machine with several stacks, a finite set of states and finite alphabets, in Mathlib/Computability/TuringMachine/Computable.lean. Anthropic measures running time in steps of one such machine.",
+      "ref": "Turing.FinTM2"
+    },
+    {
+      "id": "outtime",
+      "label": "TM2OutputsInTime",
+      "kind": "mathlib",
+      "plain": "Mathlib's statement that a machine, started on a given input, halts with a given output after at most t steps. This is how a running time bound is written down in Lean.",
+      "ref": "Turing.TM2OutputsInTime"
+    },
+    {
+      "id": "cnf",
+      "label": "CNF, IsKCNF, Satisfiable",
+      "kind": "def",
+      "plain": "Anthropic's definitions in MainResults.lean: a literal is a variable with a sign, a clause is a list of literals, a formula is a list of clauses. A k-CNF has at most k literals per clause and no clause written twice. Satisfiable means some assignment makes a literal of every clause true.",
+      "lean": "abbrev Lit (n : ℕ) : Type := Fin n × Bool\nabbrev CNF (n : ℕ) : Type := List (List (Lit n))\ndef IsKCNF (k : ℕ) {n : ℕ} (φ : CNF n) : Prop :=\n  (∀ C ∈ φ, C.length ≤ k) ∧ φ.Nodup",
+      "ref": "MainResults.CNF"
+    },
+    {
+      "id": "brute",
+      "label": "Brute force: s_k ≤ 1",
+      "kind": "lemma",
+      "plain": "Trying all 2^n assignments decides k-SAT, so the exponent s_k is at most 1. Trivial, and the baseline everything is compared with."
+    },
+    {
+      "id": "schoning",
+      "label": "Schöning (4/3)^n",
+      "kind": "theorem",
+      "plain": "Schöning (1999): a randomized local-search algorithm solves 3-SAT in time about (4/3)^n. Peer reviewed. I know of no Lean formalization of it. It lowers the base of the exponential but not its shape."
+    },
+    {
+      "id": "ppsz",
+      "label": "PPSZ ≈ 1.308^n",
+      "kind": "theorem",
+      "plain": "Paturi, Pudlák, Saks and Zane (2005), with Hertli's analysis for 3-SAT: a randomized algorithm in time about 1.308^n, the best base known for randomized algorithms before 2026. Peer reviewed, no Lean formalization that I know of. The 2026 Anthropic paper lists O(1.328^n) as the previous deterministic record."
+    },
+    {
+      "id": "eth",
+      "label": "ETH: s₃ > 0",
+      "kind": "def",
+      "plain": "Impagliazzo and Paturi's hypothesis, in the form Anthropic states it: s₃ is the infimum of all δ ≥ 0 such that a deterministic machine decides 3-SAT on n variables within c·2^(δn) steps. ETH says s₃ > 0. It is a conjecture, not a theorem, and it implies P ≠ NP.",
+      "ref": "MainResults.ETH"
+    },
+    {
+      "id": "sparsif",
+      "label": "Sparsification lemma",
+      "kind": "lemma",
+      "plain": "Impagliazzo, Paturi and Zane (2001): a k-CNF on n variables can be split into 2^(εn) formulas in which every variable occurs in few clauses, for any ε > 0. It lets a bound in the number of clauses become a bound in the number of variables. Peer reviewed. The Anthropic development imports a SparsificationLemma module for it, which I did not audit."
+    },
+    {
+      "id": "eight",
+      "label": "Eight-square identity",
+      "kind": "lemma",
+      "plain": "An algebraic identity of eight squares that Anthropic's paper proves in an appendix and that the Lean development states and proves in its own module (EightSquareStatement). It is one of the pieces of the tensor decomposition used inside the algorithm. I only know its role from the paper's outline."
+    },
+    {
+      "id": "tensor",
+      "label": "Tensor-network contraction bound",
+      "kind": "lemma",
+      "plain": "The core of the 2026 algorithm, as the keywords of the paper and the README's condensed description suggest: counting satisfying assignments is cast as contracting a tensor network, and a recursion on the best contraction exponent for networks of K nodes shows it improves as K grows. These are the paper's Lemma 1, Lemma 2 and Proposition 3. I have not verified the details; they are in the paper and the Lean files."
+    },
+    {
+      "id": "main",
+      "label": "MainTheorem",
+      "kind": "theorem",
+      "plain": "One deterministic multi-stack machine counts the satisfying assignments of every k-CNF within 2^(C·min{k·m/√(log m), k²·n·log log n/√(log n)}) steps. Accepted by Lean's kernel, by leanchecker and, through Comparator, by the second kernel nanoda, with only Lean's three standard axioms. Whether the statement says what it should is for a human reader to judge.",
+      "lean": "theorem MainResults.mainTheorem : MainResults.MainTheorem := by\n  sorry  -- in Challenge.lean; proved in the development",
+      "ref": "MainResults.mainTheorem"
+    },
+    {
+      "id": "oai",
+      "label": "OpenAI family 378",
+      "kind": "theorem",
+      "plain": "OpenAI's independent result (openai/math, family 378): for fixed k ≥ 2, exact counting in time (n+m)^(O_k(1)) · 2^(n/(log n)^(1/2+o(1))) in the manuscript. The Lean statement (SubexponentialSAT.lean) covers a weaker bound, (L+1)^(O_k(1)) · 2^(O_k(n (log log n)²/√(log n))) with L the encoding length, using at most polynomially many tape cells. The repository lists community review as unchecked."
+    },
+    {
+      "id": "ethfalse",
+      "label": "ETHIsFalse: s₃ = 0",
+      "kind": "main",
+      "plain": "The Exponential Time Hypothesis is false: for every δ > 0 some deterministic machine decides 3-SAT within c·2^(δn) steps. Derived in Lean from MainTheorem. Anthropic's paper then shows s_k = 0 for every k ≥ 3, so SETH fails too.",
+      "lean": "theorem MainResults.ethIsFalse : MainResults.ETHIsFalse := by\n  sorry  -- in Challenge.lean; proved in the development",
+      "ref": "MainResults.ethIsFalse"
+    },
+    {
+      "id": "enp",
+      "label": "E^NP has no linear circuits",
+      "kind": "theorem",
+      "plain": "Williams (2013) showed that if ETH fails then E^NP, the languages decided in time 2^(O(n)) with an NP oracle, has no Boolean circuits of linear size. Anthropic's paper combines this with the refutation to get a language in E^NP that no O(n)-size circuit family decides. OpenAI reports a superlinear circuit lower bound for a language in E^NP on infinitely many input lengths. The implication is a peer reviewed theorem; its use here is in the manuscripts."
+    },
+    {
+      "id": "gappnp",
+      "label": "P vs NP (still open)",
+      "kind": "gap",
+      "plain": "Not settled. A 2^(o(n)) algorithm is still exponential-ish and nowhere near polynomial time. Both manuscripts say the result is purely asymptotic and not a practical algorithm."
+    },
+    {
+      "id": "gapov",
+      "label": "Orthogonal Vectors hypothesis",
+      "kind": "gap",
+      "plain": "SETH implies the Orthogonal Vectors hypothesis, but the 2026 results do not refute it, as Anthropic's paper says explicitly. Many fine-grained lower bounds (for example for Edit Distance) rest on it and are not affected."
+    },
+    {
+      "id": "gapfine",
+      "label": "Bounds that relied on ETH",
+      "kind": "gap",
+      "plain": "Missing: a re-derivation, or a correction, of the conditional lower bounds that were proved from ETH or SETH. Anthropic's paper reports a literature search by Claude that found more than 800 papers with at least one result of this kind. Some are now false (the paper names Independent Set, Clique, Vertex Cover and Dominating Set in 2^(δn)), for most the sources say nothing."
+    }
+  ],
+  "edges": [
+    { "from": "fintm2", "to": "outtime" },
+    { "from": "fintm2", "to": "eth" },
+    { "from": "outtime", "to": "eth" },
+    { "from": "cnf", "to": "eth" },
+    { "from": "brute", "to": "eth" },
+    { "from": "schoning", "to": "eth" },
+    { "from": "ppsz", "to": "eth" },
+    { "from": "cnf", "to": "tensor" },
+    { "from": "eight", "to": "tensor" },
+    { "from": "tensor", "to": "main" },
+    { "from": "sparsif", "to": "main" },
+    { "from": "outtime", "to": "main" },
+    { "from": "main", "to": "ethfalse" },
+    { "from": "eth", "to": "ethfalse" },
+    { "from": "ethfalse", "to": "enp" },
+    { "from": "oai", "to": "enp" },
+    { "from": "ethfalse", "to": "gappnp" },
+    { "from": "ethfalse", "to": "gapov" },
+    { "from": "ethfalse", "to": "gapfine" }
+  ]
+}
