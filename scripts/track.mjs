@@ -91,6 +91,28 @@ for (const [slug, w] of Object.entries(watch)) {
   await new Promise((r) => setTimeout(r, 3100)); // arXiv asks for ≥3 s between requests
 }
 
+// ── 3. IACR ePrint ───────────────────────────────────────────────────────────
+// Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest
+// papers; only those that match a watched problem get in.
+try {
+  const rss = await getText('https://eprint.iacr.org/rss/rss.xml');
+  for (const item of rss.split('<item>').slice(1)) {
+    const get = (tag) => (item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.trim() ?? '';
+    const published = new Date(get('pubDate'));
+    if (!(published >= since)) continue;
+    const title = plain(get('title'));
+    const abstract = plain(get('description').replace(/^<!\[CDATA\[|\]\]>$/g, ''));
+    const problems = matchProblems(`${title} ${abstract}`, watch);
+    if (!problems.length) continue;
+    const url = get('link');
+    items.push({
+      id: idOf(url), date: published.toISOString().slice(0, 10), problems,
+      source: 'eprint', url, title, summary: clip(abstract),
+      signal: 'discussion', addedBy: 'action',
+    });
+  }
+} catch (e) { console.warn(`ePrint failed: ${e.message}`); }
+
 // The same paper can show up in several searches: merge by id, joining the problems.
 const byId = new Map();
 for (const it of items) {

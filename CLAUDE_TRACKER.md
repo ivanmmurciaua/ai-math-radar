@@ -1,7 +1,7 @@
 # Instructions for the tracking agent (Claude, daily scheduled task)
 
 You run once a day, after the `daily-track.yml` GitHub Action. The Action has already added raw signals to
-`src/data/feed.json` (arXiv, openai/math, anthropics/formal-math and the user's inbox).
+`src/data/feed.json` (arXiv, IACR ePrint, openai/math, anthropics/formal-math and the user's inbox).
 Your job is the judgment a script lacks. Work on a branch `tracker/YYYY-MM-DD` and open a PR; never merge it.
 `main` is protected: everything goes through PRs.
 
