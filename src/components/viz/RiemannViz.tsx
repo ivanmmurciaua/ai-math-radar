@@ -33,8 +33,8 @@ function StripView() {
   return (
     <div>
       <div style={S.row} role="group" aria-label="Regions to show">
-        <label style={S.lbl}><input type="checkbox" checked={showRH} onChange={(e) => setShowRH(e.target.checked)} /> <span style={{ color: '#f472b6' }}>What RH claims</span> (every zero on the line, none to its right)</label>
-        <label style={S.lbl}><input type="checkbox" checked={show78} onChange={(e) => setShow78(e.target.checked)} /> <span style={{ color: '#f59e0b' }}>Re s &gt; 7/8</span> (OpenAI 2026, Lean, not community-reviewed)</label>
+        <label style={S.lbl}><input type="checkbox" checked={showRH} onChange={(e) => setShowRH(e.target.checked)} /> <span style={{ color: '#f472b6' }}>What RH says (proved 2026)</span> (every zero on the line, none to its right)</label>
+        <label style={S.lbl}><input type="checkbox" checked={show78} onChange={(e) => setShow78(e.target.checked)} /> <span style={{ color: '#f59e0b' }}>Re s &gt; 7/8</span> (OpenAI 2026, earlier partial result, now superseded)</label>
         <label style={S.lbl}><input type="checkbox" checked={showClassic} onChange={(e) => setShowClassic(e.target.checked)} /> <span style={{ color: '#60a5fa' }}>Classical zero-free region</span> (illustrative constant)</label>
       </div>
       <svg
@@ -94,9 +94,8 @@ function StripView() {
           : <span>Hover or focus a blue dot to read the value of a zero.</span>}
       </div>
       <p style={S.cap}>
-        Every nontrivial zero lies in the strip 0 &lt; Re s &lt; 1, and the first ten (every zero ever computed lies on that line) are plotted. The blue sliver is the classical zero-free region
-        σ &gt; 1 − c/log t, drawn with an illustrative c, not the true constant. The orange band is the 2026 claim Re s &gt; 7/8: it is the
-        OpenAI manuscript with a Lean-checked statement, not yet reviewed by the community. The pink half-plane is what RH would give: no zeros anywhere off the line, so the zero-free region would grow all the way to Re s &gt; 1/2.
+        Every nontrivial zero lies in the strip 0 &lt; Re s &lt; 1, and the first ten are plotted. Every one of them lies on the line, as RH (proved in 2026) says all of them do. The blue sliver is the classical zero-free region
+        σ &gt; 1 − c/log t, drawn with an illustrative c, not the true constant. The orange band is the earlier 2026 partial result Re s &gt; 7/8 (OpenAI manuscript with a Lean comparator statement), now superseded. The pink half-plane is what RH says, and what the 2026 Lean-verified proof establishes: no zeros anywhere off the line, so the zero-free region reaches all the way to Re s &gt; 1/2.
       </p>
     </div>
   );
@@ -325,7 +324,7 @@ function PrimesView() {
         ψ(x) = x − Σ<sub>ρ</sub> x<sup>ρ</sup>/ρ − log 2π − ½ log(1 − x<sup>−2</sup>) is exact and simpler for ψ. Each pair of zeros adds one wave whose frequency is the
         height γ of the zero. With K = 0 you only see the smooth part; with more zeros the waves start to build the corners of the staircase. With ten zeros the approximation
         is already close, but it never turns into a perfect staircase until all of the infinitely many zeros are used. Bottom: π(x) against the smooth curve li(x) − li(2). RH is equivalent to the statement
-        that the gap between them stays of size about √x log x.
+        that the gap between them stays of size about √x log x, and RH was proved in 2026.
       </p>
     </div>
   );

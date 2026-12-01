@@ -1,6 +1,6 @@
 {
  "title": "Riemann Hypothesis: problem map",
- "note": "Map of the problem: pink nodes are what is still missing",
+ "note": "Map of the problem: how the 2026 proof sits on top of earlier results",
  "nodes": [
   {
    "id": "zeta",
@@ -48,7 +48,7 @@
    "id": "rhdef",
    "label": "RiemannHypothesis",
    "kind": "mathlib",
-   "plain": "Mathlib already states the hypothesis as a proposition: every zero of zeta that is not a trivial one (and not s = 1) has real part 1/2. There is no proof of it.",
+   "plain": "Mathlib states the hypothesis as a proposition: every zero of zeta that is not a trivial one (and not s = 1) has real part 1/2. Since November 2026 it has a proof, in Alpöge's library.",
    "lean": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
    "ref": "RiemannHypothesis"
   },
@@ -87,7 +87,7 @@
    "id": "oai",
    "label": "Re s > 7/8 (OpenAI, 2026)",
    "kind": "theorem",
-   "plain": "Every Dirichlet L-function, including zeta, has no zeros with Re s > 7/8. Manuscript plus a Lean comparator statement (openai/math 003); the formalization review status is unchecked by the community.",
+   "plain": "Every Dirichlet L-function, including zeta, has no zeros with Re s > 7/8. Earlier 2026 partial result: manuscript plus a Lean comparator statement (openai/math 003), unchecked by the community and superseded by RH.",
    "lean": "theorem riemannZeta_ne_zero_of_seven_eighths_lt_re\n    {s : ℂ} (hs : (7 / 8 : ℝ) < s.re) : riemannZeta s ≠ 0"
   },
   {
@@ -100,20 +100,27 @@
   {
    "id": "gaphalf",
    "label": "Zero-free for Re s > 1/2",
-   "kind": "gap",
-   "plain": "Open. Going from 7/8 down to 1/2 is exactly the missing distance. By the functional equation this is equivalent to RH."
+   "kind": "theorem",
+   "plain": "Going from 7/8 down to 1/2 was the missing distance. By the functional equation it is equivalent to RH, so it follows from the 2026 Lean-verified proof."
   },
   {
    "id": "gap100",
    "label": "100% of zeros on the line",
-   "kind": "gap",
-   "plain": "Open. The best known proportion is about 0.6725 (2026, Lean-verified). Showing that all of them are on the line is RH itself."
+   "kind": "theorem",
+   "plain": "Every nontrivial zero is on the critical line. This is RH itself, now established by the 2026 Lean-verified proof; the best earlier proportion was about 0.6725."
+  },
+  {
+   "id": "alpoge",
+   "label": "Alpöge 2026 Lean proof",
+   "kind": "theorem",
+   "plain": "Levent Alpöge's Lean library of 17 million lines, depending directly only on Mathlib. The Lean FRO and the Mathlib Initiative certified (2026-11-21) that its statement is exactly Mathlib's RiemannHypothesis and that the proof is correct. GRH for Dirichlet L-functions is claimed but not certified.",
+   "lean": "-- illustrative: the actual declaration name in Alpöge's library may differ\ntheorem riemannHypothesis : RiemannHypothesis"
   },
   {
    "id": "main",
    "label": "Riemann Hypothesis",
    "kind": "main",
-   "plain": "Every nontrivial zero of zeta has real part 1/2. Open since 1859."
+   "plain": "Every nontrivial zero of zeta has real part 1/2. Posed in 1859; proved in 2026 and certified by the Lean FRO and Mathlib Initiative. No peer-reviewed paper or human-readable proof yet."
   }
  ],
  "edges": [
@@ -186,16 +193,24 @@
    "to": "gap100"
   },
   {
-   "from": "gaphalf",
-   "to": "main"
-  },
-  {
-   "from": "gap100",
-   "to": "main"
+   "from": "zeta",
+   "to": "alpoge"
   },
   {
    "from": "rhdef",
+   "to": "alpoge"
+  },
+  {
+   "from": "alpoge",
    "to": "main"
+  },
+  {
+   "from": "alpoge",
+   "to": "gaphalf"
+  },
+  {
+   "from": "alpoge",
+   "to": "gap100"
   }
  ]
 }

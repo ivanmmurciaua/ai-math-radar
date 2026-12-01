@@ -26,6 +26,12 @@ is ≥ 10 or ≤ −10, adjust `breakRisk` in its frontmatter, rewrite `riskNote
 and add a `timeline` entry if warranted. Never go to 100 without an accepted proof or a Lean-verified one;
 a manuscript-only claim caps at 85.
 
+When a proof is accepted or Lean-verified by a recognised authority (for example a joint statement by the Lean FRO
+and the Mathlib Initiative, or publication in a major journal), also update `status` (`solved` or `disproved`),
+`verification`, `solvers` and `year.solved`, and rewrite every sentence of the page body that still calls the
+problem open. Always confirm such an event in a primary source (the certifying body's own statement or the paper
+itself) before acting; secondary coverage alone is not enough.
+
 ## 4. Honesty rules
 - Always distinguish "Lean verified", "manuscript only" and "peer reviewed". A Lean proof verifies the
   proof, not that the formal statement is the famous problem: check the `Challenge.lean`.
