@@ -33,6 +33,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.
 - Riemann page: critical strip with zero-free regions (classical, the 2026 Re s > 7/8 claim, what RH claims), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.
+- Navier–Stokes page: real 2D pseudo-spectral vorticity solver, vortex-stretching cartoon, and a cartoon of the 2026 forced Navier–Stokes computation result (computation, not blow-up).
 - Four-level tabs and a Lean dependency graph on every page.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
@@ -42,8 +43,8 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Write the next page: Navier–Stokes has the most signals among problems without a page.
+- Write the next page: pick the watched problem with the most signals and no page yet (see the radar queue).
 
 ## History
 
-- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus).
+- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2).
