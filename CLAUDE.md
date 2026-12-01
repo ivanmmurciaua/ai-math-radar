@@ -13,7 +13,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - `src/data/watch.json`: watched problems with keywords and arXiv query. `src/data/feed.json`: the daily feed. `src/data/repos/*.json`: snapshots of the AI math repos.
 - `scripts/track.mjs`, `scripts/ingest-repos.mjs`, `scripts/inbox.mjs`, `scripts/lib.mjs`: ingest, tracking and inbox (`npm run track`, `npm run inbox`).
 - `.github/workflows/daily-track.yml` (daily: track, open PR, automerge if data-only, deploy) and `deploy.yml` (GitHub Pages on push to main).
-- `CLAUDE_TRACKER.md`: instructions for the scheduled Claude agent that rates signals and adjusts gauges.
+- `CLAUDE_TRACKER.md`: instructions for the Claude agent that rates signals and adjusts gauges. It runs locally on the owner's machine, never in the cloud: a systemd user timer (`~/.config/systemd/user/ai-math-radar-tracker.timer`, daily 07:30 UTC, `Persistent=true`) runs `~/.local/share/ai-math-radar-tracker/run.sh` on a dedicated clone with `claude -p --model opus`, restricted tools, and opens a PR; logs in `~/.local/share/ai-math-radar-tracker/logs/`.
 
 ## Rules
 
@@ -21,6 +21,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Every claim shows its verification level: peer reviewed, Lean verified, partly in Lean, manuscript only, or no proof.
 - A manuscript-only claim caps the break risk at 85; 100 needs an accepted or Lean-verified proof.
 - The GitHub token is only ever sent to api.github.com and raw.githubusercontent.com.
+- The tracking agent runs locally, never as a cloud scheduled task.
 - `main` only changes through pull requests; the daily PR merges itself only if it touches nothing but `src/data/` and `inbox/`.
 - Internal links go through `url()` so the site works under the GitHub Pages base path.
 - Do not invent URLs, authors, numbers or Mathlib names; check sources before citing them (Mathlib names against leanprover-community/mathlib4).
@@ -41,9 +42,8 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Schedule the Claude tracking agent using `CLAUDE_TRACKER.md`.
 - Write the next page: Navier–Stokes has the most signals among problems without a page.
 
 ## History
 
-- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live.
+- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus).
