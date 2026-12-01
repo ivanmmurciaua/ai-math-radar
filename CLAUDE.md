@@ -37,15 +37,13 @@ A static site that explains the big math problems, solved and open, at four leve
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
 - Tracker for openai/math, anthropics/formal-math and arXiv, with deduplication and LaTeX cleanup; inbox for hand-added links and posts on X.
 - Daily GitHub Action with automerge of data-only PRs, plus Pages deployment.
+- Published at https://github.com/ivanmmurciaua/ai-math-radar (public, CC0) and https://ivanmmurciaua.github.io/ai-math-radar/; `main` has the same ruleset as R1DO-tools.
 
 ## Pending
 
-- Review the project locally and approve publishing it.
-- Create the public GitHub repo `ai-math-radar` (CC0) and push the first commit.
-- Copy the R1DO-tools ruleset to `main`, enable Pages (source: GitHub Actions) and allow Actions to create pull requests.
 - Schedule the Claude tracking agent using `CLAUDE_TRACKER.md`.
 - Write the next page: Navier–Stokes has the most signals among problems without a page.
 
 ## History
 
-- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added.
+- 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live.
