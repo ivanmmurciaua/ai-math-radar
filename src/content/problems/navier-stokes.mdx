@@ -1,0 +1,198 @@
+---
+title: "Navier–Stokes existence and smoothness"
+short: "The equations behind every flowing fluid are 200 years old. Nobody knows whether, in 3D, a smooth swirl can ever turn infinitely violent in finite time."
+kind: millennium
+area: "PDE / fluid dynamics"
+status: open
+verification: none
+breakRisk: 12
+riskNote: "Open in 3D: nobody knows whether smooth initial data can blow up in finite time. Computer-assisted blow-up proofs exist for related models (3D Euler with a boundary, Boussinesq), and in 2026 OpenAI posted Lean-checked results that forced Navier–Stokes flows can perform universal computation, but those flows stay smooth: none of this settles the Clay problem."
+year:
+  posed: 2000
+solvers: []
+leanGraph: navier-stokes
+sources:
+  - label: "Clay Mathematics Institute: Navier–Stokes Equation (Millennium Prize Problem)"
+    url: "https://www.claymath.org/millennium/navier-stokes-equation/"
+  - label: "Fefferman, Existence and smoothness of the Navier–Stokes equation (official Clay problem statement, PDF)"
+    url: "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+  - label: "Wikipedia: Navier–Stokes existence and smoothness"
+    url: "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+  - label: "openai/math, family 376: Universal computation in forced Navier–Stokes flows (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/376.md"
+  - label: "openai/math, ForcedNavierStokesComputation.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ForcedNavierStokesComputation.lean"
+  - label: "openai/math, ComparatorChallenges (all statement files)"
+    url: "https://github.com/openai/math/tree/main/lean/ComparatorChallenges"
+  - label: "openai/math, CONTENTS.md (index of families and review status)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md"
+  - label: "Tao, Finite time blowup for an averaged three-dimensional Navier–Stokes equation (arXiv:1402.0290; J. Amer. Math. Soc. 2016)"
+    url: "https://arxiv.org/abs/1402.0290"
+  - label: "Chen and Hou, Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis (arXiv:2210.07191)"
+    url: "https://arxiv.org/abs/2210.07191"
+  - label: "Wang et al., Discovery of unstable singularities (arXiv:2509.14185)"
+    url: "https://arxiv.org/abs/2509.14185"
+  - label: "Elgindi, Finite-time singularity formation for C^{1,α} solutions to the incompressible Euler equations on R^3 (arXiv:1904.04795)"
+    url: "https://arxiv.org/abs/1904.04795"
+  - label: "Albritton, Brué and Colombo, Non-uniqueness of Leray solutions of the forced Navier–Stokes equations (arXiv:2112.03116)"
+    url: "https://arxiv.org/abs/2112.03116"
+  - label: "Mathlib: Sobolev spaces via the Fourier transform (Mathlib/Analysis/Distribution/Sobolev.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Distribution/Sobolev.lean"
+timeline:
+  - date: "1822"
+    text: "Claude-Louis Navier writes down a version of the equations for a viscous fluid. George Stokes derives the full form in 1845, which is why both names are on it."
+  - date: "1934"
+    text: "Jean Leray proves that global weak solutions exist in 3D, and that smooth data give a smooth solution for a short time. Whether the solution stays smooth is the open question."
+  - date: "1951"
+    text: "Eberhard Hopf proves the existence of weak solutions on bounded domains."
+  - date: "1982"
+    text: "Caffarelli, Kohn and Nirenberg prove partial regularity: the set of possible singular points is small in space-time."
+  - date: "1984"
+    text: "Beale, Kato and Majda show that a smooth Euler solution can be continued as long as the time integral of the maximum vorticity stays finite."
+  - date: "2000"
+    text: "The Clay Mathematics Institute lists Navier–Stokes existence and smoothness as a Millennium Prize Problem. The official statement is by Charles Fefferman."
+  - date: "2003"
+    text: "Escauriaza, Seregin and Šverák prove that a Leray–Hopf solution whose L^3 norm in space stays bounded cannot blow up."
+  - date: "2014"
+    text: "Tao posts arXiv:1402.0290 (J. Amer. Math. Soc. 2016): finite-time blow-up for an averaged Navier–Stokes equation that keeps the energy identity, and a suggestion that a fluid could in principle be engineered to blow up."
+  - date: "2019"
+    text: "Buckmaster and Vicol prove non-uniqueness of very weak solutions by convex integration (Annals of Mathematics 2019). Elgindi posts a finite-time singularity for C^{1,α} solutions of the 3D Euler equations (arXiv:1904.04795)."
+  - date: "2021"
+    text: "Albritton, Brué and Colombo post arXiv:2112.03116: two different Leray solutions of the forced Navier–Stokes equations with zero initial velocity and the same force."
+  - date: "2022"
+    text: "Chen and Hou post arXiv:2210.07191: a computer-assisted proof of finite-time blow-up of 2D Boussinesq and 3D axisymmetric Euler with smooth data and a boundary."
+  - date: "2025-09"
+    text: "Wang, Lai, Gómez-Serrano, Buckmaster and coauthors post arXiv:2509.14185: numerical discovery of unstable singularities in related fluid models."
+  - date: "2026-09-27"
+    text: "OpenAI posts manuscripts (family 376 of openai/math, also one dated 2026-10-06) on universal computation in forced Navier–Stokes flows, with Lean comparator statements. Raw research data, not reviewed by the community."
+  - date: "2026-11"
+    text: "Recent activity in our feed: arXiv papers on a potential type II singular model of the Navier–Stokes equations (2026-11-19) and on local Reynolds number criteria for regularity (2026-11-23). Their correctness is not assessed here."
+tags: ["fluid dynamics", "PDE", "blow-up", "Millennium Prize", "vorticity", "Lean 4"]
+---
+import NavierStokesViz from '../../components/viz/NavierStokesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/navier-stokes.json';
+
+<NavierStokesViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Stir honey with a spoon and the swirl dies out almost at once. Stir water and the swirl lasts, breaks into little whirlpools, and takes a while to fade. Air, smoke, blood and ocean currents are all the same kind of thing: fluids.
+
+About 200 years ago, Navier and Stokes wrote down the rules for how any fluid moves. They are a few lines of math, and they are used every day to design airplanes, predict the weather and pump oil through pipes.
+
+Here is the strange part. Nobody can prove that these rules always give a sensible answer. Take a perfectly smooth swirl in a 3D fluid, with no sharp edges anywhere. Could the swirl squeeze itself tighter and tighter, getting faster and faster, until at one single moment the speed becomes infinite? Then the rules would stop making sense, even though the real fluid obviously does not do that.
+
+Maybe it never happens, maybe it happens for one special swirl nobody has found. Nobody knows. In a flat, 2D fluid we know the answer: it never happens. In 3D, it is a million-dollar question.
+  </Level>
+
+  <Level id="eli18">
+A fluid is described by a velocity field $u(x,t)$, the velocity of the fluid at each point and time, and a pressure $p(x,t)$. The Navier–Stokes equations say that the fluid obeys Newton's second law: its acceleration comes from pressure differences, from friction between neighboring layers (viscosity $\nu$) and from outside forces. Two conditions are built in. Incompressibility, $\nabla\cdot u = 0$, means the fluid cannot be squeezed. The viscosity term spreads out sharp features.
+
+The ratio between how strongly the fluid drags itself along and how strongly viscosity smooths it is the Reynolds number. Honey has a tiny one and flows in orderly layers. A river has an enormous one and is turbulent: swirls inside swirls, over many scales.
+
+Why is 2D solved and 3D not? The key quantity is vorticity $\omega = \nabla\times u$, the local spin. In 2D, spin is just carried along with the fluid and smoothed out by viscosity, so its maximum can never grow, and smoothness is preserved forever. In 3D there is an extra effect, vortex stretching: a tube of spinning fluid pulled along its axis gets thinner and, because spin is conserved, spins faster. Whether viscosity always wins that race is the entire problem.
+
+"Blow-up" means that a smooth solution reaches a finite time $T$ at which the velocity or its derivatives become infinite. The Clay problem asks you to prove that this never happens (for smooth, finite-energy data, with no forcing), or to find a case where it does.
+
+Engineers do not wait. Computational fluid dynamics solves discretized versions of the equations on supercomputers, and the results match experiments. That is a good sign that the equations describe real fluids, but a simulation can never prove that a solution stays smooth at every smaller scale. Mathematically, the problem is wide open.
+
+In 2026 OpenAI posted Lean-checked manuscripts showing that forced 3D Navier–Stokes flows can act as a computer: the machine can be any Turing machine, and a particle of the fluid enters a certain region exactly if the machine halts. That is a deep result about what these flows can do, but the flows stay perfectly smooth. It builds computation, not blow-up, and it uses an external force, so it is not a solution to the Clay problem. It does revive an old idea, from Terence Tao, that a "fluid computer" might in principle be made to build its own singularity.
+  </Level>
+
+  <Level id="tech">
+## The statement
+
+On $\mathbb{R}^3$ (or the torus $\mathbb{R}^3/\mathbb{Z}^3$), with viscosity $\nu>0$, find a velocity $u(x,t)$ and a pressure $p(x,t)$ with
+
+$$\partial_t u + (u\cdot\nabla)u = \nu\Delta u - \nabla p + f, \qquad \nabla\cdot u = 0, \qquad u(\cdot,0) = u_0.$$
+
+In Fefferman's official statement there are four possible answers. (A) For every smooth, divergence-free $u_0$ on $\mathbb{R}^3$ whose derivatives all decay faster than any power of $|x|$, and with $f=0$, there is a smooth solution on $\mathbb{R}^3\times[0,\infty)$ with bounded energy. (B) The same on the torus $\mathbb{R}^3/\mathbb{Z}^3$, with periodic data. (C) On $\mathbb{R}^3$ there is such a $u_0$ and a smooth, rapidly decaying force $f$ for which no smooth solution exists on all of $[0,\infty)$. (D) The same on the torus, with a smooth periodic force. Proving any one of the four earns the prize.
+
+## Weak solutions and the energy inequality
+
+Leray (1934) proved that for finite-energy data there is a global weak solution with $u\in L^\infty_t L^2_x\cap L^2_t \dot H^1_x$ satisfying the energy inequality
+
+$$\tfrac12\|u(t)\|_{L^2}^2 + \nu\int_0^t\|\nabla u\|_{L^2}^2\,ds \le \tfrac12\|u_0\|_{L^2}^2 \quad (f=0).$$
+
+Hopf extended this to bounded domains (1951). What is missing is uniqueness and smoothness of these Leray–Hopf solutions. Smooth solutions are unique and satisfy the energy equality, but a weak solution is not known to be smooth.
+
+## Scaling and supercriticality
+
+If $(u,p)$ solves the equations with $f=0$, so does $u_\lambda(x,t) = \lambda\,u(\lambda x,\lambda^2 t)$ (with the matching pressure). The norm $\|u\|_{L^\infty_t L^3_x}$ is invariant under this scaling (it is critical), and so is $\|u\|_{L^p_tL^q_x}$ when $2/p+3/q=1$. The energy norm scales like $\lambda^{-1/2}$: at small scales it says very little. This is supercriticality: the only a priori bounds we have (energy and dissipation) are weaker than what scaling requires to rule out concentration at small scales.
+
+## Vorticity and stretching
+
+With $\omega=\nabla\times u$,
+
+$$\partial_t\omega + (u\cdot\nabla)\omega = (\omega\cdot\nabla)u + \nu\Delta\omega.$$
+
+The term $(\omega\cdot\nabla)u$ is vortex stretching and is quadratic in $u$ ($\nabla u$ and $\omega$ are comparable, since $u$ is recovered from $\omega$ by the Biot–Savart law). It vanishes in 2D, where $\omega$ is a scalar and the maximum principle gives global regularity (Ladyzhenskaya). For the Euler equations ($\nu=0$), Beale–Kato–Majda (1984) show that a smooth solution blows up at $T$ exactly when $\int_0^T\|\omega\|_{L^\infty}\,dt=\infty$.
+
+## Regularity criteria and partial regularity
+
+- Prodi–Serrin–Ladyzhenskaya: if $u\in L^p_tL^q_x$ with $2/p+3/q\le1$, $q>3$, the solution is smooth.
+- Escauriaza–Seregin–Šverák (2003) cover the endpoint: if $\|u\|_{L^\infty_tL^3_x}<\infty$ on $[0,T)$, there is no blow-up at $T$.
+- Caffarelli–Kohn–Nirenberg (1982): for suitable weak solutions, the set of space-time singular points has zero one-dimensional parabolic Hausdorff measure. Fefferman calls it the best partial regularity theorem known; in particular a singularity cannot sit on a space-time curve.
+
+All of these are conditional: they say what a blow-up would have to look like, not that it cannot happen.
+
+## Non-uniqueness
+
+Buckmaster and Vicol (2019, Annals) proved by convex integration that very weak solutions, with finite energy but without the energy inequality, are not unique. Albritton, Brué and Colombo (arXiv:2112.03116) exhibit two different Leray solutions of the forced equations with zero initial velocity and the same force. Neither contradicts smooth uniqueness, but they show that weak-solution methods alone are unlikely to prove regularity.
+
+## Blow-up for related models
+
+- Tao (arXiv:1402.0290, J. Amer. Math. Soc. 2016): an averaged equation $\partial_tu=\Delta u+\tilde B(u,u)$ with the same energy identity and a smooth solution that blows up. It is a barrier: a regularity proof must use more than the energy identity, harmonic analysis bounds and the cancellation $\langle B(u,u),u\rangle=0$. He suggested that a "fluid computer" could, in principle, engineer blow-up in the true equation.
+- Chen and Hou (arXiv:2210.07191): computer-assisted proof of finite-time blow-up with smooth data for 2D Boussinesq and 3D axisymmetric Euler, with a boundary. Elgindi (arXiv:1904.04795) proved blow-up for $C^{1,\alpha}$ solutions of 3D Euler on $\mathbb{R}^3$. Wang and coauthors (arXiv:2509.14185) report a numerical discovery of unstable singularities, relevant because blow-up for Navier–Stokes is expected to be unstable.
+
+These models differ from Navier–Stokes in the equation (no viscosity or a modified nonlinearity), the regularity of the data or the domain.
+
+## The 2026 computation result
+
+OpenAI's family 376 (manuscripts dated 2026-09-27 and 2026-10-06, with a formalization in Lean) states: for any fixed positive computable viscosity and any Turing machine and input, there is a smooth divergence-free force on the flat 3-torus (versions on $\mathbb{R}^3$ and $\mathbb{R}^2\times\mathbb{T}$ also exist) such that the fluid starts from rest and a fixed particle enters a fixed open region exactly when the machine halts. Velocity and force are smooth with bounded derivatives, and in one version decay faster than any inverse power of time. A consequence is that questions about long-time particle behavior in forced Navier–Stokes flows are undecidable. The verification level is: manuscript plus a Lean statement, with the repository's community review status "unchecked".
+
+## What it does not do
+
+The solutions are globally smooth, so they are not a blow-up. The force is chosen to make a planned flow solve the equations, so they are forced flows, which is case (C) or (D) at best, and only if a force producing breakdown could be built. No part of this proves or disproves A, B, C or D. Connecting computation to blow-up would require flows that feed their own output back into the nonlinearity at ever smaller scales, with no external force, and nobody has done that.
+  </Level>
+
+  <Level id="lean">
+There is no Navier–Stokes in Mathlib and no formal statement of the Clay problem that I know of. A faithful statement needs several things at once: smooth functions $\mathbb{R}^3\times[0,\infty)\to\mathbb{R}^3$ (or on a torus), their partial derivatives, divergence and Laplacian of a vector field, a bound on the energy, and for the weak theory, Sobolev spaces and distributions.
+
+What Mathlib has, checked against its current sources:
+
+- Derivatives and smoothness: `fderiv`, `lineDeriv` and `ContDiff`, enough to write $\partial_t u$ and $(u\cdot\nabla)u$ by hand.
+- The Laplacian of a scalar function, `InnerProductSpace.laplacian`, and the operator notation in `Mathlib/Analysis/Distribution/DerivNotation.lean`. I did not find a divergence operator for vector fields.
+- Lebesgue spaces `MeasureTheory.Lp` and `eLpNorm`, and the Sobolev inequality in `Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean`.
+- Sobolev spaces through the Fourier transform: `TemperedDistribution.MemSobolev` and `TemperedDistribution.besselPotential`, in `Mathlib/Analysis/Distribution/Sobolev.lean` (a recent file; it covers the definition and basic stability under derivatives).
+- The torus as a type, `UnitAddTorus`, with its Fourier basis.
+
+What it lacks is the assembled theory: Leray projection, weak solutions of the evolution equation, the energy inequality in Lean, Calderón–Zygmund estimates and the Biot–Savart law. Even the statement, done honestly, would be a few hundred lines of definitions that readers would have to audit.
+
+The best example of formalizing a Navier–Stokes construction is OpenAI's. Their comparator statement `ForcedNavierStokesComputation.lean` (the R^3 version; see also `NavierStokesAlternating.lean` and `NavierStokesVelocity.lean` in the same folder, [all files here](https://github.com/openai/math/tree/main/lean/ComparatorChallenges)) is about 230 lines. It defines its own divergence and solution predicate, here restricted to zero initial velocity:
+
+```lean
+def div (u : Velocity) (t : ℝ) (x : Space) : ℝ :=
+  ∑ i, spaceD i u t x i
+
+def ZeroDataSolution (ν : ℝ) (f u : Velocity) (p : Pressure) : Prop :=
+  Smooth u ∧ Smooth p ∧
+  (∀ x, u 0 x = 0) ∧
+  (∀ t, 0 ≤ t → ∀ x, div u t x = 0) ∧
+  (∀ t, 0 ≤ t → ∀ x,
+    timeD u t x + convection u t x =
+      -gradient p t x + ν • laplacian u t x + f t x)
+```
+
+The main theorem, `balanced_three_stack_realization`, is long. In words: for every finite machine `M` and input `w` there is a smooth velocity `U M w` and forces `f₀`, `f₁` built from it (the force is `f₀ + ν f₁`, which is read off from the flow: first design the flow, then compute the force that makes it a solution), with bounded derivatives, compact support and effective bounds. For every `ν > 0` the pair solves the equations from rest, uniquely in a stated comparison class, and a fixed particle at `fixedLabel` enters a fixed `observer` box at some time if and only if `Halts M w`. The file is a comparator Challenge, so its proof is `sorry` by design and a separate Solution file proves it.
+
+What "Lean verified" would and would not mean here. If the comparator check passes, the proof is correct for exactly that statement, relative to Lean's kernel and Mathlib. It would not mean that the statement matches the paper's claims, that the definitions of `Smooth`, `BoundedMixed` or `ComparisonClass` say what you expect, or that anything about the Clay problem has been shown. The repository lists the community review of family 376 as unchecked. And a Lean proof of the Clay problem itself, in any of the four versions, would first need the statement to be reviewed by humans, because that is the part nobody can machine-check.
+
+In the map below, gray nodes are in Mathlib, green ones are known results (the descriptions say who verified what, and nearly all are peer-reviewed paper results without Lean), and pink ones are what is still missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+  </Level>
+</Levels>
