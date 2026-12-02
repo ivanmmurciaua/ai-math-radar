@@ -1,0 +1,159 @@
+---
+title: "Matrix multiplication exponent (ω)"
+short: "How fast can two n by n tables of numbers be multiplied? Everyone expected the cost to approach n², the size of the answer. In late 2026 OpenAI claimed the true exponent is exactly 9/4, which would make that expectation false."
+kind: algorithm
+area: "Algebraic complexity"
+status: claimed
+verification: lean-partial
+breakRisk: 90
+riskNote: "Capped at 90 because nothing here is community certified. The upper bound ω ≤ 9/4 has an independent human exposition (Amanov, van den Berg and Zuiddam, arXiv, over every field), so it is the safer half. The lower bound, the half that would make ω = 2 false, is only in OpenAI's own manuscript of 2026-11-24 and its Lean files. The Lean scope covers the asymptotic equation ω = 9/4 in OpenAI's own formal circuit model as a Comparator statement, but states that the manuscript's per-size bound of at least n^(9/4)/2 gates is not formalized. I did not run Comparator, and the repository lists community review as unchecked. Neither paper is peer reviewed. The result is asymptotic, and the algorithm side is galactic."
+year:
+  posed: 1969
+  solved: 2026
+solvers: ["OpenAI internal model"]
+leanGraph: matrix-multiplication
+sources:
+  - label: "OpenAI, The matrix multiplication exponent is nine fourths (manuscript, 2026-11-24): the lower bound"
+    url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+  - label: "OpenAI, An Upper Bound of 9/4 for the Matrix Multiplication Exponent (manuscript, 2026-10-02): the upper bound over the complex numbers"
+    url: "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf"
+  - label: "openai/math, family 107: Lean scope (exact square and rectangular exponents over every field)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/107.md"
+  - label: "openai/math, family 379: Lean scope (Euclidean tensor geometry, includes the matrix multiplication section)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+  - label: "openai/math, MatrixExponent.lean (comparator statements square_exponent, dual_exponent, rectangular_exponent)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MatrixExponent.lean"
+  - label: "Amanov, van den Berg and Zuiddam, Multiplying matrices via polynomials: exposition and barriers (arXiv 2610.30054)"
+    url: "https://arxiv.org/abs/2610.30054"
+  - label: "Lü, Polynomial separation of a shared tensor leg and matrix multiplication in arbitrary characteristic (arXiv 2610.18914)"
+    url: "https://arxiv.org/abs/2610.18914"
+  - label: "Uznański, Rectangular matrix multiplication from polynomial products (arXiv 2610.10494)"
+    url: "https://arxiv.org/abs/2610.10494"
+  - label: "Deterministic verification and computation of real matrix products have the same arithmetic exponent (arXiv 2611.34814), which states the 9/4 lower bound as an assumption"
+    url: "https://arxiv.org/abs/2611.34814"
+  - label: "Alman, Duan, Vassilevska Williams, Xu, Xu and Zhou, More Asymmetry Yields Faster Matrix Multiplication (arXiv 2404.16349)"
+    url: "https://arxiv.org/abs/2404.16349"
+  - label: "Dupont et al., Improving the matrix multiplication exponent with modern optimization and AlphaEvolve (arXiv 2608.16884)"
+    url: "https://arxiv.org/abs/2608.16884"
+  - label: "Strassen, Gaussian elimination is not optimal, Numerische Mathematik 13 (1969), 354-356"
+    url: "https://doi.org/10.1007/BF02165411"
+  - label: "Coppersmith and Winograd, Matrix multiplication via arithmetic progressions, J. Symbolic Comput. 9 (1990), 251-280"
+    url: "https://doi.org/10.1016/S0747-7171(08)80013-2"
+  - label: "Ambainis, Filmus and Le Gall, Fast matrix multiplication: limitations of the Coppersmith-Winograd method (arXiv 1411.5414)"
+    url: "https://arxiv.org/abs/1411.5414"
+  - label: "Wikipedia: Computational complexity of matrix multiplication (table of records)"
+    url: "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication"
+  - label: "Mathlib: Matrix.mul_apply (Mathlib/Data/Matrix/Mul.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Matrix/Mul.lean"
+  - label: "Comparator, the tool that checks a Lean proof against a fixed statement"
+    url: "https://github.com/leanprover/comparator"
+timeline:
+  - date: "1969"
+    text: "Strassen multiplies 2 by 2 matrices with 7 products instead of 8, which gives the exponent log₂ 7, about 2.807, the first time it drops below 3."
+  - date: "1981-1986"
+    text: "Schönhage, Romani, Coppersmith and Winograd and Strassen get the exponent down to about 2.48 with new ideas (approximate algorithms and the laser method)."
+  - date: "1990"
+    text: "Coppersmith and Winograd reach 2.376. For two decades the tweaks of their construction only move the third decimal."
+  - date: "2022-2024"
+    text: "Duan, Wu and Zhou (2.371866), Vassilevska Williams, Xu, Xu and Zhou (2.371552) and Alman, Duan, Vassilevska Williams, Xu, Xu and Zhou (2.371339 in the first version) improve the laser method again."
+  - date: "2026-10-02"
+    text: "OpenAI posts a manuscript proving ω ≤ 9/4 over the complex numbers, with a construction that is not a refinement of the laser method. Uznański extends it to rectangular matrices on 2026-10-07, and Lü to every characteristic on 2026-10-12."
+  - date: "2026-10-21"
+    text: "Amanov, van den Berg and Zuiddam publish an exposition of the proof that works over every field, and prove that the current ingredients cannot give anything below 9/4."
+  - date: "2026-11-24"
+    text: "OpenAI posts The matrix multiplication exponent is nine fourths: a formal arithmetic circuit for n by n matrices needs at least n^(9/4)/2 multiplication or division gates. If correct, ω = 9/4 exactly and ω = 2 is false."
+  - date: "2026-11-25"
+    text: "A follow-up preprint on verifying matrix products states the lower bound as an assumption taken from the OpenAI preprint, not as an established fact."
+tags: ["matrix multiplication", "tensor rank", "laser method", "AI-discovered", "Lean 4", "arithmetic complexity", "Strassen"]
+---
+import MatrixMultViz from '../../components/viz/MatrixMultViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/matrix-multiplication.json';
+
+<MatrixMultViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Picture two big grids of numbers. To multiply them, you take each row of the first grid and each column of the second and do a little sum for every pair. With a grid that is 1,000 numbers wide, that is a billion small multiplications.
+
+In 1969 a mathematician named Strassen found a trick for tiny grids: a 2 by 2 product that looks like it needs 8 multiplications can be done with 7. That sounds small, but when you apply it again and again inside bigger grids, the savings add up to a lot. Since then people have found cleverer and cleverer tricks, and everyone believed the work could be pushed close to the bare minimum: just touching every number once or twice.
+
+In autumn 2026 an OpenAI system claimed something surprising. It said there is a hard wall: the work can never get close to the minimum, and the best possible amount is exactly the grid width raised to the power 9/4 (that is 2.25). This is a claim, checked only partly by a computer, and nobody outside OpenAI has confirmed the wall yet.
+  </Level>
+
+  <Level id="eli18">
+Multiplying two $n \times n$ matrices the textbook way takes about $n^3$ operations. The matrix multiplication exponent $\omega$ is the smallest number such that it can be done in about $n^{\omega}$ operations (more precisely, $O(n^{\omega+\varepsilon})$ for every $\varepsilon > 0$). Since the output alone has $n^2$ numbers, $\omega \ge 2$ for free. The textbook method gives $\omega \le 3$.
+
+Strassen (1969) multiplied $2 \times 2$ block matrices with 7 block products instead of 8. Applied recursively this gives $\omega \le \log_2 7 \approx 2.807$. Then came a long chain of ideas, each one finding a more elaborate way to share work among many small products. By 1990 Coppersmith and Winograd were at $2.376$, and the most recent published bounds from the same line sit around $2.371$. Almost everyone believed in the clean conjecture $\omega = 2$: that multiplying matrices costs only slightly more than writing the answer down.
+
+Why does $\omega$ matter? Because it is the exponent of a whole family of problems. Inverting a matrix, computing a determinant, and many graph problems (such as finding triangles) cost the same as matrix multiplication up to constants, so improving $\omega$ speeds up all of them in theory. In practice, the best algorithms are "galactic": their hidden constants are so large that they beat simpler methods only for matrices far bigger than any computer can hold. Real code uses the textbook method or a few levels of Strassen.
+
+The 2026 claims have two halves. First, OpenAI posted a proof that $\omega \le 9/4 = 2.25$, a jump down from 2.371. It was re-derived by outside researchers, including over every field, as a preprint. Second, a later OpenAI manuscript claims the matching lower bound: any arithmetic circuit for $n \times n$ matrices needs at least about $n^{9/4}/2$ multiplications, so $\omega = 9/4$ exactly and the conjecture $\omega = 2$ is false. That second half is the surprising one. It is the part nobody outside OpenAI has checked. The visualization above lets you run Strassen's trick, see the record history, and compare what the exponents cost.
+  </Level>
+
+  <Level id="tech">
+## Definitions
+
+Over a field $F$, let $\omega(F)$ be the infimum of the reals $\tau$ such that two $n \times n$ matrices can be multiplied with $O_{\tau}(n^{\tau})$ field operations (the cost model is arithmetic operations on entries, not bit operations on a Turing machine). Then $2 \le \omega(F) \le 3$. The matrix multiplication tensor is
+$$T_n = \sum_{i,j,k=1}^{n} e_{ij} \otimes e_{jk} \otimes e_{ki}.$$
+Its tensor rank $R(T_n)$ is the least number of products of linear forms that compute the product bilinearly, and $\omega = \inf_n \log_n R(T_n)$, the exponent of its asymptotic rank. Tensors multiply as $T_a \otimes T_b \simeq T_{ab}$, so a saving at one fixed size reproduces at every larger size by recursion. Border rank $\underline{R}$ allows tensors in the Zariski closure of rank-$r$ tensors. By Bini's argument it gives genuine algorithms with an extra $\varepsilon$ in the exponent.
+
+## Strassen and the laser method
+
+Strassen's seven products show $R(T_2) \le 7$, hence $\omega \le \log_2 7$ through $T(n) = 7\,T(n/2) + O(n^2)$. Schönhage's asymptotic sum inequality says that if a direct sum of matrix products $\bigoplus_i \langle n_i, m_i, p_i \rangle$ has border rank at most $r$, then $\sum_i (n_i m_i p_i)^{\omega/3} \le r$. The laser method of Strassen and its refinements by Coppersmith and Winograd (2.376, 1990), Stothers, Vassilevska Williams, Le Gall, Alman and Vassilevska Williams, Duan, Wu and Zhou, and the later asymmetric analyses take a high tensor power of a small tensor and zero out blocks until a large direct sum of independent matrix products survives. The latest abstract of arXiv 2404.16349 quotes $\omega < 2.371177$, using numerical optimization of Dupont et al. Ambainis, Filmus and Le Gall showed that the Coppersmith–Winograd analysis cannot give below 2.3078 for a wide class of variants.
+
+## The 2026 upper bound
+
+OpenAI's manuscript (2026-10-02) proves $\omega_{\mathbb{C}} \le 9/4$ by a different route. It builds degenerations among polynomial multiplication tensors and combines them with Strassen's spectral theory: normalized invariants (characters) that add on direct sums, multiply on tensor products and are monotone under restriction. A bound on every character's value on polynomial multiplication gives, through interpolation, a bound on matrix multiplication. Lü extended it to every characteristic, Uznański to rectangular products, and Amanov, van den Berg and Zuiddam wrote an independent exposition that gives $\omega_F \le 9/4$ over every field and a barrier: the current degeneration ingredients cannot improve the bound.
+
+## The exact claim
+
+OpenAI's manuscript of 2026-11-24 states: over every field $F$, $\omega_F = 9/4$. The model is formal arithmetic circuits. Inputs are independent variables, constants lie in $F$, and gates add, subtract, multiply, or divide, with each output equal to the correct entry as an identity of rational functions (also over finite fields). The theorem says:
+
+$$\text{for every } n \ge 2:\quad \#\{\text{multiplication and division gates}\} \ \ge\ \left\lceil n^{9/4}/2 \right\rceil,$$
+
+even if additions are free. Equivalently, the geometric border rank of $T_n$ is at least $n^{9/4}$ and its asymptotic rank over $F$ equals $n^{9/4}$, and for rectangular products it is at least $\max\{ab, bc, ca, (abc)^{3/4}\}$. Together with the upper bound this reads $\omega = 9/4$, so $\omega = 2$ would be false. In plain terms: an $n \times n$ product costs $n^{9/4}$ up to $n^{o(1)}$ factors, and cannot be done in $n^{2+o(1)}$.
+
+The abstract says the proof argues by contradiction: a saving below 9/4 would let tensor networks be compressed enough to violate a lower bound for testing whether the entries in each of several independent lists are distinct. That lower bound, and the geometric tools behind it, are in companion papers (Euclidean tensor geometry, circuit lower bounds), so the dependency chain is long. I summarize it and do not re-derive it.
+
+## What 9/4 means in numbers
+
+For $n = 10^5$, schoolbook costs $10^{15}$, Strassen about $10^{14}$, the 2.371 algorithms about $10^{11.9}$, and a $9/4$ algorithm about $10^{11.25}$, against $2 \cdot 10^{10}$ just to read the input. Everything past Strassen is galactic, with constants too big to matter in practice.
+
+## Discrepancy and doubts
+
+- The November manuscript I read states $1/2 \le \alpha_F \le 2/3$ for the dual exponent $\alpha_F$ (the largest $t$ such that an $n \times n^{t}$ by $n^{t} \times n$ product costs $n^{2+o(1)}$). The Lean scopes state $\alpha(F) = 1/2$ and an exact closed form for rectangular exponents. I did not find where the exact value is proved in the papers I read.
+- The lower bound is stated at every finite $n$, including $n = 2$, with the factor $1/2$ coming from extracting the bilinear part of a gate. It concerns arithmetic circuits only. It says nothing about bit complexity or practical speed.
+- Follow-up work treats the lower bound as an assumption (arXiv 2611.34814 begins "assuming the value $\omega = 9/4$ and the fixed-size border-rank lower bound stated in the OpenAI preprint"). I found no independent check of it.
+
+## Verification
+
+Upper bound: OpenAI manuscript plus independent exposition by Amanov et al., both preprints. Lower bound: OpenAI manuscript and Lean files only. Neither is peer reviewed. The repository lists community review of both families as unchecked.
+  </Level>
+
+  <Level id="lean">
+OpenAI's Lean library covers the headline equation, with the exception of the manuscript's per-size bound. Everything below is from the Lean scope documents for families 107 and 379 and from `ComparatorChallenges/MatrixExponent.lean`. I did not run Comparator and I did not read the proof files.
+
+The model is a small, explicit language of straight-line programs. A gate is a constant, an input, or the sum, difference, or product of two earlier registers. Each addition, subtraction and multiplication costs 1, so the model counts all operations and has no division. `FormalCorrect` demands that each output register equal the schoolbook sum as a formal polynomial (`MvPolynomial`), including over finite fields. An exponent `τ` is admissible when, for every `ε > 0`, programs of at most `C · N^(τ + ε)` gates exist for all sizes `N`. The exponent is the infimum of those:
+
+```lean
+noncomputable def formalOmega (F : Type*) [Field F] (w12 w23 w31 : ℝ) : ℝ :=
+  sInf {τ : ℝ | FormalAdmissibleExponent F w12 w23 w31 τ}
+
+theorem square_exponent (F : Type*) [Field F] : formalOmega F 1 1 1 = (9 : ℝ) / 4 := by
+  sorry
+```
+
+Two things to read carefully. First, the `sorry` is in the challenge file, which Comparator uses as a fixed target: it compares the statement with a separate proof file and re-checks that proof. The scope documents list `square_exponent`, `dual_exponent` and `rectangular_exponent` as Comparator statements. The documents do not report a run, and the repository's own review status is unchecked. Second, because `formalOmega` is an infimum, one equation covers both halves: it says algorithms exist at every exponent above 9/4 and that none exists below. That makes the equation the formal version of the lower bound too, so it is the strongest statement in the scope.
+
+The family 379 scope also lists what is Lean-proved: allowing division gates does not change the square exponent, and the number of multiplication and division gates of any circuit is at least half the tensor rank over the algebraic closure. It says that the manuscript's bound of $\lceil n^{9/4}/2 \rceil$ gates at each side length $n \ge 2$ remains unformalized, and so does the extension of the geometry to infinite-dimensional Hilbert spaces. Mathlib supplies matrices (`Matrix.mul_apply`), polynomials (`MvPolynomial`) and the real infimum, but no tensor rank or border rank. Those definitions are OpenAI's own.
+
+What the Lean check would mean: if the proofs pass Comparator, the equation $\omega = 9/4$ holds in this particular formal model. It does not show that the model matches the informal notion of operation counts everywhere, and the scope itself says the model requires formal polynomial identities even over finite fields. This is why I label the page `lean-partial` and not `lean-verified`: the headline statement is formalized as a Comparator challenge, but I have no run to point to, the per-size lower bound is not formalized, and review is unchecked.
+
+The map below shows how the claim is built. Gray nodes are in Mathlib, blue ones are definitions, gray ellipses are older peer reviewed results without Lean, green ones are results of 2026 (preprints, not peer reviewed), and pink ones are what is not settled. Click a node to see its explanation.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />

@@ -365,8 +365,9 @@
     "tier": 3,
     "order": 2,
     "symbol": "U^{\\top} Q U",
-    "status": "open",
-    "verification": "none"
+    "status": "broken",
+    "verification": "none",
+    "note": "Withdrawn by its designers on 2026-07-29 after a key-recovery attack found by Anthropic that roughly halves the lattice-reduction block size needed; the designers' site says \"Hawk is insecure and should not be used\" (hawk-sign.info)."
   },
   "eth": {
     "title": "Exponential Time Hypothesis",

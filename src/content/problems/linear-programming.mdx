@@ -1,0 +1,186 @@
+---
+title: "Strongly polynomial linear programming (Smale's 9th problem)"
+short: "Can linear programs be solved in a number of steps that depends only on how many variables and constraints there are, not on how big the numbers are? In November 2026 OpenAI posted a manuscript claiming yes, plus a disproof of the polynomial Hirsch conjecture."
+kind: complexity
+area: "Optimization and polyhedral geometry"
+status: claimed
+verification: lean-partial
+breakRisk: 80
+riskNote: "OpenAI's two manuscripts (2026-11-24, openai/math family 380) claim a deterministic strongly polynomial algorithm for linear programming with arbitrary real coefficients and a family of simple polytopes whose diameter beats every polynomial. The Lean scope covers less than the headline: rational data only, on a RAM model that OpenAI defines itself, with comparator statements that fix what is claimed. The real-number theorem, the one Smale asked about, is stated only on paper. The repository lists community review as unchecked, nothing is peer reviewed, and I have not read the proofs or run the checker. Set to 80, under the cap of 90 for claims without a confirmed machine check: the rational case has fixed Lean statements, but I could not confirm that their proofs were checked."
+year:
+  posed: 1998
+  solved: 2026
+solvers: ["OpenAI internal model"]
+leanGraph: linear-programming
+sources:
+  - label: "openai/math, family 380: Strongly polynomial-time linear programming (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/380.md"
+  - label: "openai/math, LinearProgramming.lean (comparator statements strongly_polynomial_feasibility and strongly_polynomial_optimization)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/LinearProgramming.lean"
+  - label: "openai/math, Hirsch.lean (comparator statements, including not_polynomialHirsch)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Hirsch.lean"
+  - label: "OpenAI, Strongly polynomial linear programming (manuscript, 2026-11-24)"
+    url: "https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf"
+  - label: "OpenAI, Superpolynomial graph diameter of simple polytopes (manuscript, 2026-11-24)"
+    url: "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf"
+  - label: "Smale, Mathematical problems for the next century, Math. Intelligencer 20 (1998), 7-15"
+    url: "https://doi.org/10.1007/BF03025291"
+  - label: "Khachiyan, Polynomial algorithms in linear programming, USSR Comput. Math. Math. Phys. 20 (1980), 53-72"
+    url: "https://doi.org/10.1016/0041-5553(80)90061-0"
+  - label: "Karmarkar, A new polynomial-time algorithm for linear programming, Combinatorica 4 (1984), 373-395"
+    url: "https://doi.org/10.1007/BF02579150"
+  - label: "Tardos, A strongly polynomial algorithm to solve combinatorial linear programs, Operations Research 34 (1986), 250-256"
+    url: "https://doi.org/10.1287/opre.34.2.250"
+  - label: "Spielman and Teng, Smoothed analysis of algorithms, J. ACM 51 (2004), 385-463"
+    url: "https://doi.org/10.1145/990308.990310"
+  - label: "Kalai and Kleitman, A quasi-polynomial bound for the diameter of graphs of polyhedra, Bull. AMS 26 (1992), 315-316"
+    url: "https://doi.org/10.1090/s0273-0979-1992-00285-9"
+  - label: "Santos, A counterexample to the Hirsch conjecture, Annals of Mathematics 176 (2012), 383-412"
+    url: "https://doi.org/10.4007/annals.2012.176.1.7"
+  - label: "Wikipedia: Simplex algorithm"
+    url: "https://en.wikipedia.org/wiki/Simplex_algorithm"
+  - label: "Wikipedia: Klee-Minty cube"
+    url: "https://en.wikipedia.org/wiki/Klee%E2%80%93Minty_cube"
+  - label: "Wikipedia: Hirsch conjecture"
+    url: "https://en.wikipedia.org/wiki/Hirsch_conjecture"
+  - label: "Comparator, the tool that checks a Lean proof against a fixed statement"
+    url: "https://github.com/leanprover/comparator"
+timeline:
+  - date: "1947"
+    text: "Dantzig introduces the simplex method: walk along the edges of the feasible polytope, improving the objective at every step. It works very well in practice."
+  - date: "1957"
+    text: "Hirsch conjectures that any two vertices of a polytope of dimension d with n facets are at most n - d edges apart (as described in the 2026 manuscript)."
+  - date: "1972"
+    text: "Klee and Minty build a deformed cube on which Dantzig's pivot rule visits all 2^n vertices, so that rule needs exponentially many steps in the worst case."
+  - date: "1979"
+    text: "Khachiyan's ellipsoid method (English version in USSR Comput. Math. Math. Phys. 20, 1980) shows LP is polynomial time in the bit length of the input. The step count still depends on the size of the numbers."
+  - date: "1984"
+    text: "Karmarkar publishes an interior-point method (Combinatorica 4), also polynomial in the bit length, and fast in practice."
+  - date: "1986"
+    text: "Tardos obtains strongly polynomial algorithms for combinatorial LPs, whose constraint matrices have small entries (Operations Research 34)."
+  - date: "1992"
+    text: "Kalai and Kleitman prove a quasi-polynomial upper bound on the diameter of polytopes, short of the polynomial Hirsch conjecture."
+  - date: "1998"
+    text: "Smale lists the existence of a strongly polynomial algorithm for linear programming as the 9th of his problems for the next century (Math. Intelligencer 20)."
+  - date: "2004"
+    text: "Spielman and Teng explain why the simplex method is fast on typical inputs through smoothed analysis (J. ACM 51). This does not give a worst-case bound."
+  - date: "2012"
+    text: "Santos disproves the Hirsch conjecture with a 43-dimensional polytope with 86 facets (Annals of Mathematics 176). Whether the diameter is polynomial in n stayed open."
+  - date: "2026-11-24"
+    text: "OpenAI posts two manuscripts in openai/math (family 380): a strongly polynomial LP algorithm for arbitrary real data, and a family of simple polytopes with superpolynomial diameter. Lean statements are added for the rational case and for the Hirsch result."
+tags: ["linear programming", "Smale", "simplex", "Hirsch conjecture", "AI-discovered", "Lean 4", "polytopes"]
+---
+import LinearProgrammingViz from '../../components/viz/LinearProgrammingViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/linear-programming.json';
+
+<LinearProgrammingViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine you run a bakery with a limited amount of flour, butter and oven time. You can bake cakes and cookies, and each earns a different profit. How many of each should you make to earn the most? That kind of question is a linear program, and companies solve millions of them every day, for airline schedules, factory plans and power grids.
+
+A famous recipe is the simplex method. Picture the choices as a gemstone with flat sides. Start at one corner and keep sliding along an edge to a neighbouring corner that earns more, until none is better. It is very fast in real life, yet some nasty gemstones force it to visit every single corner.
+
+Other recipes are provably quick, but they slow down if the prices are written with a billion digits. In 1998 Stephen Smale asked whether a recipe exists whose number of steps depends only on how many things you juggle, never on the size of the numbers.
+
+In November 2026, an AI system at OpenAI said yes, and also showed that some gemstones are so twisted that walking along edges can never be quick. Nobody independent has checked it yet.
+  </Level>
+
+  <Level id="eli18">
+A linear program (LP) asks you to maximize a linear function, such as profit $3x + 2y$, over all points that satisfy a list of linear inequalities, such as $x + y \le 10$ or $2x + y \le 15$. In a factory, $x$ and $y$ are how much of two products to make, and each inequality is a limit on a resource. With $d$ variables and $m$ inequalities, the allowed points form a polytope, a flat-sided solid in $d$ dimensions. A basic fact: the best value is always reached at a vertex (a corner).
+
+The simplex method (Dantzig, 1947) exploits that. Start at a vertex, move along an edge to a neighbouring vertex with a better objective, and repeat. On a polygon it takes a few moves, as you can see in the first tab above. In practice it is excellent. In the worst case it is not: Klee and Minty (1972) deformed a cube so that the standard pivot rule visits all $2^d$ corners.
+
+Then came algorithms that are provably polynomial: Khachiyan's ellipsoid method (1979) and Karmarkar's interior point method (1984). But their running time is polynomial in the bit length $L$ of the input, the number of digits needed to write every coefficient. That is "polynomial". A strongly polynomial algorithm is stronger: the number of arithmetic operations (add, multiply, compare) is bounded by a polynomial in $m$ and $d$ alone, whatever the numbers are, and on rational input the numbers inside must also stay short. Tardos (1986) managed this for LPs with small matrix entries, such as network flows. For general LPs it was open. In 1998 Smale put it on his list of 18 problems for the next century, as the 9th.
+
+A related question about the geometry: Hirsch (1957) guessed that any two corners of a polytope with $n$ faces in $d$ dimensions are at most $n - d$ edges apart. Santos disproved that in 2012, but only slightly, and it remained possible that the distance is always bounded by some polynomial in $n$. That polynomial Hirsch conjecture, if true, would not give a fast pivot rule, but if false it shows that no edge-walking method can be fast.
+
+OpenAI's November 2026 manuscripts claim both: a strongly polynomial LP algorithm, and a family of polytopes whose edge distances beat every polynomial in $n$. The algorithm is not simplex. The visualization lets you walk a polygon, watch the Klee–Minty trap, and see why "depends on the bits" differs from "does not".
+  </Level>
+
+  <Level id="tech">
+## The problem
+
+Given $A \in \mathbb{R}^{m \times d}$, $b \in \mathbb{R}^m$, $c \in \mathbb{R}^d$, compute $\max\{c^{\top} x : Ax \le b\}$, or certify that it is infeasible or unbounded. By duality, a finite optimum has a dual optimum $y \ge 0$ with $A^{\top} y = c$ and $b^{\top} y = c^{\top} x$.
+
+## Polynomial versus strongly polynomial
+
+An algorithm is polynomial in the Turing sense if its running time is bounded by a polynomial in the bit length $L$ of the input. The ellipsoid method and interior-point methods achieve this, with $O(\sqrt{n}\,L)$-type iteration counts for the latter (an order of magnitude, not a theorem I verified). An algorithm is strongly polynomial if it satisfies two conditions together:
+
+- the number of arithmetic operations and comparisons is bounded by a polynomial in $m + d$ alone, so the same bound holds for all inputs of the same dimensions (this is also meaningful for real data, in the real-number model);
+- on rational input, every number the algorithm stores has bit length polynomial in $L$, which makes it polynomial in the Turing sense as well.
+
+Smale's 9th problem asks, in the real-number model, whether there is a strongly polynomial algorithm for LP. Megiddo asked the question earlier, according to OpenAI's manuscript. Tardos (1986) proved that for rational LPs the operation count can depend only on the encoding length of $A$, so combinatorial LPs with entries in $\{0, \pm 1\}$ are strongly polynomial. The general case was open until the 2026 claim.
+
+## The simplex method and the Hirsch question
+
+The simplex method moves along edges. Any such method needs at least as many steps as the graph distance between its start and its optimum. Hirsch conjectured in 1957 that a $d$-polytope with $n$ facets has diameter at most $n - d$. Santos (2012) gave a counterexample of dimension 43 with 86 facets and two vertices at distance at least 44. Kalai and Kleitman (1992) proved a quasi-polynomial upper bound, roughly $n^{O(\log d)}$ (as I recall it; I did not recheck the exact form). The polynomial Hirsch conjecture says the diameter is at most $\mathrm{poly}(n)$.
+
+## The 2026 claims
+
+Both statements below are from OpenAI's manuscripts and Lean scope document.
+
+Theorem A (Strongly polynomial linear programming, manuscript). There is a deterministic algorithm that, for arbitrary real $A$, $b$, $c$, returns in a number of steps polynomial in $m$ and $d$ one of:
+
+1. a strictly complementary primal–dual pair with $s = b - Ax \ge 0$, $y \ge 0$, $A^{\top} y = c$, $s^{\top} y = 0$, $s + y > 0$;
+2. a feasible $x$ and a ray $r$ with $Ar \le 0$ and $c^{\top} r > 0$;
+3. a vector $y \ge 0$ with $A^{\top} y = 0$, $b^{\top} y < 0$ and $|\mathrm{supp}\, y| \le 1 + \operatorname{rank} A$.
+
+The model is a uniform sequential machine in which scalar inputs are touched only by addition, subtraction, multiplication, division, comparison and copying; control operations on indices and bit strings are charged at bit cost. For rational data every intermediate number has polynomial bit length. The same method gives convex quadratic programming (via monotone linear complementarity) and mean-payoff games in strongly polynomial time for deterministic outcomes.
+
+Idea in the manuscript's words, summarized. To decide feasibility, look for a nonnegative vector in one of two orthogonal subspaces. Entries can be tiny compared with the largest one, so the algorithm queries the problem after changes of unit and, in each query, reads reliable signs only where the rescaled entries are largest. A search combines the signs from many queries without knowing in advance which to trust, then zeroes coordinates one at a time until linear algebra recovers an exact witness. Each query is made affordable by replacing the logarithms of subdeterminant magnitudes by short surrogates, so it can use ordinary polynomial-time LP on rational data whose bit length depends only on the dimensions. I summarize this and have not verified the argument.
+
+Theorem B (Superpolynomial diameter, manuscript). For every positive integer-valued $s(n) = n^{o(1)}$ there is a family of bounded simple rational polytopes $P_n$ with exactly $n$ facets, dimension $n^{o(1)}$, and $s(n)$-move diameter $n^{\omega(1)}$, where a move can cross any face of dimension at most $s(n)$. With $s = 1$ this is the negation of the polynomial Hirsch conjecture. There is also a bound $c\,E\,\min\{E^a, d^b\}$ for prescribed dimension $d$ and facet excess $E = n - d$.
+
+## What follows, and what does not
+
+- No pivot rule of the simplex family that stays on edges can be polynomial on all polytopes, because even the graph distance is superpolynomial. This is an immediate reading of Theorem B, not a separate claim I read.
+- The 2026 algorithm is not a simplex variant. By the manuscript, it uses ordinary polynomial-time LP on rational data of small bit length as a subroutine, so it does not contradict the usefulness of interior-point or simplex codes.
+- Neither manuscript says how large the polynomial in Theorem A is. I found no explicit exponent in the text I read, so I draw no running time in the visualization except as an illustration.
+
+## Verification
+
+Nothing is peer reviewed. OpenAI publishes the manuscripts as raw research data in the `openai/math` repository, and the repository lists review as unchecked. The Lean scope is narrower than the manuscript, which the next level explains.
+  </Level>
+
+  <Level id="lean">
+OpenAI's Lean scope document for family 380 says, in its first lines: "Rational linear programming is solvable in strongly polynomial time." The headline of the manuscript, arbitrary real coefficients, is therefore outside the Lean claim. What is formalized, per the scope document and its comparator statements:
+
+- Strongly polynomial feasibility and optimization for rational LPs on a "fixed rational RAM program" (OpenAI's own machine model, defined in `LinearProgramming.lean`), with "instruction counts polynomial in $m+d$, and stored rationals have bit length polynomial in the input bit length".
+- Negation of the polynomial Hirsch conjecture, a family of simple rational polytopes with edge diameter beating every polynomial, and variants where a step may cross faces of dimension up to a subpolynomial bound.
+
+What the statements say. The machine is a list of instructions on rational registers (`const`, `add`, `sub`, `mul`, `div`, `branchLT`, indirect addressing, `halt`), and a run of $k$ instructions is a `Trace`. The two main statements, quoted from the comparator file with the definitions they refer to:
+
+```lean
+def StronglyPolynomialOptimization : Prop :=
+  ∃ (p : Program) (c e bC bE : Nat), ∀ (m d : Nat), 0 < m → 0 < d →
+    ∀ (A : Matrix (Fin m) (Fin d) ℚ) (b : Fin m → ℚ) (obj : Fin d → ℚ),
+    let input := lpInput A b ++ List.ofFn obj
+    ∃ (k : Nat) (t : Fin (k + 1) → State ℚ),
+      Trace p (start [m, d] input) k t ∧ k ≤ polyBound c e (m + d) ∧
+      (∀ i, scalarBound (polyBound bC bE (totalBits input)) (t i)) ∧
+      OptimizationOutput A b obj (t (Fin.last k))
+
+theorem strongly_polynomial_optimization : StronglyPolynomialOptimization := by sorry
+```
+
+The program and the constants are chosen before $m$, $d$ and the data, so the instruction bound `polyBound c e (m + d)` is $c\,(m+d+1)^e$. Every register must stay below a polynomial in the total bit length of the input, and the final state must hold one of three outputs from `OptimizationOutput`, using Mathlib's `Matrix.mulVec` (`*ᵥ`) and `Matrix.rank`. The Hirsch statement reads, in part:
+
+```lean
+theorem not_polynomialHirsch :
+  ¬ (∃ coeff power : ℕ, ∀ poly : Polytope, Simple poly.body → (graph poly.body 1).Connected →
+    ∀ first last : poly.V, poly.dist 1 first last ≤ coeff * (poly.facetCount + 1) ^ power)
+```
+
+Here `Polytope` is OpenAI's structure of a bounded set given by finitely many rational inequalities, and `graph body 1` is the vertex–edge graph built from Mathlib's `IsExtreme`, `Set.extremePoints` and `SimpleGraph`.
+
+What this means. The `sorry` in the challenge files is the point of the setup: a comparator fixes the statement and a separate proof file must prove exactly it. The scope document links each result to its comparator statement, but the documents I read do not state that the proofs have been run through the checker and accepted. I did not read the proofs or run the comparator, so I treat the Lean side as formalized statements with an announced proof, not as a verified result. Even if the proofs check, three caveats remain. First, the real-number theorem is not covered. Second, the RAM model and the definition of "strongly polynomial" are OpenAI's own and are for a reader to judge. Third, the Lean statements say a bounded program exists, with no practical content about constants.
+
+Dependency map: gray nodes are in Mathlib, blue are definitions, green ones are results (the classical ones are peer reviewed papers without Lean), and pink ones are what is not settled. Click a node for a plain explanation.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />

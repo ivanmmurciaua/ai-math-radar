@@ -3,6 +3,7 @@ export const STATUS = {
   open:      { label: 'Open',      color: 'var(--open)' },
   claimed:   { label: 'Claimed',    color: 'var(--claimed)' },
   partial:   { label: 'Partial progress', color: 'var(--partial)' },
+  broken:    { label: 'Broken',       color: 'var(--disproved)' },
   disproved: { label: 'Disproved',     color: 'var(--disproved)' },
 } as const;
 

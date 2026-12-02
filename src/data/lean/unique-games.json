@@ -1,0 +1,207 @@
+{
+  "title": "Unique Games Conjecture: problem map",
+  "note": "Map of the claim, not extracted from the proof files. The statement nodes come from OpenAI's comparator file UniqueGamesTheorem.lean; the proof nodes come from the manuscript's outline and the Lean scope note. I have not read OpenAI's proof files, and the repository lists community review as unchecked.",
+  "nodes": [
+    {
+      "id": "fintm2",
+      "label": "Turing.FinTM2",
+      "kind": "mathlib",
+      "plain": "Mathlib's model of a deterministic machine with several stacks, finitely many states and finite alphabets, in Mathlib/Computability/TuringMachine/Computable.lean. OpenAI's comparator statement uses it to say what a polynomial-time reduction is.",
+      "ref": "Turing.FinTM2"
+    },
+    {
+      "id": "polytime",
+      "label": "TM2ComputableInPolyTime",
+      "kind": "mathlib",
+      "plain": "Mathlib's structure saying that a function is computed by such a machine within a polynomial number of steps in the input length. The reduction in the statement is required to carry this data.",
+      "ref": "Turing.TM2ComputableInPolyTime"
+    },
+    {
+      "id": "zmod",
+      "label": "ZMod 2",
+      "kind": "mathlib",
+      "plain": "The integers mod 2. OpenAI's file names it F2 and uses Fin s → F2 as the label space of the reduction: every constraint is a translation of that vector space.",
+      "ref": "ZMod"
+    },
+    {
+      "id": "ugdef",
+      "label": "Instance, Constraint, countSatisfied",
+      "kind": "def",
+      "plain": "OpenAI's definitions of a Unique Games instance: a list of constraints, each with a source vertex, a target vertex and a PermutationTable (forward and inverse tables, so invertibility is explicit). countSatisfied counts the constraints a labeling meets. Parallel edges keep their multiplicity, so no weights are hidden.",
+      "lean": "structure Constraint (vertices alphabet : Nat) where\n  source : Fin vertices\n  target : Fin vertices\n  permutation : PermutationTable alphabet\n\ndef Constraint.satisfied {n q : Nat} (c : Constraint n q)\n    (labeling : Fin n → Fin q) : Bool :=\n  decide (c.permutation.images[labeling c.source] = labeling c.target)",
+      "ref": "OAI.UniqueGamesTheorem.Foundations.Target.Instance"
+    },
+    {
+      "id": "sat3",
+      "label": "BinaryFormula.Satisfiable, language",
+      "kind": "def",
+      "plain": "OpenAI's definition of the starting problem: binary 3SAT, with clauses of exactly three literal slots (repeats allowed), variable names written in a prefix-free binary encoding, and the language of satisfiable formulas. The running time of the reduction is measured on that raw bit string.",
+      "ref": "OAI.UniqueGamesTheorem.BinaryLanguage.language"
+    },
+    {
+      "id": "transl",
+      "label": "IsTranslationInstance",
+      "kind": "def",
+      "plain": "Says that after identifying the labels with F2^s, every constraint is a translation: label a at one end forces a + c at the other. The manuscript says binary translation constraints are a known equivalent form of the conjecture, citing Khot, Kindler, Mossel and O'Donnell (Corollary 13 and Section 11.1), so this is not a restriction.",
+      "ref": "OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance"
+    },
+    {
+      "id": "bipartite",
+      "label": "SimpleBipartite",
+      "kind": "def",
+      "plain": "The produced graph is simple and bipartite: constraints go from a false side to a true side, and no two constraints join the same pair of vertices.",
+      "ref": "OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite"
+    },
+    {
+      "id": "reduction",
+      "label": "BinaryGapReduction ε δ",
+      "kind": "def",
+      "plain": "The whole contract of the reduction in one structure: a fixed alphabet, a fixed machine with a polynomial time bound and finite alphabets, simple bipartite translation output, completeness (satisfiable formula gives value at least 1 - ε) and soundness (unsatisfiable formula gives value at most δ). All parameters are chosen before the input.",
+      "ref": "OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction"
+    },
+    {
+      "id": "pcp",
+      "label": "PCP theorem",
+      "kind": "theorem",
+      "plain": "Arora, Lund, Motwani, Sudan and Szegedy (1998): every NP statement has a proof checkable by reading a constant number of bits. The starting point of all hardness-of-approximation results. Peer reviewed, not in Lean as far as I know."
+    },
+    {
+      "id": "hastad",
+      "label": "Håstad's parity gap",
+      "kind": "theorem",
+      "plain": "Håstad (2001): it is NP-hard to tell a nearly satisfiable system of three-variable parity equations from one where only about half can be satisfied. OpenAI's manuscript says this is its starting hardness input. Peer reviewed. I do not know whether OpenAI's Lean files include it or treat it as an outside input."
+    },
+    {
+      "id": "kms",
+      "label": "2-to-2 theorem (KMS 2018)",
+      "kind": "theorem",
+      "plain": "Khot, Minzer and Safra (FOCS 2018, Annals of Mathematics 2023): subsets of the Grassmann graph have near-perfect expansion, which gives NP-hardness of 2-to-2 games. It is the closest earlier result, and gives hardness for Unique Games only at completeness near 1/2. Peer reviewed, no Lean that I know of."
+    },
+    {
+      "id": "shortcode",
+      "label": "Matrix short-code inverse theorem",
+      "kind": "lemma",
+      "plain": "The decoding step the manuscript takes from Grassmann expansion (its Theorem 5.1, building on Barak, Kothari and Steurer). I have not read how or whether OpenAI's Lean files treat it."
+    },
+    {
+      "id": "gadget",
+      "label": "Latent alphabet gadget",
+      "kind": "lemma",
+      "plain": "The new idea in the manuscript (its Section 3): a nonlinear map over quadratic blocks that keeps the answer almost unchanged under noise while linear tests still detect the noise, so completeness can approach 1. Described in the manuscript. I have not audited the argument."
+    },
+    {
+      "id": "theorem11",
+      "label": "theorem11 (statement)",
+      "kind": "main",
+      "plain": "The Unique Games theorem as OpenAI states it in Lean: for every fixed ε and δ in (0, 1/2), a polynomial-time reduction from 3SAT to bipartite translation Unique Games with completeness 1 - ε and soundness δ. In the comparator file it is written with sorry, as a fixed statement; the proof sits in a separate file the repository lists for the Comparator tool. I did not run it.",
+      "lean": "theorem theorem11 (ε δ : ℝ)\n    (hε : 0 < ε) (hεhalf : ε < 1 / 2)\n    (hδ : 0 < δ) (hδhalf : δ < 1 / 2) :\n    Nonempty (Explicit.MachineOutputContract.BinaryGapReduction ε δ) := by\n  sorry",
+      "ref": "OAI.UniqueGamesTheorem.theorem11"
+    },
+    {
+      "id": "gw",
+      "label": "Goemans-Williamson 0.878",
+      "kind": "theorem",
+      "plain": "Goemans and Williamson (1995): a polynomial algorithm using semidefinite programming that cuts, in expectation, at least 0.87856 of the best Max-Cut. Peer reviewed. The baseline that the hardness results are measured against."
+    },
+    {
+      "id": "maxcut",
+      "label": "Max-Cut beyond 0.878",
+      "kind": "theorem",
+      "plain": "OpenAI's direct claim that approximating Max-Cut within any factor above the Goemans-Williamson constant is NP-hard. It has its own comparator statement (OptimalMaxCut.lean). Under the conjecture the same threshold follows from Khot, Kindler, Mossel and O'Donnell (2007), which is a conditional peer-reviewed result. The manuscript also derives these consequences from its main theorem in Section 8; the Lean scope note describes them as separate direct reductions from 3SAT."
+    },
+    {
+      "id": "vc",
+      "label": "Vertex Cover below 2",
+      "kind": "theorem",
+      "plain": "OpenAI's direct claim that Vertex Cover is NP-hard to approximate within any factor below 2 (VertexCover.lean). Conditionally on the conjecture this is Khot and Regev (2008), peer reviewed. Min-UnCut and directed feedback vertex set have their own statements too."
+    },
+    {
+      "id": "gap",
+      "label": "Community review: unchecked",
+      "kind": "gap",
+      "plain": "Not a Lean sorry in the proof, but the open point of the claim: the repository lists review of the formalization as unchecked, the manuscripts are described by OpenAI as raw research data, and nobody outside OpenAI is known to have audited that the Lean statements say what the conjecture says."
+    }
+  ],
+  "edges": [
+    {
+      "from": "fintm2",
+      "to": "polytime"
+    },
+    {
+      "from": "polytime",
+      "to": "reduction"
+    },
+    {
+      "from": "zmod",
+      "to": "transl"
+    },
+    {
+      "from": "ugdef",
+      "to": "transl"
+    },
+    {
+      "from": "ugdef",
+      "to": "bipartite"
+    },
+    {
+      "from": "transl",
+      "to": "reduction"
+    },
+    {
+      "from": "bipartite",
+      "to": "reduction"
+    },
+    {
+      "from": "sat3",
+      "to": "reduction"
+    },
+    {
+      "from": "reduction",
+      "to": "theorem11"
+    },
+    {
+      "from": "pcp",
+      "to": "hastad"
+    },
+    {
+      "from": "hastad",
+      "to": "gadget"
+    },
+    {
+      "from": "kms",
+      "to": "shortcode"
+    },
+    {
+      "from": "shortcode",
+      "to": "theorem11"
+    },
+    {
+      "from": "gadget",
+      "to": "theorem11"
+    },
+    {
+      "from": "pcp",
+      "to": "maxcut"
+    },
+    {
+      "from": "pcp",
+      "to": "vc"
+    },
+    {
+      "from": "gw",
+      "to": "maxcut"
+    },
+    {
+      "from": "theorem11",
+      "to": "gap"
+    },
+    {
+      "from": "maxcut",
+      "to": "gap"
+    },
+    {
+      "from": "vc",
+      "to": "gap"
+    }
+  ]
+}

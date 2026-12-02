@@ -32,6 +32,10 @@ and the Mathlib Initiative, or publication in a major journal), also update `sta
 problem open. Always confirm such an event in a primary source (the certifying body's own statement or the paper
 itself) before acting; secondary coverage alone is not enough.
 
+For a watched problem that has no page yet (its entry in `src/data/watch.json` carries `status`, `verification`
+and `note`), apply the same rule there: when a primary source confirms that it was solved, disproved, or (for a
+cryptographic scheme) broken, update those three fields, citing the source in `note`.
+
 ## 4. Honesty rules
 - Always distinguish "Lean verified", "manuscript only" and "peer reviewed". A Lean proof verifies the
   proof, not that the formal statement is the famous problem: check the `Challenge.lean`.

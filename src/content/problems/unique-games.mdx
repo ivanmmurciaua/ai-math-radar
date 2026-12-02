@@ -1,0 +1,182 @@
+---
+title: "Unique Games Conjecture"
+short: "Khot's 2002 conjecture says that a very simple kind of constraint puzzle is hard to approximate, and it would explain why the best known approximation algorithms for Max-Cut, Vertex Cover and many other problems cannot be improved. In September 2026 OpenAI posted a manuscript claiming a proof, with a Lean statement. Nobody outside OpenAI has reviewed it."
+kind: complexity
+area: "Computational complexity, approximation algorithms"
+status: claimed
+verification: lean-partial
+breakRisk: 85
+riskNote: "OpenAI's manuscript The Unique Games Theorem (2026-09-23, openai/math family 102) claims a proof, and the repository holds a Lean statement of the main theorem (OAI.UniqueGamesTheorem.theorem11, with a Comparator configuration for it). The scope note does not say that the proof passes the Comparator, I did not run it, and the repository lists community review of the family as unchecked. OpenAI describes its manuscripts as raw research data and warns that some unformalized results could have issues. The label is therefore lean-partial: a formal statement exists, but the check by outsiders has not happened, nobody has audited that the Lean statement is the conjecture people mean (the manuscript says it is an equivalent form), and the manuscripts are not peer reviewed. The number is kept below the 90 cap for a Lean-verified claim without community certification, and well under 100, which needs an accepted or independently confirmed proof. It is high because a formal statement and a detailed construction exist and the manuscript builds on the published Khot, Minzer and Safra expansion theorem."
+year:
+  posed: 2002
+  solved: 2026
+solvers: ["OpenAI internal model"]
+leanGraph: unique-games
+sources:
+  - label: "openai/math, family 102: The Unique Games Conjecture and optimal approximation thresholds (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/102.md"
+  - label: "openai/math, UniqueGamesTheorem.lean (comparator statement, theorem11)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/UniqueGamesTheorem.lean"
+  - label: "OpenAI, The Unique Games Theorem (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf"
+  - label: "OpenAI, A Direct Proof of Optimal Max-Cut Hardness (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf"
+  - label: "OpenAI, The Factor-Two Hardness Threshold for Vertex Cover (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/paper.pdf"
+  - label: "openai/math, OptimalMaxCut.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/OptimalMaxCut.lean"
+  - label: "openai/math, VertexCover.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/VertexCover.lean"
+  - label: "Khot, On the power of unique 2-prover 1-round games, STOC 2002, 767-775"
+    url: "https://doi.org/10.1145/509907.510017"
+  - label: "Goemans and Williamson, Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming, J. ACM 42 (1995)"
+    url: "https://doi.org/10.1145/227683.227684"
+  - label: "Khot, Kindler, Mossel and O'Donnell, Optimal inapproximability results for MAX-CUT and other 2-variable CSPs?, SIAM J. Comput. 37 (2007), 319-357"
+    url: "https://doi.org/10.1137/S0097539705447372"
+  - label: "Khot and Regev, Vertex cover might be hard to approximate to within 2 - ε, J. Comput. Syst. Sci. 74 (2008), 335-349"
+    url: "https://doi.org/10.1016/j.jcss.2007.06.019"
+  - label: "Raghavendra, Optimal algorithms and inapproximability results for every CSP?, STOC 2008, 245-254"
+    url: "https://doi.org/10.1145/1374376.1374414"
+  - label: "Khot, Minzer and Safra, Pseudorandom sets in Grassmann graph have near-perfect expansion, Annals of Mathematics 198 (2023)"
+    url: "https://doi.org/10.4007/annals.2023.198.1.1"
+  - label: "Håstad, Some optimal inapproximability results, J. ACM 48 (2001)"
+    url: "https://doi.org/10.1145/502090.502098"
+  - label: "Arora, Lund, Motwani, Sudan and Szegedy, Proof verification and the hardness of approximation problems, J. ACM 45 (1998)"
+    url: "https://doi.org/10.1145/278298.278306"
+  - label: "Wikipedia: Unique games conjecture"
+    url: "https://en.wikipedia.org/wiki/Unique_games_conjecture"
+  - label: "Mathlib: Turing.FinTM2 and TM2ComputableInPolyTime (Mathlib/Computability/TuringMachine/Computable.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Computability/TuringMachine/Computable.lean"
+  - label: "Comparator, the tool that checks a Lean proof against a fixed statement"
+    url: "https://github.com/leanprover/comparator"
+timeline:
+  - date: "1995"
+    text: "Goemans and Williamson give a semidefinite-programming algorithm that cuts at least about 0.878 of the best Max-Cut. Nobody can improve it in the following decades."
+  - date: "2002"
+    text: "Khot states the Unique Games Conjecture at STOC, together with an algorithmic study of the problem."
+  - date: "2007"
+    text: "Khot, Kindler, Mossel and O'Donnell show that, if the conjecture holds, 0.878 is the best possible ratio for Max-Cut."
+  - date: "2008"
+    text: "Khot and Regev show that, if the conjecture holds, Vertex Cover cannot be approximated within 2 - ε. Raghavendra shows that, if it holds, one simple semidefinite program is optimal for every constraint satisfaction problem."
+  - date: "2017-2018"
+    text: "Khot, Minzer and Safra and co-authors prove hardness of 2-to-2 games, a weaker relative of Unique Games, by showing near-perfect expansion of the Grassmann graph. It gives Unique Games hardness only with completeness near one half."
+  - date: "2026-09-23"
+    text: "OpenAI posts The Unique Games Theorem in openai/math (family 102), with four companion manuscripts on Max-Cut, Vertex Cover, Min-UnCut and directed feedback vertex set, and a Lean formalization of each main statement."
+tags: ["Unique Games", "approximation", "hardness", "AI-claimed", "Lean 4", "Max-Cut", "Vertex Cover", "PCP"]
+---
+import UniqueGamesViz from '../../components/viz/UniqueGamesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/unique-games.json';
+
+<UniqueGamesViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine a school dance where every pair of friends has a secret rule: "if you wear the red hat, your friend must wear the green scarf". Every rule is one to one. Tell me the first friend's outfit and the rule gives exactly one outfit for the other. You get a huge list of such rules and you must pick outfits to keep as many rules as possible.
+
+If some outfits break no rule, you can find them by following the rules from person to person. The hard question is the messy case: suppose that a perfect choice breaks almost nothing, but you only see the rules. Can you find a choice that keeps a decent share of them?
+
+In 2002 the computer scientist Subhash Khot guessed that this can be extremely hard even for these very strict rules, and that this single guess would explain why many other problems, such as splitting a network into two groups, seem to have a best possible "good enough" answer that nobody can beat.
+
+In September 2026 OpenAI posted a manuscript saying it proved the guess. The paper comes with a computer-checkable statement, but at the time of writing no outside expert has confirmed it. So treat it as a claim.
+  </Level>
+
+  <Level id="eli18">
+Many practical problems are constraint satisfaction problems (CSPs): variables take values, and each constraint accepts some combinations. Satisfying all constraints is often NP-hard, so we settle for approximation: find an assignment that satisfies a fraction of the constraints, with a guaranteed ratio against the best possible.
+
+The classic example is Max-Cut. Split the vertices of a graph into two sides to cut as many edges as possible. Picking sides at random cuts half of the edges on average, which is a ratio of at least $1/2$. In 1995 Goemans and Williamson used semidefinite programming (a way of placing vertices on a sphere and cutting by a random plane) to guarantee about $0.878$. Nobody found better. Proving that you cannot do better is a different matter: NP-hardness is only known for ratios very close to $1$ (about $0.941$, from Håstad's work), so a gap between $0.878$ and $0.941$ stayed open for decades. Vertex Cover has the same shape: a simple factor-$2$ algorithm, and hardness proved only far below $2$.
+
+Khot's insight was to isolate one puzzle, Unique Games, in which every constraint is a one-to-one matching of labels. Each vertex gets one of $k$ labels, and each edge $(u, v)$ says "the label at $v$ must be $\pi(\text{label at } u)$" for a permutation $\pi$. The Unique Games Conjecture (UGC) says: for every small $\varepsilon$ and $\delta$ there is a label set size $k$ for which it is NP-hard to tell instances where $1 - \varepsilon$ of the constraints can be met from instances where at most $\delta$ can.
+
+Why care? Because reductions from this puzzle are unusually clean. If UGC is true, then the Goemans–Williamson $0.878$ is optimal for Max-Cut, $2$ is the right answer for Vertex Cover, and for every CSP a single semidefinite program gives the best possible ratio. One conjecture explains a whole zoo of thresholds that all sat exactly at the best known algorithm.
+
+The 2026 claim is that UGC is a theorem, so those results would stop being conditional. The visualization above lets you play a tiny Unique Games instance, run Max-Cut heuristics against the $0.878$ line, and see which gaps the claim would close. It does not show NP-hardness: no widget can, since hardness only appears on huge inputs.
+  </Level>
+
+  <Level id="tech">
+## The problem
+
+A Unique Games instance is a directed graph $G = (V, E)$, a finite label set $K$ with $|K| = k$, and for each edge $e = (u, v)$ a permutation $\pi_e : K \to K$. A labeling $a : V \to K$ satisfies $e$ if $a(v) = \pi_e(a(u))$. Its value is the fraction of satisfied edges, and $\operatorname{val}(G)$ is the maximum over labelings. If $\operatorname{val}(G) = 1$, one label at one vertex forces all labels in its connected component, so deciding it is easy. The question is the imperfect case.
+
+For a random labeling each edge holds with probability $1/k$. Khot's conjecture (2002), in the edge-value form that the 2026 manuscript cites:
+
+$$\forall\, \varepsilon, \delta > 0\ \ \exists\, k:\quad \text{it is NP-hard to distinguish } \operatorname{val}(G) \ge 1 - \varepsilon \text{ from } \operatorname{val}(G) \le \delta,$$
+
+for instances over $k$ labels. It is a gap problem with completeness $1 - \varepsilon$ and soundness $\delta$.
+
+## What it explains
+
+Under UGC, the following peer-reviewed results hold. Each is conditional, so none is a theorem about NP until UGC is settled.
+
+- Max-Cut. Goemans and Williamson (1995) get ratio $\alpha_{GW} \approx 0.87856$. Khot, Kindler, Mossel and O'Donnell (2007), with the Majority Is Stablest theorem, show that under UGC no polynomial algorithm beats $\alpha_{GW}$ unless P = NP.
+- Vertex Cover. A maximal matching gives a factor $2$. Khot and Regev (2008) show that under UGC factor $2 - \varepsilon$ is NP-hard for every $\varepsilon > 0$.
+- Every CSP. Raghavendra (2008) shows that, under UGC, a certain semidefinite program with a rounding scheme achieves the best possible ratio for each CSP, and that this ratio equals the integrality gap of the program.
+
+Without UGC the NP-hardness known for these problems is weaker, for example about $16/17$ for Max-Cut (Håstad, 2001) and about $\sqrt 2$ for Vertex Cover (a consequence of the 2-to-2 theorem below).
+
+## Prior progress: 2-to-2 games
+
+A 2-to-1 or 2-to-2 constraint is a weaker kind of constraint than a permutation: each label is compatible with two labels on the other side. Khot, Minzer and Safra (STOC 2017, and a 2018 expansion theorem, building on work of Dinur, Khot, Kindler, Minzer and Safra) proved the 2-to-2 games conjecture by showing that small sets in the Grassmann graph expand almost perfectly. The result is published in the Annals (2023). It gives hardness for Unique Games only with completeness near $1/2$, not near $1$. The manuscript says that getting completeness arbitrarily close to $1$ "was a separate problem".
+
+## The 2026 claim
+
+OpenAI's manuscript The Unique Games Theorem (2026-09-23) proves, for every fixed $\varepsilon, \delta \in (0, 1/2)$, a deterministic polynomial-time reduction from 3SAT to explicit unweighted Unique Games over the alphabet $\mathbb{F}_2^s$, where $s$ depends only on $\varepsilon$ and $\delta$, with
+
+$$\varphi \text{ satisfiable} \Rightarrow \operatorname{val}(G_\varphi) \ge 1 - \varepsilon, \qquad \varphi \text{ unsatisfiable} \Rightarrow \operatorname{val}(G_\varphi) \le \delta.$$
+
+The graph is simple and bipartite, and every constraint is a translation $a(v) = a(u) + c_e$. The manuscript says that binary translation constraints are a known equivalent form of the conjecture (it cites Khot, Kindler, Mossel and O'Donnell). That is how a statement with $\varepsilon, \delta < 1/2$ and an alphabet $\mathbb{F}_2^s$ becomes the usual conjecture.
+
+The manuscript's outline, as I read the introduction (I did not check the proofs):
+
+- The input is Håstad's gap for three-variable parity equations. Its tests are encoded with a long-code-like object, and tables are folded and keyed so that answers are comparable.
+- For soundness it keeps the matrix short code of Barak, Kothari and Steurer and the Grassmann-expansion inverse theorem of Khot, Minzer and Safra.
+- The new ingredient is a "latent alphabet gadget": a nonlinear map $C : V \to K$ on a larger binary space $V$ that stays almost unchanged under the test's noise but whose noise is still detected by linear tests. This is what pushes completeness from $1/2$ toward $1$.
+- Section 8 derives the approximation consequences (Max-Cut, Vertex Cover, ordering CSPs, cut and deletion problems) from the main theorem. The repository also posts companion manuscripts with direct reductions from 3SAT for Max-Cut, Vertex Cover, Min-UnCut and directed feedback vertex set. They are meant to be independent of the new gadget and rely on established PCP and Label Cover results.
+
+If correct, Max-Cut would be NP-hard to approximate beyond $\alpha_{GW}$, Vertex Cover NP-hard below $2$, and Raghavendra's semidefinite program would be optimal for all CSPs in the unconditional sense.
+
+## Verification level
+
+The label is lean-partial. The sources say:
+
+- The manuscripts are OpenAI's own and are not peer reviewed. The repository's README calls them raw research data and warns that some unformalized results could have issues.
+- A Lean statement of the main theorem exists (theorem11) and the repository lists a Comparator configuration for it. The scope note describes it as "the formalized result", but I found no statement that the full proof has passed the Comparator, and I did not run it. Review of the family by the community is marked unchecked.
+- The claim rests on a specific new gadget. I know of no published expert response to it. My breakRisk of 85 reflects that a formal statement exists and the construction builds on published theorems, not that the claim is accepted.
+
+I cannot tell whether the Lean statement says exactly what the conjecture says. The manuscript argues the translation form is equivalent to the standard one, and that equivalence is a published result outside Lean.
+  </Level>
+
+  <Level id="lean">
+OpenAI's formalization lives in `openai/math/lean`. The scope note for family 102 (`lean/docs/102.md`) describes five results and links five comparator statement files. The main one, `ComparatorChallenges/UniqueGamesTheorem.lean`, is the statement, written with `sorry` so that the Comparator can check a separate proof against it. The other four are `OptimalMaxCut.lean`, `VertexCover.lean`, `MinUncut.lean` and `DirectedFeedback.lean`.
+
+What the scope note says, in its own words: "The formalized result gives, for every fixed $0<\varepsilon,\delta<1/2$, a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite unique games." It adds that satisfiable inputs have value at least $1-\varepsilon$, unsatisfiable inputs have value at most $\delta$, the alphabet is a fixed $\mathbb F_2^s$ that depends only on the errors, and every constraint is a translation.
+
+The statement itself is short:
+
+```lean
+theorem theorem11 (ε δ : ℝ)
+    (hε : 0 < ε) (hεhalf : ε < 1 / 2)
+    (hδ : 0 < δ) (hδhalf : δ < 1 / 2) :
+    Nonempty (Explicit.MachineOutputContract.BinaryGapReduction ε δ) := by
+  sorry
+```
+
+The work is in the definitions. `BinaryGapReduction` bundles a fixed alphabet and coordinates `Fin alphabet ≃ F2^dimension`, a function `construct` from bit strings to Unique Games instances, a proof that every output is simple, bipartite and translation-only, a polynomial-time Turing machine for `construct` (`Turing.TM2ComputableInPolyTime`, with finite stack alphabets), and the two inequalities for completeness and soundness. The instances are built from `PermutationTable`, which stores both the permutation and its inverse so that invertibility is part of the data. The input language is binary 3SAT, with variable names written in a prefix-free encoding, so the running time is measured on the raw bit length.
+
+What is and is not covered, according to the scope note and the files I read:
+
+- The main reduction, in the translation form, has a formal statement. Whether the proof passes the Comparator is not stated in the note, and I did not run it. The repository's catalogue lists a Comparator configuration for `OAI.UniqueGamesTheorem.theorem11`, but a configuration is not a result.
+- The step from this translation form to the usual conjecture (arbitrary permutations, any alphabet) is not in the statement. It is a published equivalence that the manuscript cites, not something Lean proves here.
+- Max-Cut beyond $\alpha_{GW}$, Vertex Cover below factor two, Min-UnCut and directed feedback vertex set have their own comparator statements, each described in the note as a gap reduction from 3SAT with no assumption that P differs from NP built in. They are separate statements, each a polynomial-time reduction from binary 3SAT.
+- The note covers the statements of those theorems. It says nothing about the optimal-CSP result of Raghavendra, the ordering-CSP consequences or the other results of Section 8, so I treat those as unformalized.
+- Everything cited from outside is outside Lean as far as I know: the PCP theorem, Håstad's parity gap and the Khot–Minzer–Safra expansion theorem. The scope note and the manuscript call them established results used as input. I did not read OpenAI's proof files, so I do not know whether they are proved in Lean or taken as hypotheses.
+
+OpenAI's repository lists the formalization review status for this family as unchecked, and says some unformalized results could have issues. So the Lean statement rules out one kind of error (a wrong proof of a stated theorem, if the Comparator passes) but not another (a statement that does not mean what is intended). Checking that is for a reader of `UniqueGamesTheorem.lean`, about 200 lines.
+
+The map below shows the claim and the results around it. Gray nodes are in Mathlib, blue ones are definitions in OpenAI's file, gray ellipses are lemmas from the manuscript, green ones are results (almost all of them peer reviewed papers without Lean, as the descriptions say), the star is the formal statement, and the pink node marks what is not settled. Click a node to see its explanation.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />
