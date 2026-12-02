@@ -52,7 +52,7 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Integer factoring (RSA) page.
+- Integer factoring (RSA) page. Cite primary sources, not press coverage: Weis's RSA-896 post (https://saweis.net/posts/rsa-896.html: Claude ported CADO-NFS to GPUs, about 30 GPU-years over 10 days, does not affect RSA-2048), Cognition's RSA-260 post (https://cognition.com/blog/factoring-rsa-260: about 4,900 GPU-days, about $400k, and an estimate of about $30M per RSA-1024 number for a frontier lab) and the Wikipedia RSA numbers table (RSA-270, 895 bits, 2026-11-12). Avoid the Crypto Briefing article: no sources linked, wrong on compute cost and on how GNFS scales.
 - Elliptic-curve discrete log page.
 - SHA-256 page.
 - AES page.
