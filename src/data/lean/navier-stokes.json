@@ -1,6 +1,6 @@
 {
  "title": "Navier–Stokes: problem map",
- "note": "Map of the problem: pink nodes are what is still missing",
+ "note": "Map of the problem: the Clay problem is answered by the forced breakdown alternatives (C) and (D), proved by OpenAI and checked in Lean; the unforced alternatives (A) and (B) are the pink gap nodes that are still missing",
  "nodes": [
   {
    "id": "fderiv",
@@ -45,7 +45,7 @@
    "id": "blowup",
    "label": "Finite-time blow-up",
    "kind": "def",
-   "plain": "A smooth solution that stops existing at a finite time T because some derivative of u becomes unbounded as t → T. Option C and D of the Clay statement ask for exactly this to happen for some data. Not in Mathlib: a formal statement would have to define it."
+   "plain": "A smooth solution that stops existing at a finite time T because some derivative of u becomes unbounded as t → T (or, in the Clay formulation, no global smooth solution with bounded energy exists). Alternatives C and D of the Clay statement ask for exactly this to happen for some smooth data and smooth force. Not in Mathlib: OpenAI's and DeepMind's Lean files define it by negating the existence of a global smooth solution."
   },
   {
    "id": "leray",
@@ -100,26 +100,54 @@
    "id": "oai",
    "label": "OpenAI 2026: computation",
    "kind": "theorem",
-   "plain": "Manuscripts dated 2026-09-27 and 2026-10-06 plus Lean statements (family 376 of openai/math): smooth forced Navier–Stokes flows in which a particle detects whether any given Turing machine halts. The solutions stay smooth, so this is not blow-up. Lean-checked as a formalization, but the repository marks it as not yet reviewed by the community.",
+   "plain": "Manuscripts dated 2026-09-27 and 2026-10-06 plus Lean statements (family 376 of openai/math): smooth forced Navier–Stokes flows in which a particle detects whether any given Turing machine halts. The solutions stay smooth, so this is not blow-up, and it is a secondary result next to the breakdown proof. Lean statement only, repository marks it as not yet reviewed by the community.",
    "ref": "family 376, openai/math"
   },
   {
+   "id": "oaiproof",
+   "label": "OpenAI Lean proof (C, D)",
+   "kind": "theorem",
+   "plain": "Repository openai/NavierStokesAndEuler (created 2026-09-08, Apache-2.0): Lean 4 formalization of OpenAI's paper 'Finite time blowup for Navier–Stokes'. For every positive viscosity there are smooth data and a smooth force with no global smooth solution, on R^3 (bounded-energy version) and on the torus. Written by an internal OpenAI model. The formal-conjectures project links to this repository as the formal proof; a preprint argues the Lean proof does not correspond to the natural-language proof.",
+   "ref": "openai/NavierStokesAndEuler"
+  },
+  {
+   "id": "thmC",
+   "label": "(C) Breakdown on R^3",
+   "kind": "theorem",
+   "plain": "navier_stokes_breakdown_R3: for every nu > 0 there exist smooth, divergence-free, rapidly decaying initial velocity and smooth, rapidly decaying force such that no smooth solution with bounded energy exists on R^3 x [0, ∞). Marked 'research solved' in DeepMind's formal-conjectures, with the OpenAI Lean proof as formal proof.",
+   "ref": "navier_stokes_breakdown_R3"
+  },
+  {
+   "id": "thmD",
+   "label": "(D) Breakdown on the torus",
+   "kind": "theorem",
+   "plain": "navier_stokes_breakdown_periodic: for every nu > 0 there exist smooth periodic initial velocity and smooth force (periodic in space, decaying in time) such that no smooth periodic solution exists for all time. Marked 'research solved' in formal-conjectures.",
+   "ref": "navier_stokes_breakdown_periodic"
+  },
+  {
+   "id": "euler",
+   "label": "OpenAI: unforced Euler blow-up",
+   "kind": "theorem",
+   "plain": "OpenAI's second paper and Lean files: smooth, compactly supported, divergence-free initial velocity on R^3 whose solution of the unforced incompressible Euler equations (no viscosity) develops a finite-time singularity. Euler, not Navier–Stokes, so it does not decide (A) or (B).",
+   "ref": "openai/NavierStokesAndEuler"
+  },
+  {
    "id": "gapblow",
-   "label": "Genuine blow-up construction",
+   "label": "Unforced blow-up (open)",
    "kind": "gap",
-   "plain": "Missing: a blow-up proof for the real 3D Navier–Stokes equations (options C or D). Known blow-ups are for modified equations (Tao), for Euler (no viscosity), or for Euler with boundary or low regularity. Tao's idea of turning a fluid computer into blow-up is not carried out for any real flow."
+   "plain": "Breakdown with force (C, D): no longer missing, see the OpenAI Lean proof node. What is still missing is blow-up with NO force: a singular solution of the unforced 3D Navier–Stokes equations (and the opposite, a regularity proof, see the next node). OpenAI's separate Euler paper gives an unforced singularity only for the inviscid equations."
   },
   {
    "id": "gapreg",
-   "label": "Global regularity proof",
+   "label": "Unforced global regularity (A, B)",
    "kind": "gap",
-   "plain": "Missing: a proof that every smooth, finite-energy initial velocity in 3D leads to a solution that stays smooth for all time (options A or B). The obstacle is that the energy is supercritical in 3D: the controlled quantities are too weak to control stretching of vorticity."
+   "plain": "Missing: a proof that every smooth, finite-energy initial velocity in 3D, with no force, leads to a solution that stays smooth for all time (alternatives A on R^3 and B on the torus). Still open as of the DeepMind formal-conjectures file. The obstacle is that the energy is supercritical in 3D: the controlled quantities are too weak to control stretching of vorticity. Note that a global regularity proof is not possible for the forced problem any more, since (C) and (D) are proved."
   },
   {
    "id": "main",
    "label": "Navier–Stokes problem",
    "kind": "main",
-   "plain": "Prove one of: global smooth solutions exist for all smooth, divergence-free initial data on R^3 (A) or on the torus (B), or find data and a force that give a breakdown (C on R^3, D on the torus). Open; Clay Millennium Prize."
+   "plain": "The Clay problem asks for any one of: global smooth solutions for all smooth data with no force on R^3 (A) or on the torus (B), or smooth data and a smooth force with a breakdown on R^3 (C) or on the torus (D). Answered via (C) and (D) by OpenAI's 2026 proof, Lean-formalized; a critique preprint questions whether the Lean proof matches the natural-language paper, and no Clay decision is known. The unforced versions (A) and (B) remain open."
   }
  ],
  "edges": [
@@ -212,10 +240,6 @@
    "to": "gapblow"
   },
   {
-   "from": "oai",
-   "to": "gapblow"
-  },
-  {
    "from": "gapreg",
    "to": "main"
   },
@@ -226,6 +250,38 @@
   {
    "from": "nssol",
    "to": "main"
+  },
+  {
+   "from": "nssol",
+   "to": "oaiproof"
+  },
+  {
+   "from": "blowup",
+   "to": "oaiproof"
+  },
+  {
+   "from": "oaiproof",
+   "to": "thmC"
+  },
+  {
+   "from": "oaiproof",
+   "to": "thmD"
+  },
+  {
+   "from": "blowup",
+   "to": "euler"
+  },
+  {
+   "from": "thmC",
+   "to": "main"
+  },
+  {
+   "from": "thmD",
+   "to": "main"
+  },
+  {
+   "from": "euler",
+   "to": "gapblow"
   }
  ]
 }

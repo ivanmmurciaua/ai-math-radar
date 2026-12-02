@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactElement, type RefObject } from 'react';
 
-type Mode = 'fluid' | 'stretch' | 'computer';
+type Mode = 'fluid' | 'stretch' | 'computer' | 'proved';
 
 const MONO = 'var(--mono)';
 const PINK = '#f472b6';
@@ -558,7 +558,7 @@ function StretchView({ active }: { active: boolean }) {
       </svg>
       <div style={S.stats} aria-live="polite">{verdict}</div>
       <p style={S.cap}>
-        A cartoon of the 3D mechanism, not a solution of Navier–Stokes. A thin tube of rotating fluid is pulled along its axis. The fluid cannot be compressed, so the tube gets thinner as it gets longer, and the circulation around it is conserved, so the spin per unit area (the vorticity ω) grows like the stretching factor. Viscosity ν spreads the core out again: with a fixed strain, the two balance at ω = σ/(4ν). The checkbox makes the strain proportional to ω itself, as vortex stretching does in a real 3D flow, and then the outcome depends on a race between ν and σ/4. The real question is whether the true equations can ever lose that race. In 2D there is no stretching, which is why the problem is solved there.
+        A cartoon of the 3D mechanism, not a solution of Navier–Stokes. A thin tube of rotating fluid is pulled along its axis. The fluid cannot be compressed, so the tube gets thinner as it gets longer, and the circulation around it is conserved, so the spin per unit area (the vorticity ω) grows like the stretching factor. Viscosity ν spreads the core out again: with a fixed strain, the two balance at ω = σ/(4ν). The checkbox makes the strain proportional to ω itself, as vortex stretching does in a real 3D flow, and then the outcome depends on a race between ν and σ/4. The real question is whether the true equations can lose that race. With a smooth external force they can: OpenAI’s 2026 Lean-formalized construction (see the “What was proved” tab) makes a stretched, spiralling vortex break down in finite time. Whether they can lose it with no force at all is still open. In 2D there is no stretching, which is why the problem is solved there.
       </p>
     </div>
   );
@@ -722,7 +722,34 @@ function ComputerView({ active }: { active: boolean }) {
       </svg>
       <div style={S.stats} aria-live="polite" role="status">{status}</div>
       <p style={S.cap}>
-        Illustrative cartoon of OpenAI’s 2026 construction (Lean-checked, not yet community-reviewed). The state and the counter of a tiny machine are encoded as the position of one fluid particle. Each step of the machine is a smooth, area-preserving shear, which an incompressible flow can do, so the particle walks through the grid following the program, and it enters the green region exactly when the machine halts. In the real result the flows are smooth forced Navier–Stokes solutions on a 3-torus (or in R³), with a force chosen to make the planned flow an exact solution, and the machine can be any Turing machine. This shows that these flows can compute, and so some questions about them are undecidable. It does not produce blow-up: every flow involved stays smooth.
+        Illustrative cartoon of OpenAI’s 2026 universal-computation result (family 376 of openai/math; Lean statement, not yet community-reviewed). This is a different, secondary result from OpenAI’s breakdown proof described in the “What was proved” tab. The state and the counter of a tiny machine are encoded as the position of one fluid particle. Each step of the machine is a smooth, area-preserving shear, which an incompressible flow can do, so the particle walks through the grid following the program, and it enters the green region exactly when the machine halts. In the real result the flows are smooth forced Navier–Stokes solutions on a 3-torus (or in R³), with a force chosen to make the planned flow an exact solution, and the machine can be any Turing machine. This shows that these flows can compute, and so some questions about them are undecidable. It does not produce blow-up: every flow involved stays smooth. The breakdown result is a separate construction.
+      </p>
+    </div>
+  );
+}
+
+/* ───────────── Mode 4: what was proved ───────────── */
+function ProvedView(): ReactElement {
+  const cell = (tone: 'open' | 'done'): CSSProperties => ({
+    border: '1px solid var(--line)', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.45,
+    background: tone === 'done' ? 'rgba(80,200,120,0.14)' : 'var(--bg-3)',
+  });
+  const head: CSSProperties = { fontSize: 13, color: 'var(--muted)', padding: '6px 4px', alignSelf: 'end' };
+  return (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(90px,0.7fr) 1fr 1fr', gap: 8 }}>
+        <div />
+        <div style={head}>Whole space R³</div>
+        <div style={head}>Torus R³/Z³</div>
+        <div style={head}>No force (f = 0)</div>
+        <div style={cell('open')}>(A) Smooth solutions always exist. Open.</div>
+        <div style={cell('open')}>(B) Smooth solutions always exist. Open.</div>
+        <div style={head}>Smooth force allowed</div>
+        <div style={cell('done')}>(C) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
+        <div style={cell('done')}>(D) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
+      </div>
+      <p style={S.cap}>
+        The four alternatives of the official Clay statement. Proving any one of them answers the Clay problem. OpenAI’s manuscript and Lean files establish (C) and (D) for every positive viscosity: smooth data and a smooth force for which no global smooth solution exists. DeepMind’s formal-conjectures project marks (C) and (D) as solved and keeps (A) and (B), the unforced versions most people have in mind, as open. A preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language proof, and no Clay decision is known.
       </p>
     </div>
   );
@@ -733,7 +760,7 @@ export default function NavierStokesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('fluid');
   const boxRef = useRef<HTMLElement>(null);
   const active = useActive(boxRef);
-  const tabs: [Mode, string][] = [['fluid', '2D fluid'], ['stretch', 'Vortex stretching'], ['computer', 'Fluid computer']];
+  const tabs: [Mode, string][] = [['fluid', '2D fluid'], ['stretch', 'Vortex stretching'], ['computer', 'Fluid computer'], ['proved', 'What was proved']];
   return (
     <section ref={boxRef} style={S.box} aria-label="Interactive visualization of the Navier–Stokes problem">
       <div role="tablist" style={S.tabs}>
@@ -747,6 +774,7 @@ export default function NavierStokesViz(): ReactElement {
         {mode === 'fluid' && <FluidView active={active} />}
         {mode === 'stretch' && <StretchView active={active} />}
         {mode === 'computer' && <ComputerView active={active} />}
+        {mode === 'proved' && <ProvedView />}
       </div>
     </section>
   );
