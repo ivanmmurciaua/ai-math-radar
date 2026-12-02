@@ -24,6 +24,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - The tracking agent runs locally, never as a cloud scheduled task.
 - `main` only changes through pull requests; the daily PR merges itself only if it touches nothing but `src/data/` and `inbox/`.
 - Internal links go through `url()` so the site works under the GitHub Pages base path.
+- Before writing or updating a page, check google-deepmind/formal-conjectures, openai/math, anthropics/formal-math and the feed for 2026 results on that problem (twice a big 2026 result was missed: Riemann, Navier–Stokes).
 - Do not invent URLs, authors, numbers or Mathlib names; check sources before citing them (Mathlib names against leanprover-community/mathlib4).
 - Code and texts are CC0; `src/data/repos/*.json` keeps the Apache-2.0 license of its sources.
 - Microsoft Research was evaluated as a source (2026-12-02): no AI-for-math repo to ingest and no 2026 math announcement; its RSS rejects automated clients, and we do not disguise the tracker as a browser.
@@ -33,8 +34,8 @@ A static site that explains the big math problems, solved and open, at four leve
 - Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme; sober labels chosen by the owner) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals. A "How to read this page" legend (#legend, linked from every gauge) explains the break-risk bands (cold, warm, hot, settled), the statuses and the verification levels, generated from `src/components/labels.ts`.
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.
-- Riemann page: critical strip with zero-free regions (classical, the 2026 Re s > 7/8 claim, what RH claims), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.
-- Navier–Stokes page: real 2D pseudo-spectral vorticity solver, vortex-stretching cartoon, and a cartoon of the 2026 forced Navier–Stokes computation result (computation, not blow-up).
+- Riemann page: solved (Alpöge, Lean-certified 2026-11-21; GRH for primitive Dirichlet L-functions proved in the same library); critical strip with zero-free regions (classical, the 2026 Re s > 7/8 result, what RH says), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.
+- Navier–Stokes page: solved via Clay alternatives (C)/(D), breakdown with forcing (OpenAI, Lean, September 2026), with the unforced (A)/(B) still open; real 2D pseudo-spectral vorticity solver, vortex-stretching cartoon, a fluid-computer cartoon of the forced computation result, and a "What was proved" grid.
 - Lattices page: good vs bad basis with Babai rounding, a tiny LWE instance with and without noise, and how "galactic" the 2026 quantum Module-LWE bound is.
 - ETH page: brute force vs DPLL counting run live, exponential vs subexponential growth, and the ETH-based lower bounds the 2026 refutation removes.
 - VP vs VNP page: determinant vs permanent with exact BigInt/Ryser computation, growth rates, and 2×2 arithmetic circuits.
@@ -51,9 +52,21 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Classical crypto pages: integer factoring / RSA, elliptic-curve discrete log, SHA-256, AES.
-- Post-quantum and niche crypto pages: code-based, SHA-3, ChaCha20, pairings, isogenies, HAWK.
-- Remaining open-problem pages: P vs NP, Yang–Mills, Birch and Swinnerton-Dyer, Goldbach, twin primes.
+- Integer factoring (RSA) page.
+- Elliptic-curve discrete log page.
+- SHA-256 page.
+- AES page.
+- Code-based crypto page (McEliece, HQC).
+- SHA-3 page.
+- ChaCha20 page.
+- Pairings page.
+- Isogenies page.
+- HAWK page.
+- P vs NP page.
+- Yang–Mills page.
+- Birch and Swinnerton-Dyer page.
+- Goldbach page.
+- Twin primes page.
 
 ## History
 
