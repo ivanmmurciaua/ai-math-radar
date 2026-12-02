@@ -1,0 +1,171 @@
+---
+title: "Hodge Conjecture"
+short: "Which holes in a shape can be drawn with polynomial equations? Open in general. In 2026 OpenAI claims it for abelian varieties with complex multiplication, with a Lean formalization, but that is a manuscript and unchecked."
+kind: millennium
+area: "Algebraic geometry"
+status: partial
+verification: lean-partial
+breakRisk: 18
+riskNote: "Updated 2026-12-02. The general conjecture is open and nothing in the 2026 results settles it. What exists is a partial result: on 6 October 2026 OpenAI posted a manuscript proving the rational Hodge conjecture for complex abelian varieties with complex multiplication (CM), in every dimension and codimension, with a Lean statement and solution (openai/math family 32). openai/math is raw research data, with review status unchecked: no peer review, no independent audit of the Lean library. The Lean scope document says it formalizes only the CM abelian variety theorem itself, using a Hodge-theory setup from a community repository; the consequences for the Tate and Hodge standard conjectures are outside it. CM abelian varieties are a very special family, so even if everything checks out, the distance to the general conjecture stays large. Recent related manuscripts from the same project were withdrawn on 7 October 2026 (Weil classes on split abelian eightfolds and two dependants); the CM paper was not among them. 18 reflects unusually active AI-assisted progress on special cases, not a close approach to the full problem."
+year:
+  posed: 1950
+solvers: []
+leanGraph: hodge
+sources:
+  - label: "Clay Mathematics Institute: Hodge Conjecture (Millennium Prize Problem, official description by Pierre Deligne)"
+    url: "https://www.claymath.org/millennium/hodge-conjecture/"
+  - label: "Wikipedia: Hodge conjecture"
+    url: "https://en.wikipedia.org/wiki/Hodge_conjecture"
+  - label: "Wikipedia: Lefschetz theorem on (1,1)-classes"
+    url: "https://en.wikipedia.org/wiki/Lefschetz_theorem_on_(1,1)-classes"
+  - label: "OpenAI, The rational Hodge conjecture for CM abelian varieties (6 October 2026, manuscript in openai/math)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf"
+  - label: "openai/math, Lean scope document for family 32"
+    url: "https://github.com/openai/math/blob/main/lean/docs/032.md"
+  - label: "openai/math, comparator challenge statement (Challenge.lean)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Challenge.lean"
+  - label: "openai/math repository (raw research data, review status unchecked)"
+    url: "https://github.com/openai/math"
+  - label: "HodgeConjecture: Lean statement of the Hodge conjecture used by the challenge (Paul-Lez)"
+    url: "https://github.com/Paul-Lez/HodgeConjecture"
+timeline:
+  - date: "1924"
+    text: "Lefschetz proves the (1,1) theorem: every rational class of type (1,1) on a smooth projective complex variety is the class of a divisor. This is the case p = 1 of the conjecture."
+  - date: "1950"
+    text: "Hodge raises the question of which cohomology classes are algebraic in his address to the International Congress of Mathematicians."
+  - date: "1962"
+    text: "Atiyah and Hirzebruch show that the version with integer coefficients is false."
+  - date: "1982"
+    text: "Deligne proves that every Hodge class on an abelian variety is an absolute Hodge class, an arithmetic property shared by algebraic classes (in Hodge cycles, motives, and Shimura varieties, with Milne, Ogus and Shih)."
+  - date: "2000"
+    text: "The Clay Mathematics Institute lists the Hodge conjecture as a Millennium Prize Problem."
+  - date: "2026-09-30"
+    text: "A first version of the OpenAI manuscript on CM abelian varieties appears in openai/math. Raw research data, unchecked."
+  - date: "2026-10-06"
+    text: "The revised manuscript The rational Hodge conjecture for CM abelian varieties is posted, claiming the rational Hodge conjecture for CM abelian varieties in every dimension and codimension, plus consequences for the Tate and Hodge standard conjectures."
+  - date: "2026-10-07"
+    text: "OpenAI withdraws three related manuscripts (Algebraicity of Weil classes on split abelian eightfolds, Algebraicity of Kuga–Satake Correspondences for K3 Surfaces, The rational Hodge conjecture for products of K3 surfaces) after a sign error. The CM paper is not on the list."
+  - date: "2026-10-29"
+    text: "openai/math adjusts diverging namespaces between the Comparator challenge and the solution for family 32."
+tags: ["Hodge conjecture", "algebraic cycles", "abelian varieties", "complex multiplication", "Millennium Prize", "Lean 4", "openai/math"]
+---
+import HodgeViz from '../../components/viz/HodgeViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/hodge.json';
+
+<HodgeViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Take a doughnut. It has one hole through the middle, and you can walk around it in two different ways: around the hole, or through it. A pretzel has more holes and more ways to walk. Mathematicians count these "ways to walk that you cannot shrink away" and call them the holes of a shape.
+
+Now suppose your shape is not drawn with a pencil but defined by equations, like the circle $x^2 + y^2 = 1$. Shapes cut out by polynomial equations are called algebraic. Inside such a shape you can draw smaller algebraic shapes, for example the curve where one more equation holds. These smaller shapes are the only ones you are allowed to use as "building blocks".
+
+Here is the puzzle. Every hole of a big shape can be described by a kind of number-pattern. Some patterns have a special, very regular look. The Hodge conjecture says: if a pattern has that special look, then it is not an accident. It must be the pattern of a combination of small shapes cut out by equations.
+
+In plain words: the holes that look like they come from equations really do come from equations.
+
+Nobody knows if this is always true. It is one of seven Millennium Prize problems. In October 2026 OpenAI posted a paper that proves it for one special family of very symmetric shapes, with a computer-checked version in Lean. That is exciting, but it is still raw research that nobody outside has fully checked, and the general question is wide open.
+  </Level>
+
+  <Level id="eli18">
+Start with topology. A closed surface like a torus has a first cohomology group that you can think of as "its independent loops": the torus has two (around and through), a surface with $g$ holes has $2g$. The numbers $b_k$ that count independent $k$-dimensional holes are the Betti numbers. For a smooth complex variety $X$ (the solution set of polynomial equations over $\mathbb{C}$) the cohomology groups $H^k(X, \mathbb{Q})$ are the same objects, with rational numbers as coefficients.
+
+Complex geometry adds a second structure. Over $\mathbb{C}$, each cohomology space splits into pieces $H^{p,q}$ that remember how many "holomorphic" and "anti-holomorphic" directions a class uses, with $p + q = k$. This is the Hodge decomposition. The diamond in the visualization above lists the dimensions of these pieces.
+
+Now the other side. If $Z$ is a subvariety of $X$ cut out by equations, with codimension $p$, it has a cohomology class in degree $2p$, and that class is always of type $(p,p)$ and rational. Such classes are called algebraic. So we get a one-way street: algebraic classes are rational classes of type $(p,p)$.
+
+The Hodge conjecture says the street goes both ways. Take a rational class that is of type $(p,p)$ (a Hodge class). Then it is a rational combination of classes of codimension-$p$ subvarieties. In short: Hodge type $(p,p)$ plus rational is enough to be algebraic.
+
+What is known? For $p = 1$ it is a theorem of Lefschetz (1924): the classes of divisors, i.e. subvarieties cut out by one equation, are exactly the rational $(1,1)$ classes. The ends of the range ($p = 0$, the whole variety, and $p = \dim X$, a point) are trivial. Beyond that, the conjecture is open in general, and the first hard case is a variety of dimension 4 with $p = 2$. It is also known that the same statement with integers in place of rationals is false.
+
+The 2026 claim is about a very symmetric family, abelian varieties with complex multiplication, which are tori with extra arithmetic structure.
+  </Level>
+
+  <Level id="tech">
+## The statement
+
+Let $X$ be a smooth projective complex variety, so a compact Kähler manifold. Its cohomology carries the Hodge decomposition
+
+$$H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X), \qquad \overline{H^{p,q}} = H^{q,p}, \qquad h^{p,q} = \dim_{\mathbb{C}} H^{p,q}.$$
+
+A rational Hodge class of degree $2p$ is an element of
+
+$$\operatorname{Hdg}^p(X) = H^{2p}(X, \mathbb{Q}) \cap H^{p,p}(X),$$
+
+where the intersection is taken inside $H^{2p}(X, \mathbb{C})$. Every closed algebraic subvariety $Z \subset X$ of codimension $p$ has a cycle class $[Z] \in H^{2p}(X, \mathbb{Q})$, and $[Z]$ lies in $\operatorname{Hdg}^p(X)$. The cycle class map $\mathrm{cl}: \mathrm{CH}^p(X)_{\mathbb{Q}} \to \operatorname{Hdg}^p(X)$ is therefore well defined.
+
+Hodge conjecture. For every smooth projective complex variety $X$ and every $p \ge 0$, the map $\mathrm{cl}: \mathrm{CH}^p(X)_{\mathbb{Q}} \to \operatorname{Hdg}^p(X)$ is surjective.
+
+The coefficients matter. The integral version, with $\mathbb{Z}$ in place of $\mathbb{Q}$, is false: Atiyah and Hirzebruch (1962) gave torsion counterexamples, and Kollár found non-torsion ones.
+
+## What is known
+
+- Lefschetz (1,1) theorem (1924): for $p = 1$ every class in $H^2(X, \mathbb{Z}) \cap H^{1,1}$ is the class of a divisor, so the conjecture holds for $p = 1$, even with integer coefficients. By hard Lefschetz this also gives codimension $\dim X - 1$.
+- Degrees $p = 0$ and $p = \dim X$ are trivial. Hence the conjecture holds for all varieties of dimension at most 3, and the first open degree is $p = 2$ on a fourfold.
+- Abelian varieties: $H^*(A, \mathbb{Q}) = \Lambda^* H^1(A, \mathbb{Q})$, and Hodge classes are not always generated by divisor classes (Weil classes on fourfolds). Deligne (1982) proved that every Hodge class on an abelian variety is absolutely Hodge, a property that algebraic classes enjoy, but this does not produce cycles.
+- Other classes of examples are checked case by case (for instance via the Mumford–Tate group), but no general method is known.
+
+## Why CM abelian varieties are a natural test case
+
+A complex abelian variety $A$ is of CM type if $\operatorname{End}(A) \otimes \mathbb{Q}$ contains a commutative semisimple $\mathbb{Q}$-algebra of dimension $2 \dim A$. Then the Mumford–Tate group is a torus, $H^1(A, \mathbb{Q})$ splits over a CM field into lines indexed by embeddings, and the Hodge classes can be described by a purely combinatorial balance condition on the tensors of those lines (Pohlmann). Deligne and André reduce them to Weil-type classes on auxiliary CM varieties. So the question is concrete and finite in each dimension, yet the dimension is unbounded, and one needs to construct algebraic cycles for the remaining classes. CM abelian varieties also control much of the arithmetic: CM points are dense in the moduli of abelian varieties.
+
+## The 2026 claim and its verification level
+
+OpenAI's manuscript of 6 October 2026 states: for every complex CM abelian variety $A$ and every $p \ge 0$, the map $\mathrm{CH}^p(A)_{\mathbb{Q}} \to H^{2p}(A, \mathbb{Q}) \cap H^{p,p}(A)$ is surjective. The manuscript deduces from it the generalized Hodge conjecture for CM abelian varieties, and, through theorems of Milne, the Tate conjecture for abelian varieties over finite fields and the Hodge standard conjecture for abelian varieties in arbitrary characteristic.
+
+Verification level here: lean-partial. The theorem itself, in the form above, has a Lean statement and a claimed solution; the consequences do not. The material sits in openai/math, whose review status is "unchecked": no peer review, and no independent audit of the Lean library or of its definitions. A formalization is only as meaningful as its statement. This one is expressed in a Hodge-theory setup from a community repository, not in Mathlib, so a reader must trust that those definitions mean what they should, and that the statement matches the textbook one. The project wording is also precise about scope: only the CM abelian variety theorem is formalized.
+
+A caution from the same project: on 7 October 2026 OpenAI withdrew three related manuscripts (Weil classes on split abelian eightfolds and two that depended on its construction) after a sign error. The CM paper was not on that list, but it shows that raw openai/math results can break.
+
+## What remains open
+
+The general conjecture, for every smooth projective complex variety, is untouched. Even among abelian varieties the claim covers only the CM ones. The statement is also false if "projective" is weakened to compact Kähler: Voisin gave counterexamples, so any proof must use projectivity (algebraic geometry), not just the Hodge decomposition. Approaches go through motives and absolute Hodge classes, and no route to the general case has come out of the CM result.
+  </Level>
+
+  <Level id="lean">
+## What Mathlib has
+
+Mathlib has a serious foundation for algebraic geometry: schemes (`AlgebraicGeometry.Scheme`), `Spec`, morphism properties such as smooth and integral, and group objects in categories (`CategoryTheory.GrpObj`). It also has CM number fields (`NumberField.IsCMField`). What it does not have, as far as we checked, is a cohomology theory for complex varieties that carries the Hodge decomposition: rational Betti cohomology, de Rham comparison, the Hodge filtration. Without these, even stating the Hodge conjecture needs new definitions.
+
+## What OpenAI formalized
+
+The scope document for family 32 in openai/math says:
+
+> The formalization proves that every rational Hodge class on a complex CM abelian variety is algebraic. For a smooth integral projective group scheme $X$ over $\mathbb C$ with the stated complex-multiplication data and every $p\ge0$, each rational Hodge class of degree $2p$ is a rational linear combination of cycle classes of codimension-$p$ algebraic subvarieties. The result applies in every dimension and codimension.
+
+and, on the hypothesis:
+
+> The complex-multiplication hypothesis is expressed on geometric rational $H^1$: it is a finite direct sum of rank-one vector spaces over CM number fields, and their diagonal action preserves the holomorphic Hodge filtration under the rational-to-de Rham comparison.
+
+and on limits:
+
+> The paper's consequences for the Tate conjecture over finite fields and the Hodge standard conjecture in arbitrary characteristic are outside this selected statement.
+
+The Lean statement of the Hodge conjecture itself comes from the community project HodgeConjecture (Paul-Lez), which adapts sphere-six-complex and Mathlib; the scope document thanks its contributors. The comparator challenge reads:
+
+```lean
+theorem hodge_conjecture_for_cm_abelian_varieties
+    (X : Over (Spec ↧ℂ)) [IsIntegral X.left] [Smooth X.hom]
+    [IsProjective X.hom] [GrpObj X]
+    (hCM : HasComplexMultiplication X) (p : ℕ) :
+    Hdg^p(X; ℚ) ≤ algebraicCycleClassSpan X p
+```
+
+(Namespaces shortened. In Challenge.lean the body is `sorry`: that is the intended shape of a comparator challenge, while Solution.lean carries the claimed proof.) The hypothesis is the definition
+
+```lean
+def HasComplexMultiplication : Prop := Nonempty (CMH1Data X)
+```
+
+where `CMH1Data` packages a finite family of CM number fields and a linear equivalence of rational $H^1$ with their product, whose diagonal action preserves the Hodge filtration.
+
+## How to read the graph
+
+Gray nodes are in Mathlib. Blue nodes are definitions from the project and the HodgeConjecture repository. The yellow star is the claimed theorem. The pink octagons are not proved: the consequences of Milne are outside the Lean scope, and the general conjecture is open. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+  </Level>
+</Levels>

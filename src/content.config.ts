@@ -13,7 +13,7 @@ const problems = defineCollection({
     short: z.string(),                       // one line for the card
     kind: z.enum(['millennium', 'famous', 'algorithm', 'complexity']),
     area: z.string(),                        // topology, number theory…
-    status: z.enum(['solved', 'open', 'claimed', 'disproved', 'partial']),
+    status: z.enum(['solved', 'open', 'claimed', 'disproved', 'partial', 'broken']), // broken: a cryptographic scheme or assumption that fell
     // Verification level of the strongest claim that exists today
     verification: z.enum(['peer-reviewed', 'lean-verified', 'lean-partial', 'manuscript', 'none']),
     breakRisk: z.number().min(0).max(100),   // 0 = nobody close, 100 = already broken

@@ -19,12 +19,14 @@ const d = p.data;
 const mine = (feed as FeedItem[]).filter((f) => f.problems.includes(p.id));
 const news = mine.filter((f) => f.signal !== 'discussion' && f.signal !== 'noise').sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
 const unrated = mine.filter((f) => f.signal === 'discussion').length;
+// What the year.solved field means depends on the status: a claim is not a solution.
+const YEAR_LABEL = { solved: 'solved', disproved: 'disproved', broken: 'broken', claimed: 'claimed', partial: 'partial result', open: 'last major result' } as const;
 const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
 ---
 <Base title={d.title} description={d.short}>
   <article>
     <header class="hero">
-      <div class="eyebrow">{KIND[d.kind]} · {d.area} · posed in {d.year.posed}{d.year.solved && ` · solved in ${d.year.solved}`}</div>
+      <div class="eyebrow">{KIND[d.kind]} · {d.area} · posed in {d.year.posed}{d.year.solved && ` · ${YEAR_LABEL[d.status]} in ${d.year.solved}`}</div>
       <h1>{d.title}</h1>
       <p class="lede">{d.short}</p>
       <div class="meta">

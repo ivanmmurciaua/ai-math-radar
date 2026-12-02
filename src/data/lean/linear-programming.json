@@ -1,0 +1,208 @@
+{
+  "title": "Strongly polynomial linear programming: problem map",
+  "note": "Map of the claim and of the Lean statements OpenAI published for it (openai/math family 380). The Lean scope covers rational data only; the manuscript's real-number result and the proofs are not checked by me. Review status in the repository: unchecked.",
+  "nodes": [
+    {
+      "id": "rank",
+      "label": "Matrix.rank",
+      "kind": "mathlib",
+      "plain": "Mathlib's rank of a matrix (Mathlib/LinearAlgebra/Matrix/Rank.lean). The Lean statement uses it to bound the size of an infeasibility certificate by rank A + 1.",
+      "ref": "Matrix.rank"
+    },
+    {
+      "id": "mulvec",
+      "label": "Matrix.mulVec (*ᵥ)",
+      "kind": "mathlib",
+      "plain": "Mathlib's matrix-vector product, written A *ᵥ x. The constraints Ax ≤ b and the dual equation Aᵀy = c are stated with it.",
+      "ref": "Matrix.mulVec"
+    },
+    {
+      "id": "extreme",
+      "label": "IsExtreme, extremePoints",
+      "kind": "mathlib",
+      "plain": "Mathlib's notion of an extreme subset of a convex set (faces) and of extreme points (vertices), in Mathlib/Analysis/Convex/Extreme.lean. The Hirsch file builds faces and vertices of a polytope from them.",
+      "ref": "IsExtreme"
+    },
+    {
+      "id": "sgdist",
+      "label": "SimpleGraph.dist, diam",
+      "kind": "mathlib",
+      "plain": "Mathlib's graph distance and diameter (Combinatorics/SimpleGraph/Metric.lean and Diam.lean). The Hirsch file defines the vertex graph of a polytope and measures how many steps separate two vertices with them.",
+      "ref": "SimpleGraph.dist"
+    },
+    {
+      "id": "ram",
+      "label": "Rational RAM (Instr, Trace)",
+      "kind": "def",
+      "plain": "OpenAI's own machine model in LinearProgramming.lean: a fixed program of instructions (add, subtract, multiply, divide, compare, jump, indirect addressing) acting on rational registers. Trace p s k t says the program runs exactly k instructions. polyBound c e n is c·(n+1)^e and ratBits measures the bit length of a reduced fraction. This model is not Mathlib's; whether it faithfully captures strong polynomiality is a judgment for the reader.",
+      "lean": "inductive Instr where\n  | const (dst : Nat) (q : ℚ)\n  | add (dst left right : Nat)\n  | mul (dst left right : Nat)\n  | div (dst left right : Nat)\n  | branchLT (left right yes no : Nat)\n  | jump (target : Nat)\n  | halt (tag : Nat)\n  -- and copy, sub, load, store, address instructions",
+      "ref": "OAI.Optimization.LinearProgramming.RAM.Instr"
+    },
+    {
+      "id": "lpdefs",
+      "label": "Feasible, Certificate, OptimizationOutput",
+      "kind": "def",
+      "plain": "What a correct answer is. Feasible A b x means A *ᵥ x ≤ b. Certificate is a Farkas multiplier: y ≥ 0, Aᵀy = 0, bᵀy < 0, with at most rank A + 1 nonzero entries. OptimizationOutput allows three outcomes: infeasibility certificate, a primal point and dual multiplier with equal objective values, or a feasible point with a ray of unit objective gain.",
+      "lean": "def Certificate {m d : Nat} (A : Matrix (Fin m) (Fin d) K) (b y : Fin m → K) : Prop :=\n  0 ≤ y ∧ A.transpose *ᵥ y = 0 ∧ b ⬝ᵥ y < 0 ∧\n    (Finset.univ.filter fun i => y i ≠ 0).card ≤ A.rank + 1",
+      "ref": "OAI.Optimization.LinearProgramming.Certificate"
+    },
+    {
+      "id": "polytope",
+      "label": "Polytope, Simple, graph",
+      "kind": "def",
+      "plain": "OpenAI's definitions in Hirsch.lean: a Polytope is a bounded set cut out by finitely many rational linear inequalities. Simple means every vertex lies on exactly dim facets. graph body moves joins two vertices that lie on a common face of dimension at most moves; moves = 1 is the ordinary edge graph.",
+      "lean": "def graph (body : Set Space) (moves : ℕ) : SimpleGraph (Vertex body) where\n  Adj first last := first ≠ last ∧ ∃ face, IsFace body face ∧ dim face ≤ moves ∧\n    first.val ∈ face ∧ last.val ∈ face",
+      "ref": "OAI.Geometry.Hirsch.graph"
+    },
+    {
+      "id": "farkas",
+      "label": "Farkas lemma and LP duality",
+      "kind": "lemma",
+      "plain": "Classical: either Ax ≤ b has a solution, or there is y ≥ 0 with Aᵀy = 0 and bᵀy < 0; and for feasible bounded programs the primal and dual optima are equal. The output certificates in the Lean statement are exactly these objects. Peer reviewed textbook material; I did not check whether the OpenAI development proves it from scratch."
+    },
+    {
+      "id": "simplex",
+      "label": "Simplex method (Dantzig, 1947)",
+      "kind": "lemma",
+      "plain": "Walk from vertex to adjacent vertex of the feasible polytope, improving the objective at each step, until no neighbour is better. Fast in practice, with no known pivot rule that is polynomial in the worst case. Peer reviewed and standard; not a node of the Lean development."
+    },
+    {
+      "id": "klee",
+      "label": "Klee–Minty (1972)",
+      "kind": "theorem",
+      "plain": "A deformed n-cube on which Dantzig's pivot rule visits all 2^n vertices. So that rule is exponential in the worst case. Peer reviewed; the cube in the visualization above is this construction with n = 3."
+    },
+    {
+      "id": "ipm",
+      "label": "Ellipsoid and interior point",
+      "kind": "theorem",
+      "plain": "Khachiyan (1979) and Karmarkar (1984): linear programs with rational data can be solved in time polynomial in the number of bits L of the input. But the step count grows with L, so it is polynomial and not strongly polynomial. Peer reviewed."
+    },
+    {
+      "id": "tardos",
+      "label": "Tardos (1986)",
+      "kind": "theorem",
+      "plain": "Strongly polynomial algorithms for combinatorial LPs, those whose constraint matrix has small entries (such as 0, 1, -1: flows, matchings). The number of steps then depends only on the size of the matrix, not on the numbers in b and c. Peer reviewed."
+    },
+    {
+      "id": "santos",
+      "label": "Santos (2012)",
+      "kind": "theorem",
+      "plain": "A counterexample to the Hirsch conjecture: a 43-dimensional polytope with 86 facets and two vertices at edge distance at least 44, more than the conjectured n - d = 43. It left open whether the diameter is bounded by some polynomial in n. Peer reviewed (Annals of Mathematics)."
+    },
+    {
+      "id": "spopt",
+      "label": "strongly_polynomial_optimization",
+      "kind": "main",
+      "plain": "OpenAI's headline Lean statement: one fixed rational RAM program, with constants chosen before m and d, solves every rational LP (A, b, c): the run has at most c·(m+d+1)^e instructions, every stored rational has bit length polynomial in the input bit length, and the final state is an infeasibility certificate, an optimal primal-dual pair, or an unbounded ray. In the repository the proof is hidden behind the comparator statement; I have not read it or run the check.",
+      "lean": "theorem strongly_polynomial_optimization : StronglyPolynomialOptimization := by sorry\n-- statement fixed in ComparatorChallenges/LinearProgramming.lean",
+      "ref": "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization"
+    },
+    {
+      "id": "spfeas",
+      "label": "strongly_polynomial_feasibility",
+      "kind": "theorem",
+      "plain": "The same shape of statement for feasibility only: the program returns a feasible point or a Farkas certificate with at most rank A + 1 nonzero entries.",
+      "lean": "theorem strongly_polynomial_feasibility : StronglyPolynomialFeasibility := by sorry\n-- statement fixed in ComparatorChallenges/LinearProgramming.lean",
+      "ref": "OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility"
+    },
+    {
+      "id": "nothirsch",
+      "label": "not_polynomialHirsch",
+      "kind": "main",
+      "plain": "OpenAI's Lean statement that no polynomial bound c·(n+1)^e on the edge distance holds for all simple bounded rational polytopes with n facets. Companion statements give a family whose diameter exceeds every polynomial and versions where moves across low-dimensional faces are allowed.",
+      "lean": "theorem not_polynomialHirsch :\n  ¬ (∃ coeff power : ℕ, ∀ poly : Polytope, Simple poly.body → (graph poly.body 1).Connected →\n    ∀ first last : poly.V, poly.dist 1 first last ≤ coeff * (poly.facetCount + 1) ^ power)",
+      "ref": "OAI.Geometry.Hirsch.not_polynomialHirsch"
+    },
+    {
+      "id": "gapreal",
+      "label": "Real coefficients: not in Lean",
+      "kind": "gap",
+      "plain": "The manuscript's abstract claims a strongly polynomial algorithm for arbitrary real coefficients, which is the form of Smale's problem. The Lean scope says explicitly: rational linear programming. The real-number model is stated and proved only on paper."
+    },
+    {
+      "id": "gapreview",
+      "label": "Independent review and practice",
+      "kind": "gap",
+      "plain": "Missing: peer review, an independent reading of the manuscripts, and any statement of how large the polynomial is or whether it could compete with simplex and interior-point codes. The repository lists review status as unchecked. Nothing here is a practical solver."
+    }
+  ],
+  "edges": [
+    {
+      "from": "mulvec",
+      "to": "lpdefs"
+    },
+    {
+      "from": "rank",
+      "to": "lpdefs"
+    },
+    {
+      "from": "farkas",
+      "to": "lpdefs"
+    },
+    {
+      "from": "ram",
+      "to": "spfeas"
+    },
+    {
+      "from": "lpdefs",
+      "to": "spfeas"
+    },
+    {
+      "from": "ram",
+      "to": "spopt"
+    },
+    {
+      "from": "lpdefs",
+      "to": "spopt"
+    },
+    {
+      "from": "spfeas",
+      "to": "spopt"
+    },
+    {
+      "from": "ipm",
+      "to": "spfeas"
+    },
+    {
+      "from": "spopt",
+      "to": "gapreal"
+    },
+    {
+      "from": "spopt",
+      "to": "gapreview"
+    },
+    {
+      "from": "extreme",
+      "to": "polytope"
+    },
+    {
+      "from": "sgdist",
+      "to": "polytope"
+    },
+    {
+      "from": "simplex",
+      "to": "klee"
+    },
+    {
+      "from": "polytope",
+      "to": "santos"
+    },
+    {
+      "from": "polytope",
+      "to": "nothirsch"
+    },
+    {
+      "from": "santos",
+      "to": "nothirsch"
+    },
+    {
+      "from": "nothirsch",
+      "to": "gapreview"
+    },
+    {
+      "from": "ipm",
+      "to": "tardos"
+    }
+  ]
+}

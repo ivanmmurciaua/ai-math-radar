@@ -1,0 +1,142 @@
+{
+ "title": "Hodge Conjecture: problem map",
+ "note": "Map of the openai/math formalization (family 32, comparator challenge HodgeConjectureCMAbelianVarieties) and what it does not cover. Extracted from the Lean files, not a teaching sketch. Unchecked research data: the Lean library has not been independently audited. The general conjecture is open.",
+ "nodes": [
+  {
+   "id": "scheme",
+   "label": "Scheme",
+   "kind": "mathlib",
+   "plain": "Mathlib's notion of scheme, the modern language for algebraic varieties: spaces glued from the solutions of polynomial equations.",
+   "ref": "AlgebraicGeometry.Scheme"
+  },
+  {
+   "id": "spec",
+   "label": "Spec",
+   "kind": "mathlib",
+   "plain": "The spectrum of a ring. Spec of the complex numbers is the one-point base over which complex varieties live; the theorem works with schemes over it.",
+   "ref": "AlgebraicGeometry.Spec"
+  },
+  {
+   "id": "smooth",
+   "label": "Smooth morphism",
+   "kind": "mathlib",
+   "plain": "The Lean version of smoothness: the variety has no singular points. The Hodge conjecture is about smooth projective varieties.",
+   "ref": "AlgebraicGeometry.Smooth"
+  },
+  {
+   "id": "integral",
+   "label": "IsIntegral",
+   "kind": "mathlib",
+   "plain": "A scheme that is reduced and irreducible, i.e. one connected variety in one piece.",
+   "ref": "AlgebraicGeometry.IsIntegral"
+  },
+  {
+   "id": "grpobj",
+   "label": "GrpObj",
+   "kind": "mathlib",
+   "plain": "A group object in a category. An abelian variety is a projective variety that is also a group; this is how the group law is encoded.",
+   "ref": "CategoryTheory.GrpObj"
+  },
+  {
+   "id": "cmfield",
+   "label": "IsCMField",
+   "kind": "mathlib",
+   "plain": "A CM field is a totally imaginary quadratic extension of a totally real number field. These are the number fields that appear in complex multiplication.",
+   "ref": "NumberField.IsCMField"
+  },
+  {
+   "id": "projective",
+   "label": "IsProjective",
+   "kind": "def",
+   "plain": "Projectivity of a morphism, defined in the OpenAI project's own foundations file rather than imported from Mathlib. It says the variety sits inside a projective space.",
+   "ref": "OAI.AlgebraicGeometry.Foundations.ProjectiveSpaceIs.IsProjective"
+  },
+  {
+   "id": "cohom",
+   "label": "Cohomology and Hodge filtration",
+   "kind": "def",
+   "plain": "Rational (Betti) cohomology H^k(X; Q), de Rham cohomology and the holomorphic Hodge filtration of a complex scheme. These come from the community repository HodgeConjecture (Paul-Lez), not from Mathlib, which has no such cohomology theory for varieties.",
+   "ref": "HodgeConjecture (github.com/Paul-Lez/HodgeConjecture)"
+  },
+  {
+   "id": "hdg",
+   "label": "Hdg^p(X; Q)",
+   "kind": "def",
+   "plain": "The rational Hodge classes of degree 2p: rational cohomology classes whose complexification has pure type (p, p).",
+   "lean": "Hdg^p(X; ℚ)",
+   "ref": "Hdg^p(X; ℚ)"
+  },
+  {
+   "id": "cyc",
+   "label": "algebraicCycleClassSpan",
+   "kind": "def",
+   "plain": "The rational span of the cohomology classes of algebraic subvarieties of codimension p. The conjecture says the Hodge classes fit inside this span.",
+   "ref": "OAI.AlgebraicGeometry.ComplexPoint.Basic.ComplexSchemePoint.algebraicCycleClassSpan"
+  },
+  {
+   "id": "h1cmp",
+   "label": "h1Comparison",
+   "kind": "def",
+   "plain": "The comparison map from rational H^1, tensored up to the complex numbers, into de Rham H^1. It is how the Hodge filtration is seen from the rational side.",
+   "ref": "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.h1Comparison"
+  },
+  {
+   "id": "cmdata",
+   "label": "CMH1Data",
+   "kind": "def",
+   "plain": "The data of complex multiplication: rational H^1 is a finite direct sum of rank-one spaces over CM number fields, and their diagonal action preserves the Hodge filtration. The fields may differ between summands.",
+   "ref": "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.CMH1Data"
+  },
+  {
+   "id": "hascm",
+   "label": "HasComplexMultiplication",
+   "kind": "def",
+   "plain": "The hypothesis of the theorem: such CM data exists for the variety.",
+   "lean": "def HasComplexMultiplication : Prop := Nonempty (CMH1Data X)",
+   "ref": "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.HasComplexMultiplication"
+  },
+  {
+   "id": "main",
+   "label": "Hodge for CM abelian varieties",
+   "kind": "main",
+   "plain": "The 2026 claim, as stated in the comparator challenge: for a smooth integral projective group scheme over C with CM, every rational Hodge class is in the span of algebraic cycle classes. Challenge.lean holds the statement (with sorry by design); Solution.lean holds the claimed proof. Not independently audited.",
+   "lean": "theorem hodge_conjecture_for_cm_abelian_varieties\n    (X : Over (Spec ↧ℂ)) [IsIntegral X.left] [Smooth X.hom]\n    [IsProjective X.hom] [GrpObj X]\n    (hCM : HasComplexMultiplication X) (p : ℕ) :\n    Hdg^p(X; ℚ) ≤ algebraicCycleClassSpan X p",
+   "ref": "HodgeCM.hodge_conjecture_for_cm_abelian_varieties"
+  },
+  {
+   "id": "conseq",
+   "label": "Tate and Hodge standard (Milne)",
+   "kind": "gap",
+   "plain": "The paper deduces the Tate conjecture for abelian varieties over finite fields and the Hodge standard conjecture, through theorems of Milne. The scope document says these consequences are outside the selected Lean statement.",
+   "ref": "outside the Lean scope"
+  },
+  {
+   "id": "general",
+   "label": "Hodge conjecture, general case",
+   "kind": "gap",
+   "plain": "The same inequality for every smooth projective complex variety. Open. Nothing here proves it; the CM theorem is one special family.",
+   "ref": "open"
+  }
+ ],
+ "edges": [
+  {"from": "scheme", "to": "cohom"},
+  {"from": "spec", "to": "cohom"},
+  {"from": "smooth", "to": "cohom"},
+  {"from": "cohom", "to": "hdg"},
+  {"from": "cohom", "to": "cyc"},
+  {"from": "cohom", "to": "h1cmp"},
+  {"from": "h1cmp", "to": "cmdata"},
+  {"from": "cmfield", "to": "cmdata"},
+  {"from": "cmdata", "to": "hascm"},
+  {"from": "integral", "to": "main"},
+  {"from": "smooth", "to": "main"},
+  {"from": "projective", "to": "main"},
+  {"from": "grpobj", "to": "main"},
+  {"from": "hascm", "to": "main"},
+  {"from": "hdg", "to": "main"},
+  {"from": "cyc", "to": "main"},
+  {"from": "main", "to": "conseq"},
+  {"from": "hdg", "to": "general"},
+  {"from": "cyc", "to": "general"}
+ ]
+}

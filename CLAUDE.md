@@ -37,6 +37,10 @@ A static site that explains the big math problems, solved and open, at four leve
 - Lattices page: good vs bad basis with Babai rounding, a tiny LWE instance with and without noise, and how "galactic" the 2026 quantum Module-LWE bound is.
 - ETH page: brute force vs DPLL counting run live, exponential vs subexponential growth, and the ETH-based lower bounds the 2026 refutation removes.
 - VP vs VNP page: determinant vs permanent with exact BigInt/Ryser computation, growth rates, and 2×2 arithmetic circuits.
+- Unique Games page: a small Unique Games instance with brute-force optimum, Max-Cut local search vs the 0.878 line, and what changes under the 2026 claim (partly in Lean).
+- Matrix multiplication page: Strassen's 7 products, the timeline of bounds on ω up to the 2026 ω = 9/4 claim, and what the exponent costs.
+- Linear programming (Smale's 9th) page: simplex on a 2D polygon, the Klee–Minty cube, and polynomial vs strongly polynomial; the Lean scope covers rational LP only.
+- Hodge page: holes in surfaces, interactive Hodge diamonds, and known vs open cases with the 2026 CM abelian varieties result.
 - Four-level tabs and a Lean dependency graph on every page.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
@@ -46,10 +50,7 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Unique Games page: the openai/math family 102 claim; read its Lean scope document before writing.
-- Matrix multiplication page: the ω = 9/4 claim (openai/math families 107 and 379); read the Lean scope first.
-- Smale 9th problem page (strongly polynomial linear programming): openai/math family 380; read the Lean scope first.
-- Hodge page: the CM abelian varieties result (openai/math family 32); the general conjecture stays open.
+- Evaluate Microsoft Research and Google (DeepMind, Research) AI-for-math work as new ingested repos or feed sources, and integrate the useful ones.
 - Classical crypto pages: integer factoring / RSA, elliptic-curve discrete log, SHA-256, AES.
 - Post-quantum and niche crypto pages: code-based, SHA-3, ChaCha20, pairings, isogenies, HAWK.
 - Remaining open-problem pages: P vs NP, Yang–Mills, Birch and Swinnerton-Dyer, Goldbach, twin primes.
@@ -57,4 +58,4 @@ A static site that explains the big math problems, solved and open, at four leve
 ## History
 
 - 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify. Pending work split into concrete tasks; Lattices, ETH and VP vs VNP pages; GitHub Actions on Node 24; Navier–Stokes references verified.
-- 2026-12-02: GitHub skipped the first scheduled daily run; the local tracker now starts it when missing. arXiv's search API started answering 403, so the tracker reads the daily arXiv RSS instead, with tighter keywords to keep noise down.
+- 2026-12-02: Unique Games, matrix multiplication, Smale's 9th and Hodge pages (all OpenAI 2026 claims, labelled partly in Lean); `broken` status added and HAWK marked broken (designers' site); the year shown on a page now says claimed/partial instead of solved when that is the status. GitHub skipped the first scheduled daily run; the local tracker now starts it when missing. arXiv's search API started answering 403, so the tracker reads the daily arXiv RSS instead, with tighter keywords to keep noise down.

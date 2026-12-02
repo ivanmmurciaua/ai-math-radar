@@ -1,0 +1,204 @@
+{
+  "title": "Matrix multiplication exponent: problem map",
+  "note": "Map of the claim, not a full proof tree. Status: claimed. The exponent statements are Comparator challenges in OpenAI's Lean model, but I did not run them and the per-size lower bound is not formalized; nothing here is peer reviewed.",
+  "nodes": [
+    {
+      "id": "mulapply",
+      "label": "Matrix.mul_apply",
+      "kind": "mathlib",
+      "plain": "Mathlib's formula for one entry of a matrix product: the entry (i, k) of M * N is the sum over j of M i j * N j k. This is the schoolbook definition that the Lean statements in openai/math compare against: FormalCorrect writes the same sum with formal variables.",
+      "ref": "Matrix.mul_apply"
+    },
+    {
+      "id": "mvpoly",
+      "label": "MvPolynomial",
+      "kind": "mathlib",
+      "plain": "Mathlib's polynomials in any set of variables. OpenAI's Lean model treats the entries of the two input matrices as independent variables and checks that a program computes the right polynomial, not just the right numbers. That is what formal correctness means, and it also applies over finite fields.",
+      "ref": "MvPolynomial"
+    },
+    {
+      "id": "gates",
+      "label": "Gate, Program, MatrixAlgorithm",
+      "kind": "def",
+      "plain": "OpenAI's definitions in MatrixExponent.lean: a gate is a constant, an input, or the sum, difference or product of two earlier registers, and a program is a list of gates. Every add, subtract or multiply costs 1; constants and inputs are free. A MatrixAlgorithm is a program with an output register for each entry of the a-by-c product. The model has no division.",
+      "lean": "inductive Gate (F Input Register : Type*) where\n  | constant : F → Gate F Input Register\n  | input : Input → Gate F Input Register\n  | add : Register → Register → Gate F Input Register\n  | sub : Register → Register → Gate F Input Register\n  | mul : Register → Register → Gate F Input Register",
+      "ref": "OAI.MatrixMultiplication.Arithmetic.Gate"
+    },
+    {
+      "id": "formalcorrect",
+      "label": "FormalCorrect",
+      "kind": "def",
+      "plain": "A program is formally correct when, for every output position (i, k), the polynomial it computes in the input variables equals the sum over j of X(i,j) * X(j,k). It is checked as an identity of polynomials, so a trick that only works for some numbers does not count.",
+      "lean": "def FormalCorrect {a b c : ℕ} (P : MatrixAlgorithm F a b c) : Prop :=\n  ∀ i k, registerPolynomial P.program (P.output i k) =\n    ∑ j : Fin b, X (Sum.inl (i, j)) * X (Sum.inr (j, k))",
+      "ref": "OAI.LinearAlgebra.SpectralBooks.FormalCorrect"
+    },
+    {
+      "id": "admissible",
+      "label": "FormalAdmissibleExponent",
+      "kind": "def",
+      "plain": "An exponent tau is admissible when, for every epsilon above 0, there is a constant C such that for every size N a formally correct program multiplies the matrices (with side lengths N to the power of the weights, rounded up) in at most C * N^(tau + epsilon) gates. This is the Lean version of 'multiplied in O(n^(tau + epsilon)) operations'.",
+      "lean": "def FormalAdmissibleExponent (F : Type*) [Field F] (w12 w23 w31 τ : ℝ) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →\n    ∃ P : MatrixAlgorithm F (wireDimension N w31) (wireDimension N w12) (wireDimension N w23),\n      FormalCorrect P ∧ (P.cost : ℝ) ≤ C * (N : ℝ) ^ (τ + ε)",
+      "ref": "OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent"
+    },
+    {
+      "id": "formalomega",
+      "label": "formalOmega",
+      "kind": "def",
+      "plain": "The exponent itself: the infimum (sInf) of all admissible exponents. With all three weights equal to 1 it is the square exponent ω. Because it is an infimum, the statement formalOmega = 9/4 contains both halves: algorithms at every exponent above 9/4 exist, and none exists at any exponent below it.",
+      "lean": "noncomputable def formalOmega (F : Type*) [Field F] (w12 w23 w31 : ℝ) : ℝ :=\n  sInf {τ : ℝ | FormalAdmissibleExponent F w12 w23 w31 τ}",
+      "ref": "OAI.LinearAlgebra.SpectralBooks.formalOmega"
+    },
+    {
+      "id": "strassen",
+      "label": "Strassen 1969: 7 products",
+      "kind": "lemma",
+      "plain": "Strassen showed two 2-by-2 block matrices can be multiplied with 7 block products instead of 8, which recursively gives n^(log2 7), about n^2.807. Peer reviewed (Numerische Mathematik 13, 1969). I did not find it in the openai/math Lean library; it is the idea that started the whole race."
+    },
+    {
+      "id": "laser",
+      "label": "Laser method: ω < 2.371177",
+      "kind": "theorem",
+      "plain": "From Strassen's laser method and Coppersmith and Winograd (1990) to Alman, Duan, Vassilevska Williams, Xu, Xu and Zhou with Dupont et al.'s optimization: the best bound from this line of work is ω < 2.371177 (arXiv abstract of 2404.16349). Peer reviewed in earlier versions, with no Lean formalization that I know of. Ambainis, Filmus and Le Gall proved limits on how far this method can go."
+    },
+    {
+      "id": "upC",
+      "label": "ω ≤ 9/4 over ℂ (OpenAI)",
+      "kind": "theorem",
+      "plain": "OpenAI's manuscript of 2026-10-02: two n-by-n complex matrices can be multiplied in O(n^(9/4 + epsilon)) operations. It uses degenerations of polynomial multiplication tensors and Strassen's asymptotic spectrum, not the older laser analysis. The paper's own words: its proof does not specify a competitive finite matrix size. A manuscript, not peer reviewed."
+    },
+    {
+      "id": "upF",
+      "label": "ω ≤ 9/4 over every field",
+      "kind": "theorem",
+      "plain": "Amanov, van den Berg and Zuiddam (arXiv 2610.30054, 2026-10-21) give an exposition of OpenAI's proof that works over every field, following Lü (arXiv 2610.18914). It is an independent human restatement, which is the best outside evidence for the upper bound, but it is still a preprint."
+    },
+    {
+      "id": "euclid",
+      "label": "Euclidean tensor prices",
+      "kind": "lemma",
+      "plain": "OpenAI's family 379 builds, over every field, costs for tensors whose indices sit at points of Euclidean space, so that a bit shared by two sites costs their distance. The Lean scope says the finite-dimensional case is proved in Lean and the infinite-dimensional Hilbert space extension of the paper is not."
+    },
+    {
+      "id": "divgates",
+      "label": "Division does not help",
+      "kind": "lemma",
+      "plain": "Per the family 379 scope, Lean proves that allowing division gates leaves the square exponent unchanged, and that any circuit needs at least half the tensor rank (over the algebraic closure) in multiplication and division gates. This is what lets a statement about circuits become a statement about tensors."
+    },
+    {
+      "id": "lower",
+      "label": "Per-size bound ≥ n^(9/4)/2",
+      "kind": "gap",
+      "plain": "The manuscript's strongest lower-bound statement: for every n ≥ 2, any formal circuit multiplying two n-by-n matrices needs at least n^(9/4)/2 multiplication or division gates. The family 379 scope says explicitly that this bound 'remains unformalized'. Only the asymptotic exponent statement is in Lean."
+    },
+    {
+      "id": "sqexp",
+      "label": "square_exponent: ω = 9/4",
+      "kind": "theorem",
+      "plain": "The Comparator challenge: for every field F, formalOmega F 1 1 1 = 9/4. In the challenge file the proof is sorry, because Comparator takes the statement from there and checks a separate proof file against it. The scope documents list it as a Comparator statement. I did not run Comparator or read the proof files, and the repository records community review as unchecked.",
+      "lean": "theorem square_exponent (F : Type*) [Field F] : formalOmega F 1 1 1 = (9 : ℝ) / 4 := by\n  sorry",
+      "ref": "OAI.LinearAlgebra.SpectralBooks.square_exponent"
+    },
+    {
+      "id": "dualrect",
+      "label": "dual_exponent and rectangular_exponent",
+      "kind": "theorem",
+      "plain": "Two more Comparator statements in the same file: the dual exponent (largest t with ω(1,1,t) = 2) equals 1/2, and the rectangular exponent has the closed form x + y + max((x+y)z - xy, 0)^2 / (4xyz) for sorted weights x ≥ y ≥ z. The rectangular upper bounds also appear in Uznański (arXiv 2610.10494) and Amanov et al.",
+      "lean": "theorem dual_exponent (F : Type*) [Field F] : formalAlpha F = (1 : ℝ) / 2 := by\n  sorry",
+      "ref": "OAI.LinearAlgebra.SpectralBooks.dual_exponent"
+    },
+    {
+      "id": "main",
+      "label": "Claim: ω = 9/4 over every field",
+      "kind": "main",
+      "plain": "The 2026 claim, in the formal arithmetic model: the matrix multiplication exponent is exactly 9/4, so the long-standing conjecture ω = 2 is false. Lean covers the asymptotic equality over every field in OpenAI's model, status claimed, not peer reviewed, review unchecked."
+    },
+    {
+      "id": "review",
+      "label": "Independent check of the lower bound",
+      "kind": "gap",
+      "plain": "Missing: any third-party check. The upper bound has an independent human exposition (Amanov et al.). The lower bound, which is the part that contradicts ω = 2, appears only in OpenAI's own manuscript and Lean files. Follow-up preprints that use it, such as arXiv 2611.34814, state it as an assumption taken from the OpenAI preprint."
+    }
+  ],
+  "edges": [
+    {
+      "from": "mulapply",
+      "to": "formalcorrect"
+    },
+    {
+      "from": "mvpoly",
+      "to": "formalcorrect"
+    },
+    {
+      "from": "gates",
+      "to": "formalcorrect"
+    },
+    {
+      "from": "formalcorrect",
+      "to": "admissible"
+    },
+    {
+      "from": "gates",
+      "to": "admissible"
+    },
+    {
+      "from": "admissible",
+      "to": "formalomega"
+    },
+    {
+      "from": "strassen",
+      "to": "laser"
+    },
+    {
+      "from": "laser",
+      "to": "upC"
+    },
+    {
+      "from": "upC",
+      "to": "upF"
+    },
+    {
+      "from": "upF",
+      "to": "sqexp"
+    },
+    {
+      "from": "formalomega",
+      "to": "sqexp"
+    },
+    {
+      "from": "euclid",
+      "to": "lower"
+    },
+    {
+      "from": "euclid",
+      "to": "sqexp"
+    },
+    {
+      "from": "divgates",
+      "to": "sqexp"
+    },
+    {
+      "from": "sqexp",
+      "to": "dualrect"
+    },
+    {
+      "from": "sqexp",
+      "to": "main"
+    },
+    {
+      "from": "dualrect",
+      "to": "main"
+    },
+    {
+      "from": "lower",
+      "to": "main"
+    },
+    {
+      "from": "upF",
+      "to": "main"
+    },
+    {
+      "from": "main",
+      "to": "review"
+    }
+  ]
+}
