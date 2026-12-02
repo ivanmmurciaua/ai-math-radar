@@ -1,0 +1,163 @@
+---
+title: "Elliptic-curve discrete logarithm (ECDLP)"
+short: "The hard problem behind the signatures on Bitcoin, Ethereum, TLS and SSH keys. Classically nobody does better than the square root of the group size, but a large quantum computer would break it, and 2026 estimates say that computer needs fewer than 1,200 logical qubits."
+kind: algorithm
+area: "Cryptography / elliptic curves"
+status: open
+verification: none
+breakRisk: 15
+riskNote: "Classically the problem is untouched: for well-chosen curves the best known attack is still the generic Pollard rho, about the square root of the group order, so a 256-bit curve costs about 2^128 operations and no one has found a subexponential method, unlike factoring. The risk is quantum. Shor's algorithm solves ECDLP in polynomial time, and in 2026 Google Quantum AI and co-authors estimated that 256-bit ECDLP needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical superconducting qubits for minutes. That is a resource estimate, not a break, and no machine that can run it exists today. So the number is low, but it is not tiny: the hardware, not the mathematics, is what stands between the problem and a break, and the post-quantum standards are the planned response."
+year:
+  posed: 1985
+solvers: []
+leanGraph: ecdlp
+sources:
+  - label: "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, arXiv:2603.28846 (v1 30 March 2026, v2 15 April 2026)"
+    url: "https://arxiv.org/abs/2603.28846"
+  - label: "Wikipedia: Elliptic-curve cryptography (Koblitz and Miller 1985, MOV, anomalous curves, the 112-bit record, quantum resource estimates)"
+    url: "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
+  - label: "Wikipedia: Discrete logarithm records, section Elliptic curves (109-bit, 112-bit, 117.35-bit)"
+    url: "https://en.wikipedia.org/wiki/Discrete_logarithm_records"
+  - label: "Wikipedia: Pollard's rho algorithm for logarithms"
+    url: "https://en.wikipedia.org/wiki/Pollard%27s_rho_algorithm_for_logarithms"
+  - label: "Wikipedia: Pohlig-Hellman algorithm"
+    url: "https://en.wikipedia.org/wiki/Pohlig%E2%80%93Hellman_algorithm"
+  - label: "Wikipedia: Baby-step giant-step"
+    url: "https://en.wikipedia.org/wiki/Baby-step_giant-step"
+  - label: "Koblitz, Elliptic curve cryptosystems, Math. Comp. 48 (1987), 203-209"
+    url: "https://doi.org/10.2307/2007884"
+  - label: "Miller, Use of elliptic curves in cryptography, CRYPTO '85 proceedings (1986)"
+    url: "https://doi.org/10.1007/3-540-39799-X_31"
+  - label: "Pollard, Monte Carlo methods for index computation (mod p), Math. Comp. 32 (1978)"
+    url: "https://doi.org/10.2307/2006496"
+  - label: "Pohlig and Hellman, An improved algorithm for computing logarithms over GF(p) and its cryptographic significance, IEEE Trans. Inf. Theory (1978)"
+    url: "https://doi.org/10.1109/TIT.1978.1055817"
+  - label: "Menezes, Okamoto and Vanstone, Reducing elliptic curve logarithms to logarithms in a finite field, IEEE Trans. Inf. Theory 39 (1993)"
+    url: "https://doi.org/10.1109/18.259647"
+  - label: "Smart, The discrete logarithm problem on elliptic curves of trace one, J. Cryptology 12 (1999), 193-196"
+    url: "https://doi.org/10.1007/s001459900052"
+  - label: "Shoup, Lower bounds for discrete logarithms and related problems, EUROCRYPT 1997"
+    url: "https://doi.org/10.1007/3-540-69053-0_18"
+  - label: "Shor, Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer, SIAM J. Comput. 26 (1997)"
+    url: "https://doi.org/10.1137/S0097539795293172"
+  - label: "Mathlib: Weierstrass curves (Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean"
+  - label: "Mathlib: nonsingular points and the group law in affine coordinates (Affine/Point.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean"
+timeline:
+  - date: "1978"
+    text: "Pollard publishes the rho method, and Pohlig and Hellman their algorithm for logarithms in groups of smooth order. These are the tools every later ECDLP analysis starts from."
+  - date: "1985"
+    text: "Koblitz and Miller independently propose using elliptic curves for public-key cryptography (per Wikipedia; Miller's paper is from CRYPTO '85, Koblitz's from Math. Comp. 1987)."
+  - date: "1993"
+    text: "Menezes, Okamoto and Vanstone show that the Weil pairing turns ECDLP into a discrete log in a finite-field extension for some curves, which rules out those curves."
+  - date: "1999"
+    text: "Smart, and independently Satoh and Araki and Semaev, give a polynomial-time attack on anomalous curves, those whose number of points equals the field size."
+  - date: "2009-07"
+    text: "A cluster of over 200 PlayStation 3 consoles solves a discrete log on secp112r1, a 112-bit prime curve, in about six months (per Wikipedia)."
+  - date: "2016-12-02"
+    text: "Bernstein, Engels, Lange, Niederhagen, Paar, Schwabe and Zimmermann announce a generic 117.35-bit ECDLP solved on a binary curve with 64 to 576 FPGAs in about six months (per Wikipedia). It is the largest record I could confirm."
+  - date: "2026-03-30"
+    text: "Babbush, Gidney, Boneh and co-authors post arXiv:2603.28846 with resource estimates for Shor's algorithm against 256-bit ECDLP; revised on 2026-04-15."
+tags: ["ECDLP", "elliptic curves", "secp256k1", "Shor", "post-quantum", "Pollard rho", "Mathlib"]
+---
+import EcdlpViz from '../../components/viz/EcdlpViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/ecdlp.json';
+
+<EcdlpViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine a pogo stick that hops over a huge board. You choose a secret number, say 1,234,567, and hop that many times from a starting square. You land on a square and show everybody where you ended up. Hopping is quick, because there is a shortcut for doing a million hops in about twenty steps.
+
+Now someone else sees the start and the end and has to guess your secret number. The squares look scrambled, so no hint tells them where on the path they are. The only way is to try the hops one after another, and with a board this big that takes longer than the age of the universe.
+
+That is how your phone, Bitcoin and Ethereum prove that you own something without telling anybody your secret. The end square is public, the number is private, and the pogo trick is the lock.
+
+The worry is a very large quantum computer. It would play the game in a different way, and for the sort of board used today it could find the secret number quickly. Nobody has built such a computer yet. Experts are working on new locks in advance, so that the day it exists the old ones are already gone.
+  </Level>
+
+  <Level id="eli18">
+Take an elliptic curve, which is just the set of points satisfying an equation like $y^2 = x^3 + 7$. The remarkable fact, which goes back to the nineteenth century, is that points on such a curve can be added. Draw a line through two points $P$ and $Q$. It hits the curve in a third place. Reflect that point over the x-axis and you get $P + Q$. If $P = Q$ you use the tangent. This addition behaves like ordinary addition: it is associative and has a zero (a point at infinity), and every point has a negative. Mathematicians call that a group. The first tab above lets you move $P$ and $Q$ and watch it.
+
+Cryptography uses the same formulas with coordinates in a finite field, numbers modulo a large prime $p$. The picture turns into scattered dots (second tab), but the algebra is unchanged. Pick a public base point $G$, and a secret integer $k$. Computing $Q = kG$ means adding $G$ to itself $k$ times, which sounds slow but takes only about $\log_2 k$ steps by repeated doubling. About 256 doublings for a 256-bit $k$.
+
+Going backward is the hard part. Given $G$ and $Q$, find $k$. This is the elliptic-curve discrete logarithm problem (ECDLP). The best known attacks on a well-chosen curve take about $\sqrt{n}$ steps, where $n$ is the size of the group. For $n \approx 2^{256}$ that is about $2^{128}$ steps, far out of reach of any computer.
+
+Where this matters: the private key in Bitcoin and Ethereum (curve secp256k1) is a number $k$ and the public key is $kG$. ECDSA and EdDSA signatures prove you know $k$ without revealing it. TLS handshakes, SSH keys, messaging apps and passports use curves such as P-256 and Curve25519 the same way.
+
+The catch is that nobody has proved ECDLP is hard. It is an assumption, supported by decades of failed attacks. And a large enough quantum computer running Shor's algorithm solves it in polynomial time. In March 2026, a Google Quantum AI team published estimates of what that would take. The third tab shows their numbers next to the classical cost. The practical answer is migration to post-quantum signatures and key exchange, such as ML-DSA and ML-KEM, which are built on lattices (see the lattice cryptography page of this site).
+  </Level>
+
+  <Level id="tech">
+## The problem
+
+Let $E$ be an elliptic curve over a finite field $\mathbb{F}_q$, for example the short Weierstrass form $y^2 = x^3 + ax + b$ over $\mathbb{F}_p$ with $4a^3 + 27b^2 \ne 0$. The points $E(\mathbb{F}_p)$, together with a point at infinity $O$, form an abelian group under the chord-and-tangent rule. For $P \ne \pm Q$,
+
+$$\lambda = \frac{y_Q - y_P}{x_Q - x_P}, \qquad x_3 = \lambda^2 - x_P - x_Q, \qquad y_3 = \lambda(x_P - x_3) - y_P,$$
+
+and for doubling $\lambda = (3x_P^2 + a)/(2y_P)$. Let $G$ have prime order $n$. The elliptic-curve discrete logarithm problem is: given $G$ and $Q = kG$ in $\langle G \rangle$, find $k \in \{0, \dots, n-1\}$.
+
+Computing $kG$ takes $O(\log k)$ group operations by double-and-add. The deployed curves are secp256k1 ($y^2 = x^3 + 7$ over a 256-bit prime, used by Bitcoin and Ethereum), P-256 (NIST) and Curve25519 (with Ed25519 for signatures). Hasse's theorem gives $|\#E(\mathbb{F}_p) - (p+1)| \le 2\sqrt{p}$, so a 256-bit prime gives a group of about $2^{256}$ points.
+
+## Generic attacks and why $\sqrt{n}$
+
+Baby-step giant-step (Shanks) writes $k = im + j$ with $m = \lceil \sqrt{n} \rceil$, stores $jG$ for $j < m$, then walks $Q - imG$ until it hits the table: about $2\sqrt{n}$ operations and $\sqrt{n}$ memory. Pollard's rho (1978) walks pseudo-randomly through the group until it finds a collision $aG + bQ = a'G + b'Q$, which gives $k = (a - a')/(b' - b) \bmod n$; the expected cost is about $\sqrt{\pi n / 4}$ operations with negligible memory, and parallel versions cut the wall-clock time linearly. Its analysis is heuristic (random-walk behavior), but it matches practice. For $n \approx 2^{256}$ both cost about $2^{128}$ operations. Shoup (1997) proved that any algorithm treating the group as a black box needs $\Omega(\sqrt{n})$ steps, so rho is optimal among generic algorithms. It says nothing about algorithms that use the structure of a specific curve.
+
+Unlike factoring or the discrete log in $\mathbb{F}_p^\times$, no subexponential classical algorithm is known for well-chosen elliptic curves. That is why a 256-bit elliptic curve is claimed to match 128-bit security, whereas RSA needs about 3,072 bits. This is the same $\sqrt{n}$ law the "Brute force vs baby-step giant-step" demo shows on a toy curve.
+
+## Weak curves
+
+- Pohlig–Hellman. If $\#E = \prod p_i^{e_i}$, the log splits into one problem per prime power, and the cost is dominated by the largest prime factor, about $\sqrt{p_{\max}}$. Curves are therefore chosen with prime order (secp256k1 and P-256 have cofactor 1) or prime order times a tiny cofactor (Curve25519 has cofactor 8).
+- Anomalous curves. If $\#E(\mathbb{F}_p) = p$, Smart (1999), and independently Satoh–Araki and Semaev, give a polynomial-time algorithm by lifting to the $p$-adics. Parameters are checked for this.
+- MOV and Frey–Rück. The Weil pairing maps the problem into $\mathbb{F}_{p^B}^\times$ where $B$ is the embedding degree, the least $B$ with $n \mid p^B - 1$. If $B$ is small there is a subexponential attack (Menezes–Okamoto–Vanstone, 1993). Pairing-friendly curves keep $B$ small on purpose and are sized to account for that.
+- Bad parameters in practice: nonprime fields in the wrong places, reused nonces in ECDSA, and invalid-curve attacks are implementation failures, not breaks of ECDLP.
+
+## Records
+
+Public challenges stop well short of deployed sizes. Per Wikipedia, the 112-bit prime-curve record (secp112r1) fell in July 2009 to a cluster of over 200 PlayStation 3 consoles after about six months, and on 2 December 2016 a generic 117.35-bit ECDLP on a binary curve was solved with 64 to 576 FPGAs in about six months. I did not find a larger full-size record. There is also a 114-bit interval problem on secp256k1 (a private key known to lie in a small range) solved in 2020 with the Pollard kangaroo method, which is a restricted problem, not the full 256-bit one. With cost $\approx \sqrt{n}$, going from 117 bits to 256 bits multiplies the work by $2^{69}$.
+
+## Quantum: Shor's algorithm
+
+Shor (1994, SIAM J. Comput. 1997) computes discrete logarithms in any group in quantum polynomial time. For ECDLP the cost is a number of elliptic-curve additions, each done reversibly, so the real question is the circuit: how many logical qubits, how many Toffoli gates, and how many physical qubits to protect them with error correction. Wikipedia's page quotes older published estimates of 2,330 logical qubits and 126 billion Toffoli gates for a 256-bit modulus, and 906 logical qubits for the binary-curve case.
+
+The 2026 estimate (Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh, arXiv:2603.28846, v2 of 15 April 2026) improves on that. Quoting the abstract: Shor's algorithm for 256-bit ECDLP "can execute with either &lt;1200 logical qubits and &lt;90 million Toffoli gates or &lt;1450 logical qubits and &lt;70 million Toffoli gates"; on superconducting architectures with $10^{-3}$ physical error rates and planar connectivity, "those circuits can execute in minutes using fewer than half a million physical qubits". The authors say they use a zero-knowledge proof to validate the numbers without publishing the circuits, as responsible disclosure. They also distinguish fast-clock machines (superconducting, photonic) from slow-clock ones (neutral atom, ion trap) and say the first fast-clock machines would allow on-spend attacks on transactions that sit in a public mempool for some cryptocurrencies. The paper is a whitepaper preprint, not a peer-reviewed proof, and the numbers are estimates under their error model.
+
+I did not use press claims about other companies or about other qubit counts: I could not confirm them in a primary source.
+
+## What breaking it would take
+
+A machine with the stated resources does not exist. Today's devices have no error-corrected logical qubits at that scale or gate count, so a break would need a hardware jump, not a new idea. The standard response is migration. NIST's post-quantum standards include ML-KEM for key exchange and ML-DSA for signatures. The Lattice cryptography page of this site covers the 2026 quantum result on Module-LWE and why those standards still stand. For a blockchain the migration is hard, and the abstract of the whitepaper names the enduring concern of abandoned assets, whose owners cannot move them.
+  </Level>
+
+  <Level id="lean">
+Mathlib has the group, not the hardness. Under `Mathlib/AlgebraicGeometry/EllipticCurve/` it defines elliptic curves in Weierstrass form and proves that their points form an abelian group. It has no statement that discrete logarithms are hard, and none about algorithms or running times, so no part of ECDLP security is machine-checked anywhere I could find.
+
+What is there, checked against the current master of Mathlib:
+
+- `WeierstrassCurve R` is the structure of coefficients of a Weierstrass equation, in `Weierstrass.lean`.
+- `WeierstrassCurve.IsElliptic` is the typeclass saying that the discriminant is a unit.
+- `WeierstrassCurve.Affine.Nonsingular` and the inductive type `WeierstrassCurve.Affine.Point`, whose two constructors are `zero` (the point at infinity) and `some x y h`, with `h` a proof of nonsingularity, in `Affine/Basic.lean` and `Affine/Point.lean`.
+- The addition formulas `addX`, `addY` and `slope` in `Affine/Formula.lean`, which are the formulas that the visualization above runs.
+- `WeierstrassCurve.Affine.Point.instAddCommGroup`, the theorem that the nonsingular points of an elliptic curve over a field form an additive commutative group. The file header says associativity is proved through the ideal class group of the coordinate ring (`Point.toClass`).
+
+With that group, `k • P` is the generic `nsmul` of an additive group, so ECDLP can be stated in one line. A sketch of mine, not in Mathlib and not compiled:
+
+```lean
+def ECDLP {F : Type*} [Field F] (W : WeierstrassCurve.Affine F) [W.IsElliptic]
+    (P Q : W.Point) : Prop :=
+  ∃ k : ℕ, k • P = Q
+```
+
+The finite-field case comes from instantiating `F` with `ZMod p` for a prime `p` (with `Fact p.Prime`).
+
+What is not there: I did not find the Hasse bound in Mathlib's elliptic-curve folder, nor Pollard rho, baby-step giant-step, Pohlig–Hellman, the MOV reduction, Shor's algorithm or any quantum model. Even the statement "no polynomial-time classical algorithm exists" could not be proved: it is open at the level of complexity theory, and the only unconditional bound is Shoup's, which covers generic algorithms. In `google-deepmind/formal-conjectures`, the elliptic-curve files I found are about ranks, divisibility sequences and invariants of the Birch and Swinnerton-Dyer family (for example `EllipticCurveRank.lean`, `EllipticDivisibilitySequence.lean` and a helper folder under `FormalConjecturesForMathlib/AlgebraicGeometry/EllipticCurve`), not about cryptography. The elliptic-curve entries in the `openai/math` snapshot are number theory over the rationals (Birch and Swinnerton-Dyer, Selmer groups, Goldfeld's density conjecture, modularity over imaginary quadratic fields), and I found no elliptic-curve or discrete-log entry in `anthropics/formal-math`. None concerns ECDLP.
+
+So the picture is lopsided. The algebra that gives ECDLP its meaning is formal, and the security argument is a mix of peer-reviewed papers, heuristics and a 2026 preprint. The map below shows the pieces. Gray nodes are in Mathlib, the blue node is my sketch of the problem, green nodes are peer reviewed results with no Lean proof, the lemma nodes are heuristic or preprint results, and the pink node is the open assumption. Click a node to read it.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />

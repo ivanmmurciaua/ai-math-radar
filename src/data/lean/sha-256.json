@@ -1,0 +1,112 @@
+{
+  "title": "SHA-256: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has no SHA-256 and no hash-function security notions. The only formal work found is in F* (HACL*), shown here as a reference point.",
+  "nodes": [
+    {
+      "id": "bitvec",
+      "label": "BitVec 32",
+      "kind": "mathlib",
+      "plain": "Lean 4 core type of fixed-width bit vectors with wrapping addition, rotation and bitwise operations. It is the natural building block for 32-bit words, and a Lean model of SHA-256 would start here. It is in Lean core, not in Mathlib.",
+      "ref": "BitVec"
+    },
+    {
+      "id": "funcs",
+      "label": "Ch, Maj, Σ, σ",
+      "kind": "def",
+      "plain": "The six small boolean and rotation functions of FIPS 180-4: Ch(x,y,z) picks bits of y or z using x, Maj takes the majority bit, and the Σ and σ functions XOR three rotations or shifts of a word. A teaching sketch, not Lean code taken from a project.",
+      "lean": "def Ch (x y z : BitVec 32) : BitVec 32 := (x &&& y) ^^^ (~~~x &&& z)\ndef Maj (x y z : BitVec 32) : BitVec 32 := (x &&& y) ^^^ (x &&& z) ^^^ (y &&& z)"
+    },
+    {
+      "id": "sched",
+      "label": "Message schedule",
+      "kind": "def",
+      "plain": "Expands the 16 words of a 512-bit block into 64 words W_0 to W_63. For t from 16 on, W_t = σ1(W_{t-2}) + W_{t-7} + σ0(W_{t-15}) + W_{t-16} modulo 2^32."
+    },
+    {
+      "id": "comp",
+      "label": "Compression function",
+      "kind": "def",
+      "plain": "Takes a 256-bit state and a 512-bit block, runs 64 steps that update eight 32-bit registers with the round constants K_t and the schedule words W_t, and adds the result back to the input state. This is the part the reduced-step attacks target."
+    },
+    {
+      "id": "md",
+      "label": "Merkle–Damgård chaining",
+      "kind": "def",
+      "plain": "Pads the message with a 1 bit, zeros and the 64-bit length, splits it in 512-bit blocks and feeds the blocks one after another through the compression function, starting from a fixed initial value."
+    },
+    {
+      "id": "spec",
+      "label": "SHA-256 as a function",
+      "kind": "def",
+      "plain": "The full hash H : bytes → 256 bits, defined by FIPS 180-4. A machine-readable specification exists in F*, in HACL* (specs/Spec.SHA2.fst). I did not find one in Lean or Mathlib.",
+      "ref": "Spec.SHA2 (HACL*, F*)"
+    },
+    {
+      "id": "hacl",
+      "label": "HACL* implementation proof",
+      "kind": "theorem",
+      "plain": "HACL* is a formally verified cryptographic library written in F* (its own GitHub description). It contains a SHA-2 implementation (code/hash/Hacl.Hash.SHA2.fst) next to the specification above. What it shows is that the code matches the spec, not that SHA-256 is secure. I read the file names and the repository description, not the proofs."
+    },
+    {
+      "id": "birthday",
+      "label": "Birthday bound",
+      "kind": "lemma",
+      "plain": "With N possible outputs, about sqrt(N) random hashes contain a repeat with good probability. For 256-bit outputs that is about 2^128 hashes. A probability fact, true for any hash that behaves randomly, with no Lean formalization that I know of."
+    },
+    {
+      "id": "generic",
+      "label": "Generic preimage: 2^256",
+      "kind": "lemma",
+      "plain": "If the hash behaves like a random function, finding an input for a given output takes about 2^256 evaluations by exhaustive search. A reference cost, not something proved about SHA-256."
+    },
+    {
+      "id": "mdcr",
+      "label": "Merkle–Damgård preserves collision resistance",
+      "kind": "theorem",
+      "plain": "If the compression function is collision resistant (with the length padding), the chained hash is too. A reduction proof from 1989, peer reviewed, no Lean version that I know of. It is why attacks on SHA-256 are studied through its compression function."
+    },
+    {
+      "id": "sfs",
+      "label": "39-step semi-free-start collision",
+      "kind": "theorem",
+      "plain": "Li, Liu and Wang (EUROCRYPT 2024) exhibit a colliding pair for 39-step SHA-256 when the attacker may choose the starting state. Peer reviewed, found by SAT/SMT search, and checkable by running the 39 steps on the two published messages. Not a Lean proof."
+    },
+    {
+      "id": "pre42",
+      "label": "42-step preimage: 2^251.7",
+      "kind": "theorem",
+      "plain": "Aoki, Guo, Matusiewicz, Sasaki and Wang (ASIACRYPT 2009) give a meet-in-the-middle preimage attack on 42-step SHA-256 costing 2^251.7 against the generic 2^256. Peer reviewed, no Lean."
+    },
+    {
+      "id": "sha1",
+      "label": "SHA-1 fell (contrast)",
+      "kind": "lemma",
+      "plain": "SHA-1 has practical collisions: free-start on all 80 steps in 2015, a full collision in 2017 and a chosen-prefix collision in 2020 (ePrint 2015/967 and 2020/014). It shows that a hash of this design can lose its 2^(n/2) bound."
+    },
+    {
+      "id": "gapcr",
+      "label": "Full SHA-256 is secure",
+      "kind": "gap",
+      "plain": "Missing, and probably unprovable with today's tools: any theorem that no algorithm finds a SHA-256 collision or preimage faster than the generic bound. Security rests on years of failed attacks, not on a proof, and no Lean statement of it exists in the sources I found."
+    }
+  ],
+  "edges": [
+    { "from": "bitvec", "to": "funcs" },
+    { "from": "bitvec", "to": "sched" },
+    { "from": "funcs", "to": "comp" },
+    { "from": "sched", "to": "comp" },
+    { "from": "comp", "to": "md" },
+    { "from": "md", "to": "spec" },
+    { "from": "spec", "to": "hacl" },
+    { "from": "md", "to": "mdcr" },
+    { "from": "comp", "to": "sfs" },
+    { "from": "comp", "to": "pre42" },
+    { "from": "birthday", "to": "mdcr" },
+    { "from": "birthday", "to": "sha1" },
+    { "from": "generic", "to": "pre42" },
+    { "from": "mdcr", "to": "gapcr" },
+    { "from": "sfs", "to": "gapcr" },
+    { "from": "pre42", "to": "gapcr" },
+    { "from": "sha1", "to": "gapcr" }
+  ]
+}

@@ -1,0 +1,152 @@
+---
+title: "SHA-256"
+short: "The hash behind TLS certificates, Git and Bitcoin has stood for 25 years. The best attacks reach only about 40 of its 64 steps, and the late-November 2026 rumors that AI broke it have no source."
+kind: algorithm
+area: "Cryptography / hash functions"
+status: open
+verification: none
+breakRisk: 5
+riskNote: "No attack on the full 64 steps beats the generic bounds (2^128 for collisions, 2^256 for preimages). The best published results I read are a practical semi-free-start collision on 39 steps (Li, Liu and Wang, EUROCRYPT 2024) and a theoretical preimage attack on 42 steps at 2^251.7 (Aoki et al., 2009). I found no 2026 SHA-2 cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in the recent IACR ePrint feed. Posts that an AI broke SHA-256 in late November 2026 cite no paper and were rated noise by this site's tracker. Low is not zero: SHA-1 fell the same way, slowly and then in public."
+year:
+  posed: 2001
+solvers: []
+leanGraph: sha-256
+sources:
+  - label: "NIST, FIPS 180-4: Secure Hash Standard (SHS), the definition of SHA-256"
+    url: "https://doi.org/10.6028/NIST.FIPS.180-4"
+  - label: "Li, Liu and Wang, New Records in Collision Attacks on SHA-2, EUROCRYPT 2024 (ePrint 2024/349, abstract read)"
+    url: "https://eprint.iacr.org/2024/349"
+  - label: "Springer, EUROCRYPT 2024 chapter of the same paper"
+    url: "https://doi.org/10.1007/978-3-031-58716-0_6"
+  - label: "Aoki, Guo, Matusiewicz, Sasaki and Wang, Preimages for Step-Reduced SHA-2, ASIACRYPT 2009 (ePrint 2009/477, abstract read)"
+    url: "https://eprint.iacr.org/2009/477"
+  - label: "Khovratovich, Rechberger and Savelieva, Bicliques for Preimages: Attacks on Skein-512 and the SHA-2 family, FSE 2012 (ePrint 2011/286)"
+    url: "https://eprint.iacr.org/2011/286"
+  - label: "Stevens, Karpman and Peyrin, Freestart collision for full SHA-1 (ePrint 2015/967)"
+    url: "https://eprint.iacr.org/2015/967"
+  - label: "Leurent and Peyrin, SHA-1 is a Shambles: first chosen-prefix collision on SHA-1 (ePrint 2020/014)"
+    url: "https://eprint.iacr.org/2020/014"
+  - label: "Brassard, Hoyer and Tapp, Quantum cryptanalysis of hash and claw-free functions (arXiv quant-ph/9705002)"
+    url: "https://arxiv.org/abs/quant-ph/9705002"
+  - label: "HACL*: a formally verified cryptographic library in F*, which includes a SHA-2 specification and implementation"
+    url: "https://github.com/hacl-star/hacl-star"
+  - label: "Wikipedia: SHA-2"
+    url: "https://en.wikipedia.org/wiki/SHA-2"
+timeline:
+  - date: "2001"
+    text: "NIST publishes SHA-256 together with SHA-384 and SHA-512 as part of the SHA-2 family, designed by the NSA (FIPS 180-2 followed in 2002)."
+  - date: "2004-2005"
+    text: "A theoretical collision attack on full SHA-1 is first proposed (per the 2020 chosen-prefix paper). Its cost is too high to run, but the 2^80 birthday bound is beaten."
+  - date: "2009"
+    text: "Aoki, Guo, Matusiewicz, Sasaki and Wang give a preimage attack on 42-step SHA-256 at 2^251.7 (ASIACRYPT 2009)."
+  - date: "2015"
+    text: "A practical free-start collision for all 80 steps of SHA-1 is published (ePrint 2015/967)."
+  - date: "2017"
+    text: "The first practical collision for the full SHA-1 hash, computed on a large GPU cluster."
+  - date: "2020"
+    text: "The first practical chosen-prefix collision for SHA-1, strong enough for a PGP/GnuPG impersonation attack (ePrint 2020/014)."
+  - date: "2024"
+    text: "Li, Liu and Wang find a practical semi-free-start collision for 39-step SHA-256 (EUROCRYPT 2024)."
+  - date: "2026-11"
+    text: "Social media posts claim AI broke SHA-256 or RSA. They link no paper or code, and this site's tracker rated them noise."
+tags: ["hash function", "cryptography", "collision", "preimage", "birthday bound", "Merkle-Damgard", "Bitcoin"]
+---
+import Sha256Viz from '../../components/viz/Sha256Viz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/sha-256.json';
+
+<Sha256Viz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine a magic blender. You can drop anything in it, a word, a photo or a whole movie, and out comes a smoothie of exactly the same size every time: 64 letters and digits. Put the same thing in again and you get the same smoothie. Change one tiny thing, a single comma, and the smoothie looks completely different.
+
+The trick is that the blender only works one way. Given the smoothie, nobody can figure out what went in, short of trying things one by one. And nobody can find two different things that make the same smoothie.
+
+That is SHA-256. Websites use it to prove their certificates are real, Git uses it to name your files and Bitcoin uses it for its puzzles. It has been tried by experts for 25 years. They can beat a toy blender with fewer than 64 spinning steps, but not the real one. So far.
+  </Level>
+
+  <Level id="eli18">
+A hash function turns any amount of data into a fixed-size fingerprint. SHA-256 always gives 256 bits, usually shown as 64 hex digits. The same input always gives the same output, and it is fast to compute. The useful part is what is supposed to be impossible.
+
+Avalanche effect: flip one bit of the input and about half of the 256 output bits change, in a way that looks random. The first tab above lets you try it. Because of this, similar inputs give unrelated fingerprints.
+
+Preimage resistance: given a fingerprint $y$, finding any message $m$ with $H(m) = y$ should cost about $2^{256}$ guesses. That is a number with 78 digits, so brute force is out of the question.
+
+Collision resistance: finding any two different messages with the same fingerprint should cost about $2^{128}$ guesses, not $2^{256}$. The reason is the birthday paradox. In a room of 23 people there is already a better than even chance that two share a birthday, because the number of pairs grows with the square of the crowd. With $N$ possible fingerprints, you expect a repeat after about $\sqrt N$ tries, and $\sqrt{2^{256}} = 2^{128}$. The second tab above shows it on a shortened hash: keep only the first 24 bits and a collision turns up after a few thousand tries.
+
+Why it matters: a TLS certificate is a signature over a hash, so a collision could let an attacker get one signature that covers two different certificates. Git names every object by its hash. Bitcoin miners search for inputs whose SHA-256 output starts with many zeros, which is a brute-force search for a partial preimage and is not an attack on the function.
+
+The warning story is SHA-1. It was believed to be as strong as the birthday bound, then researchers shaved the cost step by step until real collisions were computed in 2017 and 2020. For SHA-256 the best attacks only reach about 40 of its 64 steps. Nobody has shown it can break, and nobody can prove it cannot.
+  </Level>
+
+  <Level id="tech">
+## The function
+
+SHA-256 (FIPS 180-4, designed by the NSA, published 2001) is a Merkle–Damgård hash with a 256-bit state. The message is padded with a 1 bit, zeros and its 64-bit length so that the total is a multiple of 512 bits, and the 512-bit blocks $M^{(1)}, \dots, M^{(N)}$ are chained:
+
+$$H_0 = \mathrm{IV}, \qquad H_i = f(H_{i-1}, M^{(i)}), \qquad \mathrm{SHA\text{-}256}(M) = H_N.$$
+
+The compression function $f$ expands a block into 64 words by
+
+$$W_t = \sigma_1(W_{t-2}) + W_{t-7} + \sigma_0(W_{t-15}) + W_{t-16} \pmod{2^{32}}, \qquad 16 \le t \le 63,$$
+
+and then runs 64 steps (often called rounds) on eight 32-bit registers $a, \dots, h$:
+
+$$T_1 = h + \Sigma_1(e) + \mathrm{Ch}(e,f,g) + K_t + W_t, \qquad T_2 = \Sigma_0(a) + \mathrm{Maj}(a,b,c),$$
+
+with the shift $h \leftarrow g,\ g \leftarrow f,\ f \leftarrow e,\ e \leftarrow d + T_1,\ d \leftarrow c,\ c \leftarrow b,\ b \leftarrow a,\ a \leftarrow T_1 + T_2$. At the end the eight registers are added to the input state word by word (a Davies–Meyer feed-forward). Here $\mathrm{Ch}(x,y,z) = (x \wedge y) \oplus (\lnot x \wedge z)$ and $\mathrm{Maj}(x,y,z) = (x \wedge y) \oplus (x \wedge z) \oplus (y \wedge z)$, and the $\Sigma_i$ and $\sigma_i$ are XORs of rotations and shifts. The visualization above implements exactly this in plain JavaScript for the birthday search, and uses the browser Web Crypto API for the avalanche tab.
+
+## Generic bounds
+
+For an ideal $n$-bit hash, finding a preimage takes about $2^n$ evaluations and finding a collision about $2^{n/2}$ by the birthday bound. The expected number of tries before the first repeat among $2^t$ values is about $\sqrt{\pi/2}\cdot 2^{t/2} \approx 1.25 \cdot 2^{t/2}$, which is what the second tab compares with. For $n = 256$ this gives $2^{256}$ and $2^{128}$. A cryptanalytic result counts as an attack when it beats these numbers. Merkle–Damgård also gives a clean reduction: a collision for the full hash yields a collision for the compression function $f$, possibly with different chaining values, so the attacks below target $f$ or reduced-step versions of it.
+
+## What the attacks reach
+
+All published attacks that I verified work on reduced versions. I only list numbers I read in the abstracts.
+
+- Semi-free-start collision, practical: Li, Liu and Wang (EUROCRYPT 2024) report the first practical semi-free-start colliding pair for 39-step SHA-256, improving the best 38-step attack from EUROCRYPT 2013. Their tool is a SAT/SMT search for differential characteristics. Semi-free-start means the attacker chooses the starting chaining value, so this does not give a collision of the real, fixed-IV hash.
+- Free-start on SHA-224: the same paper reports a practical free-start collision for 40-step SHA-224, against a previous theoretical result at $2^{110}$.
+- Preimage: Aoki, Guo, Matusiewicz, Sasaki and Wang (ASIACRYPT 2009) attack 42 steps of SHA-256 in time $2^{251.7}$ with about $2^{12}$ memory, a saving of about $2^{4.3}$ over exhaustive search. A later biclique paper (Khovratovich, Rechberger, Savelieva, FSE 2012) says it attacks SHA-2 with more steps than before. I did not verify its step count and give none.
+- A journal version of the 2024 paper, with more authors, appeared in the Journal of Cryptology in 2026. I read only the EUROCRYPT abstract, so later improvements in that version are not covered here.
+
+Every one of these is far from 64 steps. The step count is a poor yardstick for the real margin (security margin is judged by how much longer the best attack would have to be, and attacks tend to get harder very fast with every added step), but it is the one used in the literature, and it is why NIST still keeps SHA-256 in FIPS 180-4.
+
+## SHA-1 as a cautionary tale
+
+SHA-1 has a 160-bit output, so its birthday bound is $2^{80}$. The theoretical attack first proposed in 2004-2005 lowered the cost, and then the numbers kept falling: a practical free-start collision on all 80 steps (ePrint 2015/967, about $2^{57.5}$ compression-function calls on a 64-GPU cluster over 10 days), a real collision in 2017 and a chosen-prefix collision in 2020 (ePrint 2020/014), used to impersonate someone in PGP/GnuPG. SHA-256 has a larger state, a more complex message schedule and different step functions, and nothing in the sources says its path looks the same. The lesson is about process: the break was public, gradual and visible years ahead.
+
+## Quantum computers
+
+Grover's algorithm finds a preimage of an $n$-bit hash in about $2^{n/2}$ quantum evaluations, so $2^{128}$ for SHA-256. The Brassard–Høyer–Tapp algorithm finds collisions in about $2^{n/3}$ evaluations, about $2^{85}$, but it needs a quantum memory of a comparable size. Neither algorithm breaks SHA-256: $2^{128}$ sequential quantum operations is not within reach of any machine that exists or is planned, and the memory demand of the collision algorithm makes the comparison with classical attacks unfavorable. This is a statement about generic attacks. The sources I read do not describe structural quantum attacks on the SHA-256 steps.
+
+## What is not an attack
+
+Bitcoin mining is a search for a header whose double SHA-256 falls below a target. It is a brute-force search for a partial preimage, cannot find a given hash's input, and does not weaken the function. Fast hardware that computes SHA-256 is the intended use. Likewise, breaking a signature scheme or RSA is a different problem from breaking SHA-256.
+
+## 2026 status
+
+I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math), the google-deepmind/formal-conjectures file list and the recent IACR ePrint RSS feed, looking for SHA-2 results. I found none. The posts from late November 2026 that AI "broke SHA-256 or RSA" link no paper, code or colliding pair, so I treat them as unsupported. This is a statement about what I could find, not proof that nothing exists.
+  </Level>
+
+  <Level id="lean">
+Mathlib has no SHA-256, no hash-function security definitions and no collision-resistance theorems. Lean 4 core has `BitVec`, the type of fixed-width bit vectors with wrapping arithmetic, rotation and bitwise operations, and that is the natural base for 32-bit words in a Lean model of the algorithm. I found no Lean formalization of SHA-256 in the sources I checked, and the formal-conjectures tree contains no hash-function files.
+
+What I did confirm, in another proof assistant: HACL* (github.com/hacl-star/hacl-star), described by its own repository as a formally verified cryptographic library written in F*. Its tree includes a SHA-2 specification (`specs/Spec.SHA2.fst`) and an implementation (`code/hash/Hacl.Hash.SHA2.fst`). I read the repository description and the file names, not the proofs, so I do not say here what exactly is proved beyond what such a library is for: showing that the code computes the specified function and is memory safe.
+
+A teaching sketch of the small functions in Lean 4:
+
+```lean
+def Ch  (x y z : BitVec 32) : BitVec 32 := (x &&& y) ^^^ (~~~x &&& z)
+def Maj (x y z : BitVec 32) : BitVec 32 := (x &&& y) ^^^ (x &&& z) ^^^ (y &&& z)
+```
+
+Two different things could be formalized, and they are very different in difficulty. Correctness of an implementation against FIPS 180-4 is a finite, if long, verification. Security of the function is not: a statement like "no algorithm finds a collision in fewer than $2^{128}$ steps" has no known proof and cannot be expected, because it is a lower bound on all algorithms, and nobody knows how to prove that kind of bound for any concrete hash. Security results in the literature are reductions (for example, Merkle–Damgård preserves collision resistance) or measured costs of attacks, both of which sit on assumptions.
+
+The map below shows where each piece sits. Gray is Lean core, blue are definitions, green are results (none in Lean, the descriptions say which paper), and pink is what is missing. Click a node for details.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />
