@@ -1,0 +1,226 @@
+{
+  "title": "Elliptic-curve discrete logarithm: problem map",
+  "note": "Map of the problem. Gray nodes are in Mathlib (the group law); everything about attacks and hardness is outside Lean.",
+  "nodes": [
+    {
+      "id": "wcurve",
+      "label": "WeierstrassCurve R",
+      "kind": "mathlib",
+      "plain": "Mathlib structure holding the coefficients a₁, a₂, a₃, a₄, a₆ of a curve y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆ over a commutative ring R (Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean). The short form y² = x³ + 7 of secp256k1 is the case a₄ = 0, a₆ = 7 with the other coefficients zero.",
+      "ref": "WeierstrassCurve"
+    },
+    {
+      "id": "isell",
+      "label": "WeierstrassCurve.IsElliptic",
+      "kind": "mathlib",
+      "plain": "Mathlib typeclass saying that the discriminant Δ of the curve is a unit, which is the nonsingularity condition 4a³ + 27b² ≠ 0 in short form. Without it the chord-and-tangent rule does not give a group.",
+      "ref": "WeierstrassCurve.IsElliptic"
+    },
+    {
+      "id": "nonsing",
+      "label": "Affine.Nonsingular",
+      "kind": "mathlib",
+      "plain": "Mathlib predicate for an affine point (x, y) that lies on the curve and where the curve has no cusp or node (Affine/Basic.lean).",
+      "ref": "WeierstrassCurve.Affine.Nonsingular"
+    },
+    {
+      "id": "point",
+      "label": "Affine.Point",
+      "kind": "mathlib",
+      "plain": "Mathlib inductive type of the points of a Weierstrass curve in affine coordinates: either the point at infinity zero or some x y h with h a proof that (x, y) is nonsingular. It works over any commutative ring, so over a finite field such as ZMod p as well.",
+      "lean": "inductive Point\n  | zero\n  | some (x y : R) (h : W'.Nonsingular x y)",
+      "ref": "WeierstrassCurve.Affine.Point"
+    },
+    {
+      "id": "addf",
+      "label": "addX, addY, slope",
+      "kind": "mathlib",
+      "plain": "Mathlib formulas for the chord-and-tangent rule: the slope of the line, and the coordinates of the sum, in Affine/Formula.lean. They are the formulas the visualization above runs.",
+      "ref": "WeierstrassCurve.Affine.addX"
+    },
+    {
+      "id": "group",
+      "label": "Point.instAddCommGroup",
+      "kind": "mathlib",
+      "plain": "Mathlib instance: the nonsingular points of an elliptic curve over a field form an additive commutative group, with zero as the point at infinity. This is the theorem that makes kP and Q = kP meaningful. Over a field the Mathlib statement is general, not specific to finite fields. Its proof in Mathlib goes through the ideal class group of the coordinate ring (Point.toClass).",
+      "lean": "instance : AddCommGroup W.Point := ...",
+      "ref": "WeierstrassCurve.Affine.Point.instAddCommGroup"
+    },
+    {
+      "id": "field",
+      "label": "Finite fields: ZMod p, GaloisField",
+      "kind": "mathlib",
+      "plain": "Mathlib's finite fields. ZMod p is a field when p is prime, which is the setting of secp256k1 and P-256. Combined with Affine.Point, it gives the set of points that ECDLP is about.",
+      "ref": "ZMod"
+    },
+    {
+      "id": "ecdlp",
+      "label": "ECDLP instance (sketch)",
+      "kind": "def",
+      "plain": "The problem statement, written by me as a sketch that is not in Mathlib and which I have not compiled: given P and Q in the group of points, decide whether some natural number k has k • P = Q, and find it. The scalar multiple k • P is Mathlib's generic nsmul in an additive group. Stating the problem is easy; saying how fast it can be solved is not something Mathlib has any language for yet.",
+      "lean": "-- sketch, not in Mathlib, not compiled\ndef ECDLP {F : Type*} [Field F] (W : WeierstrassCurve.Affine F) [W.IsElliptic]\n    (P Q : W.Point) : Prop :=\n  ∃ k : ℕ, k • P = Q"
+    },
+    {
+      "id": "hasse",
+      "label": "Hasse bound",
+      "kind": "lemma",
+      "plain": "The number of points N on an elliptic curve over F_p satisfies |N − (p + 1)| ≤ 2√p (Hasse, 1930s). Peer reviewed. It tells an attacker the size of the group is close to p, which is why a 256-bit prime gives about 2^256 points. I found no statement of it in Mathlib's EllipticCurve folder, and I have not searched elsewhere."
+    },
+    {
+      "id": "rho",
+      "label": "Pollard rho, ≈ √n",
+      "kind": "lemma",
+      "plain": "Pollard (1978): a random walk on the group finds a collision after about √(πn/4) steps, and the collision gives k, with almost no memory. Peer reviewed, with a heuristic analysis based on random-walk behavior. Not formalized in Lean as far as I know."
+    },
+    {
+      "id": "bsgs",
+      "label": "Baby-step giant-step",
+      "kind": "lemma",
+      "plain": "Shanks: store about √n baby steps jP, then take giant steps from Q. Deterministic, about 2√n group operations and √n memory. A textbook algorithm, none of it is in Lean to my knowledge. The visualization runs it on a small curve."
+    },
+    {
+      "id": "ph",
+      "label": "Pohlig–Hellman",
+      "kind": "theorem",
+      "plain": "Pohlig and Hellman (1978): if the group order factors into small primes, the discrete log splits into one easy problem per prime power and the answers are combined. This is why curves are chosen with a prime order (or a prime times a tiny cofactor). Peer reviewed, no Lean formalization known to me."
+    },
+    {
+      "id": "shoup",
+      "label": "Generic-group lower bound",
+      "kind": "theorem",
+      "plain": "Shoup (1997): an algorithm that uses the group only through its operations needs on the order of √p steps for a group of prime order p. Peer reviewed. It explains why Pollard rho is optimal among generic algorithms. It says nothing about algorithms that use the structure of a particular curve, which is the gap below."
+    },
+    {
+      "id": "mov",
+      "label": "MOV and Frey–Rück",
+      "kind": "theorem",
+      "plain": "Menezes, Okamoto and Vanstone (1993): the Weil pairing maps the ECDLP to a discrete log in F_{p^B}, with B the embedding degree. If B is small, there is a subexponential method. Frey and Rück gave a related reduction. Peer reviewed. Curves are chosen to have a large B, except pairing-friendly curves, which keep it small on purpose."
+    },
+    {
+      "id": "smart",
+      "label": "Anomalous curves",
+      "kind": "theorem",
+      "plain": "If the curve has exactly p points over F_p (trace one), the ECDLP is solved in polynomial time (Smart 1999, also Satoh and Araki, and Semaev). Peer reviewed. This is why standard curves have their orders checked."
+    },
+    {
+      "id": "shor",
+      "label": "Shor's algorithm",
+      "kind": "theorem",
+      "plain": "Shor (1994, journal version 1997): a quantum computer computes discrete logarithms in any group in time polynomial in the size of the group elements. It applies to elliptic curves as well. Peer reviewed. Needs a large fault-tolerant quantum machine, and none exists today."
+    },
+    {
+      "id": "gqai",
+      "label": "Google Quantum AI estimates",
+      "kind": "lemma",
+      "plain": "Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh (arXiv:2603.28846, March 2026, revised April 2026): Shor on 256-bit ECDLP with fewer than 1200 logical qubits and 90 million Toffoli gates, or fewer than 1450 logical qubits and 70 million Toffoli gates; under 500,000 physical qubits on superconducting hardware, in minutes. Preprint. Resource estimates, not a demonstration. The circuits are not published; the authors use a zero-knowledge proof to validate the numbers."
+    },
+    {
+      "id": "hard",
+      "label": "ECDLP is hard",
+      "kind": "gap",
+      "plain": "No proof. For well-chosen curves nobody knows a classical algorithm better than about √n, and nobody can prove that none exists: lower bounds of that kind are far beyond current techniques, and the only unconditional bound (Shoup) covers generic algorithms. Hardness is an assumption, and on a large quantum computer it would be false."
+    }
+  ],
+  "edges": [
+    {
+      "from": "wcurve",
+      "to": "isell"
+    },
+    {
+      "from": "wcurve",
+      "to": "nonsing"
+    },
+    {
+      "from": "nonsing",
+      "to": "point"
+    },
+    {
+      "from": "point",
+      "to": "addf"
+    },
+    {
+      "from": "addf",
+      "to": "group"
+    },
+    {
+      "from": "isell",
+      "to": "group"
+    },
+    {
+      "from": "field",
+      "to": "point"
+    },
+    {
+      "from": "group",
+      "to": "ecdlp"
+    },
+    {
+      "from": "field",
+      "to": "hasse"
+    },
+    {
+      "from": "hasse",
+      "to": "rho"
+    },
+    {
+      "from": "ecdlp",
+      "to": "rho"
+    },
+    {
+      "from": "ecdlp",
+      "to": "bsgs"
+    },
+    {
+      "from": "ecdlp",
+      "to": "ph"
+    },
+    {
+      "from": "rho",
+      "to": "shoup"
+    },
+    {
+      "from": "bsgs",
+      "to": "shoup"
+    },
+    {
+      "from": "ph",
+      "to": "hard"
+    },
+    {
+      "from": "shoup",
+      "to": "hard"
+    },
+    {
+      "from": "ecdlp",
+      "to": "mov"
+    },
+    {
+      "from": "ecdlp",
+      "to": "smart"
+    },
+    {
+      "from": "mov",
+      "to": "hard"
+    },
+    {
+      "from": "smart",
+      "to": "hard"
+    },
+    {
+      "from": "ecdlp",
+      "to": "shor"
+    },
+    {
+      "from": "shor",
+      "to": "gqai"
+    },
+    {
+      "from": "shor",
+      "to": "hard"
+    },
+    {
+      "from": "gqai",
+      "to": "hard"
+    }
+  ]
+}

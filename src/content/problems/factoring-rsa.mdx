@@ -1,0 +1,196 @@
+---
+title: "Integer factoring and RSA"
+short: "Multiplying two big primes takes a blink. Finding them again from the product is the problem that keeps RSA locked. In September 2026 AI-assisted GPU runs set the first public RSA factoring records in six years, and the authors say RSA-2048 is as safe as before."
+kind: algorithm
+area: "Cryptography / number theory"
+status: open
+verification: none
+breakRisk: 10
+riskNote: "Breaking RSA would need one of two things: a classical algorithm that factors in polynomial time (none is known, and nobody has a proof that none exists), or a large fault-tolerant quantum computer running Shor's algorithm (published estimates for 2048 bits are around a million noisy qubits running for days, and no such machine is publicly known). The 2026 records are engineering: Cognition's RSA-260 and Weis's RSA-896 both used the existing number field sieve on GPUs, and both authors say RSA-2048 is not meaningfully affected. Records grow by tens of bits, not by orders of magnitude, so the rating is low. A rumor of an RSA-2048 break in late November 2026 had no named lab and no evidence."
+year:
+  posed: 1977
+solvers: []
+leanGraph: factoring-rsa
+sources:
+  - label: "Weis, RSA-896 (2026-09-19): factored with Claude, CADO-NFS ported to GPUs, about 30 GPU-years over 10 days"
+    url: "https://saweis.net/posts/rsa-896.html"
+  - label: "Lu (Cognition), Factoring RSA-260 (2026-09-09): about 4,900 GPU-days, about $400k, RSA-1024 estimate"
+    url: "https://cognition.com/blog/factoring-rsa-260"
+  - label: "Wikipedia, RSA numbers (sizes, dates and factoring teams of the challenge numbers)"
+    url: "https://en.wikipedia.org/wiki/RSA_numbers"
+  - label: "Cognition, cado-nfs-public (code for the RSA-260 run)"
+    url: "https://github.com/cognition-research/cado-nfs-public"
+  - label: "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917, May 2025)"
+    url: "https://arxiv.org/abs/2505.15917"
+  - label: "Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (arXiv:quant-ph/9508027)"
+    url: "https://arxiv.org/abs/quant-ph/9508027"
+  - label: "google-deepmind/formal-conjectures, IntegerFactorization.lean: isPolyTime_primeFactorsList (open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/IntegerFactorization.lean"
+  - label: "openai/math, family 279: Exact quantum factoring over a fixed finite gate set (Lean scope)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/279.md"
+  - label: "Kleinjung et al., Factorization of a 768-bit RSA modulus (IACR ePrint 2010/006)"
+    url: "https://eprint.iacr.org/2010/006"
+  - label: "Wikipedia: Integer factorization"
+    url: "https://en.wikipedia.org/wiki/Integer_factorization"
+  - label: "Wikipedia: RSA cryptosystem"
+    url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+  - label: "Wikipedia: General number field sieve"
+    url: "https://en.wikipedia.org/wiki/General_number_field_sieve"
+  - label: "Wikipedia: Pollard's rho algorithm"
+    url: "https://en.wikipedia.org/wiki/Pollard%27s_rho_algorithm"
+  - label: "Mathlib: Nat.primeFactorsList (Mathlib/Data/Nat/Factors.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Nat/Factors.lean"
+  - label: "Mathlib: Nat.ModEq.pow_totient (Mathlib/FieldTheory/Finite/Basic.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/FieldTheory/Finite/Basic.lean"
+timeline:
+  - date: "1977"
+    text: "Rivest, Shamir and Adleman publish RSA, whose security rests on the difficulty of factoring a product of two large primes. Factoring as a problem is far older: Fermat and Euler already worked on it."
+  - date: "1994"
+    text: "Shor shows that a quantum computer could factor in polynomial time. The same year RSA-129 (426 bits) falls to a team using about 1,600 computers and the quadratic sieve."
+  - date: "1999-08-22"
+    text: "RSA-155 (512 bits) is factored with the number field sieve."
+  - date: "2009-12-12"
+    text: "RSA-768 (768 bits) is factored, after about two years of computation."
+  - date: "2020-02-28"
+    text: "RSA-250 (829 bits) is factored by Boudot, Gaudry, Guillevic, Heninger, Thomé and Zimmermann, about 2,700 core-years. It stays the public record for six years."
+  - date: "2025-05-21"
+    text: "Gidney's paper lowers the quantum resource estimate for 2048-bit RSA to under a million noisy qubits and under a week."
+  - date: "2026-09-03"
+    text: "Eric Lu at Cognition factors RSA-260 (862 bits) with Devin agents and a GPU lattice siever."
+  - date: "2026-09-19"
+    text: "Stephen Weis factors RSA-896 (896 bits), with Claude porting CADO-NFS to GPUs."
+  - date: "2026-09-25"
+    text: "OpenAI posts a manuscript on exact quantum factoring over a finite gate set (family 279), with a Lean scope."
+  - date: "2026-11-12"
+    text: "Eric Lu factors RSA-270 (895 bits). Wikipedia lists it as filling in the gap below RSA-896."
+  - date: "2026-11-28"
+    text: "A rumor that an AI lab had broken RSA-2048 spreads online. It names no lab and gives no evidence, and this page treats it as noise."
+tags: ["RSA", "factoring", "number field sieve", "Shor", "cryptography", "GPU", "AI-assisted", "Lean 4"]
+---
+import FactoringViz from '../../components/viz/FactoringViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/factoring-rsa.json';
+
+<FactoringViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Pick two big prime numbers, numbers that only divide by 1 and themselves, and multiply them. A computer does it in the blink of an eye. Now hand someone only the answer and ask: which two primes did I use? There is no known shortcut. You have to search, and for the numbers banks and websites use, the search would take longer than anyone can afford.
+
+That is the lock on a lot of the internet. A public number, the product, is used to scramble messages. Only the person who knows the two secret primes can unscramble them. Break the lock, and you have to find those primes.
+
+Records get set by throwing huge amounts of computing power at smaller locks. In September 2026, teams used AI coding assistants to write very fast programs for graphics chips (GPUs), and two new records fell within weeks of each other. The biggest one so far has 896 bits.
+
+But the real locks have 2,048 bits, and that is not a little more: the work does not double with every bit, it grows in a more complicated way, and the gap between 896 and 2,048 is enormous. The people who set the records say so themselves: today's real keys are still safe.
+  </Level>
+
+  <Level id="eli18">
+Every integer has a unique factorization into primes. Going forward is easy: multiplying two 1,024-bit primes takes microseconds. Going backward is the factoring problem, and no classical algorithm is known that does it in time polynomial in the number of digits. This asymmetry is what RSA (1977) uses. You publish a modulus $N = pq$ and an exponent $e$, anyone can encrypt with them, and the matching private exponent $d$ is easy to compute only if you know $p$ and $q$, because you need $\varphi(N) = (p-1)(q-1)$. If an attacker could factor $N$, they could compute $d$ too.
+
+Factoring a general number is not a "doubling per bit" problem. Trial division costs about $\sqrt{N}$, which really is exponential in the bit length. The best classical method, the general number field sieve (GNFS), is subexponential, and its cost grows more gently than doubling per bit but far faster than any polynomial. That is why records advance by tens of bits at a time, and why the first tab of the visualization above shows two simple methods hitting a wall long before real key sizes.
+
+How a record is set: pick a challenge number from the RSA Factoring Challenge, run GNFS with huge parallel computing (sieving to collect relations, then a giant sparse linear algebra problem), and publish the two primes. Anyone can verify the answer by multiplying. The 2020 record, RSA-250 (829 bits), took about 2,700 CPU core-years.
+
+What AI changed in 2026 is engineering, not mathematics. Cognition's Eric Lu used Devin agents to build a GPU lattice siever and factored RSA-260 (862 bits) on 3 September, at an estimated 4,900 GPU-days (about \$400k). Stephen Weis used Claude to port CADO-NFS to GPUs and factored RSA-896 (896 bits) on 19 September, with about 30 GPU-years of compute at Anthropic over 10 days. Lu reported no algorithmic advance. Weis says the work did not meaningfully improve the runtime of the General Number Field Sieve, and that it does not affect deployed RSA-2048 keys. Both note that 1024-bit RSA, already deprecated since 2013, is within reach of organizations with data-center scale GPU fleets.
+
+The other threat is quantum. Shor's algorithm factors in polynomial time on a quantum computer, but it needs a large fault-tolerant machine. A 2025 paper by Craig Gidney estimates that 2048-bit RSA could be factored in under a week with under a million noisy qubits, under stated hardware assumptions. That is a plan for a machine that does not exist yet.
+  </Level>
+
+  <Level id="tech">
+## RSA in one paragraph
+
+Take distinct primes $p, q$ and put $N = pq$. Choose $e$ coprime to $\varphi(N) = (p-1)(q-1)$ and let $d \equiv e^{-1} \pmod{\varphi(N)}$. Encryption is $m \mapsto m^e \bmod N$ and decryption is $c \mapsto c^d \bmod N$. It works because of the Fermat-Euler theorem, $x^{\varphi(N)} \equiv 1 \pmod N$ for $x$ coprime to $N$. Knowing $\varphi(N)$ is equivalent to knowing the factorization of $N$, so factoring $N$ breaks the scheme. The converse, that breaking RSA is as hard as factoring, is not proved. The problem of finding $e$-th roots mod $N$ might be easier than factoring, and no unconditional lower bound is known.
+
+## The state of the problem
+
+Factoring is not known to be in $\mathsf{P}$. The decision version ("does $N$ have a factor below $k$?") is in $\mathsf{NP} \cap \mathsf{coNP}$, so it is unlikely to be NP-complete, and it is in $\mathsf{BQP}$ by Shor. Whether there is a classical polynomial algorithm is open. Because factoring is in NP, a proof that it is not in $\mathsf{P}$ would imply $\mathsf{P} \ne \mathsf{NP}$.
+
+## Classical algorithms, with a bit length $b = \log_2 N$
+
+- Trial division: about $\sqrt{N} = 2^{b/2}$ divisions. Exponential in $b$.
+- Pollard's rho: about $N^{1/4} = 2^{b/4}$ iterations (heuristic), with memory $O(1)$. Still exponential in $b$.
+- Elliptic curve method (ECM): cost depends on the size of the smallest factor $p$, roughly $L_p[1/2, \sqrt 2]$. It finds small factors of huge numbers.
+- Quadratic sieve: $L_N[1/2, 1]$, where $L_N[\alpha, c] = \exp\big((c + o(1))(\ln N)^{\alpha}(\ln\ln N)^{1-\alpha}\big)$.
+- General number field sieve (GNFS): heuristic cost
+$$L_N\!\left[\tfrac13, \left(\tfrac{64}{9}\right)^{1/3}\right], \qquad \left(\tfrac{64}{9}\right)^{1/3} \approx 1.923.$$
+The $1/3$ matters. It is subexponential, so one extra bit costs less than a doubling, and it is superpolynomial, so no extrapolation to a "small" modulus is safe either. The $o(1)$ term and the linear algebra stage make real numbers deviate from the bare formula, so use it for shape and ratios only.
+
+## The 2026 records
+
+The table below is built from the Wikipedia list of RSA numbers (sizes and dates) and the authors' own posts (cost). Costs are given in different units and are the authors' estimates.
+
+| Number | Bits | Date | Who | Effort |
+| --- | --- | --- | --- | --- |
+| RSA-768 | 768 | 2009-12-12 | Kleinjung et al. | about two years |
+| RSA-240 | 795 | 2019-11 | Boudot et al. | about 900 core-years |
+| RSA-250 | 829 | 2020-02-28 | Boudot et al. | about 2,700 core-years |
+| RSA-260 | 862 | 2026-09-03 | Lu (Cognition, Devin) | about 4,900 GPU-days, about \$400k |
+| RSA-896 | 896 | 2026-09-19 | Weis (Claude) | about 30 GPU-years, 10 days |
+| RSA-270 | 895 | 2026-11-12 | Lu (Cognition) | not stated in the sources I read |
+
+Cognition's breakdown for RSA-260 was 643 GPU-days of polynomial selection, 3,813 of sieving and 467 of linear algebra. Lu writes that he reports "essentially no algorithmic advancements" and calls the gain "good old performance engineering": a modified CADO-NFS with a GPU lattice siever, claimed to be 10 times cheaper than the previous public state of the art. The run used spare capacity in a GPU cluster. Weis reports that Claude ported CADO-NFS to GPUs and ran it as a low-priority job on up to 2,048 GPUs, 10.07 days wall time, with a degree-6 polynomial, about 29 billion unique relations and a matrix of 1.48 billion rows. A factorization is checked by multiplying. I checked Weis's numbers myself: his $p$ times his $q$ equals RSA-896 (896 bits, 270 digits), and both 135-digit factors pass a Miller-Rabin probable-prime test.
+
+## What it says about RSA-1024 and RSA-2048
+
+Cognition's own estimate: by "standard GNFS scaling" RSA-1024 is about 78 times more computation than RSA-260, so about \$30 million per number at market GPU prices, possibly half that with more optimization. The bare formula above gives a ratio of about 78 as well, which is a consistency check, not independent evidence. Lu adds that RSA-2048 "remains roughly a billion times harder than RSA-1024". With the same bare formula the 1024 to 2048 step is about $10^{9}$. I do not extrapolate a cost in dollars for 2048 bits, since the formula drops $o(1)$ terms and the hardware and memory terms change at that scale. What the numbers show is the scale of the gap: a constant-factor win such as 10 times cheaper sieving lowers the curve by one order of magnitude, and the distance to 2048 is nine.
+
+## Shor and quantum resource estimates
+
+Shor's algorithm (1994) finds the order of a random element mod $N$ with a quantum Fourier transform, then recovers a factor with a gcd. Gate count is polynomial in $b$ (roughly cubic for the textbook version). Gidney's 2025 estimate for a 2048-bit RSA integer is under a week on a quantum computer with under a million noisy qubits, assuming a square grid with nearest-neighbor connections, a $0.1\%$ gate error rate, a 1 microsecond surface code cycle and a 10 microsecond reaction time. The 2019 estimate by Gidney and Ekerå was 20 million qubits and 8 hours. The estimates came down a lot, and they are still estimates for a machine that is not publicly known to exist. The post-quantum migration is about this threat, which is why other pages of this site follow lattice and code-based schemes.
+
+## What it would take to break RSA-2048
+
+1. A classical algorithm that is polynomial in $b$, or a GNFS-type improvement of many orders of magnitude. Nothing in 2026 is a step in this direction.
+2. A fault-tolerant quantum computer with on the order of a million physical qubits running for days. That is a hardware milestone, not a mathematical one.
+3. Weaker keys. Keys of 1024 bits or less, or keys that share a prime or are generated badly, are already not safe.
+
+The late-November rumor of a broken RSA-2048 had no named lab and no evidence, and the tracker rates it noise.
+
+## A related 2026 manuscript
+
+OpenAI's family 279, "Exact quantum factoring over a fixed finite gate set" (2026-09-25), claims a uniform quantum circuit family of polynomial size that outputs the complete prime factorization of every $N \ge 2$ with probability exactly one, instead of Shor's bounded-error guarantee. It has a Lean scope in `lean/docs/279.md`. It is a statement about quantum circuits, so it says nothing about the classical question, and it does not change the hardware requirements above. I have not read the manuscript or the Lean files. Neither it nor anything else I found is peer reviewed. The openai/math repository also has family 142, a deterministic polynomial factorization over prime fields (factoring polynomials, not integers), which is unrelated to this problem.
+  </Level>
+
+  <Level id="lean">
+Mathlib has the number theory under RSA, but not RSA itself, and not any notion of how hard factoring is for a classical computer, apart from a Turing-machine model that can state it.
+
+What Mathlib has, with names checked against `leanprover-community/mathlib4`:
+
+- `Nat.Prime`, with `Nat.prime_def` and `Nat.Prime.dvd_mul` (a prime divides a product only if it divides a factor).
+- `Nat.primeFactorsList` in `Mathlib/Data/Nat/Factors.lean`: the prime factorization of `n` as an increasing list. Around it are `Nat.prod_primeFactorsList` (the product of the list is `n` when `n ≠ 0`), `Nat.prime_of_mem_primeFactorsList`, `Nat.primeFactorsList_unique` and `Nat.mem_primeFactorsList`. This is existence and uniqueness of factorization, proved, but nothing about how fast one can find it.
+- `Nat.factorization`, the same data as a finitely supported function, and `Nat.factorization_prod_pow_eq_self`.
+- `Nat.minFac`, with `Nat.minFac_prime` and `Nat.minFac_le_of_dvd`: trial division in Lean.
+- `Nat.totient`, `Nat.totient_prime` and `Nat.totient_mul` for coprime arguments, so `φ (p * q) = (p - 1) * (q - 1)`.
+- `Nat.ModEq.pow_totient` and `ZMod.pow_totient`, the Fermat-Euler theorem that makes RSA decryption work.
+- `Turing.TM2ComputableInPolyTime` in `Mathlib/Computability/TuringMachine/Computable.lean`, a polynomial-time notion for functions on a deterministic multi-stack machine.
+
+What I did not find in Mathlib: a statement of RSA correctness, any notion of security, the number field sieve, Pollard's rho, or Shor's algorithm.
+
+The one formal statement is in `google-deepmind/formal-conjectures`, file `FormalConjectures/Wikipedia/IntegerFactorization.lean`, quoted here:
+
+```lean
+/--
+**The integer factorization problem**: Can the prime factorization of a positive integer
+be computed in polynomial time?
+
+We state the problem by asking if `Nat.primeFactorsList` is polynomial-time computable
+(assuming typical encodings of ℕ and List ℕ into bitstrings).
+-/
+@[category research open, question, AMS 68]
+theorem isPolyTime_primeFactorsList : IsPolyTime Nat.primeFactorsList := by
+  sorry
+```
+
+`IsPolyTime` comes from `FormalConjecturesForMathlib/Computability/Complexity.lean` in the same repository, and it is defined through Mathlib's `TM2ComputableInPolyTime` and a standard bitstring encoding of the input and output. The statement is tagged `research open`, so Lean does not contain a proof, and neither side of the question is known. Note the shape of the statement: it asks for polynomial time in the length of the binary encoding, and the machine is deterministic and classical. Randomized and quantum algorithms are separate questions.
+
+What a Lean check would and would not give for the 2026 records. A factorization is certified by `p * q = N` plus primality of `p` and `q`, and Lean can check this with `decide`-style or `norm_num` arithmetic. I did not find a Lean certificate for any of the 2026 factorizations, and none is needed to trust them. The time and cost claims (GPU-days) are about a computation, and Lean says nothing about them.
+
+On the quantum side, OpenAI's family 279 has a Lean scope note and a comparator file (`ComparatorChallenges/ExactQuantumFactoring.lean`) for a polynomial-size exact quantum circuit family. I did not read the Lean files, and I cannot say what quantum-circuit model they use or how faithful it is. It is not peer reviewed.
+
+The map below shows the Mathlib pieces, the open statement and what is missing. Gray nodes are in Mathlib, the blue one is a definition from formal-conjectures, green ones are results without a Lean proof that I know of, the gold star is the open conjecture and the pink octagons are what is missing or not settled. Click a node to see its explanation.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />

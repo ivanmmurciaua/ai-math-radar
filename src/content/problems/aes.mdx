@@ -1,0 +1,148 @@
+---
+title: "AES"
+short: "The cipher that protects most of the internet, from HTTPS to disk encryption. After 25 years of public attack, the best attack on the full cipher saves a factor of about 4 over trying every key, which is nothing."
+kind: algorithm
+area: "Cryptography / block ciphers"
+status: open
+verification: none
+breakRisk: 3
+riskNote: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, but I found no 2026 result against it in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures, the daily feed or IACR ePrint. The 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+year:
+  posed: 2001
+solvers: []
+leanGraph: aes
+sources:
+  - label: "NIST, FIPS 197: Advanced Encryption Standard (AES), updated edition, the specification and the Appendix B example"
+    url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+  - label: "NIST CSRC: FIPS 197 publication page"
+    url: "https://csrc.nist.gov/pubs/fips/197/final"
+  - label: "Daemen and Rijmen, The Design of Rijndael, chapter The Wide Trail Strategy (Springer, 2002)"
+    url: "https://doi.org/10.1007/978-3-662-04722-4_9"
+  - label: "Bogdanov, Khovratovich and Rechberger, Biclique Cryptanalysis of the Full AES, ASIACRYPT 2011 (ePrint 2011/449)"
+    url: "https://eprint.iacr.org/2011/449"
+  - label: "Biryukov and Khovratovich, Related-Key Cryptanalysis of the Full AES-192 and AES-256, ASIACRYPT 2009 (ePrint 2009/317)"
+    url: "https://eprint.iacr.org/2009/317"
+  - label: "Bernstein, Cache-timing attacks on AES (2005)"
+    url: "https://cr.yp.to/antiforgery/cachetiming-20050414.pdf"
+  - label: "NIST post-quantum FAQ: should we double the key length for AES now? (Grover's algorithm)"
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"
+  - label: "IACR ePrint 2026/2636, Revisiting AES Key Wrap: Cryptanalysis and Recommendations for NIST SP 800-38F (a mode, not the cipher)"
+    url: "https://eprint.iacr.org/2026/2636"
+  - label: "Wikipedia: Advanced Encryption Standard"
+    url: "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
+  - label: "Wikipedia: AES instruction set (AES-NI)"
+    url: "https://en.wikipedia.org/wiki/AES_instruction_set"
+  - label: "Mathlib: GaloisField (Mathlib/FieldTheory/Finite/GaloisField.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/FieldTheory/Finite/GaloisField.lean"
+  - label: "Mathlib: FiniteField.pow_card_sub_one_eq_one (Mathlib/FieldTheory/Finite/Basic.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/FieldTheory/Finite/Basic.lean"
+  - label: "Mathlib: AdjoinRoot (Mathlib/RingTheory/AdjoinRoot.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/AdjoinRoot.lean"
+timeline:
+  - date: "1997"
+    text: "NIST opens a public competition to replace DES. Rijndael, by Joan Daemen and Vincent Rijmen, is one of the candidates."
+  - date: "2000"
+    text: "NIST selects Rijndael as the Advanced Encryption Standard."
+  - date: "2001"
+    text: "FIPS 197 publishes AES with 128-bit blocks and 128, 192 or 256-bit keys."
+  - date: "2005"
+    text: "Bernstein shows a key-recovery attack on a network server running AES through timing differences caused by table lookups in the cache. The cipher is intact; the implementation leaked."
+  - date: "2009"
+    text: "Biryukov and Khovratovich give related-key attacks on the full AES-192 and AES-256, about 2^99.5 for AES-256, under a model that lets the attacker use keys related to the target key."
+  - date: "2011"
+    text: "Bogdanov, Khovratovich and Rechberger publish biclique key recovery on full AES: about 2^126.1 for AES-128, 2^189.7 for AES-192, 2^254.4 for AES-256."
+  - date: "2026-10-25"
+    text: "ePrint 2026/2636 analyzes the AES Key Wrap modes of NIST SP 800-38F and recommends changes. It concerns the mode, not the AES block cipher."
+tags: ["block cipher", "symmetric", "FIPS 197", "wide trail", "biclique", "Grover"]
+---
+import AesViz from '../../components/viz/AesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/aes.json';
+
+<AesViz client:visible />
+
+<Levels>
+  <Level id="eli5">
+Imagine a machine that scrambles a message using a secret number, and only someone with the same secret number can unscramble it. AES is the most widely used scrambler in the world. Your phone, your bank's website and your laptop's disk all use it.
+
+It works on a block of 16 letters at a time. It mixes the letters, swaps their places, replaces them using a fixed table, and stirs in the secret number. It does this ten times over for the shortest key, so a tiny change in the message ends up changing everything.
+
+Could someone guess the secret number? The number has so many possibilities that if every computer on Earth guessed all day for longer than the universe has existed, they would still not get far. People have tried to find shortcuts for more than 25 years, and the best shortcut found only saves about three quarters of the work, which does not matter when the work is that big.
+
+The real dangers are elsewhere: sloppy programs that leak the secret through timing, or someone stealing the number.
+  </Level>
+
+  <Level id="eli18">
+A block cipher is a keyed scrambling function. Fix a secret key $K$. Then $E_K$ takes a 128-bit block of data and returns another 128-bit block, and it can be undone only with $K$. To encrypt long data you use $E_K$ inside a mode of operation (GCM, CTR, XTS) that handles chunking and prevents patterns from showing.
+
+AES does this by repeating a simple round. The state is 16 bytes in a 4×4 grid. One round replaces each byte using a lookup table (SubBytes), shifts the rows (ShiftRows), mixes each column (MixColumns) and XORs a round key derived from $K$ (AddRoundKey). Each step alone is weak. Together, after 10 rounds for a 128-bit key (12 for 192, 14 for 256), the output looks random and every output bit depends on every input bit and key bit. The first tab of the visualization lets you step through it, and the second shows a one-bit change filling the whole block within two rounds.
+
+How hard is a brute-force search? A 128-bit key has $2^{128} \approx 3.4 \times 10^{38}$ possibilities. Say a machine tests a billion keys per second. A billion such machines test $10^{18}$ per second, and finding the key would still take about $3.4 \times 10^{20}$ seconds, roughly $10^{13}$ years, about 800 times the age of the universe. For a 256-bit key, the number is $1.2 \times 10^{77}$, and no change of hardware helps.
+
+So cryptographers do not worry about brute force. They look for structural shortcuts, and the best known attack on full AES-128 takes about $2^{126.1}$ steps, a factor of 4 better than brute force but still far out of reach. AES is attacked on paper mostly in reduced-round versions, and in the real world through its implementations: timing, power use and faulty code. A big quantum computer could search faster (Grover's algorithm, square root of the work), which is why guidance for long-term secrets tends to prefer 256-bit keys, but NIST's own FAQ says AES-128 should stay secure for decades.
+  </Level>
+
+  <Level id="tech">
+## The cipher
+
+AES is the Rijndael cipher with a 128-bit block and key sizes $N_k \in \{4, 6, 8\}$ words, giving $N_r = 10, 12, 14$ rounds (FIPS 197). The state is a $4 \times 4$ matrix of bytes, filled column by column. Bytes are elements of $\mathbb{F}_{2^8} = \mathbb{F}_2[x]/(x^8 + x^4 + x^3 + x + 1)$, where addition is XOR.
+
+Encryption is $\mathrm{AddRoundKey}_0$, then rounds $1, \dots, N_r - 1$ of $\mathrm{AddRoundKey} \circ \mathrm{MixColumns} \circ \mathrm{ShiftRows} \circ \mathrm{SubBytes}$, then a final round without MixColumns.
+
+- SubBytes applies the same S-box to each byte: $S(a) = M\,a^{-1} \oplus c$, with $a^{-1}$ the multiplicative inverse in $\mathbb{F}_{2^8}$ ($0 \mapsto 0$), $M$ a fixed $8 \times 8$ bit matrix and $c = \texttt{0x63}$. The inversion is the only nonlinear part, chosen because its differential probability is at most $2^{-6}$ and its linear correlation at most $2^{-3}$ in absolute value. Since $a^{255} = 1$ for $a \ne 0$, the inverse is $a^{254}$.
+- ShiftRows rotates row $r$ left by $r$ bytes.
+- MixColumns multiplies each column by the circulant matrix with first row $(2, 3, 1, 1)$ over $\mathbb{F}_{2^8}$. It is an MDS matrix: the branch number is 5, the maximum possible, so a column with $a \ge 1$ active bytes in has at least $5 - a$ active bytes out.
+- AddRoundKey XORs a 128-bit round key. The key schedule uses the S-box, byte rotations and round constants $x^{i}$ to expand $K$ into $N_r + 1$ round keys.
+
+## Design: the wide trail strategy
+
+Daemen and Rijmen (The Design of Rijndael) do not argue from a few attacks. They bound the best differential and linear trails. In any 4 rounds there are at least 25 active S-boxes. With a maximum differential probability of $2^{-6}$ per S-box, a 4-round differential trail has probability at most $2^{-150}$, and with a maximum correlation of $2^{-3}$ a linear trail has correlation at most $2^{-75}$. Over the full cipher this puts the classical attacks of the 1990s out of reach. ShiftRows and MixColumns are there to maximize active S-boxes; SubBytes gives low probability per S-box. The diffusion tab shows the linear layer at work: one byte becomes one column after round 1 and all 16 bytes after round 2. This is a design argument, not a proof that no attack exists.
+
+## Best known attacks
+
+All figures below are time complexities of key-recovery attacks on the full cipher, as stated in the cited papers.
+
+| Variant | Attack | Cost | Model |
+|---|---|---|---|
+| AES-128 | biclique (2011) | $2^{126.1}$ | single key |
+| AES-192 | biclique (2011) | $2^{189.7}$ | single key |
+| AES-256 | biclique (2011) | $2^{254.4}$ | single key |
+| AES-256 | boomerang, related keys (2009) | about $2^{99.5}$ time and data | related keys |
+
+Brute force costs $2^{128}$, $2^{192}$ and $2^{256}$. The biclique result gains a factor of $2^{1.9} \approx 3.7$ for AES-128. It is the first key recovery faster than brute force on the full cipher, and at $2^{126.1}$ it is still far beyond any real computation. The related-key attack assumes the attacker can obtain encryptions under keys that differ from the unknown key in chosen ways. TLS and disk encryption do not give that access, and AES key schedules in good protocols do not feed related keys. Attacks that are really practical, with a few hours of computation, target versions with fewer rounds. I do not list reduced-round results here, since the bounds change with each paper and I have not rechecked them.
+
+## Side channels
+
+The more common failures are implementation failures. Bernstein (2005) recovered AES keys from a remote server by timing: a table-driven implementation reads memory addresses that depend on secret bytes, and the cache makes that visible in the response time. Power analysis and fault injection do the same on hardware such as smart cards. These break a particular implementation, not the cipher. Modern CPUs implement the round in hardware (AES-NI instructions on x86, with similar extensions on other architectures), which runs in constant time and removes the cache-timing channel for that code path. Bit-sliced and constant-time software implementations exist for CPUs without it.
+
+## Modes matter more than the block cipher
+
+A secure block cipher can be used badly: a reused nonce in GCM or CTR leaks plaintext, ECB reveals patterns, and a mode with weak authentication fails regardless of the cipher. Recent work on AES Key Wrap (ePrint 2026/2636, October 2026) is a typical case: its cryptanalysis concerns the wrapping modes in NIST SP 800-38F, and recommends changes to the mode and APIs, not to the AES block cipher.
+
+## Quantum
+
+Grover's algorithm searches $N$ keys in about $\sqrt{N}$ evaluations, so a $k$-bit key falls to about $2^{k/2}$ sequential quantum steps: $2^{64}$ for AES-128 and $2^{128}$ for AES-256, if the quantum computer were big enough and error-free. NIST's post-quantum FAQ points out that Grover's algorithm does not parallelize well (the quadratic speedup needs the steps in series), that quantum hardware is expected to be costlier, and concludes that Grover is likely to give little or no advantage against AES and that AES-128 should remain secure for decades. The same FAQ says current applications can continue to use 128, 192 or 256-bit keys. Many organizations still choose AES-256 for data that must stay secret for decades, as a margin; I describe that as common practice, not a NIST requirement.
+
+## Status
+
+No AES break is known, and no proof of security exists or is expected, because AES is a fixed function, not a function family with an asymptotic security definition. Trust comes from design arguments and from 25 years of public analysis. Rumors of AI breaking encryption in late 2026 had no source I could find: I found no AES cryptanalysis in the 2026 AI math repositories, in the daily feed, or in the ePrint listing apart from the Key Wrap paper above.
+  </Level>
+
+  <Level id="lean">
+There is no Lean proof that AES is secure, and no one expects one: security of a fixed block cipher is not a theorem in the usual sense. What can be formalized is the mathematics underneath it, and Mathlib has a good part of it.
+
+The byte field. Mathlib defines `GaloisField p n`, the field with $p^n$ elements, as a splitting field of $X^{p^n} - X$ over `ZMod p` (`Mathlib/FieldTheory/Finite/GaloisField.lean`). `GaloisField.card` states that `Nat.card (GaloisField p n) = p ^ n` for `n ≠ 0`, and `GaloisField.finrank` gives its dimension over `ZMod p`. So `GaloisField 2 8` is a field with 256 elements. All fields of the same finite size are isomorphic, but this one is not presented with the AES polynomial basis. For that, `AdjoinRoot f` with `f = X^8 + X^4 + X^3 + X + 1` over `ZMod 2` gives the quotient ring, and `AdjoinRoot.instField` makes it a field once `Fact (Irreducible f)` is available. I did not find an AES or Rijndael definition in Mathlib, and I have not proved that irreducibility here.
+
+The S-box inverse. `FiniteField.pow_card_sub_one_eq_one` says that in a finite field with $q$ elements, `a ^ (q - 1) = 1` when `a ≠ 0`, and `FiniteField.pow_card` says `a ^ q = a`. With $q = 256$ this gives the inverse of a byte as $a^{254}$, which is the formula implementations use.
+
+What is not there, as far as I found. A definition of the AES round function and key schedule, the FIPS 197 test vectors as a checked statement, the wide trail bound of 25 active S-boxes, and any of the attack papers (biclique, related-key) as Lean statements. I did not confirm any formally verified AES implementation, so I do not name one. The google-deepmind/formal-conjectures tree has no AES entry that I could find, and neither openai/math nor anthropics/formal-math has an AES result in the snapshots this site tracks.
+
+A natural first Lean exercise would be to define the field with `AdjoinRoot`, prove the polynomial irreducible (a finite check), define the S-box as inversion followed by the affine map, and check by `decide` that it is a bijection of the 256 bytes. That would be a formal statement of a property the cipher needs, not of security.
+
+The map below shows the Mathlib pieces on the left, FIPS 197 definitions in blue, the peer-reviewed attack papers without Lean in green, and the open questions in pink. Click a node to see its explanation.
+  </Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />

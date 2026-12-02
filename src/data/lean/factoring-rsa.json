@@ -1,0 +1,178 @@
+{
+  "title": "Integer factoring and RSA: problem map",
+  "note": "Open. Mathlib has the number theory behind RSA and the factorization list, but not RSA itself, not security notions and not the number field sieve. The one formal statement, whether factoring is polynomial time, is open. No Lean proof of a factoring algorithm or a hardness result exists in the sources I read.",
+  "nodes": [
+    {
+      "id": "prime",
+      "label": "Nat.Prime",
+      "kind": "mathlib",
+      "plain": "Mathlib's definition of a prime number: a natural number that is irreducible, which Nat.prime_def unfolds to 2 ≤ p and no divisors other than 1 and p. Defined in Mathlib/Data/Nat/Prime/Defs.lean.",
+      "ref": "Nat.Prime"
+    },
+    {
+      "id": "pfl",
+      "label": "Nat.primeFactorsList",
+      "kind": "mathlib",
+      "plain": "The prime factorization of n as a list in increasing order, with repeats (primeFactorsList 12 = [2, 2, 3]). It is the function whose polynomial-time computability the open conjecture asks about. Defined in Mathlib/Data/Nat/Factors.lean, next to prod_primeFactorsList (the product of the list is n) and primeFactorsList_unique (it is the only such list of primes, up to order).",
+      "ref": "Nat.primeFactorsList"
+    },
+    {
+      "id": "factz",
+      "label": "Nat.factorization",
+      "kind": "mathlib",
+      "plain": "The same data as a function: n.factorization p is the exponent of p in n, as a finitely supported function. Defined from primeFactorsList in Mathlib/Data/Nat/Factorization/Defs.lean, with factorization_prod_pow_eq_self recovering n.",
+      "ref": "Nat.factorization"
+    },
+    {
+      "id": "minfac",
+      "label": "Nat.minFac",
+      "kind": "mathlib",
+      "plain": "The smallest prime factor of n (for n ≠ 1), found by trial division. Mathlib proves it is prime (minFac_prime) and minimal (minFac_le_of_dvd). It is the formal version of the slowest method on the page: trying divisors one by one.",
+      "ref": "Nat.minFac"
+    },
+    {
+      "id": "totient",
+      "label": "Nat.totient, totient_mul",
+      "kind": "mathlib",
+      "plain": "Euler's totient φ(n) counts the numbers below n that are coprime to n. Mathlib has totient_prime (φ(p) = p − 1) and totient_mul (φ(m·n) = φ(m)·φ(n) when m and n are coprime). So for a modulus N = p·q, φ(N) = (p − 1)(q − 1), and that is exactly what a factorization gives away.",
+      "ref": "Nat.totient"
+    },
+    {
+      "id": "euler",
+      "label": "Nat.ModEq.pow_totient",
+      "kind": "mathlib",
+      "plain": "The Fermat-Euler totient theorem: if x is coprime to n then x^φ(n) ≡ 1 mod n. Its ZMod version is ZMod.pow_totient. It is the mathematical reason RSA decryption undoes encryption.",
+      "ref": "Nat.ModEq.pow_totient"
+    },
+    {
+      "id": "tm2poly",
+      "label": "TM2ComputableInPolyTime",
+      "kind": "mathlib",
+      "plain": "Mathlib's structure saying a function is computed by a deterministic multi-stack machine whose running time is polynomial in the input length, given encodings of the input and output. In Mathlib/Computability/TuringMachine/Computable.lean. This is the only polynomial-time notion Mathlib has for functions.",
+      "ref": "Turing.TM2ComputableInPolyTime"
+    },
+    {
+      "id": "ispoly",
+      "label": "IsPolyTime",
+      "kind": "def",
+      "plain": "A definition in google-deepmind/formal-conjectures (not in Mathlib): a function is IsPolyTime when it has a TM2ComputableInPolyTime witness for the standard bitstring encodings of its input and output. It is what turns 'polynomial time' into a Lean statement.",
+      "ref": "ComplexityTheory.IsPolyTime"
+    },
+    {
+      "id": "rsa",
+      "label": "RSA correctness (not in Mathlib)",
+      "kind": "gap",
+      "plain": "Missing in Mathlib as far as I could find: a statement that for N = p·q and e·d ≡ 1 mod φ(N), (m^e)^d ≡ m mod N. The ingredients are all there (totient_mul, totient_prime, pow_totient), but I did not find RSA itself. Correctness is easy; it is the security that is hard to state."
+    },
+    {
+      "id": "gnfs",
+      "label": "Number field sieve",
+      "kind": "theorem",
+      "plain": "The best known classical algorithm for large numbers, with heuristic cost L_N[1/3, (64/9)^(1/3)] (Lenstra, Lenstra, Manasse, Pollard; Buhler, Lenstra, Pomerance). The running time is a heuristic, not a proven bound, and I know of no Lean formalization of it."
+    },
+    {
+      "id": "shor",
+      "label": "Shor's algorithm",
+      "kind": "theorem",
+      "plain": "Shor (1994, SIAM J. Comput. 1997): factoring in quantum polynomial time, by reducing it to period finding. Peer reviewed. A Lean proof is not known to me."
+    },
+    {
+      "id": "oai",
+      "label": "OpenAI: exact quantum factoring",
+      "kind": "theorem",
+      "plain": "An OpenAI manuscript (2026-09-25, openai/math family 279) claims a polynomial-size uniform quantum circuit family over a fixed finite gate set that outputs the complete prime factorization of every N ≥ 2 with probability exactly one, with a Lean scope described in lean/docs/279.md. It is quantum, so it does not answer the classical conjecture. I have not read the Lean files, and the repository gives no peer review."
+    },
+    {
+      "id": "records",
+      "label": "RSA-260, RSA-896, RSA-270",
+      "kind": "theorem",
+      "plain": "The 2026 records: concrete factorizations of 862-, 896- and 895-bit challenge numbers by GPU number field sieve runs. A factorization is certified by multiplying: p·q = N plus primality of p and q. No Lean proof was found, and none is needed to trust them, since the check is a multiplication."
+    },
+    {
+      "id": "conj",
+      "label": "isPolyTime_primeFactorsList",
+      "kind": "main",
+      "plain": "The formal-conjectures statement: IsPolyTime Nat.primeFactorsList. The theorem is stated with sorry and tagged research open. Factoring is not known to be in P; it is in NP ∩ coNP and in BQP, and nobody knows if a classical polynomial algorithm exists.",
+      "lean": "theorem isPolyTime_primeFactorsList : IsPolyTime Nat.primeFactorsList := by\n  sorry",
+      "ref": "PolyTime.isPolyTime_primeFactorsList"
+    },
+    {
+      "id": "gapp",
+      "label": "Factoring in P (open)",
+      "kind": "gap",
+      "plain": "Open. No classical polynomial-time algorithm is known, and no proof that none exists. Since factoring is in NP, a proof that it is not in P would imply P ≠ NP, which is one reason nobody expects such a proof soon."
+    },
+    {
+      "id": "gapsec",
+      "label": "Security of RSA (not factoring-equivalent)",
+      "kind": "gap",
+      "plain": "Not settled in general. Breaking RSA is not proved to be as hard as factoring (the RSA problem could be easier), and no unconditional lower bound exists. Deployed RSA security rests on the belief that GNFS-type costs are the best possible."
+    }
+  ],
+  "edges": [
+    {
+      "from": "prime",
+      "to": "pfl"
+    },
+    {
+      "from": "pfl",
+      "to": "factz"
+    },
+    {
+      "from": "prime",
+      "to": "minfac"
+    },
+    {
+      "from": "minfac",
+      "to": "pfl"
+    },
+    {
+      "from": "prime",
+      "to": "totient"
+    },
+    {
+      "from": "totient",
+      "to": "euler"
+    },
+    {
+      "from": "euler",
+      "to": "rsa"
+    },
+    {
+      "from": "tm2poly",
+      "to": "ispoly"
+    },
+    {
+      "from": "pfl",
+      "to": "conj"
+    },
+    {
+      "from": "ispoly",
+      "to": "conj"
+    },
+    {
+      "from": "conj",
+      "to": "gapp"
+    },
+    {
+      "from": "rsa",
+      "to": "gapsec"
+    },
+    {
+      "from": "gapp",
+      "to": "gapsec"
+    },
+    {
+      "from": "gnfs",
+      "to": "records"
+    },
+    {
+      "from": "shor",
+      "to": "oai"
+    },
+    {
+      "from": "records",
+      "to": "gapsec"
+    }
+  ]
+}

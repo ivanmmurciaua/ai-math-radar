@@ -1,0 +1,197 @@
+{
+  "title": "AES: problem map",
+  "note": "Map of the problem. Mathlib has finite fields but no AES or block cipher security theory; blue nodes are FIPS 197 definitions, green ones peer-reviewed attack papers without Lean, and pink ones are what nobody has proved. Edge A → B means B builds on A.",
+  "nodes": [
+    {
+      "id": "zmod",
+      "label": "ZMod 2",
+      "kind": "mathlib",
+      "plain": "Mathlib's integers modulo n. ZMod 2 is the two-element field of bits, the base field of every AES byte operation.",
+      "ref": "ZMod"
+    },
+    {
+      "id": "adjoin",
+      "label": "AdjoinRoot",
+      "kind": "mathlib",
+      "plain": "Mathlib's construction of R[X] modulo a polynomial. With the irreducible polynomial x^8 + x^4 + x^3 + x + 1 over ZMod 2 it gives the field AES uses for bytes. I found no AES-specific definition in Mathlib; you would build this field yourself and prove the polynomial irreducible.",
+      "ref": "AdjoinRoot"
+    },
+    {
+      "id": "gf",
+      "label": "GaloisField 2 8",
+      "kind": "mathlib",
+      "plain": "Mathlib's field with p^n elements, defined as a splitting field of X^(p^n) - X over ZMod p. Any two fields with 256 elements are isomorphic, so GaloisField 2 8 is abstractly the AES byte field, though not with the AES polynomial basis built in. It has 256 elements (GaloisField.card).",
+      "ref": "GaloisField, GaloisField.card"
+    },
+    {
+      "id": "fermat",
+      "label": "FiniteField.pow_card",
+      "kind": "mathlib",
+      "plain": "In a finite field with q elements, a^q = a, and a^(q-1) = 1 for a ≠ 0 (FiniteField.pow_card_sub_one_eq_one). With q = 256 this says the inverse of a byte is a^254, which is how the S-box inverse is often computed.",
+      "ref": "FiniteField.pow_card_sub_one_eq_one"
+    },
+    {
+      "id": "gf256",
+      "label": "AES byte field GF(2^8)",
+      "kind": "def",
+      "plain": "Bytes as polynomials over bits modulo x^8 + x^4 + x^3 + x + 1. Addition is XOR; multiplication is polynomial multiplication then reduction. A teaching sketch of the definition in FIPS 197, not a Mathlib name.",
+      "lean": "def GF256 := AdjoinRoot (X^8 + X^4 + X^3 + X + 1 : (ZMod 2)[X])"
+    },
+    {
+      "id": "sbox",
+      "label": "S-box",
+      "kind": "def",
+      "plain": "Byte inverse in GF(2^8) (0 maps to 0) followed by a fixed affine map over bits. It is the only nonlinear piece. Its maximum differential probability is 2^-6 and its maximum linear correlation 2^-3. Defined in FIPS 197; not formalized in Mathlib."
+    },
+    {
+      "id": "lin",
+      "label": "ShiftRows and MixColumns",
+      "kind": "def",
+      "plain": "ShiftRows rotates row r left by r bytes; MixColumns multiplies each column by a fixed matrix over GF(2^8). Both are linear over bits, and together they spread any change across the state."
+    },
+    {
+      "id": "rk",
+      "label": "Key schedule",
+      "kind": "def",
+      "plain": "Expands the 128, 192 or 256-bit key into 11, 13 or 15 round keys using the S-box, rotations and round constants powers of x in GF(2^8)."
+    },
+    {
+      "id": "round",
+      "label": "Round function",
+      "kind": "def",
+      "plain": "SubBytes, ShiftRows, MixColumns, AddRoundKey. The last round omits MixColumns. Ten rounds for AES-128, 12 for AES-192, 14 for AES-256."
+    },
+    {
+      "id": "aes",
+      "label": "AES-128/192/256",
+      "kind": "main",
+      "plain": "The cipher: a keyed permutation of 128-bit blocks, E_K. Standardized by NIST as FIPS 197. This node is the object under study, not a Lean theorem."
+    },
+    {
+      "id": "vec",
+      "label": "FIPS 197 test vectors",
+      "kind": "gap",
+      "plain": "A fixed key and plaintext with a known ciphertext. A Lean statement that a definition of AES reproduces them would be a decide-style computation. I did not find one in Mathlib."
+    },
+    {
+      "id": "wide",
+      "label": "Wide trail bound",
+      "kind": "lemma",
+      "plain": "Daemen and Rijmen's argument that any 4-round trail has at least 25 active S-boxes, which bounds differential and linear probabilities of the cipher by 2^-150 per trail. Proved on paper, in the Rijndael design book. No Lean version that I know of."
+    },
+    {
+      "id": "bicl",
+      "label": "Biclique key recovery",
+      "kind": "theorem",
+      "plain": "Bogdanov, Khovratovich and Rechberger (ASIACRYPT 2011): full-round key recovery in about 2^126.1 (AES-128), 2^189.7 (AES-192) and 2^254.4 (AES-256) operations. Peer reviewed, not in Lean. A small constant-factor saving, not a practical attack."
+    },
+    {
+      "id": "rkey",
+      "label": "Related-key attack on AES-256",
+      "kind": "theorem",
+      "plain": "Biryukov and Khovratovich (ASIACRYPT 2009): key recovery in about 2^99.5 time and data, but only if the attacker may get encryptions under keys related to the unknown key. Normal use gives no such access."
+    },
+    {
+      "id": "sec",
+      "label": "Security of AES",
+      "kind": "gap",
+      "plain": "No theorem says AES is a secure pseudorandom permutation. Confidence rests on public cryptanalysis since 1998 and on design arguments such as the wide trail bound. Nothing in Lean or on paper proves it."
+    },
+    {
+      "id": "grover",
+      "label": "Grover and AES",
+      "kind": "gap",
+      "plain": "Grover's algorithm needs about 2^(k/2) sequential quantum steps against a k-bit key, in theory 2^64 for AES-128 and 2^128 for AES-256. NIST's FAQ says Grover is likely to give little or no advantage against AES because the steps cannot be parallelized well. Not formalized here."
+    }
+  ],
+  "edges": [
+    {
+      "from": "zmod",
+      "to": "adjoin"
+    },
+    {
+      "from": "adjoin",
+      "to": "gf256"
+    },
+    {
+      "from": "fermat",
+      "to": "sbox"
+    },
+    {
+      "from": "gf",
+      "to": "gf256"
+    },
+    {
+      "from": "gf256",
+      "to": "sbox"
+    },
+    {
+      "from": "gf256",
+      "to": "lin"
+    },
+    {
+      "from": "sbox",
+      "to": "round"
+    },
+    {
+      "from": "lin",
+      "to": "round"
+    },
+    {
+      "from": "sbox",
+      "to": "rk"
+    },
+    {
+      "from": "rk",
+      "to": "round"
+    },
+    {
+      "from": "round",
+      "to": "aes"
+    },
+    {
+      "from": "aes",
+      "to": "vec"
+    },
+    {
+      "from": "sbox",
+      "to": "wide"
+    },
+    {
+      "from": "lin",
+      "to": "wide"
+    },
+    {
+      "from": "wide",
+      "to": "sec"
+    },
+    {
+      "from": "aes",
+      "to": "bicl"
+    },
+    {
+      "from": "aes",
+      "to": "rkey"
+    },
+    {
+      "from": "aes",
+      "to": "grover"
+    },
+    {
+      "from": "bicl",
+      "to": "sec"
+    },
+    {
+      "from": "rkey",
+      "to": "sec"
+    },
+    {
+      "from": "grover",
+      "to": "sec"
+    },
+    {
+      "from": "gf",
+      "to": "fermat"
+    }
+  ]
+}

@@ -43,6 +43,10 @@ A static site that explains the big math problems, solved and open, at four leve
 - Matrix multiplication page: Strassen's 7 products, the timeline of bounds on ω up to the 2026 ω = 9/4 claim, and what the exponent costs.
 - Linear programming (Smale's 9th) page: simplex on a 2D polygon, the Klee–Minty cube, and polynomial vs strongly polynomial; the Lean scope covers rational LP only.
 - Hodge page: holes in surfaces, interactive Hodge diamonds, and known vs open cases with the 2026 CM abelian varieties result.
+- Integer factoring (RSA) page: multiply vs factor live (trial division, Pollard rho), the public record ladder up to RSA-896/RSA-270 (2026, AI-assisted), and GNFS L[1/3] scaling anchored at Cognition's RSA-260 cost.
+- Elliptic-curve discrete log page: chord-and-tangent addition, y² = x³ + 7 over small fields with brute force vs baby-step giant-step, and classical vs quantum cost with Google's 2026 resource estimates.
+- SHA-256 page: avalanche with the browser's SHA-256, birthday collisions on truncated hashes, and how many of the 64 steps are broken (39-step semi-free-start, 42-step preimage).
+- AES page: one round step by step (checked against the FIPS-197 test vector), diffusion round by round, and brute force in perspective.
 - Four-level tabs and a Lean dependency graph on every page; pages also list the official Lean statements from google-deepmind/formal-conjectures.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
@@ -52,10 +56,6 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Integer factoring (RSA) page. Cite primary sources, not press coverage: Weis's RSA-896 post (https://saweis.net/posts/rsa-896.html: Claude ported CADO-NFS to GPUs, about 30 GPU-years over 10 days, does not affect RSA-2048), Cognition's RSA-260 post (https://cognition.com/blog/factoring-rsa-260: about 4,900 GPU-days, about $400k, and an estimate of about $30M per RSA-1024 number for a frontier lab) and the Wikipedia RSA numbers table (RSA-270, 895 bits, 2026-11-12). Avoid the Crypto Briefing article: no sources linked, wrong on compute cost and on how GNFS scales.
-- Elliptic-curve discrete log page.
-- SHA-256 page.
-- AES page.
 - Code-based crypto page (McEliece, HQC).
 - SHA-3 page.
 - ChaCha20 page.
@@ -71,4 +71,4 @@ A static site that explains the big math problems, solved and open, at four leve
 ## History
 
 - 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify. Pending work split into concrete tasks; Lattices, ETH and VP vs VNP pages; GitHub Actions on Node 24; Navier–Stokes references verified.
-- 2026-12-02: google-deepmind/formal-conjectures and Google blogs added as sources; they revealed that GRH for primitive Dirichlet L-functions is proved in the same Lean library as RH, and that OpenAI's Lean proofs of Navier–Stokes breakdown with forcing (Clay alternatives C and D, September 2026) had been missed. Unique Games, matrix multiplication, Smale's 9th and Hodge pages (all OpenAI 2026 claims, labelled partly in Lean); `broken` status added and HAWK marked broken (designers' site); the year shown on a page now says claimed/partial instead of solved when that is the status. GitHub skipped the first scheduled daily run; the local tracker now starts it when missing. arXiv's search API started answering 403, so the tracker reads the daily arXiv RSS instead, with tighter keywords to keep noise down.
+- 2026-12-02: google-deepmind/formal-conjectures and Google blogs added as sources; they revealed that GRH for primitive Dirichlet L-functions is proved in the same Lean library as RH, and that OpenAI's Lean proofs of Navier–Stokes breakdown with forcing (Clay alternatives C and D, September 2026) had been missed. Unique Games, matrix multiplication, Smale's 9th and Hodge pages (all OpenAI 2026 claims, labelled partly in Lean); `broken` status added and HAWK marked broken (designers' site); the year shown on a page now says claimed/partial instead of solved when that is the status. GitHub skipped the first scheduled daily run; the local tracker now starts it when missing. arXiv's search API started answering 403, so the tracker reads the daily arXiv RSS instead, with tighter keywords to keep noise down. Classical crypto pages (RSA, ECDLP, SHA-256, AES).
