@@ -105,6 +105,475 @@
     "addedBy": "user"
   },
   {
+    "id": "4505b194a23d",
+    "date": "2026-12-02",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00046",
+    "title": "Towards an understanding of the Yang-Mills Existence and Mass Gap problem",
+    "summary": "Among the seven Millennium Prize Problems posed by the Clay Mathematics Institute, the Yang--Mills problem is arguably the least precisely formulated. A quarter-century after its announcement, it remains unclear what constitutes its solution. This non-technical discussion should pave the way towards a mathematically sound and physically meaningful statement of the problem. We also comment on…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b80e2580451b",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00123",
+    "title": "Heat kernel approach to the ultraviolet structure of Yang-Mills theories with universal extra dimensions",
+    "summary": "We investigate the one-loop impact of $n$ flat extra dimensions on the effective action of a pure Yang-Mills theory, within the framework of the heat kernel technique. The non-local covariant Barvinsky-Vilkovisky expansion for the trace of the heat kernel was applied to calculate the functional determinants arising from the integration of the standard and Kaluza-Klein (KK) quantum fluctuations…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9587bcc7c209",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00310",
+    "title": "The two-dimensional harmonic oscillator on a noncommutative square lattice: spectrum, doublers and coherent states",
+    "summary": "We study the two-dimensional harmonic oscillator on a square lattice of spacing $\\varepsilon$, in a phase space where both coordinates and momenta fail to commute: $[X,Y]=i\\theta$ and $[P_x,P_y]=i\\tb$. The noncommutative variables are realised by the symmetric Bopp shift, which the lattice symmetry singles out among Bopp shifts. We diagonalise the continuum Hamiltonian with circular ladder…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1244ed156c9b",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00545",
+    "title": "On the Generalized Riemann Hypothesis for Totally Real and CM Fields",
+    "summary": "We prove the Riemann hypothesis for the Dedekind zeta function of every totally real or CM field. We compare upper and lower covolume bounds on the same automorphic family over an auxiliary CM field. The comparison gives a one-sided bound for a centered prime remainder. Artin formalism gives zero- and pole-freeness off the critical line in the open strip for Artin factors with a totally real or…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "35fc6db20d80",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00547",
+    "title": "On the Zeros of the Riemann Zeta Function on Special Anchor Gram Intervals",
+    "summary": "We investigate the distribution of the nontrivial zeros of the Riemann zeta function using \\emph{special Gram intervals} $\\mathcal{G}_r^{(\\ell)} = (t_{r-1}, t_{r+\\ell-1}]$ ($\\arg\\zeta(\\tfrac{1}{2} + it_j + 0) = 0$) and anchor points $\\bar{t}_k$ ($\\theta(\\bar{t}_k) = (k - \\tfrac{3}{2})\\pi$). We establish that the number of nontrivial zeros (counted with multiplicity) equals the interval length…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d15d5ba82e15",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00674",
+    "title": "Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis",
+    "summary": "The leading digits of the primes do not follow Benford's law. Ohkubo and Strauch found their limit laws and Berger and Rahmatidehkordi the first-order term; we expand the proportions to every order in closed form, at every cutoff $N$. At decade endpoints $N = 10^K$ the expansion diverges: its coefficients are asymptotic to $(\\log_{10}(1+1/d) - 1/9)\\,n!/(\\ln 10)^n$, so Benford's law minus the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "43d972422700",
+    "date": "2026-12-02",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00769",
+    "title": "Equal-rotating four-charge black holes in five-dimensional $STU-W^2U$ supergravity",
+    "summary": "We construct an asymptotically flat family of black holes with two equal rotation parameters and four independent electric charge parameters in five-dimensional $\\mathcal{N}=2$, $STU-W^2U$ supergravity. Under rotation, the charge-induced branch splitting previously described as a Stark-like effect becomes manifest in the spacetime geometry. In a particular extremal scaling limit, two distinct…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0c69ba8a3bdd",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00887",
+    "title": "Recombining earlier mathematics in an AI-assisted proof: The Alp\\\"oge-Claude Lean proof of the Riemann hypothesis",
+    "summary": "Each of the 58 steps we examined in the Alp\\\"oge-Claude Lean 4 proof uses at least one substantive technique documented before the proof appeared. In 48, an earlier argument performs the complete inference for a comparable purpose. In seven of the other ten, combining earlier techniques yields the local conclusion from the stated inputs. The proof covers the Riemann hypothesis and the generalized…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "af6b77a0e40f",
+    "date": "2026-12-02",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00999",
+    "title": "Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability",
+    "summary": "Fast identity tests give alternatives between Boolean and arithmetic circuit lower bounds. If VP $\\ne$ VNP, as two manuscripts announce, any alternative whose arithmetic branch follows from it says nothing about Boolean circuits. We prove one whose arithmetic branch lies beyond their quasipolynomial bounds: either NEXP $\\not\\subseteq$ P/poly, or for some $\\delta>0$ the $m\\times m$ permanent needs…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b72b662ccd7a",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01091",
+    "title": "Primon Gas Dynamics and Riemann Hypothesis for all Number Fields",
+    "summary": "A primon gas for a number field $K$ is the free bosonic system with one mode of energy $\\log N\\mathfrak{p}$ for every prime ideal $\\mathfrak{p}$ of $K$; its partition function is the Dedekind zeta function $\\zeta_K(\\beta)$, with Hagedorn pole at $\\beta=1$. Truncating the gas to prime ideals of norm at most $x$ yields two quantities: an analog $f_K(x)$ of Nicolas' function, built from the residue…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fea2e5553820",
+    "date": "2026-12-02",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01140",
+    "title": "On the Hodge conjecture for hyper-K\\\"ahler varieties of $\\mathrm{Kum}^n$-type of $n$ odd case",
+    "summary": "Recently, Floccari and Fu proved the Hodge conjecture for hyper-K\\\"ahler varieties of generalized Kummer type of the dimension divisible by four. Using equivariant localization, we generalize Floccari's construction of algebraic classes in the six-dimensional case to the remaining dimensions. Combining this construction with Foster's criterion for the Lefschetz standard conjecture and the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1799ca646129",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01218",
+    "title": "Explicit estimates for primes in arithmetic progressions in short intervals under GRH",
+    "summary": "Assuming the Generalised Riemann Hypothesis, we obtain explicit two-sided estimates for primes in arithmetic progressions in short intervals. Our approach combines trapezoidal smoothing with explicit formulae and estimates for sums over zeros of Dirichlet $L$-functions. We also derive corresponding bounds for the unweighted prime-counting function and apply these estimates to obtain an explicit…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2e0992b84896",
+    "date": "2026-12-02",
+    "problems": [
+      "chacha20"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01392",
+    "title": "zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights",
+    "summary": "Sable proves that a committed, integer-quantized transformer produced a given reply from a given prompt, bit for bit, but its proofs are hundreds of MiB, are not zero-knowledge, and reveal every sequence of a batch. zk-Sable turns a Sable proof of a batch into a zero-knowledge proof of about 0.8 MiB per client, which reveals that client's own statement and hides the other clients' prompts and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a4b244d26e43",
+    "date": "2026-12-02",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01496",
+    "title": "Infrared TQFT and Boundary Phases of Confining $(SU(4)/\\mathbb{Z}_2)_0$ Yang-Mills Theory",
+    "summary": "Pure $SU(4)$ Yang-Mills theory with the $\\mathbb{Z}_2$ subgroup of its center gauged has two $\\mathbb{Z}_2$ one-form symmetries $\\mathbb{Z}_2^e\\times\\mathbb{Z}_2^m$. The theory is known to exhibit a mixed 't Hooft anomaly of Bockstein type. Assuming confinement with a mass gap, the anomaly forbids a trivially gapped vacuum. We construct the infrared topological field theory of the confining…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "da27440bf8d4",
+    "date": "2026-12-02",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01511",
+    "title": "Weak martingale solutions and large deviations for a variable-density anisotropic Cahn-Hilliard-Navier-Stokes system",
+    "summary": "We study a variable-density anisotropic Cahn-Hilliard-Navier-Stokes system with a logarithmic potential and common transport noise. For bounded positive density and finite-energy initial data with an interior weighted phase mean, we construct global energy-admissible weak martingale solutions in two and three dimensions. The proof combines stochastic reference coordinates, weighted compactness…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "37e9ef6a1890",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01871",
+    "title": "Statistics of Riemann Zeta Zeros on Special Anchor Gram Intervals",
+    "summary": "We investigate the empirical and asymptotic statistics of the distribution of nontrivial zeros of the Riemann zeta function relative to the grid of anchor points $\\bar{t}_k$, defined by $\\theta(\\bar{t}_k) = (k - \\frac{3}{2})\\pi$. Over a sample of the first $2.1 \\times 10^6$ nontrivial zeros (partitioned into $42$ segments of $50,000$ zeros each), we analyze the four-symbol symbolic dynamics of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e7e27a3eba17",
+    "date": "2026-12-02",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.02172",
+    "title": "Dyson-Carleman Circuits and Complex-Singularity Barriers for Viscous Fluid PDEs",
+    "summary": "Coherent quantum algorithms for nonlinear fluid partial differential equations face two entangled obstacles: compilation overhead (diffusive stiffness, spectral shifts, linear-system inversion) and intrinsic mathematical barriers to linearizing nonlinear dynamics. Existing quantum lower bounds rely on chaos or inviscid instability and leave dissipative, non-chaotic viscous flows uncharacterized,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9dad6b5ae761",
+    "date": "2026-12-02",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.02217",
+    "title": "How OpenAI Solved the $L_\\infty$-Norm Contraction Problem in Polynomial Time",
+    "summary": "OpenAI recently published a paper showing that linear programming can be solved in strongly polynomial time. A central ingredient of that algorithm is a polynomial time algorithm for an abstract problem that encompasses the $L_\\infty$-norm contraction problem. This manuscript gives a human-written exposition of how OpenAI's techniques can be used to solve an $L_\\infty$-contraction map.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1295dc75f17c",
+    "date": "2026-12-02",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.02236",
+    "title": "Exponential lower bounds on exact stabilizer rank of magic states",
+    "summary": "For the single-qubit magic state $|T\\rangle = (|0\\rangle + e^{i\\pi/4}|1\\rangle)/\\sqrt{2}$, we prove that the minimum number of stabilizer states in an exact linear decomposition of $|T\\rangle^{\\otimes n}$ is at least $2^{n/384}$ for every $n \\ge 1$. The proof combines the tripartite stabilizer normal form with compatible spectral points from OpenAI's preprint on Euclidean geometry in the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "def769910650",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.02253",
+    "title": "Continuous-time Riemann Quantum Walk",
+    "summary": "We construct, for every $n\\ge 1$, a continuous-time quantum walk on a weighted path graph with $n$ vertices whose Hamiltonian $J_n$ is a Jacobi matrix with spectrum \\emph{exactly} $\\{\\gamma_1,\\dots,\\gamma_n\\}$, the ordinates of the first $n$ non-trivial zeros $\\tfrac12+i\\gamma_k$ of $\\zeta(s)$. The walk operator is $U_n(t)=e^{-itJ_n}=V_ne^{-it\\Gamma_n}V_n^{\\top}$ with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0701708878cc",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00194",
+    "title": "Spectral Frontiers",
+    "summary": "This book is an introduction to the spectral point of view that links noncommutative geometry, quantum physics and number theory. It is written about a century after Heisenberg's discovery of matrix mechanics in June 1925, and is addressed to a broad scientific audience. The early chapters give an accessible introduction to the mathematical language, to the duality between geometric intuition and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dc7c4f96a1cf",
+    "date": "2026-12-02",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.00849",
+    "title": "Glueball bound state and mass gap at weak coupling in SU(2) lattice gauge theory on $\\mathbb R^2 \\times T^2$ with 't Hooft flux",
+    "summary": "We prove the existence of a glueball as a two-particle bound state at weak coupling in pure SU(2) Wilson lattice gauge theory on $\\mathbb R^2 \\times T^2$ with one unit of magnetic 't Hooft flux, for a fixed number $N$ of sites in each compact direction. The torus size is $L=aN$, where $a$ is the lattice spacing. The flux removes all compact adjoint zero modes, giving a free gap $\\omega_0$ in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "70ba2fd3f164",
+    "date": "2026-12-02",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.01636",
+    "title": "On the Arithmetic Complexity of Hypervolume Indicator Computation and Klee's Measure Problem: Lower Bounds via Reduction from the Permanent",
+    "summary": "The hypervolume indicator is used in multiobjective optimization to assess solution sets and guide selection in evolutionary algorithms. Hypervolume Indicator Computation (HVC) asks for the union volume of axis-aligned boxes sharing a reference corner. The Klee Measure Problem (KMP) allows arbitrary axis-aligned boxes. We study exact computation when both the number of boxes and the dimension…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4875a18b595f",
+    "date": "2026-12-02",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.02301",
+    "title": "Approximating the Geometric Graph Distance: A Metric Relaxation, an Approximation Scheme, and Hardness",
+    "summary": "The geometric graph distance (GGD) compares graphs embedded in a Euclidean space--molecules, road networks, line drawings--by matching their vertices and charging vertex displacements and changes of edge length. It is a metric on graphs without isolated vertices, and it is NP-hard to compute. We show how its approximability depends on the ratio $L/s$ of the longest edge to the smallest vertex…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "37f9dbf4b359",
+    "date": "2026-12-02",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2402.16603",
+    "title": "Estimating the electrical energy cost of performing arbitrary state preparation using qubits and qudits in integrated photonic circuits",
+    "summary": "As quantum devices continue to scale up and the hardware requirements for performing useful tasks become clearer, concerns about the energy consumption of these technologies are increasingly pertinent. To establish fundamental operational limits, we evaluate the energy cost of arbitrary quantum state preparation (aQSP) across qudit, gate-based (GBQC), measurement-based (MBQC), and fusion-based…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e3ea9ebd9b33",
+    "date": "2026-12-02",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2507.15704",
+    "title": "Matroids and the integral Hodge conjecture for abelian varieties",
+    "summary": "We prove that the cohomology class of any curve on a very general principally polarized abelian variety of dimension at least 4 is an even multiple of the minimal class. The same holds for the intermediate Jacobian of a very general cubic threefold. This disproves the integral Hodge conjecture for abelian varieties and shows that very general cubic threefolds are not stably rational. Our proof is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4e18a38adf04",
+    "date": "2026-12-02",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.10396",
+    "title": "An Undergraduate Course in Quantum Computing",
+    "summary": "This is the text for a one quarter or one semester undergraduate course on quantum computing that has been given at the University of California Santa Cruz. It is intended for students in the physical sciences who have already studied linear algebra (though a review of this topic is given in the course). No prior knowledge of quantum mechanics is required. The most important topics covered are…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0503e85554a7",
+    "date": "2026-12-02",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.13623",
+    "title": "On the Existence of Hyperelliptic Curves over $\\mathbb{Q}(T)$ with Certain Jacobian Ranks",
+    "summary": "Let $y^2 = f(x,T)$ be a hyperelliptic curve of genus $g\\geq 1$, defined over $\\mathbb{Q}(T)$. We prove the existence of infinitely many imaginary hyperelliptic curves with a fixed genus $g$ having a certain rank for $3\\leq r\\leq 4g+2$, and a similar result for real hyperelliptic curves with a fixed genus $g$ having a certain rank for $4\\leq r\\leq 4g+4$, by constructing explicit curves. We first…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "53785285d9aa",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2609.16048",
+    "title": "The Waring-Goldbach problem in short intervals under the Generalized Riemann Hypothesis",
+    "summary": "Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^\\theta,N+N^\\theta]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $\\theta>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "296307224d5f",
+    "date": "2026-12-02",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.28261",
+    "title": "Small Viscosity Limit of Navier-Stokes Equations in A Quarter Plane with Navier Slip Conditions",
+    "summary": "We study the vanishing-viscosity limit of Leray solutions to the two-dimensional incompressible Navier--Stokes equations in a quarter plane with Navier slip boundary conditions on both edges for a class of compatible well-prepared initial data. By multi-scale analysis, we deduce that a boundary layer of order $O(\\sqrt{\\epsilon})$ arises near each edge of the corner and is described by a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dd306e8b8af8",
+    "date": "2026-12-02",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.22463",
+    "title": "Smooth forward self-similar solutions of the incompressible Navier-Stokes equations in high dimensions",
+    "summary": "We construct globally smooth forward self-similar solutions to the incompressible Navier-Stokes equations in $\\mathbb{R}^n$ ($n \\ge 5$) for arbitrary $(-1)$-homogeneous, divergence-free initial data $\\mathbf{u}_0$ smooth on $\\mathbb{S}^{n-1}$, attaining $\\mathbf{u}_0$ strongly in $H^1_{\\mathrm{loc}}(\\mathbb{R}^n)$ as $t \\downarrow 0$. The profile is obtained as a perturbation of a short-time…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0aeb9561c4a0",
+    "date": "2026-12-02",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.38136",
+    "title": "On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions",
+    "summary": "In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alp\\\"oge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bec144c17881",
+    "date": "2026-12-02",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.38749",
+    "title": "Parity Balancing of $\\ell_1$ Unit Vectors",
+    "summary": "Let $v_1,\\dots,v_n$ be unit vectors in $\\ell_1^d$, and suppose that $n$ and $d$ have opposite parity. We prove that for every $d\\ge 2$ there are signs $\\varepsilon_1,\\dots,\\varepsilon_n\\in\\{-1,1\\}$ such that $\\|\\sum_{i=1}^n \\varepsilon_i v_i\\|_1\\le d-1$, and that $d-1$ is sharp. The proof refines the classical rounding argument. A local rigidity lemma shows that if every corner of a certain…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6c950437fed1",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.41067",
+    "title": "Approximately Counting Knapsack Solutions in Almost Linear Time",
+    "summary": "Given integer weights $w_1,\\ldots,w_n\\in[1,T]$, we approximate the number $Z$ of subsets whose total weight is at most the capacity $T$. For every fixed $\\delta>0$ we give a randomized algorithm that estimates $Z$ to relative error $\\varepsilon$ with probability at least $2/3$ in $O_\\delta(n+\\varepsilon^{-(1+\\delta)})$ time on the standard word RAM with words of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "49372ffd2dbf",
+    "date": "2026-12-02",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.41331",
+    "title": "Approximation of sections over real curves",
+    "summary": "We study approximation of sections over smooth projective real curves for proper flat regular models with smooth, geometrically rationally connected generic fiber. Conjugation-equivariant holomorphic sections defined near the real locus can be approximated on compact subsets of their domains by algebraic sections matching prescribed finite jets. The construction uses holomorphic disk replacement…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b003938fd7f2",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.41514",
+    "title": "Hardness of Learning Juntas and Decision Trees from Subexponential LWE",
+    "summary": "We prove time lower bounds for learning juntas and decision trees under quantitative hardness assumptions on learning with errors (LWE). Our bounds hold in the distribution-free realizable PAC model, even for improper learners. Assuming that, for some fixed $\\beta\\in(1/2,1)$, LWE in dimension $n$ has no $2^{O(n^\\beta)}$-time distinguisher, we prove that for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "de6a6b768afb",
     "date": "2026-12-01",
     "problems": [
