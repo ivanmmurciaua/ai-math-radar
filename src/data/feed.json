@@ -1,5 +1,19 @@
 [
   {
+    "id": "4debd8bd0134",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "web",
+    "url": "https://cirg.org/statements/1/",
+    "title": "CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+    "summary": "The Cryptography Incident Review Group, an independent group of cryptographers, assessed Anthropic's quasi-polynomial quantum algorithm for some Ring- and Module-LWE problems on 30 November 2026: the attack is \"galactic\" in scale, falls far short of compromising the NIST standards, and brings no classical improvement. Independent expert confirmation of what the lattices page already says; the statement does not mention RSA.",
+    "signal": "progress",
+    "riskDelta": 0,
+    "addedBy": "claude"
+  },
+  {
     "id": "2781ea6eb03e",
     "date": "2026-12-02",
     "problems": [
@@ -8,9 +22,10 @@
     "source": "inbox",
     "url": "https://cryptobriefing.com/rsa-896-factored-ai-assistance-public-record/",
     "title": "RSA-896 factored with AI assistance, pushing the public record to 896 bits",
-    "summary": "Reported: RSA-896 factored with AI assistance (Sep 2026), new public record. Verify against the RSA numbers record (primary source) before rating.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "RSA-896 (270 digits) was factored on 19 September 2026 by Stephen A. Weis, who says in his own blog post that Claude ported the CADO-NFS number field sieve to GPUs and ran it on up to 2,048 GPUs for about 10 days. A new public factoring record, but Weis states it does not meaningfully improve the algorithm's running time and does not affect deployed RSA-2048 keys; it does show RSA-1024 is within reach of large GPU fleets.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "dcf91d8b6f48",
@@ -21,9 +36,10 @@
     "source": "inbox",
     "url": "https://www.secure.com/news/rsa-2048-rumor",
     "title": "RSA-2048 Rumor Sweeps the Web, Cryptographers Say Your Keys Still Hold",
-    "summary": "Reported: RSA-2048 break rumor (29 Nov 2026) with no evidence. Rate as rumor unless a primary source appears.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "A rumor that an AI lab had broken RSA-2048 spread online on 28–29 November 2026 with no named lab and no evidence. The review group it was linked to (CIRG) published a statement about a lattice result, not about RSA; no primary source shows any RSA-2048 break.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "dc6c81ced801",
@@ -34,9 +50,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.03194",
     "title": "Lean 4 Machine-Verified Proof of P = NP via the Pedigree Polytope Membership Problem",
-    "summary": "Claimed Lean-verified proof of P = NP; ProofAtlas reports external axioms. Check the axioms before rating.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "A single-author claim (T. S. Arthanari) that P = NP via a strongly polynomial algorithm for pedigree polytope membership, with a Lean 4 development. The project's own README lists the key external results (separation, GLS optimisation, Cook, Karp, Tardos and others) as Lean axioms and leaves one direction of the main characterisation as an axiom, so the Lean check does not certify the claim.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "6ffa9eb11e3c",
@@ -48,9 +65,9 @@
     "source": "inbox",
     "url": "https://cryptobriefing.com/ai-breaks-post-quantum-hawk-mceliece/",
     "title": "Project Eleven co-founder warns AI is finding cracks in post-quantum cryptography",
-    "summary": "Reported: HAWK withdrawn in July 2026 after a key-recovery attack; Classic McEliece quasipolynomial distinguisher (not a break). Confirm both in primary sources (ePrint, designers' statement).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Recap of AI-found attacks on post-quantum schemes. The HAWK part is confirmed by primary sources: on 28 July 2026 a key-recovery attack found with Claude reduced HAWK-512 from about 2^150 to 2^108 (HAWK-1024 from 2^288 to 2^182), and the HAWK team withdrew the scheme on 29 July and now calls it insecure. The article's Classic McEliece figures (2^94, BSI advice) cite no source.",
+    "signal": "breakthrough",
+    "addedBy": "claude"
   },
   {
     "id": "6180eac579e0",
@@ -61,9 +78,9 @@
     "source": "inbox",
     "url": "https://postquantum.com/security-pqc/mceliece-quasipolynomial-distinguisher/",
     "title": "Classic McEliece Distinguisher Is Not a Break",
-    "summary": "Classic McEliece distinguisher is not a break (commentary). Find the ePrint paper.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Commentary on ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun), a classical quasipolynomial-time distinguisher for Classic McEliece public keys at all NIST parameter sets, plus heuristic quasipolynomial decryption and key-recovery attacks that the authors call not yet practical. A real asymptotic crack in the code-based assumption, but no concrete parameter set is broken.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "21a1bfcc5555",
@@ -73,10 +90,11 @@
     ],
     "source": "inbox",
     "url": "https://blog.cr.yp.to/20260630-risk.html",
-    "title": "blog.cr.yp.to",
-    "summary": "Bernstein on lattice risks (June 2026).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Bernstein, Understanding lattice risks (blog, June 2026)",
+    "summary": "Daniel J. Bernstein's blog post on the risks of lattice-based cryptography (June 2026), written before the 2026 quantum Module-LWE papers. Background commentary with no new attack; the tracker could not open the page today.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a8d3826c2a39",
@@ -87,9 +105,10 @@
     "source": "inbox",
     "url": "https://postquantum.com/security-pqc/luo-ml-kem-quantum-attack-analysis/",
     "title": "Paper Claims ML-KEM Broken by Quantum Attack",
-    "summary": "Analysis of a paper claiming ML-KEM is broken by a quantum attack. Check the claim against the paper.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Analysis of Ming-Xing Luo's single-author arXiv series (Part IV: arXiv:2605.17412) claiming a polynomial-time quantum attack on ML-KEM and other module-lattice schemes. The analysis and outside cryptographers point to concrete errors and no implementation; the claim is not accepted and ML-KEM stands.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "237a3ddd2578",
@@ -99,10 +118,10 @@
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/pdf/2603.28846",
-    "title": "arxiv.org",
-    "summary": "Google Quantum AI resource estimates for breaking secp256k1 (Mar 2026). Estimates, not a break.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+    "summary": "Babbush, Gidney, Boneh and co-authors estimate that a quantum computer could solve 256-bit ECDLP (as in secp256k1) with under 1,200 logical qubits and 90 million Toffoli gates, or fewer than half a million physical qubits running for minutes. Resource estimates, not a break, but they lower the bar a future quantum machine must clear.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "4505b194a23d",
@@ -113,35 +132,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00046",
     "title": "Towards an understanding of the Yang-Mills Existence and Mass Gap problem",
-    "summary": "Among the seven Millennium Prize Problems posed by the Clay Mathematics Institute, the Yang--Mills problem is arguably the least precisely formulated. A quarter-century after its announcement, it remains unclear what constitutes its solution. This non-technical discussion should pave the way towards a mathematically sound and physically meaningful statement of the problem. We also comment on…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A non-technical essay arguing that the Yang–Mills Millennium problem is poorly specified and discussing what a solution should mean. Useful context, no new mathematics.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b80e2580451b",
     "date": "2026-12-02",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00123",
     "title": "Heat kernel approach to the ultraviolet structure of Yang-Mills theories with universal extra dimensions",
-    "summary": "We investigate the one-loop impact of $n$ flat extra dimensions on the effective action of a pure Yang-Mills theory, within the framework of the heat kernel technique. The non-local covariant Barvinsky-Vilkovisky expansion for the trace of the heat kernel was applied to calculate the functional determinants arising from the integration of the standard and Kaluza-Klein (KK) quantum fluctuations…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Heat-kernel computation of one-loop effects of extra dimensions in Yang–Mills effective actions. Physics; the Riemann tag was a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9587bcc7c209",
     "date": "2026-12-02",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00310",
     "title": "The two-dimensional harmonic oscillator on a noncommutative square lattice: spectrum, doublers and coherent states",
-    "summary": "We study the two-dimensional harmonic oscillator on a square lattice of spacing $\\varepsilon$, in a phase space where both coordinates and momenta fail to commute: $[X,Y]=i\\theta$ and $[P_x,P_y]=i\\tb$. The noncommutative variables are realised by the symmetric Bopp shift, which the lattice symmetry singles out among Bopp shifts. We diagonalise the continuum Hamiltonian with circular ladder…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Spectrum of a harmonic oscillator on a noncommutative lattice. Unrelated to the Riemann Hypothesis (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1244ed156c9b",
@@ -152,9 +167,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00545",
     "title": "On the Generalized Riemann Hypothesis for Totally Real and CM Fields",
-    "summary": "We prove the Riemann hypothesis for the Dedekind zeta function of every totally real or CM field. We compare upper and lower covolume bounds on the same automorphic family over an auxiliary CM field. The comparison gives a one-sided bound for a centered prime remainder. Artin formalism gives zero- and pole-freeness off the critical line in the open strip for Artin factors with a totally real or…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Baiying Liu claims the Riemann hypothesis for the Dedekind zeta function of every totally real or CM field, and GRH for further L-functions. A very broad extension beyond RH, manuscript only, with no Lean formalization yet; RH itself is already Lean verified.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "35fc6db20d80",
@@ -165,35 +181,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00547",
     "title": "On the Zeros of the Riemann Zeta Function on Special Anchor Gram Intervals",
-    "summary": "We investigate the distribution of the nontrivial zeros of the Riemann zeta function using \\emph{special Gram intervals} $\\mathcal{G}_r^{(\\ell)} = (t_{r-1}, t_{r+\\ell-1}]$ ($\\arg\\zeta(\\tfrac{1}{2} + it_j + 0) = 0$) and anchor points $\\bar{t}_k$ ($\\theta(\\bar{t}_k) = (k - \\tfrac{3}{2})\\pi$). We establish that the number of nontrivial zeros (counted with multiplicity) equals the interval length…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies how zeta zeros fall in special Gram intervals with anchor points. Numerical and structural observations about zeros, no bearing on RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d15d5ba82e15",
     "date": "2026-12-02",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00674",
     "title": "Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis",
-    "summary": "The leading digits of the primes do not follow Benford's law. Ohkubo and Strauch found their limit laws and Berger and Rahmatidehkordi the first-order term; we expand the proportions to every order in closed form, at every cutoff $N$. At decade endpoints $N = 10^K$ the expansion diverges: its coefficients are asymptotic to $(\\log_{10}(1+1/d) - 1/9)\\,n!/(\\ln 10)^n$, so Benford's law minus the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Expands the leading-digit distribution of primes to all orders and studies where the expansion diverges. Uses, not advances, results on zeta zeros.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "43d972422700",
     "date": "2026-12-02",
-    "problems": [
-      "yang-mills"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00769",
     "title": "Equal-rotating four-charge black holes in five-dimensional $STU-W^2U$ supergravity",
-    "summary": "We construct an asymptotically flat family of black holes with two equal rotation parameters and four independent electric charge parameters in five-dimensional $\\mathcal{N}=2$, $STU-W^2U$ supergravity. Under rotation, the charge-induced branch splitting previously described as a Stark-like effect becomes manifest in the spacetime geometry. In a particular extremal scaling limit, two distinct…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Black-hole solutions in five-dimensional supergravity. Not about the Yang–Mills mass gap (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0c69ba8a3bdd",
@@ -204,9 +216,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00887",
     "title": "Recombining earlier mathematics in an AI-assisted proof: The Alp\\\"oge-Claude Lean proof of the Riemann hypothesis",
-    "summary": "Each of the 58 steps we examined in the Alp\\\"oge-Claude Lean 4 proof uses at least one substantive technique documented before the proof appeared. In 48, an earlier argument performs the complete inference for a comparable purpose. In seven of the other ten, combining earlier techniques yields the local conclusion from the stated inputs. The proof covers the Riemann hypothesis and the generalized…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Leonidas Askianakis traces 58 steps of the Alpöge–Claude Lean proof of RH and finds each builds on techniques documented before. A provenance study; it does not re-check the proof.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "af6b77a0e40f",
@@ -217,9 +229,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00999",
     "title": "Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability",
-    "summary": "Fast identity tests give alternatives between Boolean and arithmetic circuit lower bounds. If VP $\\ne$ VNP, as two manuscripts announce, any alternative whose arithmetic branch follows from it says nothing about Boolean circuits. We prove one whose arithmetic branch lies beyond their quasipolynomial bounds: either NEXP $\\not\\subseteq$ P/poly, or for some $\\delta>0$ the $m\\times m$ permanent needs…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Identity-testing algorithms and a Boolean-versus-arithmetic circuit dichotomy that cites the announced VP ≠ VNP manuscripts. Adjacent algebraic complexity work, no change to the VP vs VNP status.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b72b662ccd7a",
@@ -230,9 +242,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01091",
     "title": "Primon Gas Dynamics and Riemann Hypothesis for all Number Fields",
-    "summary": "A primon gas for a number field $K$ is the free bosonic system with one mode of energy $\\log N\\mathfrak{p}$ for every prime ideal $\\mathfrak{p}$ of $K$; its partition function is the Dedekind zeta function $\\zeta_K(\\beta)$, with Hagedorn pole at $\\beta=1$. Truncating the gas to prime ideals of norm at most $x$ yields two quantities: an analog $f_K(x)$ of Nicolas' function, built from the residue…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Recasts RH for a number field as a threshold condition in a 'primon gas' statistical model, with results that are conditional. A reformulation, not a proof.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "fea2e5553820",
@@ -243,35 +255,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01140",
     "title": "On the Hodge conjecture for hyper-K\\\"ahler varieties of $\\mathrm{Kum}^n$-type of $n$ odd case",
-    "summary": "Recently, Floccari and Fu proved the Hodge conjecture for hyper-K\\\"ahler varieties of generalized Kummer type of the dimension divisible by four. Using equivariant localization, we generalize Floccari's construction of algebraic classes in the six-dimensional case to the remaining dimensions. Combining this construction with Foster's criterion for the Lefschetz standard conjecture and the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Extends Floccari and Fu's proof of the Hodge conjecture for generalized Kummer hyper-Kähler varieties to further dimensions. Another special family settled; the general conjecture stays open.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "1799ca646129",
     "date": "2026-12-02",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01218",
     "title": "Explicit estimates for primes in arithmetic progressions in short intervals under GRH",
-    "summary": "Assuming the Generalised Riemann Hypothesis, we obtain explicit two-sided estimates for primes in arithmetic progressions in short intervals. Our approach combines trapezoidal smoothing with explicit formulae and estimates for sums over zeros of Dirichlet $L$-functions. We also derive corresponding bounds for the unweighted prime-counting function and apply these estimates to obtain an explicit…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Explicit estimates for primes in arithmetic progressions in short intervals, assuming GRH. Uses GRH as an assumption.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "2e0992b84896",
     "date": "2026-12-02",
-    "problems": [
-      "chacha20"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01392",
     "title": "zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights",
-    "summary": "Sable proves that a committed, integer-quantized transformer produced a given reply from a given prompt, bit for bit, but its proofs are hundreds of MiB, are not zero-knowledge, and reveal every sequence of a batch. zk-Sable turns a Sable proof of a batch into a zero-knowledge proof of about 0.8 MiB per client, which reveals that client's own statement and hides the other clients' prompts and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Zero-knowledge proofs of bit-exact LLM inference. Not about ChaCha20's security (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a4b244d26e43",
@@ -282,22 +290,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01496",
     "title": "Infrared TQFT and Boundary Phases of Confining $(SU(4)/\\mathbb{Z}_2)_0$ Yang-Mills Theory",
-    "summary": "Pure $SU(4)$ Yang-Mills theory with the $\\mathbb{Z}_2$ subgroup of its center gauged has two $\\mathbb{Z}_2$ one-form symmetries $\\mathbb{Z}_2^e\\times\\mathbb{Z}_2^m$. The theory is known to exhibit a mixed 't Hooft anomaly of Bockstein type. Assuming confinement with a mass gap, the anomaly forbids a trivially gapped vacuum. We construct the infrared topological field theory of the confining…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Infrared topological phases of SU(4)/Z2 Yang–Mills, assuming confinement with a mass gap. Assumes the mass gap rather than proving it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "da27440bf8d4",
     "date": "2026-12-02",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01511",
     "title": "Weak martingale solutions and large deviations for a variable-density anisotropic Cahn-Hilliard-Navier-Stokes system",
-    "summary": "We study a variable-density anisotropic Cahn-Hilliard-Navier-Stokes system with a logarithmic potential and common transport noise. For bounded positive density and finite-energy initial data with an interior weighted phase mean, we construct global energy-admissible weak martingale solutions in two and three dimensions. The proof combines stochastic reference coordinates, weighted compactness…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Stochastic Cahn–Hilliard–Navier–Stokes model for two-phase flow. A different system from the Millennium problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "37e9ef6a1890",
@@ -308,22 +314,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01871",
     "title": "Statistics of Riemann Zeta Zeros on Special Anchor Gram Intervals",
-    "summary": "We investigate the empirical and asymptotic statistics of the distribution of nontrivial zeros of the Riemann zeta function relative to the grid of anchor points $\\bar{t}_k$, defined by $\\theta(\\bar{t}_k) = (k - \\frac{3}{2})\\pi$. Over a sample of the first $2.1 \\times 10^6$ nontrivial zeros (partitioned into $42$ segments of $50,000$ zeros each), we analyze the four-symbol symbolic dynamics of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Statistics of the first 2.1 million zeta zeros relative to special Gram anchor points. Empirical, no bearing on RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e7e27a3eba17",
     "date": "2026-12-02",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02172",
     "title": "Dyson-Carleman Circuits and Complex-Singularity Barriers for Viscous Fluid PDEs",
-    "summary": "Coherent quantum algorithms for nonlinear fluid partial differential equations face two entangled obstacles: compilation overhead (diffusive stiffness, spectral shifts, linear-system inversion) and intrinsic mathematical barriers to linearizing nonlinear dynamics. Existing quantum lower bounds rely on chaos or inviscid instability and leave dissipative, non-chaotic viscous flows uncharacterized,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Barriers for quantum algorithms that simulate viscous fluid equations. About quantum simulation, not Navier–Stokes regularity.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9dad6b5ae761",
@@ -334,22 +338,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02217",
     "title": "How OpenAI Solved the $L_\\infty$-Norm Contraction Problem in Polynomial Time",
-    "summary": "OpenAI recently published a paper showing that linear programming can be solved in strongly polynomial time. A central ingredient of that algorithm is a polynomial time algorithm for an abstract problem that encompasses the $L_\\infty$-norm contraction problem. This manuscript gives a human-written exposition of how OpenAI's techniques can be used to solve an $L_\\infty$-contraction map.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "John Fearnley gives a human-written exposition of how OpenAI's techniques solve the L∞-norm contraction problem in polynomial time, a central ingredient of OpenAI's claimed strongly polynomial algorithm for linear programming. Independent engagement with the method, not yet a full verification of the LP claim.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "1295dc75f17c",
     "date": "2026-12-02",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02236",
     "title": "Exponential lower bounds on exact stabilizer rank of magic states",
-    "summary": "For the single-qubit magic state $|T\\rangle = (|0\\rangle + e^{i\\pi/4}|1\\rangle)/\\sqrt{2}$, we prove that the minimum number of stabilizer states in an exact linear decomposition of $|T\\rangle^{\\otimes n}$ is at least $2^{n/384}$ for every $n \\ge 1$. The proof combines the tripartite stabilizer normal form with compatible spectral points from OpenAI's preprint on Euclidean geometry in the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves the exact stabilizer rank of n copies of the T magic state is at least 2^(n/384). A quantum-computing result, not about matrix multiplication (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "def769910650",
@@ -360,9 +362,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02253",
     "title": "Continuous-time Riemann Quantum Walk",
-    "summary": "We construct, for every $n\\ge 1$, a continuous-time quantum walk on a weighted path graph with $n$ vertices whose Hamiltonian $J_n$ is a Jacobi matrix with spectrum \\emph{exactly} $\\{\\gamma_1,\\dots,\\gamma_n\\}$, the ordinates of the first $n$ non-trivial zeros $\\tfrac12+i\\gamma_k$ of $\\zeta(s)$. The walk operator is $U_n(t)=e^{-itJ_n}=V_ne^{-it\\Gamma_n}V_n^{\\top}$ with…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Builds quantum walks whose Hamiltonian spectrum is exactly the first n zeta-zero ordinates. A construction from known zeros, no bearing on RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0701708878cc",
@@ -373,9 +375,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00194",
     "title": "Spectral Frontiers",
-    "summary": "This book is an introduction to the spectral point of view that links noncommutative geometry, quantum physics and number theory. It is written about a century after Heisenberg's discovery of matrix mechanics in June 1925, and is addressed to a broad scientific audience. The early chapters give an accessible introduction to the mathematical language, to the duality between geometric intuition and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A book introducing the spectral viewpoint linking noncommutative geometry, physics and number theory. Expository.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "dc7c4f96a1cf",
@@ -386,48 +388,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.00849",
     "title": "Glueball bound state and mass gap at weak coupling in SU(2) lattice gauge theory on $\\mathbb R^2 \\times T^2$ with 't Hooft flux",
-    "summary": "We prove the existence of a glueball as a two-particle bound state at weak coupling in pure SU(2) Wilson lattice gauge theory on $\\mathbb R^2 \\times T^2$ with one unit of magnetic 't Hooft flux, for a fixed number $N$ of sites in each compact direction. The torus size is $L=aN$, where $a$ is the lattice spacing. The flux removes all compact adjoint zero modes, giving a free gap $\\omega_0$ in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves a glueball bound state and a mass gap at weak coupling for SU(2) lattice gauge theory on R²×T² with 't Hooft flux and a fixed number of sites in the compact directions. A rigorous weak-coupling lattice result, still far from the continuum 4D mass gap the Millennium problem asks for.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "70ba2fd3f164",
     "date": "2026-12-02",
-    "problems": [
-      "vp-vnp"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.01636",
     "title": "On the Arithmetic Complexity of Hypervolume Indicator Computation and Klee's Measure Problem: Lower Bounds via Reduction from the Permanent",
-    "summary": "The hypervolume indicator is used in multiobjective optimization to assess solution sets and guide selection in evolutionary algorithms. Hypervolume Indicator Computation (HVC) asks for the union volume of axis-aligned boxes sharing a reference corner. The Klee Measure Problem (KMP) allows arbitrary axis-aligned boxes. We study exact computation when both the number of boxes and the dimension…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Arithmetic-circuit lower bounds for hypervolume and Klee's measure via reductions from the permanent. Applies permanent hardness, does not bear on VP vs VNP.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4875a18b595f",
     "date": "2026-12-02",
-    "problems": [
-      "p-vs-np"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02301",
     "title": "Approximating the Geometric Graph Distance: A Metric Relaxation, an Approximation Scheme, and Hardness",
-    "summary": "The geometric graph distance (GGD) compares graphs embedded in a Euclidean space--molecules, road networks, line drawings--by matching their vertices and charging vertex displacements and changes of edge length. It is a metric on graphs without isolated vertices, and it is NP-hard to compute. We show how its approximability depends on the ratio $L/s$ of the longest edge to the smallest vertex…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Approximation scheme and NP-hardness for a geometric graph distance. Routine complexity, unrelated to P vs NP.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "37f9dbf4b359",
     "date": "2026-12-02",
-    "problems": [
-      "factoring-rsa"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2402.16603",
     "title": "Estimating the electrical energy cost of performing arbitrary state preparation using qubits and qudits in integrated photonic circuits",
-    "summary": "As quantum devices continue to scale up and the hardware requirements for performing useful tasks become clearer, concerns about the energy consumption of these technologies are increasingly pertinent. To establish fundamental operational limits, we evaluate the energy cost of arbitrary quantum state preparation (aQSP) across qudit, gate-based (GBQC), measurement-based (MBQC), and fusion-based…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Energy cost of quantum state preparation in photonic circuits. Not about factoring (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e3ea9ebd9b33",
@@ -438,62 +434,53 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2507.15704",
     "title": "Matroids and the integral Hodge conjecture for abelian varieties",
-    "summary": "We prove that the cohomology class of any curve on a very general principally polarized abelian variety of dimension at least 4 is an even multiple of the minimal class. The same holds for the intermediate Jacobian of a very general cubic threefold. This disproves the integral Hodge conjecture for abelian varieties and shows that very general cubic threefolds are not stably rational. Our proof is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "New counterexamples to the integral Hodge conjecture for very general abelian varieties of dimension ≥ 4. The integral version was already known to fail; the rational Hodge conjecture (the Millennium problem) is untouched.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4e18a38adf04",
     "date": "2026-12-02",
-    "problems": [
-      "factoring-rsa"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2604.10396",
     "title": "An Undergraduate Course in Quantum Computing",
-    "summary": "This is the text for a one quarter or one semester undergraduate course on quantum computing that has been given at the University of California Santa Cruz. It is intended for students in the physical sciences who have already studied linear algebra (though a review of this topic is given in the course). No prior knowledge of quantum mechanics is required. The most important topics covered are…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An undergraduate quantum computing textbook. Expository (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0503e85554a7",
     "date": "2026-12-02",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2608.13623",
     "title": "On the Existence of Hyperelliptic Curves over $\\mathbb{Q}(T)$ with Certain Jacobian Ranks",
-    "summary": "Let $y^2 = f(x,T)$ be a hyperelliptic curve of genus $g\\geq 1$, defined over $\\mathbb{Q}(T)$. We prove the existence of infinitely many imaginary hyperelliptic curves with a fixed genus $g$ having a certain rank for $3\\leq r\\leq 4g+2$, and a similar result for real hyperelliptic curves with a fixed genus $g$ having a certain rank for $4\\leq r\\leq 4g+4$, by constructing explicit curves. We first…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Existence of hyperelliptic curves over Q(T) with given Jacobian ranks. Not about Goldbach (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "53785285d9aa",
     "date": "2026-12-02",
-    "problems": [
-      "riemann",
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2609.16048",
     "title": "The Waring-Goldbach problem in short intervals under the Generalized Riemann Hypothesis",
-    "summary": "Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^\\theta,N+N^\\theta]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $\\theta>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Waring–Goldbach representations in short intervals, assuming GRH. A conditional variant, not progress on binary Goldbach.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "296307224d5f",
     "date": "2026-12-02",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.28261",
     "title": "Small Viscosity Limit of Navier-Stokes Equations in A Quarter Plane with Navier Slip Conditions",
-    "summary": "We study the vanishing-viscosity limit of Leray solutions to the two-dimensional incompressible Navier--Stokes equations in a quarter plane with Navier slip boundary conditions on both edges for a class of compatible well-prepared initial data. By multi-scale analysis, we deduce that a boundary layer of order $O(\\sqrt{\\epsilon})$ arises near each edge of the corner and is described by a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Vanishing-viscosity limit for 2D Navier–Stokes in a quarter plane. Two-dimensional and not the regularity question.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "dd306e8b8af8",
@@ -504,9 +491,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.22463",
     "title": "Smooth forward self-similar solutions of the incompressible Navier-Stokes equations in high dimensions",
-    "summary": "We construct globally smooth forward self-similar solutions to the incompressible Navier-Stokes equations in $\\mathbb{R}^n$ ($n \\ge 5$) for arbitrary $(-1)$-homogeneous, divergence-free initial data $\\mathbf{u}_0$ smooth on $\\mathbb{S}^{n-1}$, attaining $\\mathbf{u}_0$ strongly in $H^1_{\\mathrm{loc}}(\\mathbb{R}^n)$ as $t \\downarrow 0$. The profile is obtained as a perturbation of a short-time…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Constructs smooth forward self-similar Navier–Stokes solutions in dimensions n ≥ 5. Existence of smooth solutions in high dimension, not 3D blow-up or regularity.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0aeb9561c4a0",
@@ -517,48 +504,43 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38136",
     "title": "On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions",
-    "summary": "In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alp\\\"oge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Baiying Liu writes out a complete human-readable proof of GRH for Dirichlet L-functions, following Sernau's shorter arrangement of Alpöge's construction and without relying on the Lean files. A step toward the peer-reviewed paper the Lean-verified RH proof still lacks; manuscript only.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "bec144c17881",
     "date": "2026-12-02",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38749",
     "title": "Parity Balancing of $\\ell_1$ Unit Vectors",
-    "summary": "Let $v_1,\\dots,v_n$ be unit vectors in $\\ell_1^d$, and suppose that $n$ and $d$ have opposite parity. We prove that for every $d\\ge 2$ there are signs $\\varepsilon_1,\\dots,\\varepsilon_n\\in\\{-1,1\\}$ such that $\\|\\sum_{i=1}^n \\varepsilon_i v_i\\|_1\\le d-1$, and that $d-1$ is sharp. The proof refines the classical rounding argument. A local rigidity lemma shows that if every corner of a certain…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A sharp sign-balancing result for unit vectors in ℓ1. Combinatorial geometry, not matrix multiplication (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6c950437fed1",
     "date": "2026-12-02",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.41067",
     "title": "Approximately Counting Knapsack Solutions in Almost Linear Time",
-    "summary": "Given integer weights $w_1,\\ldots,w_n\\in[1,T]$, we approximate the number $Z$ of subsets whose total weight is at most the capacity $T$. For every fixed $\\delta>0$ we give a randomized algorithm that estimates $Z$ to relative error $\\varepsilon$ with probability at least $2/3$ in $O_\\delta(n+\\varepsilon^{-(1+\\delta)})$ time on the standard word RAM with words of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Almost-linear-time approximate counting of knapsack solutions. Not about lattice cryptography (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "49372ffd2dbf",
     "date": "2026-12-02",
-    "problems": [
-      "hodge"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.41331",
     "title": "Approximation of sections over real curves",
-    "summary": "We study approximation of sections over smooth projective real curves for proper flat regular models with smooth, geometrically rationally connected generic fiber. Conjugation-equivariant holomorphic sections defined near the real locus can be approximated on compact subsets of their domains by algebraic sections matching prescribed finite jets. The construction uses holomorphic disk replacement…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Approximation of sections over real curves. Real algebraic geometry, not the Hodge conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b003938fd7f2",
@@ -569,9 +551,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.41514",
     "title": "Hardness of Learning Juntas and Decision Trees from Subexponential LWE",
-    "summary": "We prove time lower bounds for learning juntas and decision trees under quantitative hardness assumptions on learning with errors (LWE). Our bounds hold in the distribution-free realizable PAC model, even for improper learners. Assuming that, for some fixed $\\beta\\in(1/2,1)$, LWE in dimension $n$ has no $2^{O(n^\\beta)}$-time distinguisher, we prove that for…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Lower bounds for learning juntas and decision trees, assuming subexponential hardness of LWE. Uses LWE as an assumption.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "de6a6b768afb",
@@ -705,9 +687,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3108",
     "title": "qt-KLPT^2: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations",
-    "summary": "$\\mathsf{KLPT}^2$ (Castryck, Decru, Kutas, Laval, Petit, Ti) constructs polarised isogenies of $\\ell$-power degree between principally polarised superspecial abelian surfaces. In the module formulation of Page, Robert and Soumier it consists of three steps: each surface is split into a product $E_0 \\times E_i$ of elliptic curves, and the two products are connected by a one-dimensional…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shorter isogeny chains for the dimension-two KLPT algorithm, a constructive tool for isogeny protocols. Not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "04f33c9cba82",
@@ -718,9 +700,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3115",
     "title": "A Security Model for RSA Blinded-Key Signatures: Simulation, owner-key protection, and preservation of the underlying RSA problems",
-    "summary": "Blinded-key signatures give a mobile agent a delegated signing exponent while the owner retains its long-term private key. We give a security model for the published RSA construction that permits adaptive delegation and exposure of delegated keys. The model assumes an honest, non-colluding notary, and confidential, authenticated registration of each blinding factor. We construct a public…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A security model for RSA blinded-key signatures. Protocol design, no bearing on factoring hardness.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a485d731c6d3",
@@ -731,9 +713,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3113",
     "title": "It Works in Practice, But Does It Work in Theory? An Audit of Lattice-Based Signatures",
-    "summary": "ML-DSA and FALCON (FN-DSA), the two lattice signature schemes selected for NIST standardization, are proven secure assuming an exact signer, i.e., one whose signatures follow exactly the distribution the proof analyzes. FALCON is not exact, nor are the ML-DSA variants that use a hyperball or a discrete Gaussian nonce, and the gap is not finite precision alone: the algorithm the FALCON…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Audits the security proofs of ML-DSA and FALCON and finds they assume an exact signer that FALCON and some ML-DSA variants are not. A proof gap, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1e41fd4ccbd5",
@@ -819,9 +801,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3105",
     "title": "Towards Asymptotically Optimal Pseudorandom Functions: Linear-Size Circuits with Exponentially Small Bias",
-    "summary": "$\\textit{Pseudorandom functions}$ (PRFs) are a central object in cryptography and computational complexity theory. Can we simultaneously maximize their asymptotic security and efficiency, realizing exponentially secure PRFs by linear-size circuits? The recent claimed refutation of the Exponential Time Hypothesis suggests otherwise. However, it does not seem to rule out an exponentially secure PRF…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Asks whether exponentially secure PRFs with linear-size circuits survive the claimed ETH refutation. Downstream consequences, no change to ETH's status.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6f4258658655",
@@ -832,9 +814,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3104",
     "title": "ML-KEM’s Failure Probability is Tiny, Provably",
-    "summary": "The decryption failure probabilities stated for ML-KEM (FIPS~203) are heuristic: the ciphertext compression errors are treated as independent rounding errors of uniform values. We prove, in the (quantum) random oracle model and with no computational assumption, that every message chosen independently of the key pair fails with probability at most $2^{-138.93}$, $2^{-164.86}$ and $2^{-174.96}$ for…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves ML-KEM's decryption failure probability is at most about 2^-139 to 2^-175, replacing heuristic estimates. Good news for ML-KEM, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cf8bb8277697",
@@ -845,9 +827,10 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3099",
     "title": "$\\ell_{\\infty}$ norm SVP in $\\widetilde{O}(3^n)$",
-    "summary": "We give a classical randomized algorithm for the Shortest Vector Problem in the infinity norm in $\\widetilde{O}(3^n)$ time and space, improving the previous bound of $2^{2.443n+o(n)}$. A variant of the algorithm lists all shortest nonzero vectors within the same bounds. Both results, including their time and space bounds, are formally verified in Lean 4. We use the counting moment framework of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Classical algorithm for the shortest vector problem in the infinity norm in Õ(3^n), improving 2^(2.443n), with time and space bounds verified in Lean 4. A formalized algorithmic gain for a norm not used by ML-KEM; no change to the standards' security.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f99bce151538",
@@ -858,9 +841,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3097",
     "title": "Isogeny Transports of the Boneh-Franklin Map: Fibre Distributions and Explicit Inversion",
-    "summary": "After an isogeny and cofactor multiplication, the sum of $s$ Boneh--Franklin outputs from independent uniform inputs has total variation distance $(|J|-1)/(|J|q^s)$ from uniform on the image subgroup $J$, and this distance is optimal. We prove the formula for $E_b:y^2=x^3+b$ over $\\mathbb F_q$, where $b\\ne0$, $q\\equiv2\\pmod3$, and the characteristic is $p>3$. We also compute the rational kernels…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Distribution and inversion of the Boneh–Franklin hash map transported through isogenies. A technical tool, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1160b48a5a63",
@@ -892,15 +875,13 @@
   {
     "id": "345a5f95264a",
     "date": "2026-11-27",
-    "problems": [
-      "aes"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3078",
     "title": "HCENC: How to Design an Efficient Committing Beyond-Birthday-Bound Accordion from a Block Cipher with n-Bit Blocks and Keys",
-    "summary": "Many accordions, that is, tweakable encryption modes for inputs of variable length, offer security beyond the birthday bound, but they differ in cost and in how they obtain key commitment (CMT-1) or full commitment (CMT-4). Practical deployment needs inexpensive schemes that follow well-established design criteria and proof methods, use standardized primitives, and have small overheads for each…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Design of a committing wide-block encryption mode from a block cipher. Not about AES's security.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a0c0e9379688",
@@ -911,24 +892,20 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3085",
     "title": "An Index-Based Number Field Sieve for Integer Factorization",
-    "summary": "We present a one-sided Number Field Sieve (NFS) for factoring composite integers $n$ by exploiting the equation-order index $[\\mathcal{O}_K : \\mathbb{Z}[\\alpha]]$ inside a single algebraic number field $K = \\mathbb{Q}(\\alpha) \\cong \\mathbb{Q}[x]/(f)$, eliminating the rational side and the two-sided resultant gluing of the classical NFS. Smooth linear elements $a - b\\alpha \\in \\mathbb{Z}[\\alpha]$…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A one-sided variant of the number field sieve that works inside a single number field. No claimed asymptotic speedup over the standard NFS.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "10fb2514b645",
     "date": "2026-11-27",
-    "problems": [
-      "aes",
-      "sha-3",
-      "chacha20"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3089",
     "title": "Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators: Exactness, Wall-Plug Energy, and Five Silent Failures",
-    "summary": "We compile seven standard symmetric primitives (the Keccak-f[1600] permutation of SHA-3, AES-128, SM4, ARIA-128, Camellia-128, ChaCha20 and Salsa20) into networks of binary threshold units with weights in {-1,0,+1}. We map them to the convolution engines of six commercial edge AI accelerator units from five vendors (a BrainChip AKD1500, two Hailo-8 cards, a MemryX MX3, the AMD XDNA 2 NPU and the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Implements SHA-3, AES, ChaCha20 and others bit-exactly on edge AI accelerators. Engineering, not cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "436e3de8079f",
@@ -939,48 +916,42 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3087",
     "title": "Chord Reduction: Efficient Enumeration in Practical Lattice Attacks",
-    "summary": "Most of the lattice attacks consider their targets in the infinity norm. The short solutions of the short integer solution problem behind lattice signatures, the errors of learning with errors with bounded noise, and the candidates of relation collection all live in an axis parallel box, which is the unit ball of a weighted infinity norm. The enumeration engines in use are built for the Euclidean…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Enumeration tuned to box-shaped (infinity-norm) targets in practical lattice attacks. A practical speedup for some attacks, no reported change to ML-KEM or ML-DSA security levels.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9d71ddf20ac5",
     "date": "2026-11-27",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3086",
     "title": "RUTY-ATOM: A Run-Time Splittable Keccak Core for Embedded Roots of Trust",
-    "summary": "An embedded root of trust must serve three Keccak families: SHAKE for post-quantum standards, 12-round TurboSHAKE for speed, and the narrow MiniSHAKE, a preprint, for short messages. A Keccak register holds one state at a time, so a narrow state leaves half of it idle. RUTY-ATOM is a round-per-clock Keccak core, or atom: one software write per job divides its 1600-bit register into one 1600-bit…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A splittable Keccak hardware core. Engineering, not cryptanalysis of SHA-3.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "679a12faabbf",
     "date": "2026-11-27",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3084",
     "title": "Triptych: Scalable Threshold ML-DSA with Low Online Communication",
-    "summary": "ML-DSA is a NIST-standardized post-quantum digital signature scheme from lattice assumptions. A threshold protocol for ML-DSA allows a set of parties, holding secret shares of the signing key, to jointly produce a signature without revealing the key. Prior works on threshold ML-DSA either cannot scale to a large number of parties, or suffer greatly from high rounds and communication overhead,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A threshold signing protocol for ML-DSA. Protocol design, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b9414ff9aa3c",
     "date": "2026-11-27",
-    "problems": [
-      "aes"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3077",
     "title": "Beyond Stepwise Transformation: MILP Model for Low-Area Implementations of Linear Layers",
-    "summary": "Low-area linear layers play an important role in lightweight symmetric-key cryptography. Across gate libraries, multi-input XOR gates are effective in reducing the area of linear layers, but finding lower-area implementations using XOR gates of different input sizes remains challenging. At ToSC 2022, Liu et al. proposed a heuristic stepwise framework that constructs lower-area implementations…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "MILP search for low-area linear layers in lightweight ciphers. Not about AES's security.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "01f6e36e4458",
@@ -1035,15 +1006,13 @@
   {
     "id": "37657b7b6e68",
     "date": "2026-11-25",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3040",
     "title": "Anamorphism Beyond One-To-One Messaging: PKE with Public-Key Anamorphic Broadcast Encryption",
-    "summary": "To date, Anamorphic Cryptography [EC22] has been developed to support the addition of an anamorphic plaintext message to a ciphertext carrying a regular message. The anamorphic message remains hidden even in the presence of a strong adversary that possesses the receiver’s key and/or determined the sent regular message. In this paper, we expand one-to-one encrypted anamorphic communication to…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Anamorphic broadcast encryption. Unrelated to pairing hardness.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b9da173be30a",
