@@ -1,5 +1,110 @@
 [
   {
+    "id": "2781ea6eb03e",
+    "date": "2026-12-02",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "inbox",
+    "url": "https://cryptobriefing.com/rsa-896-factored-ai-assistance-public-record/",
+    "title": "RSA-896 factored with AI assistance, pushing the public record to 896 bits",
+    "summary": "Reported: RSA-896 factored with AI assistance (Sep 2026), new public record. Verify against the RSA numbers record (primary source) before rating.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "dcf91d8b6f48",
+    "date": "2026-12-02",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "inbox",
+    "url": "https://www.secure.com/news/rsa-2048-rumor",
+    "title": "RSA-2048 Rumor Sweeps the Web, Cryptographers Say Your Keys Still Hold",
+    "summary": "Reported: RSA-2048 break rumor (29 Nov 2026) with no evidence. Rate as rumor unless a primary source appears.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "dc6c81ced801",
+    "date": "2026-12-02",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.03194",
+    "title": "Lean 4 Machine-Verified Proof of P = NP via the Pedigree Polytope Membership Problem",
+    "summary": "Claimed Lean-verified proof of P = NP; ProofAtlas reports external axioms. Check the axioms before rating.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "6ffa9eb11e3c",
+    "date": "2026-12-02",
+    "problems": [
+      "hawk",
+      "code-based"
+    ],
+    "source": "inbox",
+    "url": "https://cryptobriefing.com/ai-breaks-post-quantum-hawk-mceliece/",
+    "title": "Project Eleven co-founder warns AI is finding cracks in post-quantum cryptography",
+    "summary": "Reported: HAWK withdrawn in July 2026 after a key-recovery attack; Classic McEliece quasipolynomial distinguisher (not a break). Confirm both in primary sources (ePrint, designers' statement).",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "6180eac579e0",
+    "date": "2026-12-02",
+    "problems": [
+      "code-based"
+    ],
+    "source": "inbox",
+    "url": "https://postquantum.com/security-pqc/mceliece-quasipolynomial-distinguisher/",
+    "title": "Classic McEliece Distinguisher Is Not a Break",
+    "summary": "Classic McEliece distinguisher is not a break (commentary). Find the ePrint paper.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "21a1bfcc5555",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "inbox",
+    "url": "https://blog.cr.yp.to/20260630-risk.html",
+    "title": "blog.cr.yp.to",
+    "summary": "Bernstein on lattice risks (June 2026).",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "a8d3826c2a39",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "inbox",
+    "url": "https://postquantum.com/security-pqc/luo-ml-kem-quantum-attack-analysis/",
+    "title": "Paper Claims ML-KEM Broken by Quantum Attack",
+    "summary": "Analysis of a paper claiming ML-KEM is broken by a quantum attack. Check the claim against the paper.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "237a3ddd2578",
+    "date": "2026-12-02",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/pdf/2603.28846",
+    "title": "arxiv.org",
+    "summary": "Google Quantum AI resource estimates for breaking secp256k1 (Mar 2026). Estimates, not a break.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "de6a6b768afb",
     "date": "2026-12-01",
     "problems": [
@@ -123,6 +228,45 @@
     "addedBy": "claude"
   },
   {
+    "id": "754ce5a87e25",
+    "date": "2026-11-29",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3108",
+    "title": "qt-KLPT^2: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations",
+    "summary": "$\\mathsf{KLPT}^2$ (Castryck, Decru, Kutas, Laval, Petit, Ti) constructs polarised isogenies of $\\ell$-power degree between principally polarised superspecial abelian surfaces. In the module formulation of Page, Robert and Soumier it consists of three steps: each surface is split into a product $E_0 \\times E_i$ of elliptic curves, and the two products are connected by a one-dimensional…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "04f33c9cba82",
+    "date": "2026-11-29",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3115",
+    "title": "A Security Model for RSA Blinded-Key Signatures: Simulation, owner-key protection, and preservation of the underlying RSA problems",
+    "summary": "Blinded-key signatures give a mobile agent a delegated signing exponent while the owner retains its long-term private key. We give a security model for the published RSA construction that permits adaptive delegation and exposure of delegated keys. The model assumes an honest, non-colluding notary, and confidential, authenticated registration of each blinding factor. We construct a public…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a485d731c6d3",
+    "date": "2026-11-29",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3113",
+    "title": "It Works in Practice, But Does It Work in Theory? An Audit of Lattice-Based Signatures",
+    "summary": "ML-DSA and FALCON (FN-DSA), the two lattice signature schemes selected for NIST standardization, are proven secure assuming an exact signer, i.e., one whose signatures follow exactly the distribution the proof analyzes. FALCON is not exact, nor are the ML-DSA variants that use a hyperball or a discrete Gaussian nonce, and the gap is not finite precision alone: the algorithm the FALCON…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "1e41fd4ccbd5",
     "date": "2026-11-28",
     "problems": [
@@ -198,6 +342,58 @@
     "addedBy": "claude"
   },
   {
+    "id": "cdb3d65035d0",
+    "date": "2026-11-28",
+    "problems": [
+      "eth"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3105",
+    "title": "Towards Asymptotically Optimal Pseudorandom Functions: Linear-Size Circuits with Exponentially Small Bias",
+    "summary": "$\\textit{Pseudorandom functions}$ (PRFs) are a central object in cryptography and computational complexity theory. Can we simultaneously maximize their asymptotic security and efficiency, realizing exponentially secure PRFs by linear-size circuits? The recent claimed refutation of the Exponential Time Hypothesis suggests otherwise. However, it does not seem to rule out an exponentially secure PRF…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6f4258658655",
+    "date": "2026-11-28",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3104",
+    "title": "ML-KEM’s Failure Probability is Tiny, Provably",
+    "summary": "The decryption failure probabilities stated for ML-KEM (FIPS~203) are heuristic: the ciphertext compression errors are treated as independent rounding errors of uniform values. We prove, in the (quantum) random oracle model and with no computational assumption, that every message chosen independently of the key pair fails with probability at most $2^{-138.93}$, $2^{-164.86}$ and $2^{-174.96}$ for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cf8bb8277697",
+    "date": "2026-11-28",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3099",
+    "title": "$\\ell_{\\infty}$ norm SVP in $\\widetilde{O}(3^n)$",
+    "summary": "We give a classical randomized algorithm for the Shortest Vector Problem in the infinity norm in $\\widetilde{O}(3^n)$ time and space, improving the previous bound of $2^{2.443n+o(n)}$. A variant of the algorithm lists all shortest nonzero vectors within the same bounds. Both results, including their time and space bounds, are formally verified in Lean 4. We use the counting moment framework of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f99bce151538",
+    "date": "2026-11-28",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3097",
+    "title": "Isogeny Transports of the Boneh-Franklin Map: Fibre Distributions and Explicit Inversion",
+    "summary": "After an isogeny and cofactor multiplication, the sum of $s$ Boneh--Franklin outputs from independent uniform inputs has total variation distance $(|J|-1)/(|J|q^s)$ from uniform on the image subgroup $J$, and this distance is optimal. We prove the formula for $E_b:y^2=x^3+b$ over $\\mathbb F_q$, where $b\\ne0$, $q\\equiv2\\pmod3$, and the characteristic is $p>3$. We also compute the rational kernels…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "1160b48a5a63",
     "date": "2026-11-27",
     "problems": [
@@ -223,6 +419,99 @@
     "summary": "A tooling study on safely deleting unused declarations while volunteers pruned the 175,000-file Lean proof of RH. Useful for the clean-up effort, but it does not affect whether the proof is correct.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "345a5f95264a",
+    "date": "2026-11-27",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3078",
+    "title": "HCENC: How to Design an Efficient Committing Beyond-Birthday-Bound Accordion from a Block Cipher with n-Bit Blocks and Keys",
+    "summary": "Many accordions, that is, tweakable encryption modes for inputs of variable length, offer security beyond the birthday bound, but they differ in cost and in how they obtain key commitment (CMT-1) or full commitment (CMT-4). Practical deployment needs inexpensive schemes that follow well-established design criteria and proof methods, use standardized primitives, and have small overheads for each…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a0c0e9379688",
+    "date": "2026-11-27",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3085",
+    "title": "An Index-Based Number Field Sieve for Integer Factorization",
+    "summary": "We present a one-sided Number Field Sieve (NFS) for factoring composite integers $n$ by exploiting the equation-order index $[\\mathcal{O}_K : \\mathbb{Z}[\\alpha]]$ inside a single algebraic number field $K = \\mathbb{Q}(\\alpha) \\cong \\mathbb{Q}[x]/(f)$, eliminating the rational side and the two-sided resultant gluing of the classical NFS. Smooth linear elements $a - b\\alpha \\in \\mathbb{Z}[\\alpha]$…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "10fb2514b645",
+    "date": "2026-11-27",
+    "problems": [
+      "aes",
+      "sha-3",
+      "chacha20"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3089",
+    "title": "Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators: Exactness, Wall-Plug Energy, and Five Silent Failures",
+    "summary": "We compile seven standard symmetric primitives (the Keccak-f[1600] permutation of SHA-3, AES-128, SM4, ARIA-128, Camellia-128, ChaCha20 and Salsa20) into networks of binary threshold units with weights in {-1,0,+1}. We map them to the convolution engines of six commercial edge AI accelerator units from five vendors (a BrainChip AKD1500, two Hailo-8 cards, a MemryX MX3, the AMD XDNA 2 NPU and the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "436e3de8079f",
+    "date": "2026-11-27",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3087",
+    "title": "Chord Reduction: Efficient Enumeration in Practical Lattice Attacks",
+    "summary": "Most of the lattice attacks consider their targets in the infinity norm. The short solutions of the short integer solution problem behind lattice signatures, the errors of learning with errors with bounded noise, and the candidates of relation collection all live in an axis parallel box, which is the unit ball of a weighted infinity norm. The enumeration engines in use are built for the Euclidean…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9d71ddf20ac5",
+    "date": "2026-11-27",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3086",
+    "title": "RUTY-ATOM: A Run-Time Splittable Keccak Core for Embedded Roots of Trust",
+    "summary": "An embedded root of trust must serve three Keccak families: SHAKE for post-quantum standards, 12-round TurboSHAKE for speed, and the narrow MiniSHAKE, a preprint, for short messages. A Keccak register holds one state at a time, so a narrow state leaves half of it idle. RUTY-ATOM is a round-per-clock Keccak core, or atom: one software write per job divides its 1600-bit register into one 1600-bit…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "679a12faabbf",
+    "date": "2026-11-27",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3084",
+    "title": "Triptych: Scalable Threshold ML-DSA with Low Online Communication",
+    "summary": "ML-DSA is a NIST-standardized post-quantum digital signature scheme from lattice assumptions. A threshold protocol for ML-DSA allows a set of parties, holding secret shares of the signing key, to jointly produce a signature without revealing the key. Prior works on threshold ML-DSA either cannot scale to a large number of parties, or suffer greatly from high rounds and communication overhead,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b9414ff9aa3c",
+    "date": "2026-11-27",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3077",
+    "title": "Beyond Stepwise Transformation: MILP Model for Low-Area Implementations of Linear Layers",
+    "summary": "Low-area linear layers play an important role in lightweight symmetric-key cryptography. Across gate libraries, multi-input XOR gates are effective in reducing the area of linear layers, but finding lower-area implementations using XOR gates of different input sizes remains challenging. At ToSC 2022, Liu et al. proposed a heuristic stepwise framework that constructs lower-area implementations…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "01f6e36e4458",
@@ -273,6 +562,19 @@
     "summary": "Proves the p-part of the leading-coefficient formula in Darmon's refined BSD-type conjectures for Heegner points, for good ordinary primes split in the imaginary quadratic field. Serious progress on refined BSD-type statements, not on BSD itself.",
     "signal": "progress",
     "addedBy": "claude"
+  },
+  {
+    "id": "37657b7b6e68",
+    "date": "2026-11-25",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3040",
+    "title": "Anamorphism Beyond One-To-One Messaging: PKE with Public-Key Anamorphic Broadcast Encryption",
+    "summary": "To date, Anamorphic Cryptography [EC22] has been developed to support the addition of an anamorphic plaintext message to a ciphertext carrying a regular message. The anamorphic message remains hidden even in the presence of a strong adversary that possesses the receiver’s key and/or determined the sent regular message. In this paper, we expand one-to-one encrypted anamorphic communication to…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "b9da173be30a",
