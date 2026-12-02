@@ -30,7 +30,7 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Features built
 
-- Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme; sober labels chosen by the owner) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals.
+- Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme; sober labels chosen by the owner) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals. A "How to read this page" legend (#legend, linked from every gauge) explains the break-risk bands (cold, warm, hot, settled), the statuses and the verification levels, generated from `src/components/labels.ts`.
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.
 - Riemann page: critical strip with zero-free regions (classical, the 2026 Re s > 7/8 claim, what RH claims), Hardy Z via Riemann–Siegel, and the explicit formula rebuilding ψ(x) from the zeros.

@@ -1,0 +1,47 @@
+---
+/** How to read the site: the break-risk gauge, the status labels and the verification levels. */
+import { STATUS, VERIFICATION, RISK_BANDS } from './labels';
+const bands = [...RISK_BANDS].reverse();
+---
+<div class="legend">
+  <div class="block">
+    <h3>Break risk (0–100)</h3>
+    <p class="muted">How close a problem is to being settled, one way or the other. It is a judgement, updated when new signals arrive.</p>
+    <ul>
+      {bands.map((b, i) => (
+        <li>
+          <span class="mono" style={`color:${b.color}`}>{b.min === 100 ? '100' : `${b.min}–${bands[i + 1] ? bands[i + 1].min - 1 : 99}`} · {b.word}</span>
+          <span>{b.help}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="block">
+    <h3>Status</h3>
+    <p class="muted">What is known about the problem today.</p>
+    <ul>
+      {Object.values(STATUS).map((s) => (
+        <li><span class="pill" style={`color:${s.color}`}>{s.label}</span><span>{s.help}</span></li>
+      ))}
+    </ul>
+  </div>
+  <div class="block">
+    <h3>Verification</h3>
+    <p class="muted">How far the strongest claim has been checked. A Lean proof checks the reasoning; someone still has to check that the Lean statement is the famous problem.</p>
+    <ul>
+      {Object.values(VERIFICATION).map((v) => (
+        <li><span class="pill" style={`color:${v.color}`}>{v.label}</span><span>{v.help}</span></li>
+      ))}
+    </ul>
+  </div>
+</div>
+<style>
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .block { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .block h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .block > p { margin: 0 0 .8rem; font-size: .85rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  li { display: grid; gap: .2rem; font-size: .88rem; }
+  li .pill, li .mono { justify-self: start; }
+  li .mono { font-size: .8rem; }
+</style>

@@ -1,11 +1,30 @@
 export const STATUS = {
-  solved:    { label: 'Solved',     color: 'var(--solved)' },
-  open:      { label: 'Open',      color: 'var(--open)' },
-  claimed:   { label: 'Claimed',    color: 'var(--claimed)' },
-  partial:   { label: 'Partial progress', color: 'var(--partial)' },
-  broken:    { label: 'Broken',       color: 'var(--disproved)' },
-  disproved: { label: 'Disproved',     color: 'var(--disproved)' },
+  solved:    { label: 'Solved',     color: 'var(--solved)',
+    help: 'The statement was proved true. The verification level says how far that proof has been checked.' },
+  disproved: { label: 'Disproved',  color: 'var(--disproved)',
+    help: 'The statement was proved false: what people expected turned out not to hold (for example the Exponential Time Hypothesis).' },
+  broken:    { label: 'Broken',     color: 'var(--disproved)',
+    help: 'Cryptography only: a scheme or security assumption fell to an attack and should not be used (for example HAWK).' },
+  claimed:   { label: 'Claimed',    color: 'var(--claimed)',
+    help: 'Someone says it is solved, but the proof has not been fully checked or accepted yet.' },
+  partial:   { label: 'Partial progress', color: 'var(--partial)',
+    help: 'Real progress on part of the problem; the full question is still open.' },
+  open:      { label: 'Open',       color: 'var(--open)',
+    help: 'Unsolved, with no serious candidate proof.' },
 } as const;
+
+/** The break-risk gauge (0–100): how close a problem is to being settled, one way or the other. */
+export const RISK_BANDS = [
+  { min: 100, word: 'settled', color: 'var(--solved)',
+    help: 'It has fallen: solved, disproved or broken, with a proof that is accepted or verified in Lean.' },
+  { min: 70, word: 'hot', color: 'var(--claimed)',
+    help: 'A serious claimed proof or attack exists, or the frontier moved a lot recently.' },
+  { min: 35, word: 'warm', color: 'var(--partial)',
+    help: 'Steady partial progress, but nobody is close to the full answer.' },
+  { min: 0, word: 'cold', color: 'var(--open)',
+    help: 'Nobody seems close.' },
+] as const;
+export const riskBand = (value: number) => RISK_BANDS.find((b) => value >= b.min)!;
 
 export const VERIFICATION = {
   'peer-reviewed': { label: 'Peer reviewed', color: 'var(--v-peer)',
