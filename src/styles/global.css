@@ -73,3 +73,6 @@ pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: var
 .pill::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
 
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3em 0; }
+
+/* anchors (#legend, #openai…) land below the sticky header */
+[id] { scroll-margin-top: 72px; }

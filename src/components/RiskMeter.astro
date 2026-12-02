@@ -1,12 +1,13 @@
 ---
+import { riskBand } from './labels';
+import { url } from './url';
 /** Gauge for "how likely is this to break soon" (0–100). */
 interface Props { value: number; note?: string; compact?: boolean }
 const { value, note, compact = false } = Astro.props;
-const color = value >= 100 ? 'var(--solved)' : value >= 70 ? 'var(--claimed)' : value >= 35 ? 'var(--partial)' : 'var(--open)';
-const word = value >= 100 ? 'broken' : value >= 70 ? 'hot' : value >= 35 ? 'warm' : 'cold';
+const { word, color } = riskBand(value);
 ---
 <div class:list={['risk', { compact }]} title={note}>
-  <div class="head"><span class="eyebrow">Break risk</span><span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
+  <div class="head"><a class="eyebrow" href={url('/#legend')} title="How to read the gauge and the labels">Break risk ⓘ</a><span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
   <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
   {!compact && note && <p class="muted note">{note}</p>}
 </div>
