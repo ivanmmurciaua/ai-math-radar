@@ -3,7 +3,7 @@ export interface FeedItem {
   id: string;                 // stable hash of the url
   date: string;               // YYYY-MM-DD when it was detected
   problems: string[];         // slugs of affected problems ([] = general)
-  source: 'arxiv' | 'eprint' | 'github' | 'openai-math' | 'anthropic-formal-math' | 'lean-zulip' | 'web' | 'x' | 'inbox';
+  source: 'arxiv' | 'eprint' | 'formal-conjectures' | 'google-blog' | 'github' | 'openai-math' | 'anthropic-formal-math' | 'lean-zulip' | 'web' | 'x' | 'inbox';
   url: string;
   title: string;
   summary: string;            // 1–3 sentences in English

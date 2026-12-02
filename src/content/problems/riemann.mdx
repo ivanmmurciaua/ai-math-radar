@@ -6,13 +6,17 @@ area: "Analytic number theory"
 status: solved
 verification: lean-verified
 breakRisk: 100
-riskNote: "Updated 2026-12-01: proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The claim also covers the generalized RH for Dirichlet L-functions, but only RH itself was certified. No decision about the Clay Millennium Prize is known."
+riskNote: "Updated 2026-12-01: proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions (theorem LFunction_eq_zero_re_of_isPrimitive), and Google DeepMind's formal-conjectures marked both RH and that GRH as solved on 2026-11-24; the Lean FRO's certification statement names RH. No decision about the Clay Millennium Prize is known."
 year:
   posed: 1859
   solved: 2026
 solvers: ["Levent Alpöge (with an internal version of Claude)"]
 leanGraph: riemann
 sources:
+  - label: "Google DeepMind formal-conjectures: RiemannHypothesis.lean (RH and GRH marked solved, 2026-11-24)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/RiemannHypothesis.lean"
+  - label: "leanprover-community/riemann-hypothesis: the GRH theorem for primitive Dirichlet L-functions"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L54"
   - label: "Lean FRO and Mathlib Initiative, joint statement on the Riemann Hypothesis (2026-11-21)"
     url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
   - label: "Wikipedia: Alpöge’s proof of the Riemann hypothesis"
@@ -118,11 +122,11 @@ What remains:
 
 - Understanding. As of December 2026 there is no complete human-readable account of the proof. Early reviewers say it draws on a wide swath of modern number theory, and a core idea is to transport methods from the Weil conjectures to the integers.
 - Peer review. There is no peer-reviewed paper yet.
-- A claim beyond RH. The claim also covers the generalized RH for Dirichlet L-functions (reported by Scientific American). That part was not certified by the Lean FRO, which certified RH only.
+- More than RH. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions ([`LFunction_eq_zero_re_of_isPrimitive`](https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L54)). Google DeepMind's formal-conjectures marked it solved on 2026-11-24, with a bridge to its own Lean statement. The Lean FRO's certification statement itself names RH.
 
 Why developers should care, accurately:
 
-- Many algorithms have unconditional versions that are slower, and faster ones that are proved only if the Generalized Riemann Hypothesis (GRH, the same statement for all Dirichlet L-functions) holds. Miller's primality test is the classic example: under GRH, testing a small set of bases (of order $\log^2 n$) makes it deterministic. GRH is claimed but not certified, so those conditional results are not yet unconditional. In practice people use the randomized version or the unconditional AKS or ECPP methods.
+- Many algorithms have unconditional versions that are slower, and faster ones that are proved only if the Generalized Riemann Hypothesis (GRH, the same statement for all Dirichlet L-functions) holds. Miller's primality test is the classic example: under GRH, testing a small set of bases (of order $\log^2 n$) makes it deterministic. GRH for Dirichlet L-functions is now a theorem of the same Lean library, so results that assumed it, like the deterministic form of Miller's test, follow from it too, pending the same human review as RH. In practice people use the randomized version or the unconditional AKS or ECPP methods.
 - It is folklore that RH is "about cryptography". It is not. RH does not break RSA, and the proof does not give a factoring algorithm. What it settles is how primes are distributed, for example how far you must search to find a prime of a given size.
 
 Small things worth knowing: more than $10^{13}$ zeros had been computed, all on the line, and that was evidence, not proof. The 2026 Lean library is the proof.
@@ -187,7 +191,7 @@ Not established:
 
 - No human explanation. Nobody can yet say, in a paper, why the proof works. The certification says the proof is correct, not that it is understood.
 - No peer review. No journal has refereed it.
-- GRH is not certified. The claim also covers the generalized RH for Dirichlet L-functions (reported by Scientific American), but the Lean FRO certified only Mathlib's `RiemannHypothesis`.
+- GRH. The library also proves the generalized RH for primitive Dirichlet L-functions ([`LFunction_eq_zero_re_of_isPrimitive`](https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L54)), and Google DeepMind's formal-conjectures accepted it as matching its own GRH statement on 2026-11-24. The Lean FRO's joint statement certified Mathlib's `RiemannHypothesis` and does not mention GRH.
 - The meaning of intermediate objects. Schiller's audit addresses an objection that a trivially true predicate in the proof invalidates it. He separates two questions: what the intermediate constructions mean, and whether the closed formal derivation is valid. His result addresses that specific logical objection; the paper states it is not itself a certification of the proof, and that he did not identify the proof's mathematical mechanism.
 - The Clay Millennium Prize: no decision is known, and this page does not speculate.
 
@@ -224,7 +228,7 @@ The steps reported in the joint statement of the Lean FRO and the Mathlib Initia
 
 An independent audit (Schiller, arXiv:2611.37492) built the archive from source and reports that the statement is Mathlib's `RiemannHypothesis` and that the theorem depends on exactly `propext`, `Classical.choice` and `Quot.sound`. A companion paper (arXiv:2611.38669) compares three versions of the library: the original, a volunteer-consolidated branch and a condensed rewrite. Anthropic's Luke Sernau also published a version of about 300,000 lines on 2026-11-25.
 
-What "Lean verified" guarantees: given that the statement matches Mathlib's definition, the proof is logically correct relative to Lean's kernel and Mathlib. It does not explain the proof, and it does not cover claims outside that statement: the generalized RH for Dirichlet L-functions is claimed, but only RH was certified.
+What "Lean verified" guarantees: given that the statement matches Mathlib's definition, the proof is logically correct relative to Lean's kernel and Mathlib. It does not explain the proof, and it does not cover claims outside that statement: the community certification names RH; GRH for primitive Dirichlet L-functions is a separate theorem of the same library, accepted by DeepMind's formal-conjectures.
 
 ## Earlier partial results
 
