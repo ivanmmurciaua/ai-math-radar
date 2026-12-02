@@ -5,9 +5,13 @@ import { url } from './url';
 interface Props { value: number; note?: string; compact?: boolean }
 const { value, note, compact = false } = Astro.props;
 const { word, color } = riskBand(value);
+// Compact gauges live inside card links (ProblemCard): a nested <a> would make the browser split the card,
+// so only the full gauge links to the legend.
 ---
 <div class:list={['risk', { compact }]} title={note}>
-  <div class="head"><a class="eyebrow" href={url('/#legend')} title="How to read the gauge and the labels">Break risk ⓘ</a><span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
+  <div class="head">{compact
+    ? <span class="eyebrow">Break risk</span>
+    : <a class="eyebrow" href={url('/#legend')} title="How to read the gauge and the labels">Break risk ⓘ</a>}<span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
   <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
   {!compact && note && <p class="muted note">{note}</p>}
 </div>
