@@ -11,7 +11,7 @@ const watch = await loadWatch();
 const items = [];
 
 // ── 1. AI repos ───────────────────────────────────────────────────────────────
-const { openai, anthropic, prev } = await ingest();
+const { openai, anthropic, formalConjectures, prev } = await ingest();
 
 // OpenAI's changelog is the cleanest source: one entry per date.
 for (const h of openai.history) {
@@ -93,6 +93,59 @@ try {
     });
   }
 } catch (e) { console.warn(`arXiv RSS failed: ${e.message}`); }
+
+// google-deepmind/formal-conjectures: a watched conjecture marked solved with a formal proof is a signal.
+// Emitted every run; appendFeed keeps only ids it has not seen, so each one enters once.
+for (const [slug, decls] of Object.entries(formalConjectures.problems)) {
+  for (const d of decls.filter((d) => d.status === 'solved' && d.proof)) {
+    items.push({
+      id: idOf(`formal-conjectures-solved-${d.file}-${d.theorem}`), date: today(), problems: [slug],
+      source: 'formal-conjectures', url: d.url,
+      title: `formal-conjectures marks ${d.theorem} as solved, with a formal proof`,
+      summary: `Google DeepMind's formal-conjectures lists the Lean statement ${d.theorem} (${d.file.replace('FormalConjectures/', '')}) as solved and links a Lean proof: ${d.proof}`,
+      signal: 'formalization', addedBy: 'action',
+    });
+  }
+}
+
+// ── Google DeepMind and Google Research blogs, and AlphaEvolve commits ───────
+// The blogs carry all topics: keep posts that match a watched problem or clearly talk about math.
+const MATH_HINTS = /\b(math|mathematic|theorem|proof|prove[sd]?|conjecture|lean|formal|alphaproof|alphaevolve|alphageometry|erd[őo]s|olympiad)\b/i;
+for (const feed of ['https://deepmind.google/blog/rss.xml', 'https://research.google/blog/rss/']) {
+  try {
+    const rss = await getText(feed);
+    for (const item of rss.split('<item>').slice(1)) {
+      const get = (tag) => (item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.trim() ?? '';
+      const published = new Date(get('pubDate'));
+      if (!(published >= since)) continue;
+      const title = plain(get('title'));
+      const text = `${title} ${plain(get('description'))}`;
+      const problems = matchProblems(text, watch);
+      if (!problems.length && !MATH_HINTS.test(text)) continue;
+      const url = get('link');
+      items.push({
+        id: idOf(url), date: published.toISOString().slice(0, 10), problems,
+        source: 'google-blog', url, title, summary: `Post on ${new URL(url).hostname}. Not yet rated.`,
+        signal: 'discussion', addedBy: 'action',
+      });
+    }
+  } catch (e) { console.warn(`${feed} failed: ${e.message}`); }
+}
+try {
+  const atom = await getText('https://github.com/google-deepmind/alphaevolve/commits/main.atom');
+  for (const entry of atom.split('<entry>').slice(1)) {
+    const title = plain((entry.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1] ?? '');
+    const updated = new Date((entry.match(/<updated>([^<]+)<\/updated>/) ?? [])[1]);
+    if (!(updated >= since) || !/omega|matmul|matrix/i.test(title)) continue;
+    const url = (entry.match(/<link[^>]+href="([^"]+)"/) ?? [])[1];
+    items.push({
+      id: idOf(url), date: updated.toISOString().slice(0, 10), problems: ['matrix-multiplication'],
+      source: 'github', url, title: `google-deepmind/alphaevolve: ${title}`,
+      summary: 'Commit to the AlphaEvolve repository touching matrix multiplication (omega).',
+      signal: 'discussion', addedBy: 'action',
+    });
+  }
+} catch (e) { console.warn(`alphaevolve feed failed: ${e.message}`); }
 
 // ── 3. IACR ePrint ───────────────────────────────────────────────────────────
 // Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest

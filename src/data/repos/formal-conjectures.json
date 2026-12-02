@@ -1,0 +1,173 @@
+{
+  "repo": "google-deepmind/formal-conjectures",
+  "sha": "fd5737c67684dc91279cdb2d54f7627e5e924b3c",
+  "fetchedAt": "2026-12-02T09:07:24.520Z",
+  "license": "Apache-2.0",
+  "problems": {
+    "riemann": [
+      {
+        "theorem": "riemannHypothesis",
+        "status": "solved",
+        "proof": "https://github.com/leanprover-community/riemann-hypothesis",
+        "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/RiemannHypothesis.lean#L57"
+      },
+      {
+        "theorem": "generalized_riemann_hypothesis",
+        "status": "solved",
+        "proof": "https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L54",
+        "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/RiemannHypothesis.lean#L85"
+      },
+      {
+        "theorem": "extended_riemann_hypothesis",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/RiemannHypothesis.lean#L123"
+      }
+    ],
+    "p-vs-np": [
+      {
+        "theorem": "P_ne_NP",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/PvsNP.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/PvsNP.lean#L39"
+      }
+    ],
+    "bsd": [
+      {
+        "theorem": "weakBSD",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/BSD.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/BSD.lean#L90"
+      },
+      {
+        "theorem": "strongBSD",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/BSD.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/BSD.lean#L95"
+      },
+      {
+        "theorem": "weakBSD",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/BSD.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/BSD.lean#L112"
+      },
+      {
+        "theorem": "strongBSD",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/BSD.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/BSD.lean#L117"
+      }
+    ],
+    "navier-stokes": [
+      {
+        "theorem": "navier_stokes_existence_and_smoothness_R3",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/NavierStokes.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/NavierStokes.lean#L273"
+      },
+      {
+        "theorem": "navier_stokes_existence_and_smoothness_periodic",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/NavierStokes.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/NavierStokes.lean#L280"
+      },
+      {
+        "theorem": "navier_stokes_breakdown_R3",
+        "status": "solved",
+        "proof": "https://github.com/openai/NavierStokesAndEuler/commit/8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538",
+        "file": "FormalConjectures/Millennium/NavierStokes.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/NavierStokes.lean#L292"
+      },
+      {
+        "theorem": "navier_stokes_breakdown_periodic",
+        "status": "solved",
+        "proof": "https://github.com/openai/NavierStokesAndEuler/commit/8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538",
+        "file": "FormalConjectures/Millennium/NavierStokes.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/NavierStokes.lean#L307"
+      }
+    ],
+    "poincare": [
+      {
+        "theorem": "poincare_conjecture",
+        "status": "solved",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/Poincare.lean#L51"
+      },
+      {
+        "theorem": "poincare_conjecture.variants.smooth_known_cases",
+        "status": "solved",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/Poincare.lean#L102"
+      },
+      {
+        "theorem": "poincare_conjecture.variants.smooth_dimension_four",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/Poincare.lean#L109"
+      },
+      {
+        "theorem": "poincare_conjecture.variants.smooth_other_cases",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Millennium/Poincare.lean#L115"
+      }
+    ],
+    "collatz": [
+      {
+        "theorem": "collatz_conjecture",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Wikipedia/CollatzConjecture.lean#L52"
+      }
+    ],
+    "goldbach": [
+      {
+        "theorem": "goldbach",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Wikipedia/GoldbachConjecture.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L35"
+      },
+      {
+        "theorem": "ternaryGoldbach",
+        "status": "solved",
+        "proof": null,
+        "file": "FormalConjectures/Wikipedia/GoldbachConjecture.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L51"
+      }
+    ],
+    "twin-primes": [
+      {
+        "theorem": "twin_primes",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Wikipedia/TwinPrimes.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Wikipedia/TwinPrimes.lean#L36"
+      }
+    ],
+    "factoring-rsa": [
+      {
+        "theorem": "isPolyTime_primeFactorsList",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Wikipedia/IntegerFactorization.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/Wikipedia/IntegerFactorization.lean#L51"
+      }
+    ]
+  }
+}

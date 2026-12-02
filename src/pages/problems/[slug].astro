@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Badges from '../../components/Badges.astro';
 import RiskMeter from '../../components/RiskMeter.astro';
 import feed from '../../data/feed.json';
+import formalConjectures from '../../data/repos/formal-conjectures.json';
 import type { FeedItem } from '../../data/types';
 import { mathText } from '../../components/mathText';
 import { url } from '../../components/url';
@@ -19,6 +20,8 @@ const d = p.data;
 const mine = (feed as FeedItem[]).filter((f) => f.problems.includes(p.id));
 const news = mine.filter((f) => f.signal !== 'discussion' && f.signal !== 'noise').sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
 const unrated = mine.filter((f) => f.signal === 'discussion').length;
+// Official Lean statements of this problem in google-deepmind/formal-conjectures (Apache-2.0).
+const fc = ((formalConjectures as any).problems[p.id] ?? []) as { theorem: string; status: string; proof: string | null; url: string }[];
 // What the year.solved field means depends on the status: a claim is not a solution.
 const YEAR_LABEL = { solved: 'solved', disproved: 'disproved', broken: 'broken', claimed: 'claimed', partial: 'partial result', open: 'last major result' } as const;
 const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
@@ -44,6 +47,20 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
         <ol class="tl">
           {d.timeline.map((t) => <li><span class="mono">{t.date}</span><span>{t.text}</span></li>)}
         </ol>
+      </section>
+    )}
+
+    {fc.length > 0 && (
+      <section>
+        <h2>Official Lean statements</h2>
+        <p class="muted">From Google DeepMind's <a href="https://github.com/google-deepmind/formal-conjectures">formal-conjectures</a>: Lean 4 statements on Mathlib. Open ones end in <code>sorry</code> by design; a solved one links the formal proof it relies on.</p>
+        <ul class="fc">{fc.map((d) => (
+          <li>
+            <a href={d.url} class="mono">{d.theorem}</a>
+            <span class="pill" style={`color:${d.status === 'solved' ? 'var(--solved)' : 'var(--open)'}`}>{d.status}</span>
+            {d.proof && <a href={d.proof} class="muted">formal proof →</a>}
+          </li>
+        ))}</ul>
       </section>
     )}
 
@@ -74,6 +91,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
   .tl { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: .4rem; }
   .tl li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; padding: .35rem 0 .35rem 1rem; position: relative; }
   .tl li::before { content: ''; position: absolute; left: -6px; top: .85rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .fc { list-style: none; padding: 0; display: grid; gap: .4rem; }
+  .fc li { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
   .news { list-style: none; padding: 0; }
   .news li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
   .news p { margin: .2rem 0 0; font-size: .9rem; }

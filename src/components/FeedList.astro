@@ -6,7 +6,7 @@ import { url } from './url';
 interface Props { items: FeedItem[]; slugsWithPage: string[] }
 const { items, slugsWithPage } = Astro.props;
 const SRC: Record<string, string> = {
-  arxiv: 'arXiv', eprint: 'IACR ePrint', github: 'GitHub', 'openai-math': 'openai/math', 'anthropic-formal-math': 'anthropic/formal-math',
+  arxiv: 'arXiv', eprint: 'IACR ePrint', 'formal-conjectures': 'DeepMind formal-conjectures', 'google-blog': 'Google blog', github: 'GitHub', 'openai-math': 'openai/math', 'anthropic-formal-math': 'anthropic/formal-math',
   'lean-zulip': 'Lean Zulip', web: 'web', x: 'X', inbox: 'inbox',
 };
 const SIG: Record<string, [string, string]> = {

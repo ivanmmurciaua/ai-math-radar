@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import openai from '../data/repos/openai.json';
 import anthropic from '../data/repos/anthropic.json';
+import formalConjectures from '../data/repos/formal-conjectures.json';
+import watch from '../data/watch.json';
 import { mathText } from '../components/mathText';
 const short = (sha: string) => sha.slice(0, 7);
 ---
@@ -31,6 +33,17 @@ const short = (sha: string) => sha.slice(0, 7);
         );
       })}
     </div>
+  </section>
+
+  <section id="formal-conjectures">
+    <h2>google-deepmind/formal-conjectures <span class="pill" style="color:var(--open)">Lean statements</span></h2>
+    <p class="muted mono">commit {short(formalConjectures.sha)} · fetched {formalConjectures.fetchedAt.slice(0, 10)} · Apache-2.0</p>
+    <p>Lean 4 statements, on Mathlib, of open and solved conjectures, maintained by Google DeepMind. They are statements, not proofs: open ones end in <code>sorry</code>. We read only the files of the problems we watch, to show the official statement on each page and to notice when one is marked solved with a formal proof.</p>
+    <ul class="fclist">{Object.entries(formalConjectures.problems as Record<string, { theorem: string; status: string; proof: string | null; url: string }[]>).map(([slug, ds]) => (
+      <li><span>{(watch as Record<string, { title: string }>)[slug]?.title ?? slug}</span><span>{ds.map((d) => (
+        <><a href={d.url} class="mono">{d.theorem}</a> <span style={`color:${d.status === 'solved' ? 'var(--solved)' : 'var(--muted)'}`}>{d.status}{d.proof ? ' + proof' : ''}</span>{' · '}</>
+      ))}</span></li>
+    ))}</ul>
   </section>
 
   <section id="openai">
@@ -94,6 +107,8 @@ const short = (sha: string) => sha.slice(0, 7);
   .proj summary { cursor: pointer; font-size: .8rem; color: var(--accent-2); }
   .hist { list-style: none; padding: 0; }
   .hist li { display: grid; grid-template-columns: 110px 1fr; padding: .25rem 0; }
+  .fclist { list-style: none; padding: 0; }
+  .fclist li { display: grid; grid-template-columns: 200px 1fr; gap: .8rem; padding: .3rem 0; font-size: .9rem; border-bottom: 1px solid var(--line); }
   .search { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
   .search input[type=search] { flex: 1; min-width: 240px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); padding: .6rem .8rem; border-radius: var(--radius); font: inherit; }
   .fams { list-style: none; padding: 0; }

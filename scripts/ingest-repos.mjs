@@ -2,7 +2,7 @@
 //   openai/math              → src/data/repos/openai.json
 //   anthropics/formal-math   → src/data/repos/anthropic.json
 // Returns { openai, anthropic, prev } so track.mjs can work out what is new.
-import { raw, getJSON, headSha, readJSON, writeJSON, plain, p } from './lib.mjs';
+import { raw, getJSON, headSha, readJSON, writeJSON, plain, p, loadWatch } from './lib.mjs';
 
 const OAI = 'openai/math';
 const ANT = 'anthropics/formal-math';
@@ -95,10 +95,41 @@ async function challengeFiles(sha, dir) {
   return files;
 }
 
+const FC = 'google-deepmind/formal-conjectures';
+
+/**
+ * google-deepmind/formal-conjectures: Lean statements (on Mathlib) of open and solved conjectures.
+ * Only the files mapped in watch.json (`formalConjectures`) are read. Each declaration carries
+ * `@[category research open|solved, ..., formal_proof using lean4 at "<url>"]`; open ones end in
+ * `sorry` by design, so this is a source of official statements and status, not of proofs.
+ */
+async function ingestFormalConjectures(watch) {
+  const sha = await headSha(FC);
+  const problems = {};
+  for (const [slug, w] of Object.entries(watch)) {
+    for (const path of w.formalConjectures ?? []) {
+      let src;
+      try { src = await raw(FC, sha, path); } catch (e) { console.warn(`formal-conjectures: ${path}: ${e.message}`); continue; }
+      const re = /@\[category research (open|solved)([\s\S]*?)\]\s*(?:theorem|lemma)\s+([\w.'₀-₉]+)/g;
+      let m;
+      while ((m = re.exec(src))) {
+        const proof = m[2].match(/formal_proof using lean4 at\s*"([^"]+)"/);
+        const line = src.slice(0, m.index).split('\n').length;
+        (problems[slug] ??= []).push({
+          theorem: m[3], status: m[1], proof: proof ? proof[1] : null, file: path,
+          url: `https://github.com/${FC}/blob/${sha}/${path}#L${line}`,
+        });
+      }
+    }
+  }
+  return { repo: FC, sha, fetchedAt: new Date().toISOString(), license: 'Apache-2.0', problems };
+}
+
 export async function ingest() {
   const prev = {
     openai: await readJSON(p('src/data/repos/openai.json'), null),
     anthropic: await readJSON(p('src/data/repos/anthropic.json'), null),
+    formalConjectures: await readJSON(p('src/data/repos/formal-conjectures.json'), null),
   };
 
   const [oSha, aSha] = await Promise.all([headSha(OAI), headSha(ANT)]);
@@ -130,7 +161,9 @@ export async function ingest() {
 
   await writeJSON(p('src/data/repos/openai.json'), openai);
   await writeJSON(p('src/data/repos/anthropic.json'), anthropic);
-  return { openai, anthropic, prev };
+  const formalConjectures = await ingestFormalConjectures(await loadWatch());
+  await writeJSON(p('src/data/repos/formal-conjectures.json'), formalConjectures);
+  return { openai, anthropic, formalConjectures, prev };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -15,7 +15,10 @@
     "order": 0,
     "symbol": "\\zeta(s) = 0",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/RiemannHypothesis.lean"
+    ]
   },
   "p-vs-np": {
     "title": "P vs NP",
@@ -32,7 +35,10 @@
     "order": 2,
     "symbol": "\\mathrm{SAT} \\in \\mathrm{P}",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/PvsNP.lean"
+    ]
   },
   "bsd": {
     "title": "Birch and Swinnerton-Dyer Conjecture",
@@ -51,7 +57,10 @@
     "symbol": "L(E, 1)",
     "status": "partial",
     "verification": "manuscript",
-    "note": "openai/math family 2: full BSD formula when some Selmer corank is ≤ 1. Manuscript only."
+    "note": "openai/math family 2: full BSD formula when some Selmer corank is ≤ 1. Manuscript only.",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/BSD.lean"
+    ]
   },
   "hodge": {
     "title": "Hodge Conjecture",
@@ -79,7 +88,10 @@
     "order": 1,
     "symbol": "\\nabla \\cdot u = 0",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/NavierStokes.lean"
+    ]
   },
   "yang-mills": {
     "title": "Yang–Mills and the mass gap",
@@ -103,7 +115,10 @@
       "ricci flow with surgery",
       "geometrization conjecture"
     ],
-    "arxiv": "ti:\"Poincare conjecture\" OR ti:\"Ricci flow\" AND ti:surgery"
+    "arxiv": "ti:\"Poincare conjecture\" OR ti:\"Ricci flow\" AND ti:surgery",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/Poincare.lean"
+    ]
   },
   "collatz": {
     "title": "Collatz Conjecture",
@@ -118,7 +133,10 @@
     "order": 1,
     "symbol": "3n + 1",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Wikipedia/CollatzConjecture.lean"
+    ]
   },
   "goldbach": {
     "title": "Goldbach Conjecture",
@@ -130,7 +148,10 @@
     "order": 2,
     "symbol": "2n = p + q",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Wikipedia/GoldbachConjecture.lean"
+    ]
   },
   "twin-primes": {
     "title": "Twin primes",
@@ -144,7 +165,10 @@
     "order": 3,
     "symbol": "p,\\ p + 2",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Wikipedia/TwinPrimes.lean"
+    ]
   },
   "matrix-multiplication": {
     "title": "Matrix multiplication exponent (ω)",
@@ -204,7 +228,10 @@
     "order": 0,
     "symbol": "N = pq",
     "status": "open",
-    "verification": "none"
+    "verification": "none",
+    "formalConjectures": [
+      "FormalConjectures/Wikipedia/IntegerFactorization.lean"
+    ]
   },
   "ecdlp": {
     "title": "Elliptic-curve discrete logarithm",
