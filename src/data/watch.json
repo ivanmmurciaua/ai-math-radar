@@ -3,9 +3,8 @@
     "title": "Riemann Hypothesis",
     "match": [
       "riemann hypothesis",
-      "riemann zeta",
-      "zeta function",
-      "zero-free",
+      "zeros of the riemann zeta",
+      "zero-free region",
       "critical line",
       "landau–siegel",
       "landau-siegel",
@@ -38,13 +37,13 @@
   "bsd": {
     "title": "Birch and Swinnerton-Dyer Conjecture",
     "match": [
-      "birch–swinnerton-dyer",
-      "birch-swinnerton-dyer",
-      "birch and swinnerton-dyer",
-      "bsd",
+      "birch and swinnerton",
+      "birch–swinnerton",
+      "birch-swinnerton",
       "tate–shafarevich",
       "tate-shafarevich",
-      "selmer"
+      "bsd conjecture",
+      "bsd formula"
     ],
     "arxiv": "ti:\"Birch and Swinnerton-Dyer\" OR ti:\"Birch-Swinnerton-Dyer\"",
     "tier": 5,
@@ -73,9 +72,7 @@
     "title": "Navier–Stokes",
     "match": [
       "navier–stokes",
-      "navier-stokes",
-      "euler equations blow-up",
-      "finite-time blow-up"
+      "navier-stokes"
     ],
     "arxiv": "ti:\"Navier-Stokes\" AND (ti:regularity OR ti:\"blow-up\" OR ti:singularity)",
     "tier": 5,
@@ -87,9 +84,9 @@
   "yang-mills": {
     "title": "Yang–Mills and the mass gap",
     "match": [
-      "yang–mills",
-      "yang-mills",
-      "mass gap"
+      "mass gap",
+      "yang-mills existence",
+      "yang–mills existence"
     ],
     "arxiv": "ti:\"Yang-Mills\" AND ti:\"mass gap\"",
     "tier": 5,
@@ -103,8 +100,8 @@
     "match": [
       "poincaré conjecture",
       "poincare conjecture",
-      "ricci flow",
-      "geometrization"
+      "ricci flow with surgery",
+      "geometrization conjecture"
     ],
     "arxiv": "ti:\"Poincare conjecture\" OR ti:\"Ricci flow\" AND ti:surgery"
   },
@@ -153,8 +150,10 @@
     "title": "Matrix multiplication exponent (ω)",
     "match": [
       "matrix multiplication exponent",
+      "exponent of matrix multiplication",
       "fast matrix multiplication",
-      "multiplication exponent"
+      "omega < 2.37",
+      "ω < 2.37"
     ],
     "arxiv": "ti:\"matrix multiplication\" AND (ti:exponent OR ti:omega)",
     "tier": 4,
@@ -192,10 +191,11 @@
     "title": "Integer factoring / RSA",
     "match": [
       "integer factorization",
-      "factoring",
+      "factoring integers",
+      "factorization of integers",
       "rsa-2048",
-      "rsa-896",
-      "rsa number",
+      "rsa modulus",
+      "rsa moduli",
       "number field sieve",
       "shor's algorithm"
     ],
@@ -226,9 +226,11 @@
   "sha-256": {
     "title": "SHA-256",
     "match": [
-      "sha-256",
-      "sha256",
-      "sha-2 "
+      "sha-256 collision",
+      "sha-256 preimage",
+      "cryptanalysis of sha-256",
+      "sha-2 collision",
+      "reduced-round sha-256"
     ],
     "arxiv": "ti:\"SHA-256\" OR ti:SHA256",
     "tier": 1,
@@ -240,13 +242,11 @@
   "aes": {
     "title": "AES",
     "match": [
-      " aes ",
-      "aes-128",
-      "aes-192",
-      "aes-256",
-      "(aes)",
-      "advanced encryption standard",
-      "rijndael"
+      "cryptanalysis of aes",
+      "aes key recovery",
+      "attack on aes",
+      "reduced-round aes",
+      "related-key attack on aes"
     ],
     "arxiv": "ti:AES AND (ti:attack OR ti:cryptanalysis)",
     "tier": 1,
@@ -262,13 +262,13 @@
       "module-lwe",
       "module lwe",
       "ring-lwe",
-      "ml-kem",
-      "ml-dsa",
-      "kyber",
-      "dilithium",
+      "lwe problem",
+      "attack on ml-kem",
+      "ml-kem security",
+      "ml-dsa security",
       "shortest vector problem",
-      "lattice-based crypto",
-      "lattice cryptography"
+      "lattice reduction",
+      "bkz"
     ],
     "arxiv": "ti:\"learning with errors\" OR ti:\"Module-LWE\" OR ti:ML-KEM OR ti:Kyber",
     "tier": 2,
@@ -340,11 +340,11 @@
   "isogenies": {
     "title": "Isogeny-based cryptography",
     "match": [
-      "isogeny",
-      "isogenies",
+      "isogeny-based",
       "csidh",
       "sqisign",
-      "sidh"
+      "sidh",
+      "supersingular isogeny"
     ],
     "arxiv": "ti:isogeny OR ti:isogenies OR ti:CSIDH OR ti:SQIsign",
     "tier": 3,

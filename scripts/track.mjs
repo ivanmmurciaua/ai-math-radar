@@ -66,30 +66,33 @@ for (const pr of anthropic.projects) {
 }
 
 // ── 2. arXiv ─────────────────────────────────────────────────────────────────
+// The arXiv search API (export.arxiv.org) answers 403 to us since 2026-12-02, so we read the
+// daily announcement RSS of every category a watched problem lives in, and keep the papers
+// that match a watched problem (the `arxiv` queries in watch.json are no longer used).
+const ARXIV_CATEGORIES = [
+  'math.NT', 'math.AG', 'math.AP', 'math.CO', 'math.DS', 'math.GT', 'math.DG', 'math.LO',
+  'math-ph', 'hep-th', 'quant-ph', 'cs.CC', 'cs.CR', 'cs.DS', 'cs.LO',
+];
 const since = new Date(Date.now() - DAYS_BACK * 864e5);
-for (const [slug, w] of Object.entries(watch)) {
-  if (!w.arxiv) continue;
-  const url = `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(w.arxiv)}&sortBy=submittedDate&sortOrder=descending&max_results=15`;
-  let xml;
-  try { xml = await getText(url); } catch (e) { console.warn(`arXiv failed for ${slug}: ${e.message}`); continue; }
-  for (const entry of xml.split('<entry>').slice(1)) {
-    const get = (tag) => (entry.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.trim() ?? '';
-    const published = new Date(get('published'));
-    if (published < since) continue;
-    const absUrl = get('id').replace('http://', 'https://').replace(/v\d+$/, '');
+try {
+  const rss = await getText(`https://rss.arxiv.org/rss/${ARXIV_CATEGORIES.join('+')}`);
+  for (const item of rss.split('<item>').slice(1)) {
+    const get = (tag) => (item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.trim() ?? '';
+    const published = new Date(get('pubDate'));
+    if (!(published >= since)) continue;
     const title = plain(get('title'));
-    const abstract = plain(get('summary'));
+    const abstract = plain(get('description').replace(/^[\s\S]*?Abstract:\s*/, ''));
+    const problems = matchProblems(`${title} ${abstract}`, watch);
+    if (!problems.length) continue;
+    const absUrl = get('link').replace('http://', 'https://').replace(/v\d+$/, '');
     items.push({
-      id: idOf(absUrl), date: published.toISOString().slice(0, 10),
-      problems: [...new Set([slug, ...matchProblems(`${title} ${abstract}`, watch)])],
-      source: 'arxiv', url: absUrl, title,
-      summary: clip(abstract),
+      id: idOf(absUrl), date: published.toISOString().slice(0, 10), problems,
+      source: 'arxiv', url: absUrl, title, summary: clip(abstract),
       signal: 'discussion', // the Claude agent reclassifies it
       addedBy: 'action',
     });
   }
-  await new Promise((r) => setTimeout(r, 3100)); // arXiv asks for ≥3 s between requests
-}
+} catch (e) { console.warn(`arXiv RSS failed: ${e.message}`); }
 
 // ── 3. IACR ePrint ───────────────────────────────────────────────────────────
 // Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest

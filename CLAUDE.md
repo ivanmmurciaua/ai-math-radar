@@ -13,7 +13,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - `src/data/watch.json`: watched problems with keywords and arXiv query; the 25 tier-list problems also carry `tier`, `order`, `symbol` and, when there is no page, a `status`/`verification`/`note` set only from primary sources (a page overrides them). `src/data/feed.json`: the daily feed. `src/data/repos/*.json`: snapshots of the AI math repos.
 - `scripts/track.mjs`, `scripts/ingest-repos.mjs`, `scripts/inbox.mjs`, `scripts/lib.mjs`: ingest, tracking and inbox (`npm run track`, `npm run inbox`).
 - `.github/workflows/daily-track.yml` (daily: track, open PR, automerge if data-only, deploy) and `deploy.yml` (GitHub Pages on push to main).
-- `CLAUDE_TRACKER.md`: instructions for the Claude agent that rates signals and adjusts gauges. It runs locally on the owner's machine, never in the cloud: a systemd user timer (`~/.config/systemd/user/ai-math-radar-tracker.timer`, daily 07:30 UTC, `Persistent=true`) runs `~/.local/share/ai-math-radar-tracker/run.sh` on a dedicated clone with `claude -p --model opus`, restricted tools, and opens a PR; logs in `~/.local/share/ai-math-radar-tracker/logs/`.
+- `CLAUDE_TRACKER.md`: instructions for the Claude agent that rates signals and adjusts gauges. It runs locally on the owner's machine, never in the cloud: a systemd user timer (`~/.config/systemd/user/ai-math-radar-tracker.timer`, daily 07:30 UTC, `Persistent=true`) runs `~/.local/share/ai-math-radar-tracker/run.sh`, which first starts `daily-track.yml` itself if GitHub skipped today's scheduled run, then works on a dedicated clone with `claude -p --model opus`, restricted tools, and opens a PR; logs in `~/.local/share/ai-math-radar-tracker/logs/`.
 
 ## Rules
 
@@ -40,7 +40,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Four-level tabs and a Lean dependency graph on every page.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
-- Tracker for openai/math, anthropics/formal-math, arXiv and IACR ePrint (RSS), with deduplication and LaTeX cleanup; inbox for hand-added links and posts on X.
+- Tracker for openai/math, anthropics/formal-math, arXiv (daily announcement RSS of the watched categories; the search API answers 403 since 2026-12-02) and IACR ePrint (RSS), with deduplication and LaTeX cleanup; inbox for hand-added links and posts on X.
 - Daily GitHub Action with automerge of data-only PRs, plus Pages deployment; actions on Node 24 versions (checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5).
 - Published at https://github.com/ivanmmurciaua/ai-math-radar (public, CC0) and https://ivanmmurciaua.github.io/ai-math-radar/; `main` has the same ruleset as R1DO-tools.
 
@@ -57,3 +57,4 @@ A static site that explains the big math problems, solved and open, at four leve
 ## History
 
 - 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify. Pending work split into concrete tasks; Lattices, ETH and VP vs VNP pages; GitHub Actions on Node 24; Navier–Stokes references verified.
+- 2026-12-02: GitHub skipped the first scheduled daily run; the local tracker now starts it when missing. arXiv's search API started answering 403, so the tracker reads the daily arXiv RSS instead, with tighter keywords to keep noise down.
