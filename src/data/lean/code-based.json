@@ -1,0 +1,105 @@
+{
+  "title": "Code-based cryptography: problem map",
+  "note": "Map of the problem, not an extracted Lean project. I found no Lean formalisation of McEliece, Goppa codes, HQC or syndrome decoding. Mathlib has finite fields and the Hamming distance, which is where a formalisation would start.",
+  "nodes": [
+    {
+      "id": "f2",
+      "label": "The field F_2",
+      "kind": "mathlib",
+      "plain": "Bits with XOR as addition and AND as multiplication. Every code in this page is a set of vectors over F_2. Mathlib has ZMod 2 for it.",
+      "ref": "ZMod 2"
+    },
+    {
+      "id": "hamming",
+      "label": "Hamming distance and weight",
+      "kind": "mathlib",
+      "plain": "The number of places where two words differ, and the number of non-zero entries of a word. The error vector e in mG + e has a small Hamming weight, and a code corrects errors up to about half its minimum distance. Both notions are in Mathlib.",
+      "ref": "hammingDist, hammingNorm"
+    },
+    {
+      "id": "code",
+      "label": "Linear code, G and H",
+      "kind": "def",
+      "plain": "A linear code is the set of words mG for a generator matrix G, equivalently the words c with Hc = 0 for a parity-check matrix H. Mathlib has the linear algebra (matrices, kernels, row spaces over a field) but no dedicated definition of a linear code that I found."
+    },
+    {
+      "id": "syndrome",
+      "label": "Syndrome",
+      "kind": "def",
+      "plain": "For a received word r = c + e, the syndrome Hr equals He, so it depends only on the error. Decoding means finding the lightest e with a given syndrome. The Hamming [7,4] code in the viz is small enough to read the error off a table."
+    },
+    {
+      "id": "unique",
+      "label": "Unique decoding radius",
+      "kind": "lemma",
+      "plain": "If a code has minimum distance d, any word within (d-1)/2 errors of a codeword is within that distance of exactly one codeword, so decoding is unambiguous. An elementary fact, not formalised in Mathlib as far as I found."
+    },
+    {
+      "id": "sdnp",
+      "label": "Syndrome decoding is NP-hard",
+      "kind": "theorem",
+      "plain": "Berlekamp, McEliece and van Tilborg (IEEE Trans. Information Theory, 1978) proved that decoding a general linear code is NP-complete. Peer reviewed, not formalised in Lean as far as I found. It is a worst-case statement: it does not say that the random-looking public codes used in cryptography are hard."
+    },
+    {
+      "id": "goppa",
+      "label": "Binary Goppa code",
+      "kind": "def",
+      "plain": "A family of codes built from a polynomial g of degree t over an extension field F_2^m and a list of n field elements. It has an efficient decoder that corrects t errors if you know g and the list. Not in Mathlib as far as I found."
+    },
+    {
+      "id": "mceliece",
+      "label": "McEliece / Niederreiter",
+      "kind": "def",
+      "plain": "McEliece (1978): publish a scrambled generator matrix of a secret Goppa code, encrypt a message as a codeword plus a random error of weight t, and decode with the secret structure. Niederreiter's variant publishes the parity-check matrix and sends the syndrome. Classic McEliece is a KEM built on it. A definition, with no Lean version."
+    },
+    {
+      "id": "isd",
+      "label": "Information-set decoding",
+      "kind": "lemma",
+      "plain": "The best generic attacks: guess a set of positions that is free of errors, solve for the message there, and repeat (Prange 1962, then Stern, BJMM and others). Cost is exponential in the code length. These are algorithms and cost estimates, not theorems about all attackers."
+    },
+    {
+      "id": "qcsd",
+      "label": "Quasi-cyclic syndrome decoding",
+      "kind": "def",
+      "plain": "The assumption behind HQC: decoding is hard for codes with a cyclic structure that makes keys small. The cyclic structure is what makes keys short, and it is extra structure that a cryptanalyst can look at."
+    },
+    {
+      "id": "hqc",
+      "label": "HQC",
+      "kind": "def",
+      "plain": "A KEM selected by NIST in March 2025 (NIST IR 8545). Its security rests on quasi-cyclic syndrome decoding (the HQC team's site). A definition, with no Lean version that I found."
+    },
+    {
+      "id": "gijs",
+      "label": "2026 distinguisher and key recovery",
+      "kind": "theorem",
+      "plain": "ePrint 2026/1630 (preprint): a provable classical n^O(log n) distinguisher for Goppa-McEliece public keys, plus heuristic decryption and key-recovery attacks. ePrint 2026/1984 lowers the estimated key-recovery cost, also with heuristic assumptions. Manuscripts: not peer reviewed, not in Lean."
+    },
+    {
+      "id": "gapsec",
+      "label": "Security of McEliece or HQC",
+      "kind": "gap",
+      "plain": "Missing: any theorem that no efficient algorithm breaks Classic McEliece or HQC at the standard parameters. Their security rests on decades of failed attacks and cost estimates, not on a proof, and no Lean statement of it exists in the sources I found."
+    }
+  ],
+  "edges": [
+    { "from": "f2", "to": "code" },
+    { "from": "hamming", "to": "code" },
+    { "from": "code", "to": "syndrome" },
+    { "from": "hamming", "to": "unique" },
+    { "from": "syndrome", "to": "sdnp" },
+    { "from": "code", "to": "goppa" },
+    { "from": "goppa", "to": "mceliece" },
+    { "from": "syndrome", "to": "mceliece" },
+    { "from": "syndrome", "to": "qcsd" },
+    { "from": "qcsd", "to": "hqc" },
+    { "from": "syndrome", "to": "isd" },
+    { "from": "mceliece", "to": "gijs" },
+    { "from": "sdnp", "to": "gapsec" },
+    { "from": "isd", "to": "gapsec" },
+    { "from": "gijs", "to": "gapsec" },
+    { "from": "hqc", "to": "gapsec" },
+    { "from": "unique", "to": "mceliece" }
+  ]
+}

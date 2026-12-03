@@ -1,0 +1,200 @@
+---
+title: "SHA-3 / Keccak"
+short: "The hash NIST chose in 2012 as a backup for SHA-2, and the engine behind SHAKE in the post-quantum standards. The best practical collisions reach 5 to 6 of its 24 rounds, and I found no 2026 attack that goes further."
+kind: algorithm
+area: "Cryptography / hash functions"
+status: open
+verification: none
+breakRisk: 3
+riskNote: "No attack on the full 24 rounds beats the generic bounds (2^128 collisions and 2^256 preimages for SHA3-256). The best results I read are practical collisions on 5-round SHA3-224/256 and SHAKE128 (Guo et al., 2019) and a 2026 preprint with a practical collision on 6-round SHAKE128 with a 160-bit digest (Tu et al., ePrint 2026/2107), plus theoretical attacks on up to 6 rounds (ePrint 2026/3041). That is about a quarter of the rounds, and the Keccak team itself lists the contest records at 5 to 6 rounds. I found no 2026 cryptanalysis breakthrough: the two 2026 items in the daily feed (ePrint 2026/3086 and 2026/3089) are engineering papers on hardware, not attacks. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and none has anything on SHA-3. Low is not zero: the 2026 preprints show the round counts still creeping up."
+year:
+  posed: 2008
+solvers: []
+leanGraph: sha-3
+sources:
+  - label: "NIST, FIPS 202: SHA-3 Standard, Permutation-Based Hash and Extendable-Output Functions (August 2015; text read from the PDF)"
+    url: "https://doi.org/10.6028/NIST.FIPS.202"
+  - label: "Keccak team, specification summary (rotation offsets, round constants, step definitions)"
+    url: "https://keccak.team/keccak_specs_summary.html"
+  - label: "Keccak team, Keccak page (designers, sponge, capacity and security)"
+    url: "https://keccak.team/keccak.html"
+  - label: "Keccak team, crunchy crypto collision and pre-image contest (current records)"
+    url: "https://keccak.team/crunchy_contest.html"
+  - label: "Keccak team, 2013 note on NIST's proposed capacities"
+    url: "https://keccak.team/2013/yes_this_is_keccak.html"
+  - label: "Guo, Liao, Liu, Liu, Qiao and Song, Practical Collision Attacks against Round-Reduced SHA-3, J. Cryptology 2019 (ePrint 2019/147, abstract read)"
+    url: "https://eprint.iacr.org/2019/147"
+  - label: "Tu, Song, Wu, Guo, Weng and Xing, Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants (ePrint 2026/2107, abstract read)"
+    url: "https://eprint.iacr.org/2026/2107"
+  - label: "Zhang, Hou and Liu, Internal Differential Collision Attacks against Round-Reduced SHA-3 (ePrint 2026/3041, abstract read)"
+    url: "https://eprint.iacr.org/2026/3041"
+  - label: "Gligoroski, Beyond the Event Horizon of Keccak (ePrint 2026/2671, abstract read; it explores the capacity barrier, not a break)"
+    url: "https://eprint.iacr.org/2026/2671"
+  - label: "NIST, FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (August 2024; the SHA-3/SHAKE use read from the PDF)"
+    url: "https://doi.org/10.6028/NIST.FIPS.203"
+  - label: "NIST, FIPS 204: Module-Lattice-Based Digital Signature Standard (August 2024; the SHAKE use read from the PDF)"
+    url: "https://doi.org/10.6028/NIST.FIPS.204"
+  - label: "NIST, FIPS 205: Stateless Hash-Based Digital Signature Standard (August 2024; SHAKE parameter sets seen in the PDF)"
+    url: "https://doi.org/10.6028/NIST.FIPS.205"
+  - label: "NIST, decision to update FIPS 202 and revise SP 800-185 (12 March 2025)"
+    url: "https://csrc.nist.gov/news/2025/decision-to-update-fips-202-and-revise-sp-800-185"
+  - label: "Brassard, Hoyer and Tapp, Quantum Algorithm for the Collision Problem (arXiv quant-ph/9705002, abstract read)"
+    url: "https://arxiv.org/abs/quant-ph/9705002"
+  - label: "Almeida et al., Machine-Checked Proofs for Cryptographic Standards, CCS 2019 (ePrint 2019/1155, abstract read)"
+    url: "https://eprint.iacr.org/2019/1155"
+  - label: "Doussot, Cryptography Experiments In Lean 4: SHA-3 Implementation (ePrint 2024/1880, abstract read)"
+    url: "https://eprint.iacr.org/2024/1880"
+  - label: "Axiom, Formally Verifying OpenVM's Keccak and SHA-2 Circuits (blog post, 2026-08-19, secondary)"
+    url: "https://axiom.xyz/blog/fv-keccak-sha2"
+  - label: "HACL*, a formally verified cryptographic library in F* (README lists SHA-3)"
+    url: "https://github.com/hacl-star/hacl-star"
+  - label: "El-Hadedy, RUTY-ATOM: A Run-Time Splittable Keccak Core for Embedded Roots of Trust (ePrint 2026/3086, hardware, abstract read)"
+    url: "https://eprint.iacr.org/2026/3086"
+  - label: "O'Brien, Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators (ePrint 2026/3089, hardware, abstract read)"
+    url: "https://eprint.iacr.org/2026/3089"
+timeline:
+  - date: "2008-2012"
+    text: "NIST's SHA-3 competition (years as given in the abstract of ePrint 2019/147). Keccak, designed by Bertoni, Daemen, Peeters and Van Assche, is selected as the winner in 2012."
+  - date: "2013"
+    text: "NIST proposes smaller capacities for SHA3-224 and SHA3-256 (c = 256) and for SHAKE256 (c = 256). The Keccak team argues for c = 512 for all drop-in replacements, and NIST later returns to c = 2d for the drop-in replacements (that last step is from Wikipedia, which I did not verify in a primary source)."
+  - date: "2015-08"
+    text: "NIST publishes FIPS 202: SHA3-224, 256, 384, 512 and the extendable-output functions SHAKE128 and SHAKE256."
+  - date: "2017-02"
+    text: "Song, Liao and Guo reach a 6-round collision on a Keccak contest instance (keccak.team crunchy contest page)."
+  - date: "2019"
+    text: "Guo et al. publish real collisions on 5-round SHAKE128, SHA3-224 and SHA3-256 (J. Cryptology)."
+  - date: "2024-08"
+    text: "NIST publishes FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), all of which use SHA-3 or SHAKE inside."
+  - date: "2025-03"
+    text: "NIST decides to update FIPS 202 for editorial quality and to add streaming specifications of SHAKE128 and SHAKE256 to SP 800-185. No change to the functions is announced on that page."
+  - date: "2025-10"
+    text: "Lin, Yu, Dong, Wu and Shen are listed as holders of the 5-round preimage record in the Keccak crunchy contest (an 80-bit truncated target)."
+  - date: "2026-09"
+    text: "Tu, Song, Wu, Guo, Weng and Xing post a practical collision on 6-round SHAKE128 with a 160-bit digest at about 2^47.82, and 6-round near-collisions on SHA3-224 and SHA3-256 (ePrint 2026/2107)."
+tags: ["hash function", "cryptography", "sponge", "SHAKE", "post-quantum", "FIPS 202", "collision", "Keccak"]
+---
+import Sha3Viz from '../../components/viz/Sha3Viz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/sha-3.json';
+
+<Sha3Viz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+Picture a big sponge sitting in a bucket. You squeeze some words into it, a few at a time, and between each squeeze you shake and stir the sponge very hard, 24 times. At the end you squeeze a few drops out, and that is the fingerprint of your words.
+
+Only the top part of the sponge touches the outside. You pour words into the top part and you squeeze drops out of the top part. A big chunk of the sponge stays hidden and is never touched by anyone. That hidden part is what keeps the fingerprint safe: the bigger it is, the harder it is to cheat.
+
+That is SHA-3, also called Keccak. It was picked in 2012, after a contest with many entries, to be a second hash next to SHA-2 that works in a completely different way. The new quantum-proof codes of 2024 use its cousin SHAKE for their stirring. People have found shortcuts when the sponge is stirred only 5 or 6 times, but not when it is stirred all 24 times.
+</Level>
+
+<Level id="eli18">
+A hash function squeezes any amount of data into a fixed-size fingerprint, and a good one makes it infeasible to find two inputs with the same fingerprint (collision) or an input for a given fingerprint (preimage). SHA-2 builds its hash by chaining a compression function. SHA-3 uses a different idea, the sponge.
+
+The state has 1600 bits, drawn as 5 by 5 lanes of 64 bits. It is split into the rate $r$, the part that meets the outside world, and the capacity $c = 1600 - r$, the hidden part. To hash:
+
+- Pad the message, then cut it in blocks of $r$ bits.
+- Absorb: XOR one block into the first $r$ bits of the state, apply the fixed permutation Keccak-f[1600], and repeat for each block.
+- Squeeze: read $r$ bits of the state as output, apply the permutation again if you need more, and so on.
+
+Because an attacker can never read or write the $c$ hidden bits directly, the generic attacks on a sponge cost about $2^{c/2}$. That is why SHA3-256 uses $c = 512$: its security level is 256 bits for preimages and 128 bits for collisions, not more, because a 256-bit output only gives $2^{128}$ by the birthday bound. The second tab above lets you move the split and see the trade: a larger capacity gives more margin but a smaller rate, so each of the 24-round permutation calls carries fewer message bits.
+
+The permutation does the mixing. One round has five small steps, called θ, ρ, π, χ and ι. Four of them are linear (they only XOR, rotate or shuffle bits). The step χ is the only nonlinear one, and it is tiny: it combines three neighbouring bits of a row with one AND. Everything strong in Keccak comes from repeating this simple round 24 times. The first tab above runs the real algorithm and shows which lanes each step touches. One flipped bit spreads over the whole state in about 3 to 4 rounds (third tab), and the cryptanalysis question is how much longer than that the permutation still needs.
+
+Where it is used: FIPS 202 defines four hash functions and two extendable-output functions, SHAKE128 and SHAKE256, whose output can have any length. Post-quantum standards use them: ML-KEM (FIPS 203) takes its hashes from SHA3-256, SHA3-512 and SHAKE256, and expands its matrix with SHAKE128, and ML-DSA (FIPS 204) is written in terms of SHAKE128 and SHAKE256. SLH-DSA (FIPS 205) has parameter sets built on SHAKE as well as sets built on SHA-2. A break of Keccak would therefore not be only a hashing problem. The best attacks today reach 5 to 6 of the 24 rounds.
+</Level>
+
+<Level id="tech">
+## The construction
+
+FIPS 202 (August 2015) defines $\mathrm{KECCAK}[c] = \mathrm{SPONGE}[\mathrm{KECCAK\text{-}p}[1600, 24],\ \mathrm{pad10^*1},\ 1600 - c]$. The 1600-bit state is an array of lanes $A[x,y]$, $0 \le x,y \le 4$, of 64 bits. The permutation applies, 24 times, the round $\iota \circ \chi \circ \pi \circ \rho \circ \theta$:
+
+$$C[x] = \bigoplus_{y} A[x,y], \qquad D[x] = C[x-1] \oplus \mathrm{rot}(C[x+1], 1), \qquad A[x,y] \mathrel{\oplus}= D[x] \quad (\theta)$$
+
+$$B[y, 2x+3y] = \mathrm{rot}(A[x,y],\ r[x,y]) \quad (\rho,\ \pi), \qquad A[x,y] = B[x,y] \oplus (\lnot B[x+1,y] \wedge B[x+2,y]) \quad (\chi)$$
+
+and $\iota$ XORs a 64-bit round constant $RC[i]$ into $A[0,0]$. Indices are modulo 5, and the offsets $r[x,y]$ and the 24 constants are as published in the Keccak team's specification summary. Of the five steps only $\chi$ is nonlinear, with algebraic degree 2. The visualization implements exactly this with BigInt lanes and checks it against the FIPS 202 / NIST example SHA3-256 of the string `abc`, which is `3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532`, and against Python's `hashlib` for SHA3-512 and the two SHAKE functions.
+
+## The six functions
+
+All six come from the same permutation with different capacities and domain suffixes appended to the message $M$ (FIPS 202, Section 6):
+
+| Function | Capacity $c$ | Rate $r$ | Suffix | Output |
+|---|---|---|---|---|
+| SHA3-224 | 448 | 1152 | `01` | 224 |
+| SHA3-256 | 512 | 1088 | `01` | 256 |
+| SHA3-384 | 768 | 832 | `01` | 384 |
+| SHA3-512 | 1024 | 576 | `01` | 512 |
+| SHAKE128 | 256 | 1344 | `1111` | any $d$ |
+| SHAKE256 | 512 | 1088 | `1111` | any $d$ |
+
+The padding $\mathrm{pad10^*1}$ appends a 1, as many 0 bits as needed (possibly none) and a final 1 so that the length is a multiple of $r$. The suffix gives domain separation: the same message hashes differently under SHA3-256 and under SHAKE256 even though both have $c = 512$. SHAKE outputs are prefix-consistent: $\mathrm{Trunc}_d(\mathrm{SHAKE128}(M, d+e)) = \mathrm{SHAKE128}(M, d)$, so they are not meant to be used where a fixed-length hash is expected.
+
+The security strengths in Table 4 of FIPS 202 are, for SHA3-$n$, $n/2$ bits against collisions and $n$ bits against preimages, and for SHAKE128 and SHAKE256, $\min(d/2, 128)$ and $\min(d/2, 256)$ against collisions. The sponge's own generic bound is about $2^{c/2}$. The Keccak team's convention is $c = 2n$ for $n$ bits of security.
+
+## Why a second hash, and the 2013 capacity argument
+
+After the practical MD5 and SHA-1 attacks, NIST ran a public competition from 2008 to 2012 for a hash with a different design from SHA-2, so that one break would not take both families down. Keccak, by Bertoni, Daemen, Peeters and Van Assche, won. In 2013 NIST proposed shrinking the capacity of SHA3-224 and SHA3-256 to 256 bits, and adding SHAKE256 (c = 256, 128-bit strength) and SHAKE512 (c = 512), which the Keccak team's own note describes. The designers replied that the security strength is $c/2$ and said they would rather have $c = 512$ for all four drop-in replacements, with SHAKE256 as the lean variant. The standard that appeared in 2015 has $c = 2n$ for the four hash functions and $c = 256$ and $c = 512$ for SHAKE128 and SHAKE256, as in the table. Read this as a design negotiation about efficiency versus margin: I found no argument that any of the choices was unsafe. I only read the Keccak team's side directly, and the final step of NIST going back to $c = 2n$ comes from the Wikipedia summary, which I did not check against a NIST source.
+
+## Where it sits in post-quantum cryptography
+
+Read from the three August 2024 PDFs:
+
+- ML-KEM (FIPS 203): $H(s) = \mathrm{SHA3\text{-}256}(s)$, $G(c) = \mathrm{SHA3\text{-}512}(c)$, $J(s) = \mathrm{SHAKE256}(s, 8 \cdot 32)$, $\mathrm{PRF}_\eta$ is SHAKE256, and the public matrix is generated by SHAKE128 as an XOF.
+- ML-DSA (FIPS 204): the standard states that it makes use of SHAKE256 and SHAKE128 as defined in FIPS 202, for hashing and for expanding seeds.
+- SLH-DSA (FIPS 205): two families of parameter sets, SHAKE-based (for instance SLH-DSA-SHAKE-128s) and SHA-2-based.
+
+The consequence is practical: a lattice or hash-based post-quantum scheme can be only as strong as the hash it is built on, and for two of the three standards that hash is Keccak. SLH-DSA with SHA-2 is the choice for someone who wants no dependency on Keccak.
+
+## What the attacks reach
+
+Attacks on round-reduced Keccak are measured in rounds of the 24. I only list numbers from abstracts or the Keccak team page.
+
+- Practical collisions, 5 rounds: Guo, Liao, Liu, Liu, Qiao and Song (J. Cryptology 2019) give real colliding pairs for 5-round SHAKE128, SHA3-224 and SHA3-256, and for three Keccak contest instances, one with 6 rounds. They say the work is still far from threatening the full 24 rounds.
+- Practical collision, 6 rounds: the 2026 preprint by Tu, Song, Wu, Guo, Weng and Xing (ePrint 2026/2107) reports the first classical practical collision on 6-round SHAKE128 with a digest of $d = 160$ bits, total cost about $2^{47.82}$, where the previous known attack was theoretical at about $2^{123.5}$. For the real SHA3-224 and SHA3-256 it reports only 6-round near-collisions, where 4 and 6 digest bits differ. It also reports practical collisions on 4 and 5 rounds of SHAKE256 with the full 512-bit digest. This is a preprint I read as an abstract, not peer reviewed.
+- Theoretical collisions: Zhang, Hou and Liu (ePrint 2026/3041) claim the best theoretical collision attacks on nine instances, including 5-round SHA3-384 (up from 4) and the first collision attacks on 4, 5 and 6 rounds of SHAKE256. No colliding messages are given.
+- Preimages: the Keccak team lists a 5-round preimage as the contest record (Lin, Yu, Dong, Wu and Shen, October 2025), against a deliberately small target, an 80-bit truncated output of a capacity-160 instance. I did not find a verified preimage number for SHA3-256 and give none.
+
+Round counts are an imperfect yardstick, and the attacks above use different instances and shortened digests, so they are not comparable with each other. They show that the margin is large (the best practical collisions cover about a quarter of the rounds) and also that the number keeps creeping up, 5 in 2019 and 6 in 2026 for SHAKE128 with a short digest.
+
+A related 2026 paper, Gligoroski's ePrint 2026/2671, studies zero-capacity paths and reports a full-round Keccak-f[1600] "bridge" with capacity set to 80 bits and about $2^{42.6}$ calls. That is a non-standard small capacity, outside the standardised parameters, so I do not count it as an attack on SHA-3. Its abstract says some algebraic results are checked in Lean 4, which I did not read.
+
+## Quantum computers
+
+The generic bounds are the same as for any hash. Grover's algorithm finds a preimage of an $n$-bit output in about $2^{n/2}$ quantum evaluations. The Brassard–Høyer–Tapp algorithm finds collisions with $O((N/r)^{1/3})$ evaluations, so about $2^{n/3}$ for an $n$-bit hash, though it needs a large quantum memory. Neither says anything specific about Keccak. SHA3-256 and SHAKE256 are the usual choices for 128-bit post-quantum margins, and I read no source that gives a structural quantum attack on Keccak-f.
+
+## 2026 status
+
+The feed had only two SHA-3 items in 2026, both engineering. ePrint 2026/3086 (El-Hadedy) is a splittable Keccak hardware core for roots of trust, and ePrint 2026/3089 (O'Brien) runs Keccak-f, AES and ChaCha20 as threshold networks on edge AI accelerators to test their exactness. Neither is cryptanalysis. In my searches the 2026 cryptanalysis items are the round-reduced papers above (2026/2107 and 2026/3041), which move the practical record from 5 to 6 rounds for SHAKE128 with a short digest and do not touch the full function. I found no 2026 attack on 24-round SHA-3 or SHAKE. In March 2025 NIST decided to update FIPS 202 editorially, and to add streaming specifications for SHAKE in SP 800-185. This is a statement about what I could find, not a proof that nothing exists.
+</Level>
+
+<Level id="lean">
+Mathlib has no Keccak, no sponge construction and no hash-function security definitions. Lean 4 core has `BitVec`, which is the natural type for 64-bit lanes. I found no Lean 4 formalization of FIPS 202 in the Lean sources I checked, and the formal-conjectures tree has no hash-function files.
+
+Formal work I did find, in other places:
+
+- EasyCrypt and Jasmin: Almeida et al. (CCS 2019, ePrint 2019/1155) have a SHA-3 implementation in Jasmin machine-checked in EasyCrypt for functional correctness, indifferentiability from a random oracle (in the model of an ideal permutation) and timing-attack resistance in an idealised leakage model. I read the abstract.
+- HACL* lists SHA-3 among its verified algorithms (README: memory safety, functional correctness and secret independence in F*). I read the README, not the proofs.
+- Lean 4: Doussot (ePrint 2024/1880) implements the SHA-3 family in Lean 4 and says it proves properties of the implementation. The abstract does not say which, so I make no claim beyond that. Separately, Axiom's August 2026 blog post (a company post, not a paper) reports a Lean theorem that the OpenVM Keccak zero-knowledge circuit computes a hash defined by a Lean reference built from the FIPS 202 constants, with the circuit extraction and the reference as trusted parts. Both concern implementations, not security.
+
+A teaching sketch of the lane type and the parity step in Lean 4:
+
+```lean
+abbrev Lane := BitVec 64
+abbrev State := Fin 5 → Fin 5 → Lane
+
+def colParity (A : State) (x : Fin 5) : Lane :=
+  A x 0 ^^^ A x 1 ^^^ A x 2 ^^^ A x 3 ^^^ A x 4
+```
+
+Two things could be formalized and they differ in difficulty. That an implementation matches FIPS 202 is a finite, long verification, and it has been done in EasyCrypt and F*. That the sponge is indifferentiable from a random oracle if the permutation is ideal is a reduction, also done in EasyCrypt. What nobody can prove is the statement that matters in practice: that the real Keccak-f[1600] has no shortcut. That is a lower bound for all algorithms on one fixed permutation, and no such bound is known for any concrete hash.
+
+The map below shows the pieces. Gray is Lean core, blue are definitions, green are results (none in Lean for the attacks, the descriptions say which paper or system), and pink is what is missing. Click a node for details.
+</Level>
+
+</Levels>
+
+<LeanGraph data={graph} client:visible />

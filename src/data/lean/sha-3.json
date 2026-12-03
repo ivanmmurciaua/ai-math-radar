@@ -1,0 +1,148 @@
+{
+  "title": "SHA-3 / Keccak: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has no Keccak, no sponge construction and no hash-function security notions. Formal work that exists is in EasyCrypt (Jasmin SHA-3), F* (HACL*) and Lean 4 (an implementation experiment and a verified zero-knowledge circuit), shown here as reference points.",
+  "nodes": [
+    {
+      "id": "bitvec",
+      "label": "BitVec 64",
+      "kind": "mathlib",
+      "plain": "Lean 4 core type of fixed-width bit vectors with wrapping operations, rotation and bitwise operations. A Lean model of Keccak lanes (64 bits each) would start here. It is in Lean core, not in Mathlib.",
+      "ref": "BitVec"
+    },
+    {
+      "id": "state",
+      "label": "State: 5x5 lanes of 64 bits",
+      "kind": "def",
+      "plain": "The 1600-bit state of Keccak-f[1600] as 25 lanes A[x,y], with x and y taken modulo 5. A teaching sketch, not code taken from a project.",
+      "lean": "abbrev Lane := BitVec 64\nabbrev State := Fin 5 → Fin 5 → Lane"
+    },
+    {
+      "id": "theta",
+      "label": "θ (theta)",
+      "kind": "def",
+      "plain": "XORs every lane with D[x] = C[x-1] xor rot(C[x+1], 1), where C[x] is the XOR of column x. Linear. Spreads a change over columns."
+    },
+    {
+      "id": "rhopi",
+      "label": "ρ and π",
+      "kind": "def",
+      "plain": "ρ rotates each lane by a fixed offset (0, 1, 62, 28, ... from the specification) and π moves lane (x, y) to (y, 2x+3y). Both are linear and only reshuffle bits."
+    },
+    {
+      "id": "chi",
+      "label": "χ (chi)",
+      "kind": "def",
+      "plain": "Inside each row, bit x becomes bit x xor ((not bit x+1) and bit x+2). The only nonlinear step, with algebraic degree 2."
+    },
+    {
+      "id": "iota",
+      "label": "ι (iota)",
+      "kind": "def",
+      "plain": "XORs a 64-bit round constant into lane (0,0). Different in each of the 24 rounds, it breaks the symmetry between rounds."
+    },
+    {
+      "id": "perm",
+      "label": "Keccak-f[1600]",
+      "kind": "def",
+      "plain": "Twenty-four rounds of ι ∘ χ ∘ π ∘ ρ ∘ θ on the 1600-bit state. A fixed, public permutation: there is no key and no message inside it."
+    },
+    {
+      "id": "pad",
+      "label": "pad10*1 and domain bits",
+      "kind": "def",
+      "plain": "The message is followed by domain bits (01 for SHA-3, 1111 for SHAKE), then a 1, as many 0 bits as needed and a final 1, so the length is a multiple of the rate."
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge construction",
+      "kind": "def",
+      "plain": "Absorb: XOR each rate-sized block into the first r bits of the state and apply the permutation. Squeeze: read r bits, apply the permutation again, repeat. The c capacity bits are never touched directly."
+    },
+    {
+      "id": "sha3",
+      "label": "SHA3-224/256/384/512, SHAKE128/256",
+      "kind": "def",
+      "plain": "FIPS 202 (August 2015): the sponge over Keccak-f[1600] with capacity 448, 512, 768 and 1024 for the four hash functions and 256 and 512 for the two extendable-output functions."
+    },
+    {
+      "id": "indiff",
+      "label": "Sponge security is about 2^(c/2)",
+      "kind": "lemma",
+      "plain": "If the permutation is ideal, generic attacks on the sponge cost about 2^(c/2) (keccak.team states that the capacity sets the proven generic security level, with c = 2n for n bits of security). A reduction to an idealised permutation, not a statement about the real Keccak-f. Peer reviewed; I did not read the original paper, only the designers' summary."
+    },
+    {
+      "id": "easycrypt",
+      "label": "Jasmin SHA-3 in EasyCrypt",
+      "kind": "theorem",
+      "plain": "Almeida et al. (CCS 2019, ePrint 2019/1155): a SHA-3 implementation in Jasmin, machine-checked in EasyCrypt for functional correctness, indifferentiability from a random oracle (under an ideal permutation) and resistance to timing attacks in an idealised leakage model. In EasyCrypt, not Lean. Abstract read."
+    },
+    {
+      "id": "hacl",
+      "label": "HACL* SHA-3",
+      "kind": "theorem",
+      "plain": "The HACL* README lists SHA-3 among the algorithms with verified code in F*: memory safety, functional correctness and secret independence. It shows the code matches the spec, not that SHA-3 is secure. I read the README, not the proofs."
+    },
+    {
+      "id": "leanexp",
+      "label": "Lean 4 SHA-3 experiment",
+      "kind": "theorem",
+      "plain": "Doussot (ePrint 2024/1880) implements the SHA-3 family in Lean 4 and says it formally proves properties of the implementation. The abstract does not say which properties, and I did not read the paper, so I do not claim a full correctness proof. Not in Mathlib."
+    },
+    {
+      "id": "openvm",
+      "label": "OpenVM Keccak circuit in Lean",
+      "kind": "theorem",
+      "plain": "Axiom (blog, 2026-08-19): one Lean theorem says any trace satisfying the Keccak zero-knowledge circuit's constraints computes the hash of a Lean reference built from the FIPS 202 Keccak-f[1600] constants. The constraint extraction from Rust and the reference are trusted, human-reviewed parts. A company blog post, not a peer-reviewed paper, and it concerns a circuit, not the cryptanalysis."
+    },
+    {
+      "id": "att5",
+      "label": "Practical collisions, 5 rounds",
+      "kind": "theorem",
+      "plain": "Guo, Liao, Liu, Liu, Qiao and Song (J. Cryptology 2019): real collisions on 5-round SHAKE128, SHA3-224 and SHA3-256. Checkable by running the 5 rounds on the published messages. Peer reviewed, not a Lean proof."
+    },
+    {
+      "id": "att6",
+      "label": "6-round SHAKE128 collision (d = 160)",
+      "kind": "theorem",
+      "plain": "Tu, Song, Wu, Guo, Weng and Xing (ePrint 2026/2107): a practical collision on 6-round SHAKE128 with a 160-bit digest at about 2^47.82, plus 6-round near-collisions on SHA3-224 and SHA3-256. A preprint (abstract read), not peer reviewed yet, not a Lean proof."
+    },
+    {
+      "id": "att5t",
+      "label": "Theoretical 5-round SHA3-384",
+      "kind": "theorem",
+      "plain": "Zhang, Hou and Liu (ePrint 2026/3041): theoretical collision attacks, among them 5-round SHA3-384 and 6-round SHAKE256. Preprint, abstract read, no colliding messages exist."
+    },
+    {
+      "id": "gap",
+      "label": "Full SHA-3 is secure",
+      "kind": "gap",
+      "plain": "Missing, and probably unprovable with today's tools: a theorem that no algorithm finds a collision or preimage for the real 24-round SHA-3 faster than the generic bound. The sponge reduction assumes an ideal permutation, and nobody can prove Keccak-f behaves like one."
+    }
+  ],
+  "edges": [
+    { "from": "bitvec", "to": "state" },
+    { "from": "state", "to": "theta" },
+    { "from": "state", "to": "rhopi" },
+    { "from": "state", "to": "chi" },
+    { "from": "state", "to": "iota" },
+    { "from": "theta", "to": "perm" },
+    { "from": "rhopi", "to": "perm" },
+    { "from": "chi", "to": "perm" },
+    { "from": "iota", "to": "perm" },
+    { "from": "perm", "to": "sponge" },
+    { "from": "pad", "to": "sponge" },
+    { "from": "sponge", "to": "sha3" },
+    { "from": "sponge", "to": "indiff" },
+    { "from": "sha3", "to": "easycrypt" },
+    { "from": "sha3", "to": "hacl" },
+    { "from": "sha3", "to": "leanexp" },
+    { "from": "perm", "to": "openvm" },
+    { "from": "perm", "to": "att5" },
+    { "from": "perm", "to": "att6" },
+    { "from": "perm", "to": "att5t" },
+    { "from": "indiff", "to": "gap" },
+    { "from": "att5", "to": "gap" },
+    { "from": "att6", "to": "gap" },
+    { "from": "att5t", "to": "gap" }
+  ]
+}
