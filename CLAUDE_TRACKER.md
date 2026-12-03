@@ -18,7 +18,11 @@ For every entry in `feed.json` with `signal: "discussion"`:
 ## 2. Find what the Action cannot see
 Search the web for the last 2 days for every problem in `src/data/watch.json`: mathematicians' blogs
 (Tao, Kalai, Aaronson, Quanta Magazine), Lean Zulip (#mathlib4, #Machine Learning for Theorem Proving),
-news, and posts on X that show up in search engines. Only add items with substance, with the right `source`.
+news, and posts on X that show up in search engines.
+For the cryptography problems (tier 1–3 of the radar), also check security news and advisories: the news pages
+of Anthropic, OpenAI, Google and Cloudflare, NIST and CISA announcements, and coordinated industry statements.
+A warning without technical details is a strong signal, not a break: raise the gauge at most into "warm" or
+"hot" and say exactly what is and is not public; never mark a scheme broken without a primary technical source. Only add items with substance, with the right `source`.
 
 ## 3. Update the gauges
 If the sum of `riskDelta` over the last 7 days for a problem that has a page (`src/content/problems/<slug>.mdx`)

@@ -147,6 +147,47 @@ try {
   }
 } catch (e) { console.warn(`alphaevolve feed failed: ${e.message}`); }
 
+// ── Industry and government news: security warnings reach us here before any paper ──
+// Added on 2026-12-03 after the eight-company post-quantum statement was missed. Only items about
+// cryptography or quantum computing, or that match a watched problem, get in. (CISA's feed rejects
+// automated clients, and we do not disguise the tracker as a browser.)
+const CRYPTO_HINTS = /post[- ]quantum|quantum|cryptograph|encryption|\bRSA\b|elliptic|\bPQC\b|ML-KEM|ML-DSA|\bTLS\b/i;
+const PQC_PROBLEMS = ['factoring-rsa', 'ecdlp', 'lattices'];
+const industryItem = (url, title, text, date) => {
+  const problems = matchProblems(`${title} ${text}`, watch);
+  if (!problems.length && !CRYPTO_HINTS.test(`${title} ${text}`)) return null;
+  const pqc = /post[- ]quantum|\bPQC\b|quantum-safe|quantum safe/i.test(`${title} ${text}`);
+  return {
+    id: idOf(url), date, problems: problems.length ? problems : pqc ? PQC_PROBLEMS : [],
+    source: 'industry', url, title, summary: `Post on ${new URL(url).hostname}. Not yet rated.`,
+    signal: 'discussion', addedBy: 'action',
+  };
+};
+for (const feed of ['https://openai.com/news/rss.xml', 'https://blog.cloudflare.com/rss/', 'https://www.nist.gov/news-events/news/rss.xml']) {
+  try {
+    const rss = await getText(feed);
+    for (const item of rss.split('<item>').slice(1)) {
+      const get = (tag) => (item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.trim() ?? '';
+      const published = new Date(get('pubDate'));
+      if (!(published >= since)) continue;
+      const url = plain(get('link'));
+      const it = industryItem(url, plain(get('title')), plain(get('description')).slice(0, 2000), published.toISOString().slice(0, 10));
+      if (it) items.push(it);
+    }
+  } catch (e) { console.warn(`${feed} failed: ${e.message}`); }
+}
+// Anthropic has no RSS: read the news index and keep the article slugs that look relevant.
+// A slug enters once (deduplicated by id), dated the day it is first seen.
+try {
+  const page = await getText('https://www.anthropic.com/news');
+  const slugs = [...new Set([...page.matchAll(/href="\/news\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
+  for (const slug of slugs) {
+    const title = slug.replace(/-/g, ' ');
+    const it = industryItem(`https://www.anthropic.com/news/${slug}`, title, '', today());
+    if (it) items.push(it);
+  }
+} catch (e) { console.warn(`anthropic news failed: ${e.message}`); }
+
 // ── 3. IACR ePrint ───────────────────────────────────────────────────────────
 // Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest
 // papers; only those that match a watched problem get in.
