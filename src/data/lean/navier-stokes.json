@@ -1,6 +1,6 @@
 {
  "title": "Navier–Stokes: problem map",
- "note": "Map of the problem: the Clay problem is answered by the forced breakdown alternatives (C) and (D), proved by OpenAI and checked in Lean; the unforced alternatives (A) and (B) are the pink gap nodes that are still missing",
+ "note": "Map of the problem: the Clay problem is answered by the forced breakdown alternatives (C) and (D), proved by OpenAI and checked in Lean. The unforced alternatives (A) and (B) are claimed disproved by Alpöge and Buckmaster (Nov 2026): Lean proves the chain certificate to profile to blow-up, but the certificate check is outside Lean and the certificate is unreleased (pink gap node)",
  "nodes": [
   {
    "id": "fderiv",
@@ -133,21 +133,55 @@
   },
   {
    "id": "gapblow",
-   "label": "Unforced blow-up (open)",
+   "label": "Unforced blow-up (claimed, unchecked)",
    "kind": "gap",
-   "plain": "Breakdown with force (C, D): no longer missing, see the OpenAI Lean proof node. What is still missing is blow-up with NO force: a singular solution of the unforced 3D Navier–Stokes equations (and the opposite, a regularity proof, see the next node). OpenAI's separate Euler paper gives an unforced singularity only for the inviscid equations."
+   "plain": "Breakdown with force (C, D): no longer missing, see the OpenAI Lean proof node. For blow-up with NO force, Alpöge and Buckmaster claim a proof (2026-11-20); what is missing is its confirmation, mainly the node 'Certificate check'. OpenAI's separate Euler paper and the ABC Euler result give an unforced singularity only for the inviscid equations."
   },
   {
    "id": "gapreg",
-   "label": "Unforced global regularity (A, B)",
+   "label": "Unforced global regularity (A, B): claimed false",
    "kind": "gap",
-   "plain": "Missing: a proof that every smooth, finite-energy initial velocity in 3D, with no force, leads to a solution that stays smooth for all time (alternatives A on R^3 and B on the torus). Still open as of the DeepMind formal-conjectures file. The obstacle is that the energy is supercritical in 3D: the controlled quantities are too weak to control stretching of vorticity. Note that a global regularity proof is not possible for the forced problem any more, since (C) and (D) are proved."
+   "plain": "Missing: a proof that every smooth, finite-energy initial velocity in 3D, with no force, leads to a solution that stays smooth for all time (alternatives A on R^3 and B on the torus). If the Alpöge–Buckmaster blow-up claim is confirmed, this statement is false. As of 2026-12-03 DeepMind's formal-conjectures file still lists A and B as open. The obstacle to a regularity proof is that the energy is supercritical in 3D: the controlled quantities are too weak to control stretching of vorticity."
   },
   {
    "id": "main",
    "label": "Navier–Stokes problem",
    "kind": "main",
-   "plain": "The Clay problem asks for any one of: global smooth solutions for all smooth data with no force on R^3 (A) or on the torus (B), or smooth data and a smooth force with a breakdown on R^3 (C) or on the torus (D). Answered via (C) and (D) by OpenAI's 2026 proof, Lean-formalized; a critique preprint questions whether the Lean proof matches the natural-language paper, and no Clay decision is known. The unforced versions (A) and (B) remain open."
+   "plain": "The Clay problem asks for any one of: global smooth solutions for all smooth data with no force on R^3 (A) or on the torus (B), or smooth data and a smooth force with a breakdown on R^3 (C) or on the torus (D). Answered via (C) and (D) by OpenAI's 2026 proof, Lean-formalized; a critique preprint questions whether the Lean proof matches the natural-language paper, and no Clay decision is known. The unforced versions (A) and (B) are claimed disproved by Alpöge and Buckmaster (Nov 2026), not yet confirmed."
+  },
+  {
+   "id": "abcert",
+   "label": "Certificate ⇒ profile (Lean)",
+   "kind": "theorem",
+   "plain": "ExtendedCertificateChallenge.lean in tristanbuckmaster/navier-stokes: a certificate (IsExtendedCertificate, an approximate discretely self-similar solution plus explicit inequalities) gives a weak profile. Lean statement in comparator form (only propext, Quot.sound, Classical.choice). It is an implication: it does not say that any actual certificate satisfies the hypotheses. The package was patched on 2026-11-20 and not rebuilt when the repository was assembled (README).",
+   "ref": "ExtendedCertificateChallenge.lean"
+  },
+  {
+   "id": "abprof",
+   "label": "Profile ⇒ blow-up (Lean)",
+   "kind": "theorem",
+   "plain": "Challenge.lean: with the hypothesis PeriodicSimilarityProfileExists, breakdown_on_space and breakdown_on_torus hold: for every viscosity, a smooth compactly supported divergence-free datum on R^3 with no global smooth bounded-energy solution, and a smooth periodic datum with no global smooth periodic solution. CellLayerChallenge.lean similarly derives both breakdowns from CellSystemCondition. Lean proves the implication, not the blow-up itself.",
+   "ref": "breakdown_on_space"
+  },
+  {
+   "id": "abcheck",
+   "label": "Certificate check (interval arithmetic, outside Lean; certificate unreleased)",
+   "kind": "gap",
+   "plain": "Missing: the verification that the actual numerical certificate satisfies the explicit inequalities. The paper does it with 128-bit interval arithmetic (Arb via FLINT), outside Lean. The certificate is not in the repository: the paper says it will be released soon and gives its hash 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5. Until it is released and independently rerun, the unforced blow-up claim rests on this step."
+  },
+  {
+   "id": "abdisproof",
+   "label": "(A)/(B) disproved (claimed)",
+   "kind": "theorem",
+   "plain": "Alpöge and Buckmaster, 'Finite-time blow-up for the Navier–Stokes equations' (79 pages, 2026-11-20): smooth data on R^3 and on the torus whose unforced solutions blow up in finite time, at rate (T − t)^(-1/4) in H^1-dot, converging in self-similar variables to a backward discretely self-similar solution. Disproves A and B, hence proves C and D. Manuscript, not peer reviewed; partly in Lean (the implications above); formal-conjectures still lists A and B as open.",
+   "ref": "Alpöge–Buckmaster 2026"
+  },
+  {
+   "id": "abc",
+   "label": "ABC: unforced Euler blow-up",
+   "kind": "theorem",
+   "plain": "Alpöge, Buckmaster and Coiculescu (repository mcoiculescu/EulerBlowupPublic, 2026-11-19): a human-readable, Lean-formalized proof of finite-time blow-up for the unforced incompressible Euler equations, per Tao's post of 2026-11-20. No viscosity, so it does not decide A or B. Not peer reviewed.",
+   "ref": "mcoiculescu/EulerBlowupPublic"
   }
  ],
  "edges": [
@@ -281,6 +315,38 @@
   },
   {
    "from": "euler",
+   "to": "gapblow"
+  },
+  {
+   "from": "abcert",
+   "to": "abprof"
+  },
+  {
+   "from": "abcheck",
+   "to": "abcert"
+  },
+  {
+   "from": "abprof",
+   "to": "abdisproof"
+  },
+  {
+   "from": "abcheck",
+   "to": "abdisproof"
+  },
+  {
+   "from": "blowup",
+   "to": "abprof"
+  },
+  {
+   "from": "blowup",
+   "to": "abc"
+  },
+  {
+   "from": "abdisproof",
+   "to": "main"
+  },
+  {
+   "from": "abc",
    "to": "gapblow"
   }
  ]
