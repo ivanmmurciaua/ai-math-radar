@@ -1,0 +1,229 @@
+{
+ "title": "Invariant subspace problem: problem map",
+ "note": "Teaching sketch of the structure of anthropics/formal-math/isp-hilbert-spaces (Statement.lean, Solution.lean, Minimal/). Node names are real; the edges inside Solution.lean (onL2 to not_ISP and hilbert_space_form) are the natural route, not extracted from the proof terms. Not peer reviewed.",
+ "nodes": [
+  {
+   "id": "lp",
+   "label": "lp (ℓ²)",
+   "kind": "mathlib",
+   "plain": "The space of square-summable sequences, built in Mathlib as the Lp-type for the counting measure on an index type. With p = 2 and the complex numbers at each index, this is ℓ²(ℕ, ℂ).",
+   "ref": "lp"
+  },
+  {
+   "id": "inner",
+   "label": "lp.instInnerProductSpace",
+   "kind": "mathlib",
+   "plain": "The instance that makes lp 2 a complex inner product space (and, being complete, a Hilbert space): the inner product is the sum of conjugate-products of coordinates.",
+   "ref": "lp.instInnerProductSpace"
+  },
+  {
+   "id": "clm",
+   "label": "→L[ℂ] (ContinuousLinearMap)",
+   "kind": "mathlib",
+   "plain": "Bounded (continuous) linear maps between normed spaces over ℂ. In the statement, T : L2 →L[ℂ] L2 is a bounded operator.",
+   "ref": "ContinuousLinearMap"
+  },
+  {
+   "id": "submod",
+   "label": "Submodule + IsClosed",
+   "kind": "mathlib",
+   "plain": "A linear subspace (Submodule ℂ H) and the topological notion of being closed. Closed invariant subspaces are the subspaces the problem asks about; ⊥ is {0} and ⊤ is the whole space.",
+   "ref": "Submodule"
+  },
+  {
+   "id": "sep",
+   "label": "SeparableSpace",
+   "kind": "mathlib",
+   "plain": "A topological space with a countable dense subset. The problem is about separable Hilbert spaces; for non-separable ones the answer is known to be yes.",
+   "ref": "TopologicalSpace.SeparableSpace"
+  },
+  {
+   "id": "fin",
+   "label": "FiniteDimensional",
+   "kind": "mathlib",
+   "plain": "The predicate that a vector space has a finite basis. ISP assumes the space is not finite-dimensional.",
+   "ref": "FiniteDimensional"
+  },
+  {
+   "id": "l2",
+   "label": "L2",
+   "kind": "def",
+   "plain": "Anthropic’s abbreviation for the subtype of lp (fun _ : ℕ => ℂ) 2 in Statement.lean.",
+   "lean": "abbrev L2 : Type := ↥(lp (fun _ : ℕ => ℂ) 2)",
+   "ref": "Statement.L2"
+  },
+  {
+   "id": "onl2",
+   "label": "OnL2",
+   "kind": "def",
+   "plain": "The claim for ℓ² itself: some bounded T has only ⊥ and ⊤ as closed invariant subspaces.",
+   "lean": "def OnL2 : Prop := ∃ T : L2 →L[ℂ] L2, ∀ M : Submodule ℂ L2,\n    IsClosed (M : Set L2) → (∀ x ∈ M, T x ∈ M) → M = ⊥ ∨ M = ⊤",
+   "ref": "Statement.OnL2"
+  },
+  {
+   "id": "isp",
+   "label": "ISP",
+   "kind": "def",
+   "plain": "The invariant subspace problem as usually posed: every bounded operator on every separable, infinite-dimensional complex Hilbert space has a closed invariant subspace other than ⊥ and ⊤.",
+   "lean": "def ISP : Prop := ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n  [TopologicalSpace.SeparableSpace H], ¬ FiniteDimensional ℂ H → ∀ T : H →L[ℂ] H,\n  ∃ M : Submodule ℂ H, IsClosed (M : Set H) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧ ∀ x ∈ M, T x ∈ M",
+   "ref": "Statement.ISP"
+  },
+  {
+   "id": "hsform",
+   "label": "HilbertSpaceForm",
+   "kind": "def",
+   "plain": "The existential form: some separable infinite-dimensional complex Hilbert space carries an operator with no nontrivial closed invariant subspace.",
+   "ref": "Statement.HilbertSpaceForm"
+  },
+  {
+   "id": "block",
+   "label": "IsBlock",
+   "kind": "def",
+   "plain": "A block: a nilpotent operator t on a finite-dimensional space with a cyclic vector whose annihilator is (z^d). It is the finite-dimensional building brick of the construction (Minimal/Blocks.lean).",
+   "ref": "IsBlock"
+  },
+  {
+   "id": "mult",
+   "label": "exists_multipliers",
+   "kind": "lemma",
+   "plain": "Lemma 3.1: the choice of multipliers (a list of scalars with prescribed properties) used to build the next block from copies of the old one (Minimal/Lemma1.lean).",
+   "ref": "exists_multipliers"
+  },
+  {
+   "id": "lemma2",
+   "label": "lemma2",
+   "kind": "lemma",
+   "plain": "Lemma 3.2, the inductive step: from a block (K, t) and a small τ, build a bigger block (K^D, S) within τ of t ⊗ 1 that satisfies Reach (b) and Split (c) (Minimal/Lemma2.lean).",
+   "ref": "lemma2"
+  },
+  {
+   "id": "tower",
+   "label": "Tower / levelSeq / tower",
+   "kind": "def",
+   "plain": "The record of what the construction delivers (spaces K_n, operators T_n, embeddings, constants), and the recursion that builds it level by level (Minimal/Tower.lean, Construction.lean).",
+   "ref": "Tower"
+  },
+  {
+   "id": "nois",
+   "label": "Tower.no_invariant_subspace",
+   "kind": "lemma",
+   "plain": "The Fibers, Splitting and Limit argument: for the limit operator on ℓ², any closed invariant subspace other than ⊥ and ⊤ leads to a contradiction (Minimal/Limit.lean).",
+   "ref": "Tower.no_invariant_subspace"
+  },
+  {
+   "id": "onl2t",
+   "label": "onL2",
+   "kind": "theorem",
+   "plain": "Solution.lean proves OnL2: the limit operator T on ℓ² has no nontrivial closed invariant subspace.",
+   "ref": "Solution.onL2"
+  },
+  {
+   "id": "notisp",
+   "label": "not_ISP",
+   "kind": "main",
+   "plain": "The negative answer: ISP is false. Axioms used: propext, Classical.choice, Quot.sound.",
+   "ref": "Solution.not_ISP"
+  },
+  {
+   "id": "hsformt",
+   "label": "hilbert_space_form",
+   "kind": "theorem",
+   "plain": "The existential form, proved by taking H = ℓ² (which is separable and infinite-dimensional).",
+   "ref": "Solution.hilbert_space_form"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lp",
+   "to": "l2"
+  },
+  {
+   "from": "inner",
+   "to": "l2"
+  },
+  {
+   "from": "l2",
+   "to": "onl2"
+  },
+  {
+   "from": "clm",
+   "to": "onl2"
+  },
+  {
+   "from": "submod",
+   "to": "onl2"
+  },
+  {
+   "from": "clm",
+   "to": "isp"
+  },
+  {
+   "from": "submod",
+   "to": "isp"
+  },
+  {
+   "from": "sep",
+   "to": "isp"
+  },
+  {
+   "from": "fin",
+   "to": "isp"
+  },
+  {
+   "from": "clm",
+   "to": "hsform"
+  },
+  {
+   "from": "submod",
+   "to": "hsform"
+  },
+  {
+   "from": "sep",
+   "to": "hsform"
+  },
+  {
+   "from": "fin",
+   "to": "hsform"
+  },
+  {
+   "from": "block",
+   "to": "lemma2"
+  },
+  {
+   "from": "mult",
+   "to": "lemma2"
+  },
+  {
+   "from": "lemma2",
+   "to": "tower"
+  },
+  {
+   "from": "tower",
+   "to": "nois"
+  },
+  {
+   "from": "onl2",
+   "to": "onl2t"
+  },
+  {
+   "from": "nois",
+   "to": "onl2t"
+  },
+  {
+   "from": "onl2t",
+   "to": "notisp"
+  },
+  {
+   "from": "isp",
+   "to": "notisp"
+  },
+  {
+   "from": "onl2t",
+   "to": "hsformt"
+  },
+  {
+   "from": "hsform",
+   "to": "hsformt"
+  }
+ ]
+}

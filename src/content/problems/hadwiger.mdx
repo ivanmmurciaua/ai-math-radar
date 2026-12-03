@@ -1,0 +1,196 @@
+---
+title: "Hadwiger's conjecture"
+short: "Can every graph that needs t colours be squeezed, by contracting edges, into a complete graph on t points? For 83 years nobody found a counterexample. In September 2026 OpenAI claimed one, with a Lean proof that an independent group replayed."
+kind: famous
+area: "Graph theory"
+status: disproved
+verification: lean-verified
+breakRisk: 100
+riskNote: "Disproved in Lean by openai/math family 157 (not_hadwiger_conjecture, with the standard clique-minor definition), and independently replayed as CERTIFIED by cert-machine under Lean's kernel and nanoda on 2026-10-10. No peer-reviewed confirmation yet. The manuscripts also claim a fractional strengthening and a Colin de Verdière consequence, which are outside the formal statement and manuscript only."
+year:
+  posed: 1943
+  solved: 2026
+solvers: ["OpenAI (internal model)"]
+leanGraph: hadwiger
+sources:
+  - label: "openai/math, family 157: scope of the Lean formalization (Graph coloring, clique minors, and Colin de Verdière invariants)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/157.md"
+  - label: "openai/math, HadwigerCounterexample.lean (comparator statement: not_hadwiger_conjecture and exists_counterexamples)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HadwigerCounterexample.lean"
+  - label: "OpenAI, A counterexample to Hadwiger's conjecture (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf"
+  - label: "OpenAI, A linear list-coloring bound in terms of the Hadwiger number (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/A-linear-list-coloring-bound-in-terms-of-the-Hadwiger-number-September-23-2026/paper.pdf"
+  - label: "OpenAI, A counterexample to the Colin de Verdière chromatic conjecture (manuscript, 2026-09-23)"
+    url: "https://github.com/openai/math/blob/main/preprints/A-counterexample-to-the-Colin-de-Verdiere-chromatic-conjecture-September-23-2026/paper.pdf"
+  - label: "cert-machine (C. Toledo): independent replay of openai/math Comparator challenges under Lean's kernel and nanoda"
+    url: "https://github.com/carlostoledo1891/cert-machine"
+  - label: "MathWorld: Hadwiger Conjecture (reports the refutation and the independent Lean check)"
+    url: "https://mathworld.wolfram.com/HadwigerConjecture.html"
+  - label: "Robertson, Seymour and Thomas, Hadwiger's conjecture for K6-free graphs, Combinatorica 13 (1993)"
+    url: "https://doi.org/10.1007/BF01202354"
+  - label: "Wikipedia: Hadwiger conjecture (graph theory)"
+    url: "https://en.wikipedia.org/wiki/Hadwiger_conjecture_(graph_theory)"
+  - label: "Mathlib: SimpleGraph.chromaticNumber (Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+  - label: "Comparator, the tool that checks a Lean proof against a fixed statement"
+    url: "https://github.com/leanprover/comparator"
+timeline:
+  - date: "1937"
+    text: "Wagner shows that Hadwiger's statement for t = 5 is equivalent to the Four Color Theorem."
+  - date: "1943"
+    text: "Hadwiger poses the conjecture (and proves the small cases up to t = 4)."
+  - date: "1976"
+    text: "The Four Color Theorem is proved (Appel and Haken), which settles the t = 5 case."
+  - date: "1993"
+    text: "Robertson, Seymour and Thomas prove the conjecture for t = 6 (Combinatorica 13), the last case known."
+  - date: "2026-09-23"
+    text: "OpenAI posts, in openai/math family 157, manuscripts titled A counterexample to Hadwiger's conjecture, A counterexample to the Colin de Verdière chromatic conjecture and A linear list-coloring bound in terms of the Hadwiger number, with Lean statements."
+  - date: "2026-10-10"
+    text: "cert-machine rebuilds HadwigerCounterexample and ListHadwiger with Comparator under Lean's kernel and nanoda: CERTIFIED."
+tags: ["graph theory", "graph minors", "chromatic number", "AI-discovered", "Lean 4", "Four Color Theorem"]
+---
+import HadwigerViz from '../../components/viz/HadwigerViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/hadwiger.json';
+
+<HadwigerViz client:visible />
+
+<Levels>
+<Level id="eli5">
+Imagine a map of countries and you want to colour it so that neighbours never share a colour. The fewer colours you need, the simpler the map. Mathematicians do the same with any network of dots and lines, called a graph.
+
+Now take a different game. You may glue two dots that are joined by a line into one bigger dot (that is called contracting the line), and you may throw dots away. If you keep gluing, can you end up with a network where every dot is joined to every other dot? Such a fully connected network of t dots is the biggest "knot" of connections you can squeeze out.
+
+In 1943 Hugo Hadwiger guessed a link between the two games: if a network needs t colours, you can always squeeze a fully connected network of t dots out of it. It is true for small numbers, and the hardest known case, with t = 5, is the famous four colour theorem.
+
+In September 2026, OpenAI said it found networks where the guess is false: they need many more colours than the biggest knot you can squeeze out. A proof checker called Lean accepted the argument, and a second person ran it again independently. The networks are huge, so the little ones on this page cannot show the break.
+</Level>
+
+<Level id="eli18">
+A graph is a set of vertices and edges. Its chromatic number $\chi(G)$ is the least number of colours that can be given to the vertices so that no edge has two ends of the same colour. A complete graph $K_t$, where all $t$ vertices are joined to each other, needs exactly $t$ colours.
+
+A graph $H$ is a minor of $G$ if you can get $H$ from $G$ by deleting vertices, deleting edges and contracting edges (merging the two ends of an edge into one vertex). The Hadwiger number $h(G)$ is the largest $t$ such that $K_t$ is a minor of $G$. Contraction can make vertices adjacent that were far apart, so $h(G)$ is at least the size of the largest clique and often much larger.
+
+Hadwiger's conjecture says $\chi(G) \le h(G)$ for every finite graph $G$. Equivalently, every graph with no $K_t$ minor can be coloured with $t - 1$ colours.
+
+Why people cared:
+
+- For $t = 5$ it says that graphs with no $K_5$ minor are 4-colourable. By Wagner's theorem planar graphs have no $K_5$ minor, so this contains the Four Color Theorem, and in fact Wagner showed the two are equivalent.
+- It is known for $t \le 6$, with the case $t = 6$ proved by Robertson, Seymour and Thomas in 1993 (it uses the Four Color Theorem). For $t \ge 7$ it was open for decades. It is often called one of the deepest open problems in graph theory.
+
+The 2026 claim is that it is false. OpenAI constructed graphs with $m$ vertices, for arbitrarily large $m$, in which no three vertices are pairwise non-adjacent. In such a graph each colour class has at most two vertices, so at least $m/2$ colours are needed. But they also show that no clique minor has order $26m/75 + 2/3$ or more, which is less than $m/2$. The Lean proof of that statement was checked by Lean's kernel and replayed by someone else.
+
+What a counterexample means: the conjecture is not "almost true". For these graphs $\chi$ is a fixed fraction larger than $h$. It does not touch the Four Color Theorem or the proven cases $t \le 6$: the counterexamples live at huge values of $t$.
+
+Do not mix it up with the Hadwiger–Nelson problem on the chromatic number of the plane, a different question (openai/math family 158 makes a separate claim there).
+</Level>
+
+<Level id="tech">
+## Definitions
+
+For a finite simple graph $G$, a clique minor of order $t$ is a family of pairwise disjoint vertex sets $B_1, \dots, B_t$ (branch sets) such that each induced subgraph $G[B_i]$ is connected and for each $i \ne j$ some edge joins $B_i$ to $B_j$. The Hadwiger number $h(G)$ is the largest such $t$. Hadwiger's conjecture (1943) states
+
+$$\chi(G) \le h(G) \quad \text{for every finite graph } G.$$
+
+Equivalently, $K_t$-minor-free graphs are $(t-1)$-colourable. The statement is monotone in $t$: if it fails for $t$, then a graph $G$ with $\chi(G) > h(G)$ shows that $G$ has no $K_{h(G)+1}$ minor and is not $h(G)$-colourable.
+
+## Known before 2026
+
+- $t \le 3$ is easy and $t = 4$ is due to Hadwiger (1943).
+- $t = 5$ is equivalent to the Four Color Theorem (Wagner 1937). Planar graphs have no $K_5$ minor, and every $K_5$-minor-free graph is built from planar graphs and a single small exceptional graph by clique-sums, so the equivalence goes through Wagner's structure theorem.
+- $t = 6$ was proved by Robertson, Seymour and Thomas (1993) using the Four Color Theorem. The case $t = 7$ stayed open.
+- For general $t$, the known upper bounds on $\chi$ in terms of $h$ were above linear in $h$. I do not quote the exact form, which I did not check in a source.
+
+## The independence-number-2 regime
+
+If $\alpha(G) \le 2$, equivalently $\overline{G}$ is triangle-free, every colour class has at most 2 vertices, so on $m$ vertices
+
+$$\chi(G) \ge \frac{m}{2}.$$
+
+Hadwiger's conjecture would therefore force $h(G) \ge m/2$ for such graphs. This case was a recognised hard special case (Plummer, Stiebitz and Toft), because the colouring side is simple and the difficulty is all in finding large clique minors. That is exactly where the 2026 counterexample sits: a graph family where the clique minors are provably too small.
+
+## The 2026 statement
+
+For every $M$ there are $m \ge \max(M, 5)$ and a graph $G$ on $m$ vertices with $\alpha(G) \le 2$ and
+
+$$h(G) < \frac{26m}{75} + \frac{2}{3} < \frac{m}{2} \le \chi(G).$$
+
+The middle inequality holds as soon as $m \ge 5$, because $\frac{m}{2} - \frac{26m}{75} = \frac{23m}{150} > \frac{2}{3}$ exactly when $m > 100/23$. So $h(G) < \chi(G)$ with a linear gap: the ratio $h/m$ stays below $26/75 \approx 0.347$ while $\chi/m$ is at least $1/2$. The Lean statement also records that the largest family of pairwise touching disjoint edges, the connected matching number, is below $m/100$ for these graphs. The Lean file shows that such graphs exist, and it is the only thing I have read of the construction. I do not describe how the graph is built, since I did not read the manuscript or proof files, and the paper itself is the place for that.
+
+The manuscript also claims a fractional strengthening (it disproves a version where the chromatic number is replaced by the fractional chromatic number) and a consequence for the Colin de Verdière chromatic conjecture. The family 157 scope note says both lie outside the formal Lean statement, so both are manuscript only.
+
+## The linear list bound
+
+The same family also proves, in Lean, that there is a universal integer $C \ge 1$ such that every finite nonempty simple graph satisfies
+
+$$\chi_{\ell}(G) \le C \cdot h(G),$$
+
+where $\chi_\ell$ is the list chromatic number. This is the Linear List Hadwiger statement, a weaker cousin of Hadwiger's conjecture. It does not contradict the counterexample, since the counterexample only says $\chi$ can exceed $h$, and here $\chi_\ell$ is bounded by a constant multiple of $h$. The constant $C$ is not stated in the sources I read.
+
+## What the claim does not do
+
+- It does not affect the Four Color Theorem or the proven cases $t \le 6$.
+- It gives no explicit small counterexample on this page. With $\alpha \le 2$ and a linear gap, the smallest counterexample the statement guarantees is for large $m$, and I do not know how large.
+- The Hadwiger–Nelson problem on the chromatic number of the plane is a different problem.
+
+## Verification
+
+- OpenAI's Lean statement, with the standard definition of a clique minor, is accepted by Lean's kernel (the repository's Comparator check).
+- Carlos Toledo's cert-machine rebuilt HadwigerCounterexample and ListHadwiger with Comparator under Lean's kernel and under the second kernel nanoda, and both came back CERTIFIED on 2026-10-10. The Independent replay section on this page shows the record.
+- MathWorld's page says the conjecture was refuted and that Toledo independently checked the construction in Lean.
+- I found no peer-reviewed confirmation. As with every Lean result, the check shows the proof matches the stated theorem, not that the definitions match the intended meaning, and the definitions are short enough to read, which I quote below.
+
+</Level>
+
+<Level id="lean">
+The Lean statements live in `lean/ComparatorChallenges/HadwigerCounterexample.lean` in openai/math (family 157). The file defines everything it needs on top of Mathlib: `SimpleGraph.chromaticNumber`, `SimpleGraph.indepNum`, `SimpleGraph.induce` and `SimpleGraph.Connected` are all Mathlib names (I checked them against mathlib4), and `hadwigerNumber` is defined in the file.
+
+The clique minor, with the standard definition: `t` branch sets, each connected in `G`, pairwise disjoint, pairwise joined by an edge.
+
+```lean
+def HasCliqueMinor {V : Type} (G : SimpleGraph V) (t : ℕ) : Prop :=
+  ∃ B : Fin t → Set V,
+    (∀ i, (G.induce (B i)).Connected) ∧
+    (∀ i j, i ≠ j → Disjoint (B i) (B j)) ∧
+    (∀ i j, i ≠ j → ∃ v ∈ B i, ∃ w ∈ B j, G.Adj v w)
+
+noncomputable def hadwigerNumber {V : Type} (G : SimpleGraph V) : ℕ :=
+  sSup {t : ℕ | HasCliqueMinor G t}
+```
+
+The headline theorem is the negation of the conjecture, in the form stated for Comparator (the proof is replaced by `sorry` in the challenge file, and Comparator matches it against a separate proof):
+
+```lean
+theorem not_hadwiger_conjecture :
+    ¬ (∀ (m : ℕ) (G : SimpleGraph (Fin m)),
+      G.chromaticNumber ≤ ↑(hadwigerNumber G)) := by
+  sorry
+```
+
+A stronger statement gives the quantitative content:
+
+```lean
+theorem exists_counterexamples (M : ℕ) : ∃ m : ℕ, max M 5 ≤ m ∧
+    ∃ G : SimpleGraph (Fin m), G.indepNum ≤ 2 ∧
+      (connectedMatchingNumber G : ℚ) < (m : ℚ) / 100 ∧
+      (hadwigerNumber G : ℚ) < 26 * (m : ℚ) / 75 + 2 / 3 ∧
+      26 * (m : ℚ) / 75 + 2 / 3 < (m : ℚ) / 2 ∧
+      (m : ℚ) / 2 ≤ (G.chromaticNumber.toNat : ℚ) ∧
+      hadwigerNumber G < G.chromaticNumber.toNat ∧
+      G.chromaticNumber ≠ ⊤ ∧
+      G.chromaticNumber = ↑(G.chromaticNumber.toNat) := by
+  sorry
+```
+
+Two details worth knowing when reading the statement. First, `chromaticNumber` is an `ENat`, so the last two lines state that it is finite and equal to its natural-number truncation, which makes the comparisons honest. Second, `hadwigerNumber` is an `sSup` over naturals, which is meaningful because a clique minor in a graph on `m` vertices has order at most `m`; the file uses graphs on `Fin m`, so the set is bounded.
+
+What Lean checks, and what it does not. The kernel check means the proof is correct for exactly these statements. It does not check that `HasCliqueMinor` means what mathematicians mean by a clique minor, but the definition is a direct transcription of the textbook one and short enough for a reader to audit. The scope note for family 157 says the formalization covers the ordinary chromatic form, with the independence number at most 2 and the bound $h(G) < 26m/75 + 2/3 < m/2 \le \chi(G)$, and that the fractional strengthening and the Colin de Verdière consequence are outside the selected statement. It also covers the Linear List Hadwiger bound, in `ListHadwiger.lean`, which I have not read.
+
+I have not read the proof files, so the graph below shows the statement and what it uses, with the construction as one placeholder node. Gray nodes are in Mathlib, blue ones are definitions, green ones are results, and pink ones are what the Lean statement leaves out. Click a node to see its explanation.
+</Level>
+</Levels>
+
+<LeanGraph data={graph} client:visible />
