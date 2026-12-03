@@ -1,12 +1,12 @@
 ---
 title: "Navier–Stokes existence and smoothness"
-short: "The equations behind every flowing fluid are 200 years old. In September 2026 OpenAI proved, with a Lean-checked proof, that with a smooth outside force a smooth 3D flow can break down in finite time. Whether it can with no force at all is still open."
+short: "The equations behind every flowing fluid are 200 years old. In September 2026 OpenAI proved, with a Lean-checked proof, that with a smooth outside force a smooth 3D flow can break down in finite time. Whether it can with no force at all is claimed but not yet checked: in November 2026 Alpöge and Buckmaster posted a manuscript and a partly Lean-checked package claiming it can."
 kind: millennium
 area: "PDE / fluid dynamics"
 status: solved
 verification: lean-verified
 breakRisk: 100
-riskNote: "The Clay problem is answered by alternatives (C) and (D) of its official statement: breakdown with a smooth force. OpenAI proved them in September 2026 and formalized them in Lean; DeepMind’s formal-conjectures project independently states (C) and (D) and marks them solved. The unforced existence-and-smoothness alternatives (A) and (B), the version most people mean, are not settled. Updated 2026-12-03: on 20 November 2026 Levent Alpöge and Tristan Buckmaster posted a 79-page manuscript claiming finite-time blow-up for the unforced 3D equations, with a Lean 4 package; by the repository’s own description the computer-assisted certificate check is not part of the formalization, and the paper is not peer reviewed, so this counts as a manuscript partly in Lean and (A)/(B) stay marked open here until it is checked. A critique preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language paper. OpenAI says it does not intend to claim the prize, and no Clay decision is known."
+riskNote: "The Clay problem is answered by alternatives (C) and (D) of its official statement: breakdown with a smooth force. OpenAI proved them in September 2026 and formalized them in Lean; DeepMind’s formal-conjectures project independently states (C) and (D) and marks them solved. A critique preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language paper. The unforced alternatives (A) and (B), the version most people mean, now carry a claimed disproof: on 2026-11-20 Alpöge and Buckmaster posted a 79-page manuscript proving finite-time blow-up without force. Lean formalizes the implication from a certificate or profile to blow-up, but the numerical check of the certificate is done outside Lean (interval arithmetic) and the certificate is not yet released. Formal-conjectures still lists (A) and (B) as open, and the paper is not peer reviewed. OpenAI says it does not intend to claim the prize, and no Clay decision is known."
 year:
   posed: 2000
   solved: 2026
@@ -27,10 +27,16 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean"
   - label: "Bastounis, Circelli and Hansen, Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs (arXiv:2610.08144, preprint)"
     url: "https://arxiv.org/abs/2610.08144"
-  - label: "Alpöge and Buckmaster, Finite-time blow-up for the Navier–Stokes equations (unforced; manuscript of 2026-11-20 and Lean 4 package)"
+  - label: "Alpöge and Buckmaster, tristanbuckmaster/navier-stokes (repository, created 2026-11-20)"
     url: "https://github.com/tristanbuckmaster/navier-stokes"
+  - label: "Alpöge and Buckmaster, Finite-time blow-up for the Navier–Stokes equations (paper, PDF, 79 pages, version of 2026-11-20)"
+    url: "https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf"
+  - label: "tristanbuckmaster/navier-stokes, lean/README.md (what the Lean package does and does not formalize)"
+    url: "https://github.com/tristanbuckmaster/navier-stokes/blob/main/lean/README.md"
   - label: "Tao, Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis (blog, 2026-11-20)"
     url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+  - label: "Alpöge, Buckmaster and Coiculescu, mcoiculescu/EulerBlowupPublic (unforced Euler blow-up, Lean; repository created 2026-11-19)"
+    url: "https://github.com/mcoiculescu/EulerBlowupPublic"
   - label: "Tao, Finite time blowup for an averaged three-dimensional Navier–Stokes equation, J. Amer. Math. Soc. 29 (2016), 601–674"
     url: "https://doi.org/10.1090/jams/838"
   - label: "Buckmaster and Vicol, Nonuniqueness of weak solutions to the Navier–Stokes equation, Annals of Mathematics 189 (2019)"
@@ -65,7 +71,7 @@ timeline:
   - date: "1822"
     text: "Claude-Louis Navier writes down a version of the equations for a viscous fluid. George Stokes derives the full form in 1845, which is why both names are on it."
   - date: "1934"
-    text: "Jean Leray proves that global weak solutions exist in 3D, and that smooth data give a smooth solution for a short time. Whether the solution stays smooth for all time, with no outside force, is the open question."
+    text: "Jean Leray proves that global weak solutions exist in 3D, and that smooth data give a smooth solution for a short time. Whether the solution stays smooth for all time, with no outside force, was the open question for 90 years (a blow-up claim appeared in November 2026, see below)."
   - date: "1951"
     text: "Eberhard Hopf proves the existence of weak solutions on bounded domains."
   - date: "1982"
@@ -94,8 +100,10 @@ timeline:
     text: "OpenAI posts manuscripts (family 376 of openai/math, also one dated 2026-10-06) on universal computation in forced Navier–Stokes flows, with Lean comparator statements. A secondary result next to the breakdown proof; raw research data, not reviewed by the community."
   - date: "2026-10-06"
     text: "Bastounis, Circelli and Hansen post arXiv:2610.08144 (preprint, not peer reviewed). It argues that AI autoformalisation can fail to be faithful to the natural-language text, and shows that the formalized Lean proof does not correspond to the natural-language proof of blow-up. The abstract does not claim that the Lean theorem is false."
+  - date: "2026-11-19"
+    text: "Alpöge, Buckmaster and Matei Coiculescu publish a human-readable, Lean-formalized proof of finite-time blow-up for the unforced incompressible Euler equations (github.com/mcoiculescu/EulerBlowupPublic, created this day; announced by Tao on 2026-11-20). Euler has no viscosity, so it does not decide (A) or (B). Not peer reviewed."
   - date: "2026-11-20"
-    text: "Levent Alpöge and Tristan Buckmaster post the manuscript “Finite-time blow-up for the Navier–Stokes equations” (79 pages) with a Lean 4 package of about 600,000 lines (github.com/tristanbuckmaster/navier-stokes), claiming blow-up with no outside force. The repository says the interval-arithmetic check of its numerical certificate is not formalized and the certificate is not included. The same day Terence Tao writes that the paper is technically human-readable but needs a professional write-up, and points to a separate Lean-formalized proof of unforced 3D Euler blow-up by Alpöge, Buckmaster and Coiculescu. Not peer reviewed; found by the tracker on 2026-12-03."
+    text: "Levent Alpöge and Tristan Buckmaster post “Finite-time blow-up for the Navier–Stokes equations” (79 pages, github.com/tristanbuckmaster/navier-stokes), claiming smooth data on R^3 and on the torus whose unforced solutions blow up in finite time, which disproves (A) and (B) and so proves (C) and (D). The Lean package proves that a certain profile implies blow-up, but the numerical certificate check is outside Lean and the certificate is not yet released. Tao calls the paper technically human-readable but in need of a professional write-up. Not peer reviewed; formal-conjectures still lists (A) and (B) as open on 2026-12-03."
   - date: "2026-11"
     text: "Recent activity in our feed: arXiv papers on a potential type II singular model of the Navier–Stokes equations (2026-11-19) and on local Reynolds number criteria for regularity (2026-11-23). Their correctness is not assessed here."
 tags: ["fluid dynamics", "PDE", "blow-up", "Millennium Prize", "vorticity", "Lean 4"]
@@ -118,7 +126,7 @@ Here is the strange part. For about 90 years nobody could prove that these rules
 
 In September 2026 OpenAI announced an answer to one version of the question: yes, it can, if you are allowed to push the fluid with a smooth outside force, like a gentle, well-chosen stirring. Start with fluid at rest, push it smoothly, and the swirl it builds spirals in on itself and becomes infinitely fast at a finite moment. A computer program has checked the proof step by step in a language called Lean. Other mathematicians are still reading it, and one team says the computer-checked version may not say what the written paper says.
 
-The version most people have in mind is still open: leave the fluid alone, with no outside push at all. Can a smooth swirl then blow up by itself? Nobody knows. In a flat, 2D fluid we know the answer: it never happens.
+The version most people have in mind is a different question: leave the fluid alone, with no outside push at all. Can a smooth swirl then blow up by itself? In November 2026 two mathematicians, Levent Alpöge and Tristan Buckmaster, posted a 79-page paper claiming that it can. Their idea has two steps. First a computer builds a swirl that almost solves the equations and shrinks in a regular, repeating pattern. Then a proof shows that a true solution sits right next to that near-solution and blows up the same way. A computer program (Lean) has checked the second half: if such a swirl exists, the fluid breaks down. What Lean has not checked is the first half, the claim that the computer-built swirl is close enough. That check is a long, careful numerical computation done outside Lean, and the data it uses has not been published yet. So this is a serious claim from well-known experts, which Terence Tao describes as technically readable but still in need of a careful, professional write-up. It is not yet confirmed. In a flat, 2D fluid we know the answer: blow-up never happens.
 
 Why does the push count? The prize rules written by the Clay Institute list four possible answers, and two of them allow a smooth outside force. Proving any one of the four wins the problem, so the pushed version counts. OpenAI says it does not intend to claim the prize, and no decision from Clay is known.
   </Level>
@@ -132,11 +140,13 @@ Why is 2D solved and 3D not? The key quantity is vorticity $\omega = \nabla\time
 
 "Blow-up" means that a smooth solution reaches a finite time $T$ at which the velocity or its derivatives become infinite. The Clay problem lists four ways to settle things. (A) and (B): prove that it never happens, for smooth, finite-energy data with no outside force, in all of space (A) or on a periodic box, the torus (B). (C) and (D): find smooth data and a smooth outside force $f$ for which it does happen, in all of space (C) or on the torus (D). Any one of the four is enough.
 
-Why does the force matter? With a force you may push the fluid in a carefully designed way. A force is a legitimate part of the equations and is used in engineering, so a smooth force that drives a smooth flow to infinite speed is a real singularity of a real equation. But it is a weaker statement than blow-up with no force, because the force can be tuned to help. That is why (A) and (B), which have no force, are widely seen as the heart of the problem, and they remain open.
+Why does the force matter? With a force you may push the fluid in a carefully designed way. A force is a legitimate part of the equations and is used in engineering, so a smooth force that drives a smooth flow to infinite speed is a real singularity of a real equation. But it is a weaker statement than blow-up with no force, because the force can be tuned to help. That is why (A) and (B), which have no force, are widely seen as the heart of the problem. Until November 2026 they were open; they now carry a claimed disproof, described below.
 
 Engineers do not wait. Computational fluid dynamics solves discretized versions of the equations on supercomputers, and the results match experiments. That is a good sign that the equations describe real fluids, but a simulation can never prove that a solution stays smooth, or breaks down, at every smaller scale.
 
 In September 2026 OpenAI released a paper and a Lean formalization proving (C) and (D): for every positive viscosity there is smooth initial data (a fluid at rest, in the announcement) and a smooth force for which no global smooth solution exists, with finite energy all along the way. In their description the solution is a vortex that spirals inward and stretches like spaghetti while its energy stays finite. OpenAI also released a second result for the Euler equations (the same equations without viscosity) with no force: smooth, compactly supported data that develop a singularity in finite time. That is an unforced blow-up, but for the equations without viscosity, so it does not settle (A) or (B).
+
+Then, on 20 November 2026, Alpöge and Buckmaster posted a manuscript claiming blow-up for the unforced Navier–Stokes equations themselves, which would disprove (A) and (B). The method is computer-assisted. A computer first finds a numerical approximation to a self-similar flow, one that repeats itself at smaller and smaller scales as the singular time approaches. Rigorous perturbation theory then shows that an exact solution lies near that approximation. A Lean formalization proves that such an exact profile gives blow-up, and that a suitable certificate (the approximate solution plus explicit inequalities) gives such a profile. What is not in Lean is the check that the actual numerical data satisfy those inequalities. It was done with interval arithmetic and is not public: the authors say the certificate will be released soon and give its hash. Until it is released and independently rerun, the claim depends on that unseen computation. Nobody has certified it as a Clay solution, and DeepMind’s formal-conjectures project still lists (A) and (B) as open.
 
 Two cautions. The result was produced by an internal OpenAI model and is new: it has not gone through peer review, and a preprint argues that the Lean proof does not correspond to the natural-language proof. And a separate 2026 OpenAI result, that forced flows can act as a computer for any Turing machine, is a different, secondary theorem: those flows stay smooth. It does revive an old idea from Terence Tao that a fluid computer might be made to build its own singularity.
   </Level>
@@ -148,7 +158,7 @@ On $\mathbb{R}^3$ (or the torus $\mathbb{R}^3/\mathbb{Z}^3$), with viscosity $\n
 
 $$\partial_t u + (u\cdot\nabla)u = \nu\Delta u - \nabla p + f, \qquad \nabla\cdot u = 0, \qquad u(\cdot,0) = u_0.$$
 
-In Fefferman's official statement there are four possible answers. (A) For every smooth, divergence-free $u_0$ on $\mathbb{R}^3$ whose derivatives all decay faster than any power of $|x|$, and with $f=0$, there is a smooth solution on $\mathbb{R}^3\times[0,\infty)$ with bounded energy. (B) The same on the torus $\mathbb{R}^3/\mathbb{Z}^3$, with periodic data. (C) On $\mathbb{R}^3$ there is such a $u_0$ and a smooth, rapidly decaying force $f$ for which no smooth solution exists on all of $[0,\infty)$. (D) The same on the torus, with a smooth periodic force. Proving any one of the four settles the problem. As of December 2026, (C) and (D) are claimed proved (see below) and (A) and (B) are open.
+In Fefferman's official statement there are four possible answers. (A) For every smooth, divergence-free $u_0$ on $\mathbb{R}^3$ whose derivatives all decay faster than any power of $|x|$, and with $f=0$, there is a smooth solution on $\mathbb{R}^3\times[0,\infty)$ with bounded energy. (B) The same on the torus $\mathbb{R}^3/\mathbb{Z}^3$, with periodic data. (C) On $\mathbb{R}^3$ there is such a $u_0$ and a smooth, rapidly decaying force $f$ for which no smooth solution exists on all of $[0,\infty)$. (D) The same on the torus, with a smooth periodic force. Proving any one of the four settles the problem. As of December 2026, (C) and (D) are claimed proved (see below) and (A) and (B) are formally listed as open, though a November 2026 manuscript claims to disprove them (see below).
 
 ## Weak solutions and the energy inequality
 
@@ -200,9 +210,21 @@ These are exactly alternatives (C) and (D) of Fefferman's statement, so by the r
 
 Companion result for Euler: OpenAI's second paper constructs smooth, compactly supported, divergence-free data on $\mathbb{R}^3$ whose solution of the unforced incompressible Euler equations ($\nu=0$, $f=0$) has a finite-time singularity: the $C^1$ norm becomes unbounded and $\int\|\omega\|_{L^\infty}\,dt$ diverges, consistent with Beale–Kato–Majda. The announcement also reports that Alpöge and Buckmaster, with an internal Anthropic model, had obtained a result for forced Euler, and that OpenAI recognizes their priority there. I did not read that work.
 
+## The November 2026 claim: unforced blow-up
+
+Alpöge and Buckmaster (paper "Finite-time blow-up for the Navier–Stokes equations", 79 pages, version of 20 November 2026; repository tristanbuckmaster/navier-stokes, created the same day) claim: there are smooth, compactly supported, divergence-free initial data on $\mathbb{R}^3$, and smooth divergence-free data on $\mathbb{T}^3$, whose solutions of the unforced 3D Navier–Stokes equations blow up in finite time. In the abstract's words, "This disproves the statements (A) and (B) of the Millennium Prize problem as formulated by Fefferman, and hence proves the statements (C) and (D)." The blow-up rate is $(T-t)^{-1/4}$ in $\dot H^1$, and in self-similar variables the solution converges to a backward discretely self-similar solution.
+
+- Method (also per Tao): numerically construct an approximate discretely self-similar solution, then use rigorous perturbation theory to turn it into an exact one. Theorem 1.1 says that one smooth discretely self-similar profile implies blow-up; Theorem 7.1 says that a profile exists near a certificate, an approximate solution satisfying explicit inequalities. The certificate is checked in 128-bit interval arithmetic (Arb via FLINT).
+- Split between Lean and non-Lean: the Lean package (Lean v4.33.1 and Mathlib, about 2,270 files and 600,000 lines) formalizes profile implies blow-up, certificate implies (weak) profile, and a cell-system condition implies blow-up. It does not formalize that the actual certificate satisfies those conditions. That computation lies outside Lean, and the certificate is not in the repository: the paper says it "will be released soon" and gives its hash, `3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5`. The README also notes a patch of 20 November 2026 and that the package was not rebuilt when the repository was assembled. The formalization came first and the paper's proofs differ from the Lean proofs, though their statements match.
+- Assessment: Tao calls the paper technically human-readable and the general strategy broadly clear, but says more work is needed for a professionally written proof, and that it is the less "digested" of the two announced unforced results. Both were written with heavy AI assistance, in his words.
+- Status: not peer reviewed, and the DeepMind formal-conjectures file lists `navier_stokes_existence_and_smoothness_R3` and `..._periodic` (A and B) as `open` as of 2026-12-03. No Clay decision is known.
+- What would settle it: release of the certificate, an independent interval-arithmetic check that it satisfies the inequalities, and acceptance by formal-conjectures and the community, ideally with the certificate check brought into Lean or independently reproduced.
+
+Companion unforced Euler result (Alpöge, Buckmaster and Coiculescu, repository mcoiculescu/EulerBlowupPublic, created 2026-11-19): a human-readable, Lean-formalized proof of finite-time blow-up for the unforced incompressible Euler equations. It has no viscosity, so it does not decide (A) or (B).
+
 ## What is still open
 
-(A) and (B), global regularity for unforced flows, are not touched: a smooth force is exactly the extra freedom (C) and (D) use. A singularity for unforced Navier–Stokes with viscosity would need the nonlinearity alone to beat viscosity, and the Euler result has no viscosity to beat. DeepMind's formal-conjectures project keeps (A) and (B) marked open. The ESS and Prodi–Serrin criteria above still say what an unforced blow-up would have to look like.
+Before November 2026, (A) and (B) were plainly open, since a smooth force is exactly the extra freedom (C) and (D) use. They are now the subject of the claim above: a singularity for unforced Navier–Stokes means the nonlinearity alone beats viscosity, which the Euler result cannot show because it has no viscosity to beat. Until the certificate is released and checked, DeepMind's formal-conjectures project keeps (A) and (B) marked open, and so does this page. The ESS and Prodi–Serrin criteria above still say what an unforced blow-up has to look like.
 
 ## Status and caveats
 
@@ -254,9 +276,21 @@ If the Lean kernel accepts the proof of exactly the statement above (and Compara
 
 - the statement says what the Clay problem means: someone has to read the definitions (`InitialVelocityConditionDecay`, `ForceConditionDecay`, the junk value of `fderiv` at non-differentiable points) against Fefferman's text; DeepMind's formal-conjectures statement was written as a formalization of Fefferman's text, but I did not audit it myself;
 - the Lean proof is a translation of the natural-language paper. Bastounis, Circelli and Hansen (arXiv:2610.08144, preprint) argue that AI autoformalisation can silently change the argument, and that here the formalized Lean proof does not correspond to the natural-language proof of blow-up. Their abstract does not say the Lean theorem is false, so the two readings fit together: the Lean theorem may be true and correctly stated, while the written paper is not the proof of it. How much that matters for the Clay problem depends on whether the Lean statement is accepted as the problem, which formal-conjectures has done;
-- anything about (A) or (B), or about the problem of unforced blow-up. Nothing here is a Lean statement of those, other than the open statements in formal-conjectures.
+- anything about (A) or (B), or about the problem of unforced blow-up. Nothing in OpenAI's repository is a Lean statement of those; the open statements are in formal-conjectures, and the unforced claim of Alpöge and Buckmaster has its own package, described next.
 
 I found no Lean FRO certification and no Clay decision.
+
+## The unforced claim: what the Lean package proves
+
+The Alpöge–Buckmaster package (tristanbuckmaster/navier-stokes, `lean/`, with its README) is organized as comparator challenge files, which permit only the axioms `propext`, `Quot.sound` and `Classical.choice`:
+
+- `Challenge.lean` states `breakdown_on_space` and `breakdown_on_torus` with the hypothesis `PeriodicSimilarityProfileExists`. The conclusions `BreakdownOnSpace` and `BreakdownOnTorus` say: for every viscosity there is a smooth, compactly supported, divergence-free datum on $\mathbb{R}^3$ with no global smooth solution of bounded energy, and a smooth periodic datum with no global smooth periodic solution.
+- `ExtendedCertificateChallenge.lean` states that a certificate (`IsExtendedCertificate`) gives a weak profile.
+- `CellLayerChallenge.lean` states that data satisfying `CellSystemCondition` give both breakdowns.
+
+Read these as implications. "Lean proves that a profile gives blow-up" is not "Lean proves blow-up": to get the unconditional statement one still has to show that the real certificate data satisfy `IsExtendedCertificate` or `CellSystemCondition`. That is a rigorous interval-arithmetic computation done outside Lean, and the certificate itself is not released. So the Lean artifact is a verified reduction, and the remaining gap is a computation that others can rerun once the certificate is public. Compare this with OpenAI's forced result, where the headline statements (C) and (D) are proved outright in Lean with no external computation hypothesis, subject to the faithfulness critique above. I did not build the package; its README says it was patched on 2026-11-20 and not rebuilt when the repository was assembled.
+
+The separate Euler repository (mcoiculescu/EulerBlowupPublic) formalizes unforced Euler blow-up; I did not inspect its Lean files.
 
 ## Mathlib building blocks
 
@@ -287,7 +321,7 @@ def ZeroDataSolution (ν : ℝ) (f u : Velocity) (p : Pressure) : Prop :=
 
 Its main theorem, `balanced_three_stack_realization`, says that for every finite machine `M` and input `w` there is a smooth velocity and a force built from it, for every `ν > 0` the pair solves the equations from rest, and a fixed particle enters a fixed box if and only if `Halts M w`. That file is also a comparator challenge with a `sorry` proof, and the repository lists its community review as unchecked. It is not blow-up: the flows stay smooth.
 
-In the map below, gray nodes are in Mathlib, green ones are known results (the descriptions say who verified what; the OpenAI proof and statements (C) and (D) are the Lean-formalized ones, and most others are peer-reviewed paper results without Lean), and pink ones are what is still missing, namely the unforced alternatives (A) and (B). Click a node to see its explanation.
+In the map below, gray nodes are in Mathlib, green ones are known results (the descriptions say who verified what; the OpenAI proof and statements (C) and (D) are the Lean-formalized ones, and most others are peer-reviewed paper results without Lean), and pink ones are what is still missing: the unforced alternatives (A) and (B) are claimed disproved by Alpöge and Buckmaster, but the pink gap node is the certificate check that lies outside Lean and awaits the release of the certificate. Click a node to see its explanation.
 
 <LeanGraph client:visible data={graph} />
   </Level>

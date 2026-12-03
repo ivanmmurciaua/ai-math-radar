@@ -558,7 +558,7 @@ function StretchView({ active }: { active: boolean }) {
       </svg>
       <div style={S.stats} aria-live="polite">{verdict}</div>
       <p style={S.cap}>
-        A cartoon of the 3D mechanism, not a solution of Navier–Stokes. A thin tube of rotating fluid is pulled along its axis. The fluid cannot be compressed, so the tube gets thinner as it gets longer, and the circulation around it is conserved, so the spin per unit area (the vorticity ω) grows like the stretching factor. Viscosity ν spreads the core out again: with a fixed strain, the two balance at ω = σ/(4ν). The checkbox makes the strain proportional to ω itself, as vortex stretching does in a real 3D flow, and then the outcome depends on a race between ν and σ/4. The real question is whether the true equations can lose that race. With a smooth external force they can: OpenAI’s 2026 Lean-formalized construction (see the “What was proved” tab) makes a stretched, spiralling vortex break down in finite time. Whether they can lose it with no force at all is still open. In 2D there is no stretching, which is why the problem is solved there.
+        A cartoon of the 3D mechanism, not a solution of Navier–Stokes. A thin tube of rotating fluid is pulled along its axis. The fluid cannot be compressed, so the tube gets thinner as it gets longer, and the circulation around it is conserved, so the spin per unit area (the vorticity ω) grows like the stretching factor. Viscosity ν spreads the core out again: with a fixed strain, the two balance at ω = σ/(4ν). The checkbox makes the strain proportional to ω itself, as vortex stretching does in a real 3D flow, and then the outcome depends on a race between ν and σ/4. The real question is whether the true equations can lose that race. With a smooth external force they can: OpenAI’s 2026 Lean-formalized construction (see the “What was proved” tab) makes a stretched, spiralling vortex break down in finite time. Whether they can lose it with no force at all is claimed settled by a November 2026 manuscript (Alpöge and Buckmaster, certificate not yet released), but not yet confirmed. In 2D there is no stretching, which is why the problem is solved there.
       </p>
     </div>
   );
@@ -730,9 +730,10 @@ function ComputerView({ active }: { active: boolean }) {
 
 /* ───────────── Mode 4: what was proved ───────────── */
 function ProvedView(): ReactElement {
-  const cell = (tone: 'open' | 'done'): CSSProperties => ({
+  const cell = (tone: 'open' | 'done' | 'claimed'): CSSProperties => ({
     border: '1px solid var(--line)', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.45,
-    background: tone === 'done' ? 'rgba(80,200,120,0.14)' : 'var(--bg-3)',
+    background: tone === 'done' ? 'rgba(80,200,120,0.14)' : tone === 'claimed' ? 'rgba(245,158,11,0.14)' : 'var(--bg-3)',
+    borderColor: tone === 'claimed' ? 'var(--claimed)' : undefined,
   });
   const head: CSSProperties = { fontSize: 13, color: 'var(--muted)', padding: '6px 4px', alignSelf: 'end' };
   return (
@@ -742,14 +743,14 @@ function ProvedView(): ReactElement {
         <div style={head}>Whole space R³</div>
         <div style={head}>Torus R³/Z³</div>
         <div style={head}>No force (f = 0)</div>
-        <div style={cell('open')}>(A) Smooth solutions always exist. Open.</div>
-        <div style={cell('open')}>(B) Smooth solutions always exist. Open.</div>
+        <div style={cell('claimed')}>(A) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
+        <div style={cell('claimed')}>(B) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
         <div style={head}>Smooth force allowed</div>
         <div style={cell('done')}>(C) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
         <div style={cell('done')}>(D) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
       </div>
       <p style={S.cap}>
-        The four alternatives of the official Clay statement. Proving any one of them answers the Clay problem. OpenAI’s manuscript and Lean files establish (C) and (D) for every positive viscosity: smooth data and a smooth force for which no global smooth solution exists. DeepMind’s formal-conjectures project marks (C) and (D) as solved and keeps (A) and (B), the unforced versions most people have in mind, as open. A preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language proof, and no Clay decision is known.
+        The four alternatives of the official Clay statement. Proving any one of them answers the Clay problem. OpenAI’s manuscript and Lean files establish (C) and (D) for every positive viscosity: smooth data and a smooth force for which no global smooth solution exists. DeepMind’s formal-conjectures project marks (C) and (D) as solved and still lists (A) and (B), the unforced versions most people have in mind, as open. In the amber cells, a November 2026 manuscript by Alpöge and Buckmaster claims to disprove (A) and (B) by blow-up without force. Its Lean package proves that a certificate gives a profile and a profile gives blow-up, but the check that the actual certificate qualifies is a numerical interval-arithmetic computation outside Lean, and the certificate is not yet released. A preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language proof, and no Clay decision is known.
       </p>
     </div>
   );
