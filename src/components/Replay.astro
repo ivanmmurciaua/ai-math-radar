@@ -1,0 +1,37 @@
+---
+/** Independent replay verdicts from cert-machine for one problem (see scripts/ingest-certmachine.mjs). */
+import certMachine from '../data/repos/cert-machine.json';
+import { REPLAY } from './labels';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const entry = (certMachine as any).problems?.[slug] as { rows: { id: string; label: string; verdict: string; why: string; date: string; url: string }[] } | undefined;
+---
+{entry && (
+  <section>
+    <h2>Independent replay</h2>
+    <p class="muted">
+      <a href="https://github.com/carlostoledo1891/cert-machine">cert-machine</a> (Carlos Toledo, MIT) re-runs published Lean proofs
+      with Comparator under Lean’s kernel and the independent kernel nanoda, sharing no code with the claimant.
+      REFUSED means the replay could not confirm the claim (a job failed or was stopped), not that the claim is false.
+    </p>
+    <ul class="replay">
+      {entry.rows.map((r) => {
+        const w = REPLAY[r.verdict as keyof typeof REPLAY] ?? REPLAY.OTHER;
+        return (
+          <li>
+            <span class="pill" style={`color:${w.color}`} title={w.help}>{r.verdict}</span>
+            <a href={r.url}>{r.label}</a>
+            <span class="mono muted">{r.date}</span>
+            <p class="muted">{r.why}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+<style>
+  .replay { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .replay li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .7rem; align-items: baseline; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .replay li p { grid-column: 1 / -1; margin: 0; font-size: .82rem; }
+  .replay .mono { font-size: .75rem; }
+</style>

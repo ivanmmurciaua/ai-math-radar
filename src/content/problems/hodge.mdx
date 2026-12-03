@@ -6,7 +6,7 @@ area: "Algebraic geometry"
 status: partial
 verification: lean-partial
 breakRisk: 18
-riskNote: "Updated 2026-12-02. The general conjecture is open and nothing in the 2026 results settles it. What exists is a partial result: on 6 October 2026 OpenAI posted a manuscript proving the rational Hodge conjecture for complex abelian varieties with complex multiplication (CM), in every dimension and codimension, with a Lean statement and solution (openai/math family 32). openai/math is raw research data, with review status unchecked: no peer review, no independent audit of the Lean library. The Lean scope document says it formalizes only the CM abelian variety theorem itself, using a Hodge-theory setup from a community repository; the consequences for the Tate and Hodge standard conjectures are outside it. CM abelian varieties are a very special family, so even if everything checks out, the distance to the general conjecture stays large. Recent related manuscripts from the same project were withdrawn on 7 October 2026 (Weil classes on split abelian eightfolds and two dependants); the CM paper was not among them. 18 reflects unusually active AI-assisted progress on special cases, not a close approach to the full problem."
+riskNote: "Updated 2026-12-02. The general conjecture is open and nothing in the 2026 results settles it. What exists is a partial result: on 6 October 2026 OpenAI posted a manuscript proving the rational Hodge conjecture for complex abelian varieties with complex multiplication (CM), in every dimension and codimension, with a Lean statement and solution (openai/math family 32). openai/math is raw research data, with review status unchecked: no peer review, no independent audit of the Lean library. The Lean scope document says it formalizes only the CM abelian variety theorem itself, using a Hodge-theory setup from a community repository; the consequences for the Tate and Hodge standard conjectures are outside it. CM abelian varieties are a very special family, so even if everything checks out, the distance to the general conjecture stays large. Recent related manuscripts from the same project were withdrawn on 7 October 2026 (Weil classes on split abelian eightfolds and two dependants); the CM paper was not among them. 18 reflects unusually active AI-assisted progress on special cases, not a close approach to the full problem. Independent replay: cert-machine's single attempt on 2026-10-27 ended without a result (the runner terminated the job), so the Lean proof has not been independently confirmed; this is not a refutation."
 year:
   posed: 1950
 solvers: []
@@ -47,6 +47,8 @@ timeline:
     text: "OpenAI withdraws three related manuscripts (Algebraicity of Weil classes on split abelian eightfolds, Algebraicity of Kuga–Satake Correspondences for K3 Surfaces, The rational Hodge conjecture for products of K3 surfaces) after a sign error. The CM paper is not on the list."
   - date: "2026-10-29"
     text: "openai/math adjusts diverging namespaces between the Comparator challenge and the solution for family 32."
+  - date: "2026-10-27"
+    text: "cert-machine attempts an independent replay of the Hodge CM challenge; the runner terminates the job, so it stays unconfirmed (not refuted)."
 tags: ["Hodge conjecture", "algebraic cycles", "abelian varieties", "complex multiplication", "Millennium Prize", "Lean 4", "openai/math"]
 ---
 import HodgeViz from '../../components/viz/HodgeViz.tsx';

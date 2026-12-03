@@ -1,6 +1,6 @@
 ---
 /** How to read the site: the break-risk gauge, the status labels and the verification levels. */
-import { STATUS, VERIFICATION, RISK_BANDS } from './labels';
+import { STATUS, VERIFICATION, RISK_BANDS, REPLAY } from './labels';
 const bands = [...RISK_BANDS].reverse();
 ---
 <div class="legend">
@@ -31,6 +31,15 @@ const bands = [...RISK_BANDS].reverse();
     <ul>
       {Object.values(VERIFICATION).map((v) => (
         <li><span class="pill" style={`color:${v.color}`}>{v.label}</span><span>{v.help}</span></li>
+      ))}
+    </ul>
+  </div>
+  <div class="block">
+    <h3>Independent replay</h3>
+    <p class="muted">From <a href="https://github.com/carlostoledo1891/cert-machine">cert-machine</a>: published Lean proofs rebuilt by a third party under two kernels. Shown on a page when available.</p>
+    <ul>
+      {(['CERTIFIED', 'REFUSED', 'REFUTED'] as const).map((k) => (
+        <li><span class="pill" style={`color:${REPLAY[k].color}`}>{k}</span><span>{REPLAY[k].help}</span></li>
       ))}
     </ul>
   </div>

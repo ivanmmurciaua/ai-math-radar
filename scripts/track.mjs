@@ -4,7 +4,8 @@
 // Everything ends up in src/data/feed.json. The fine-grained rating (riskDelta, summary)
 // is done afterwards by the scheduled Claude agent: see CLAUDE_TRACKER.md.
 import { ingest } from './ingest-repos.mjs';
-import { appendFeed, clip, getText, idOf, today, loadWatch, matchProblems, plain } from './lib.mjs';
+import { ingestCertMachine } from './ingest-certmachine.mjs';
+import { appendFeed, clip, getText, idOf, today, loadWatch, matchProblems, plain, readJSON, writeJSON, p } from './lib.mjs';
 
 const DAYS_BACK = Number(process.env.TRACK_DAYS ?? 7);
 const watch = await loadWatch();
@@ -64,6 +65,25 @@ for (const pr of anthropic.projects) {
     signal: 'formalization', addedBy: 'action',
   });
 }
+
+// cert-machine: independent replays of published Lean proofs. A change in a problem's headline verdict
+// (for example Hodge going from "not confirmed" to "certified") becomes a signal.
+try {
+  const before = await readJSON(p('src/data/repos/cert-machine.json'), null);
+  const after = await ingestCertMachine();
+  await writeJSON(p('src/data/repos/cert-machine.json'), after);
+  for (const [slug, v] of Object.entries(after.problems)) {
+    const was = before?.problems?.[slug]?.headline ?? null;
+    if (!v.headline || v.headline === was) continue;
+    items.push({
+      id: idOf(`cert-machine-${slug}-${v.headline}-${after.sha}`), date: today(), problems: [slug],
+      source: 'github', url: `https://github.com/carlostoledo1891/cert-machine/tree/${after.sha}/certs`,
+      title: `Independent replay (cert-machine): ${slug} headline is now ${v.headline}${was ? ` (was ${was})` : ''}`,
+      summary: v.rows.map((r) => `${r.id}: ${r.verdict}`).join('; ').slice(0, 400),
+      signal: v.headline === 'refuted' ? 'retraction' : 'formalization', addedBy: 'action',
+    });
+  }
+} catch (e) { console.warn(`cert-machine failed: ${e.message}`); }
 
 // ── 2. arXiv ─────────────────────────────────────────────────────────────────
 // The arXiv search API (export.arxiv.org) answers 403 to us since 2026-12-02, so we read the

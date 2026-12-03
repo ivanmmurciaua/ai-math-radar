@@ -41,3 +41,21 @@ export const VERIFICATION = {
 
 export type Status = keyof typeof STATUS;
 export type Verification = keyof typeof VERIFICATION;
+
+/** Words used by independent replays (cert-machine) and what they mean here. */
+export const REPLAY = {
+  CERTIFIED: { color: 'var(--solved)', help: 'The replay rebuilt the published Lean proof and both kernels accepted it against the stated theorem.' },
+  REFUSED:   { color: 'var(--open)', help: 'The replay could not confirm the claim: a job failed or was stopped (memory, time, cost). Not a refutation.' },
+  REFUTED:   { color: 'var(--disproved)', help: 'The replay found the claim false, with the object that breaks it.' },
+  PARTIAL:   { color: 'var(--partial)', help: 'Part of the claim was confirmed.' },
+  MIXED:     { color: 'var(--claimed)', help: 'Some parts confirmed, others not.' },
+  OTHER:     { color: 'var(--muted)', help: 'See the record for what this verdict means.' },
+} as const;
+
+/** One-line summary of the replay of a problem's headline result, for the tier list. */
+export const REPLAY_HEADLINE = {
+  certified: { text: 'replayed ✓', color: 'var(--solved)', help: 'An independent replay rebuilt the headline Lean proof and both kernels accepted it.' },
+  partial: { text: 'replayed (partly)', color: 'var(--partial)', help: 'An independent replay confirmed part of the headline result; other checks were not run or not confirmed.' },
+  'not-confirmed': { text: 'replay not confirmed', color: 'var(--muted)', help: 'An independent replay was attempted but could not confirm the headline result (job failed or stopped).' },
+  refuted: { text: 'replay refuted', color: 'var(--disproved)', help: 'An independent replay found the headline claim false.' },
+} as const;
