@@ -1,0 +1,187 @@
+{
+  "title": "Hadwiger's conjecture: problem map",
+  "note": "Map of the Lean statement in openai/math family 157 (read from the Comparator file and scope note, not the proof files); the construction node is a placeholder for the part I did not read",
+  "nodes": [
+    {
+      "id": "chrom",
+      "label": "chromaticNumber",
+      "kind": "mathlib",
+      "plain": "Mathlib's chromatic number of a simple graph: the least number of colours in a proper colouring, as an ENat that is infinite when no finite colouring exists. In Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean.",
+      "ref": "SimpleGraph.chromaticNumber"
+    },
+    {
+      "id": "indep",
+      "label": "indepNum",
+      "kind": "mathlib",
+      "plain": "Mathlib's independence number: the size of the largest set of pairwise non-adjacent vertices, as a natural number (it is a supremum, so only meaningful for finite graphs). In Mathlib/Combinatorics/SimpleGraph/Clique.lean.",
+      "ref": "SimpleGraph.indepNum"
+    },
+    {
+      "id": "induce",
+      "label": "SimpleGraph.induce",
+      "kind": "mathlib",
+      "plain": "The subgraph induced by a set of vertices. Used to say that a branch set is connected inside the graph.",
+      "ref": "SimpleGraph.induce"
+    },
+    {
+      "id": "conn",
+      "label": "SimpleGraph.Connected",
+      "kind": "mathlib",
+      "plain": "Mathlib's predicate that a graph is connected: it is nonempty and any two vertices are joined by a walk.",
+      "ref": "SimpleGraph.Connected"
+    },
+    {
+      "id": "minor",
+      "label": "HasCliqueMinor",
+      "kind": "def",
+      "plain": "OpenAI's definition in the Comparator file: G has a clique minor of order t when there are t branch sets B i that are each connected in G, pairwise disjoint, and pairwise joined by at least one edge. This is the standard definition.",
+      "lean": "def HasCliqueMinor {V : Type} (G : SimpleGraph V) (t : ℕ) : Prop :=\n  ∃ B : Fin t → Set V,\n    (∀ i, (G.induce (B i)).Connected) ∧\n    (∀ i j, i ≠ j → Disjoint (B i) (B j)) ∧\n    (∀ i j, i ≠ j → ∃ v ∈ B i, ∃ w ∈ B j, G.Adj v w)",
+      "ref": "OAI.LinearListHadwiger.HasCliqueMinor"
+    },
+    {
+      "id": "hnum",
+      "label": "hadwigerNumber",
+      "kind": "def",
+      "plain": "The Hadwiger number h(G): the supremum of the orders t of clique minors of G, defined with sSup on natural numbers.",
+      "lean": "noncomputable def hadwigerNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sSup {t : ℕ | HasCliqueMinor G t}",
+      "ref": "OAI.LinearListHadwiger.hadwigerNumber"
+    },
+    {
+      "id": "cmn",
+      "label": "connectedMatchingNumber",
+      "kind": "def",
+      "plain": "The size of the largest family of disjoint edges that pairwise touch, defined in the same file. The statement also shows it stays below m/100 for the constructed graphs, an extra property of the examples that the conjecture itself does not need.",
+      "lean": "noncomputable def connectedMatchingNumber (G : SimpleGraph V) : ℕ :=\n  sSup {n : ℕ | ∃ M : Finset (Finset V), IsTouchingMatching G M ∧ M.card = n}",
+      "ref": "OAI.HadwigerMatching.connectedMatchingNumber"
+    },
+    {
+      "id": "conj",
+      "label": "Hadwiger's statement",
+      "kind": "def",
+      "plain": "The conjecture as a Lean proposition: for every number of vertices m and every simple graph on Fin m, the chromatic number is at most the Hadwiger number. It is not stated as a separate definition in the file, it appears as the body of the negated theorem.",
+      "lean": "∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n  G.chromaticNumber ≤ ↑(hadwigerNumber G)"
+    },
+    {
+      "id": "alpha2",
+      "label": "chi ≥ m/2 when α ≤ 2",
+      "kind": "lemma",
+      "plain": "Plain counting: if no three vertices are pairwise non-adjacent, every colour class has at most 2 vertices, so at least m/2 colours are needed. This is the easy half of the argument; I have not located the Lean lemma that proves it."
+    },
+    {
+      "id": "family",
+      "label": "Counterexample family",
+      "kind": "lemma",
+      "plain": "The construction itself: for every size bound M, a graph on m ≥ max M 5 vertices with independence number at most 2 and Hadwiger number below 26m/75 + 2/3. This is the hard part. I have read the Comparator statement and the scope note, not the proof files, so I do not describe the construction here."
+    },
+    {
+      "id": "exists",
+      "label": "exists_counterexamples",
+      "kind": "theorem",
+      "plain": "For every M there is m ≥ max M 5 and a graph G on Fin m with indepNum ≤ 2, connectedMatchingNumber < m/100, hadwigerNumber < 26m/75 + 2/3 < m/2 ≤ chromaticNumber, so hadwigerNumber < chromaticNumber. Quoted from HadwigerCounterexample.lean, where it is stated with sorry for Comparator.",
+      "lean": "theorem exists_counterexamples (M : ℕ) : ∃ m : ℕ, max M 5 ≤ m ∧\n    ∃ G : SimpleGraph (Fin m), G.indepNum ≤ 2 ∧\n      (connectedMatchingNumber G : ℚ) < (m : ℚ) / 100 ∧\n      (hadwigerNumber G : ℚ) < 26 * (m : ℚ) / 75 + 2 / 3 ∧\n      26 * (m : ℚ) / 75 + 2 / 3 < (m : ℚ) / 2 ∧\n      (m : ℚ) / 2 ≤ (G.chromaticNumber.toNat : ℚ) ∧\n      hadwigerNumber G < G.chromaticNumber.toNat ∧\n      G.chromaticNumber ≠ ⊤ ∧\n      G.chromaticNumber = ↑(G.chromaticNumber.toNat) := by\n  sorry",
+      "ref": "OAI.HadwigerCounterexample.exists_counterexamples"
+    },
+    {
+      "id": "main",
+      "label": "not_hadwiger_conjecture",
+      "kind": "main",
+      "plain": "Hadwiger's conjecture is false: it is not true that every finite simple graph has chromatic number at most its Hadwiger number. Follows from exists_counterexamples. Proof independently replayed under Lean's kernel and nanoda by cert-machine (CERTIFIED, 2026-10-10); no peer review.",
+      "lean": "theorem not_hadwiger_conjecture :\n    ¬ (∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n      G.chromaticNumber ≤ ↑(hadwigerNumber G)) := by\n  sorry",
+      "ref": "OAI.HadwigerCounterexample.not_hadwiger_conjecture"
+    },
+    {
+      "id": "listh",
+      "label": "Linear list bound",
+      "kind": "theorem",
+      "plain": "Also formalized in family 157 (ListHadwiger.lean): a universal integer C with list chromatic number at most C times the Hadwiger number for every finite nonempty graph. It concerns the Linear List Hadwiger conjecture, a different and weaker statement than Hadwiger's own. I have not read this Lean statement, only the scope note, and it uses list colouring, which this graph does not draw."
+    },
+    {
+      "id": "frac",
+      "label": "Fractional strengthening",
+      "kind": "gap",
+      "plain": "The manuscript also disproves a fractional-chromatic version of the conjecture. The family 157 scope note says this is outside the formal statement: manuscript only, not in Lean."
+    },
+    {
+      "id": "cdv",
+      "label": "Colin de Verdière consequence",
+      "kind": "gap",
+      "plain": "The second manuscript (A counterexample to the Colin de Verdière chromatic conjecture) derives a consequence for the Colin de Verdière invariant. The scope note says it is outside the formal statement: manuscript only."
+    },
+    {
+      "id": "review",
+      "label": "Peer review",
+      "kind": "gap",
+      "plain": "Missing: refereed confirmation. The Lean proof has been replayed independently, and MathWorld reports the refutation, but I found no peer-reviewed paper or arXiv version that checks the construction in prose."
+    }
+  ],
+  "edges": [
+    {
+      "from": "chrom",
+      "to": "conj"
+    },
+    {
+      "from": "hnum",
+      "to": "conj"
+    },
+    {
+      "from": "induce",
+      "to": "minor"
+    },
+    {
+      "from": "conn",
+      "to": "minor"
+    },
+    {
+      "from": "minor",
+      "to": "hnum"
+    },
+    {
+      "from": "indep",
+      "to": "exists"
+    },
+    {
+      "from": "chrom",
+      "to": "exists"
+    },
+    {
+      "from": "hnum",
+      "to": "exists"
+    },
+    {
+      "from": "cmn",
+      "to": "exists"
+    },
+    {
+      "from": "alpha2",
+      "to": "family"
+    },
+    {
+      "from": "family",
+      "to": "exists"
+    },
+    {
+      "from": "exists",
+      "to": "main"
+    },
+    {
+      "from": "conj",
+      "to": "main"
+    },
+    {
+      "from": "hnum",
+      "to": "listh"
+    },
+    {
+      "from": "main",
+      "to": "frac"
+    },
+    {
+      "from": "main",
+      "to": "cdv"
+    },
+    {
+      "from": "main",
+      "to": "review"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+---
+title: "Invariant subspace problem (Hilbert space)"
+short: "Does every bounded operator on a Hilbert space leave some smaller closed subspace fixed? Anthropic's Claude research model reports a counterexample on ℓ², checked in Lean."
+kind: famous
+area: "Functional analysis / operator theory"
+status: disproved
+verification: lean-verified
+breakRisk: 100
+riskNote: "Updated 2026-12-03: negative answer claimed by Anthropic on 2026-12-02. The repository anthropics/formal-math/isp-hilbert-spaces contains a paper by Claude (Anthropic) and a Lean 4 formalization that imports only Mathlib. The Lean proofs passed the repository CI, which runs Comparator with Lean's kernel and the independent kernel nanoda, and use only the axioms propext, Classical.choice and Quot.sound. Anthropic researchers read and confirmed the paper's argument. There is no peer review yet, no independent replication outside Anthropic's repository, and Google DeepMind's formal-conjectures still marks the separable Hilbert space case as open (checked 2026-12-03). Lean checks the proofs, but no machine checks that the statement files say what the paper says; the maintainers keep them short for that reason."
+year:
+  posed: 1954
+  solved: 2026
+solvers: ["Claude (Anthropic internal research model)"]
+leanGraph: invariant-subspace
+sources:
+  - label: "anthropics/formal-math: isp-hilbert-spaces (README, 2026-12-02)"
+    url: "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces"
+  - label: "Claude (Anthropic), A counterexample to the invariant subspace problem on ℓ² (paper.pdf)"
+    url: "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf"
+  - label: "isp-hilbert-spaces/Statement.lean (OnL2, ISP, HilbertSpaceForm; imports only Mathlib)"
+    url: "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Statement.lean"
+  - label: "isp-hilbert-spaces/DEVIATIONS.md (where the Lean route differs from the paper)"
+    url: "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/DEVIATIONS.md"
+  - label: "Google DeepMind formal-conjectures: InvariantSubspaceProblem.lean (separable Hilbert case still open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean"
+  - label: "Wikipedia: Invariant subspace problem"
+    url: "https://en.wikipedia.org/wiki/Invariant_subspace_problem"
+  - label: "Chalendar and Partington, Recent perspectives on the Invariant Subspace Problem (arXiv:2507.21834)"
+    url: "https://arxiv.org/abs/2507.21834"
+  - label: "Aronszajn and Smith, Invariant subspaces of completely continuous operators, Annals of Mathematics (1954)"
+    url: "https://doi.org/10.2307/1969637"
+  - label: "Bernstein and Robinson, Solution of an invariant subspace problem of K. T. Smith and P. R. Halmos, Pacific J. Math. (1966)"
+    url: "https://doi.org/10.2140/pjm.1966.16.421"
+  - label: "Lomonosov, Invariant subspaces for the family of operators which commute with a completely continuous operator, Funct. Anal. Appl. (1973)"
+    url: "https://doi.org/10.1007/bf01080698"
+  - label: "Enflo, On the invariant subspace problem for Banach spaces, Acta Mathematica (1987)"
+    url: "https://doi.org/10.1007/bf02392260"
+  - label: "Read, A solution to the invariant subspace problem on the space ℓ¹, Bull. London Math. Soc. (1985)"
+    url: "https://doi.org/10.1112/blms/17.4.305"
+  - label: "Enflo, On the invariant subspace problem in Hilbert spaces (arXiv:2305.15442, 2023 preprint with the opposite claim)"
+    url: "https://arxiv.org/abs/2305.15442"
+timeline:
+  - date: "Mid-20th century"
+    text: "Beurling and von Neumann find, but never publish, a positive answer for compact operators on Hilbert space (as reported by Wikipedia, which does not give a primary source)."
+  - date: "1954"
+    text: "Aronszajn and Smith publish the compact-operator case on Banach spaces in the Annals of Mathematics."
+  - date: "1966"
+    text: "Bernstein and Robinson prove it for polynomially compact operators on Hilbert space, using nonstandard analysis."
+  - date: "1973"
+    text: "Lomonosov proves that a non-scalar operator commuting with a nonzero compact operator has a hyperinvariant subspace."
+  - date: "1981-1987"
+    text: "Enflo submits his counterexample on a Banach space in 1981; it is published in Acta Mathematica in 1987."
+  - date: "1984-1985"
+    text: "Read publishes counterexamples on Banach spaces, including one on ℓ¹ (Bull. London Math. Soc., 1985)."
+  - date: "2023-05"
+    text: "Enflo posts arXiv:2305.15442 claiming a positive answer for Hilbert space. It is the opposite of the 2026 claim; this page has not found it confirmed."
+  - date: "2026-12-02"
+    text: "Anthropic adds isp-hilbert-spaces to anthropics/formal-math: a paper and a Lean 4 formalization of a bounded operator on ℓ² with no nontrivial closed invariant subspace, found by an internal Claude research model. The repository CI passes, including Comparator with Lean's kernel and nanoda."
+  - date: "2026-12-03"
+    text: "formal-conjectures still lists the separable Hilbert space case as open. No peer review of the result is known."
+tags: ["operator theory", "Hilbert space", "invariant subspace", "Lean 4", "AI-discovered", "Anthropic"]
+---
+import InvariantSubspaceViz from '../../components/viz/InvariantSubspaceViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/invariant-subspace.json';
+
+<InvariantSubspaceViz client:visible />
+
+<Levels>
+<Level id="eli5">
+Imagine a machine that takes every point of a space and moves it somewhere else: it stretches, turns and shears the whole space at once. Now look for a "room" inside the space that the machine never lets you leave. If you stand in the room, the machine moves you to another spot in the same room. Such a room is called an invariant subspace.
+
+If the space is small and finite (a flat sheet, or ordinary 3D space with a few more directions added), there is always such a room. Some direction exists along which the machine only stretches things, and that direction is a room made of one line.
+
+Now take a space with infinitely many directions. The old argument stops working, and for about seventy years nobody knew whether the machine could always leave some room (not empty, not the whole space) untouched. The question is called the invariant subspace problem.
+
+On 2 December 2026 Anthropic reported that the answer is no. An internal Claude research model found a machine on an infinite space that has no such room: the only rooms it respects are "nothing" and "everything". The proof is also written in Lean, a language that a computer can check. A person has not yet reviewed it for a journal.
+</Level>
+
+<Level id="eli18">
+A vector is a list of numbers, like $(2, 5, 1)$. A linear map $T$ turns vectors into vectors and respects addition and scaling; in coordinates it is a matrix. Most vectors change direction when you apply $T$. An eigenvector $v$ is a special vector that keeps its direction: $Tv = \lambda v$ for some number $\lambda$, called an eigenvalue. The line through $v$ is then a piece of the space that $T$ maps into itself. Such a piece is called an invariant subspace.
+
+Over the complex numbers, every square matrix has an eigenvalue. The reason is algebraic: the eigenvalues are the roots of a polynomial, and every nonconstant polynomial has a complex root. So in finite dimensions (at least 2), every $T$ has a nontrivial invariant subspace, one that is neither $\{0\}$ nor the whole space. This is true even for a rotation, which has no invariant line in the real plane but has one over the complex numbers (the first tab of the visualization).
+
+Now go to infinite dimensions. A Hilbert space is the natural infinite version of ordinary geometry. The standard example is $\ell^2$: infinite lists $(x_1, x_2, x_3, \dots)$ of complex numbers with $\sum |x_n|^2 < \infty$, with distances and angles defined by that sum. A bounded operator is a linear map that cannot blow vectors up arbitrarily. In this setting the polynomial argument fails, because an operator need not have any eigenvector at all.
+
+There is a second wrinkle. In infinite dimensions a subspace can be a "dust" of vectors that is not closed: limits of vectors in it may fall outside. Analysts only count closed subspaces, which are the ones that behave well when you take limits. Without closedness the question is too easy: the span of the orbit $x, Tx, T^2x, \dots$ of any nonzero vector is always invariant, and it is typically dense, so it is useless. With closedness, a nontrivial answer needs real work.
+
+The invariant subspace problem asks: does every bounded operator on a separable infinite-dimensional Hilbert space have a closed invariant subspace other than $\{0\}$ and the whole space? Equivalently: is there always a nonzero vector whose orbit does not fill the whole space once you close it up?
+
+What happened in December 2026: Anthropic published a paper and a Lean formalization of a bounded operator on $\ell^2$ whose only closed invariant subspaces are $\{0\}$ and $\ell^2$. For this operator every nonzero vector is "cyclic": its orbit, after closing up, fills the space. The operator was found by an internal Claude research model, and Anthropic researchers read and confirmed the argument.
+
+The second tab of the visualization shows the finite-dimensional ancestor of the idea: a "nilpotent block" $e_1 \to e_2 \to \dots \to e_n \to 0$, where one vector generates everything and the only invariant subspaces are the tails. The construction in the paper builds a tower of such blocks, each one a small perturbation of several copies of the previous one, so that the tails disappear in the limit.
+</Level>
+
+<Level id="tech">
+## Statement
+
+Let $H$ be a separable infinite-dimensional complex Hilbert space and $T \in B(H)$. A closed invariant subspace of $T$ is a closed linear subspace $M$ with $TM \subseteq M$. The invariant subspace problem (ISP) asks whether every such $T$ has a closed invariant subspace $M \neq \{0\}, H$. Equivalently: is there always a nonzero $x$ whose orbit span $\overline{\operatorname{span}}\{T^n x : n \ge 0\}$ is not all of $H$? An operator without nontrivial closed invariant subspaces is one for which every nonzero vector is cyclic.
+
+The problem is posed for separable spaces because it is easy otherwise: on a nonseparable Hilbert space, the closed orbit span of any nonzero $x$ is separable, hence a proper invariant subspace. Finite dimensions, with $\dim \ge 2$, are settled by an eigenvector. (Both facts appear, with Lean proofs, in Google DeepMind's formal-conjectures file for this problem.)
+
+## Known positive results
+
+- Normal operators: the spectral theorem gives spectral subspaces.
+- Compact operators on Hilbert space: Beurling and von Neumann (unpublished, mid-20th century, as reported by Wikipedia). On Banach spaces: Aronszajn and Smith, Annals of Mathematics, 1954.
+- Polynomially compact operators on Hilbert space ($p(T)$ compact for a nonzero polynomial $p$): Bernstein and Robinson, Pacific J. Math., 1966.
+- Lomonosov, 1973: a non-scalar operator that commutes with a nonzero compact operator has a hyperinvariant subspace, that is, one invariant under every operator commuting with $T$.
+- Many other classes of operators; see the survey by Chalendar and Partington (arXiv:2507.21834) and the references cited in the paper.
+
+## Banach space counterexamples
+
+Enflo constructed a Banach space and an operator without nontrivial closed invariant subspace (submitted 1981, Acta Mathematica 1987). Read gave counterexamples shortly after, including one on $\ell^1$ (Bull. London Math. Soc., 1985). The paper also notes the opposite extreme: on the Argyros–Haydon space, every bounded operator has one. Hilbert space was the case where the problem stayed open until 2026. A 2023 arXiv preprint by Enflo (2305.15442) claims a positive answer for Hilbert spaces, which would contradict the 2026 result; this page has not found it confirmed by a published source, and, if the Lean statements below faithfully capture the problem, the positive claim cannot stand.
+
+## The 2026 result
+
+Theorem (Anthropic, paper "A counterexample to the invariant subspace problem on $\ell^2$", written by Claude): there is a bounded $T$ on $\ell^2 = \ell^2(\mathbb{N}, \mathbb{C})$ with $\|T\| \le 1$ whose only closed invariant subspaces are $\{0\}$ and $\ell^2$.
+
+Construction, at the level of detail the paper's abstract and outline support:
+
+- A block is a pair $(K, t)$ with $K$ a finite-dimensional space, $t$ nilpotent ($t^d = 0$, $d = \dim K$) and with a cyclic vector $e$: the vectors $e, te, \dots, t^{d-1}e$ form a basis. For a block, $\operatorname{ran} t^k = \operatorname{span}\{t^j e : j \ge k\}$, the invariant subspaces are exactly these tails, and the algebra $\mathbb{C}[t]v$ generated by any nonzero $v$ is one of them.
+- A tower of blocks $K_0 \subset K_1 \subset \cdots$ is built recursively. $K_{n+1} = K_n^{D}$ is an orthogonal sum of $D \ge 3$ copies of $K_n$, and $T_{n+1}$ is a small perturbation of $T_n \otimes 1$ (the operator $T_n$ acting in every copy), of size at most $\tau_{n+1}$, chosen so that $(K_{n+1}, T_{n+1})$ is again a block with a cyclic vector. The choice uses multipliers (Lemma 3.1) and an inductive step (Lemma 3.2) with two properties, called Reach and Split, which are the ones used at the end.
+- The union of the $K_n$ is dense in a space unitarily equivalent to $\ell^2$. The operators $T_n$ extend to $\widehat T_n$ on $\ell^2$, with $\sum \tau_n < \infty$, so $\widehat T_n$ converges in norm to a contraction $T$ with $\|T - \widehat T_n\| \le 2\tau_{n+1}$ (equation (4) of the paper).
+- Section 5 assumes a closed invariant subspace other than $\{0\}$ and $\ell^2$ and derives a contradiction in three steps called Fibers, Splitting and Limit. The details are in the paper; this page does not reproduce the estimates.
+
+The intuition is that at each level the perturbation is small, so the operator stays close to the old one, yet it couples the copies so that the old invariant tails are destroyed. The paper's argument makes this quantitative, with constants that shrink fast enough for the limit to exist.
+
+## What is verified and what is not
+
+- Lean: the repository's Lean files prove the theorem on $\ell^2$ and the full ISP statement is false, using only Mathlib and the axioms `propext`, `Classical.choice` and `Quot.sound`. The CI runs Comparator with Lean's kernel and the independent kernel nanoda, and the "Lean projects" CI passed on 2026-12-02.
+- Human review: Anthropic researchers read and confirmed the paper's argument. The result has not been peer reviewed, and no independent group has replicated it.
+- Trust boundary: Lean checks the proofs, but no machine checks that `Statement.lean` says what the paper says. The file is short so that readers can check it. The repository's `DEVIATIONS.md` lists where the Lean route differs from the paper: for example, the Limit step carries $2\delta_N$ where the paper has $\delta_N$ (harmless, since $\delta_N \to 0$); the Reach constant is produced by a finite subcover instead of a minimum over a compact set; the embeddings $K_n \to \ell^2$ come from nested orthonormal bases instead of a completion; and the proof is written against an abstract `Tower` record whose fields the construction then proves.
+- Status elsewhere: formal-conjectures still marks the separable Hilbert case `open` (2026-12-03), while listing the solved special cases above.
+- Authorship: the paper and the Lean files were also written by a Claude model; Anthropic's README says so openly.
+
+</Level>
+
+<Level id="lean">
+The statement file, `isp-hilbert-spaces/Statement.lean`, imports only Mathlib. It defines the space, the claim on $\ell^2$ and the problem as usually posed:
+
+```lean
+abbrev L2 : Type := ↥(lp (fun _ : ℕ => ℂ) 2)
+
+def OnL2 : Prop := ∃ T : L2 →L[ℂ] L2, ∀ M : Submodule ℂ L2,
+    IsClosed (M : Set L2) → (∀ x ∈ M, T x ∈ M) → M = ⊥ ∨ M = ⊤
+
+def ISP : Prop := ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H], ¬ FiniteDimensional ℂ H → ∀ T : H →L[ℂ] H,
+  ∃ M : Submodule ℂ H, IsClosed (M : Set H) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧ ∀ x ∈ M, T x ∈ M
+```
+
+A third definition, `HilbertSpaceForm`, is the existential form: some separable infinite-dimensional complex Hilbert space carries a bounded operator with no nontrivial closed invariant subspace. `Solution.lean` proves `onL2`, `not_ISP` and `hilbert_space_form` from the development in the `Minimal/` folder (11 files, from `Blocks.lean` and `Lemma1.lean` to `Tower.lean` and `Limit.lean`).
+
+Mathlib names used by the statement, all present in leanprover-community/mathlib4:
+
+- `lp` (with `lp.instInnerProductSpace`, the Hilbert space structure on `lp G 2`), for $\ell^2$.
+- `ContinuousLinearMap`, written `→L[ℂ]`, for bounded operators.
+- `Submodule` with `⊥` and `⊤`, and `IsClosed`, for closed subspaces.
+- `TopologicalSpace.SeparableSpace` and `FiniteDimensional`, for the hypotheses on `H`.
+
+How to read this: `OnL2` says that the operator exists on one specific space. `ISP` is a universal claim over all separable infinite-dimensional Hilbert spaces, so `not_ISP` follows from `OnL2`, once the type `L2` is shown to be separable and infinite-dimensional. Lean checks the proofs; it does not check that these three definitions match the mathematical problem, which is why they are short.
+
+What is checked, according to the repository:
+
+- Axioms: `scripts/PrintAxioms.lean` names only `propext`, `Classical.choice` and `Quot.sound`.
+- Comparator: the CI compares the statements with `Challenge.lean` and re-checks the proofs with a second, independently written kernel, nanoda. The "Lean projects" CI passed on 2026-12-02.
+- Not checked: that the statements formalize the intended problem (the reader's job), and any peer review of the paper.
+
+For contrast, the Google DeepMind formal-conjectures file states the problem as `Invariant_subspace_problem` with the `@[category research open]` tag, and has Lean proofs of the finite-dimensional case (via `Module.End.exists_eigenvalue`) and the non-separable case (via the closure of the orbit span, `Submodule.topologicalClosure`). Its separable case has not been updated.
+
+In the graph below, gray nodes are in Mathlib, blue ones are definitions in `Statement.lean`, green ones are theorems and the star is `not_ISP`. The last edges (from `onL2` to `not_ISP` and `hilbert_space_form`) show the natural route, not an extraction of the proof terms. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+</Level>
+</Levels>
