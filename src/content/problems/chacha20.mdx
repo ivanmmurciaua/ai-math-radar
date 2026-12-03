@@ -1,0 +1,193 @@
+---
+title: "ChaCha20"
+short: "The stream cipher behind WireGuard, SSH and TLS 1.3 on phones uses only add, rotate and xor. The best attacks reach about 7 of its 20 rounds, and no 2026 cryptanalysis showed up."
+kind: algorithm
+area: "Cryptography / stream ciphers"
+status: open
+verification: none
+breakRisk: 3
+riskNote: "The best published key-recovery attacks I read reach about 7 rounds out of 20 (7 rounds at about 2^189.7 time, Xu, Xu, Tan and Qi, ToSC 2024; a 2025 paper re-estimates that attack at 2^178.12) and about 7.25 and 7.5 rounds at higher cost. None of that is practical, and none comes near the full 20 rounds or the 2^256 brute force. I found no 2026 ChaCha cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in this site's feed; the only 2026 ePrint paper that mentions ChaCha20 (2026/3089) is an engineering paper on AI accelerators. Low is not zero: reduced-round results have preceded real breaks before, but ChaCha has kept a margin of almost 3 to 1 for years."
+year:
+  posed: 2008
+solvers: []
+leanGraph: chacha20
+sources:
+  - label: "Nir and Langley, RFC 8439: ChaCha20 and Poly1305 for IETF Protocols, the specification, the section 2.1.1 and 2.3.2 test vectors and the security considerations"
+    url: "https://www.rfc-editor.org/rfc/rfc8439"
+  - label: "Bernstein, The ChaCha family of stream ciphers (designer's page; ChaCha, a variant of Salsa20, January 2008; I saw it in search results and could not fetch the PDF)"
+    url: "https://cr.yp.to/chacha.html"
+  - label: "Rescorla, RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3, section 9.1 on cipher suites"
+    url: "https://www.rfc-editor.org/rfc/rfc8446"
+  - label: "WireGuard protocol page (ChaCha20Poly1305 as its AEAD, per RFC 7539)"
+    url: "https://www.wireguard.com/protocol/"
+  - label: "OpenSSH PROTOCOL.chacha20poly1305 (a mirror of the file; I read a search summary of it, not the file)"
+    url: "https://fuchsia.googlesource.com/third_party/openssh-portable/+/refs/tags/V_8_1_P1/PROTOCOL.chacha20poly1305"
+  - label: "Linux kernel drivers/char/random.c (source read: it calls chacha20_block and pools entropy with BLAKE2s)"
+    url: "https://github.com/torvalds/linux/blob/master/drivers/char/random.c"
+  - label: "Aumasson, Fischer, Khazaei, Meier and Rechberger, New Features of Latin Dances: Analysis of Salsa, ChaCha, and Rumba, FSE 2008 (ePrint 2007/472, abstract read)"
+    url: "https://eprint.iacr.org/2007/472"
+  - label: "Beierle, Leander and Todo, Improved Differential-Linear Attacks with Applications to ARX Ciphers, CRYPTO 2020 (ePrint 2020/775, abstract read)"
+    url: "https://eprint.iacr.org/2020/775"
+  - label: "Dey, Garai, Sarkar and Sharma, Revamped Differential-Linear Cryptanalysis on Reduced Round ChaCha, EUROCRYPT 2022 (ePrint 2022/536, abstract read)"
+    url: "https://eprint.iacr.org/2022/536"
+  - label: "Xu, Xu, Tan and Qi, Differential-Linear Cryptanalysis of Reduced Round ChaCha, IACR Transactions on Symmetric Cryptology 2024(2), pages 166 to 189 (abstract seen in search results)"
+    url: "https://tosc.iacr.org/index.php/ToSC/article/view/11626"
+  - label: "Sharma, Dey, Sarkar and Maitra, On Improved Cryptanalytic Results against ChaCha for Reduced Rounds 7 and above (ePrint 2025/428, abstract read)"
+    url: "https://eprint.iacr.org/2025/428"
+  - label: "Grover, A fast quantum mechanical algorithm for database search (arXiv quant-ph/9605043)"
+    url: "https://arxiv.org/abs/quant-ph/9605043"
+  - label: "NIST post-quantum FAQ: should we double the key length for AES now? (Grover's algorithm)"
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"
+  - label: "IACR ePrint 2026/3089, Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators (implements ChaCha20; engineering, not cryptanalysis)"
+    url: "https://eprint.iacr.org/2026/3089"
+  - label: "Lean 4 core: BitVec (Init/Data/BitVec/Basic.lean)"
+    url: "https://github.com/leanprover/lean4/blob/master/src/Init/Data/BitVec/Basic.lean"
+timeline:
+  - date: "2005"
+    text: "Bernstein designs Salsa20, later an eSTREAM candidate (the eSTREAM part is as stated in the cryptanalysis paper ePrint 2007/472 and in search results)."
+  - date: "2008-01"
+    text: "Bernstein publishes ChaCha, a variant of Salsa20 that aims for more diffusion per round at similar speed (designer's page)."
+  - date: "2008"
+    text: "Aumasson, Fischer, Khazaei, Meier and Rechberger give the first analysis of ChaCha, with attacks on 6 and 7 rounds (FSE 2008)."
+  - date: "2018"
+    text: "RFC 8439 specifies ChaCha20 and Poly1305 for IETF protocols. TLS 1.3 (RFC 8446) lists TLS_CHACHA20_POLY1305_SHA256 among the suites to implement."
+  - date: "2020"
+    text: "Beierle, Leander and Todo improve differential-linear attacks on ChaCha (CRYPTO 2020)."
+  - date: "2022"
+    text: "Dey, Garai, Sarkar and Sharma lower the cost for the 256-bit version to about 2^221.95 and give a 6.5-round attack on the 128-bit key version (EUROCRYPT 2022)."
+  - date: "2024"
+    text: "Xu, Xu, Tan and Qi report a 7-round key recovery at about 2^189.7 time, which the authors say improves the previous best by 2^17.1 (ToSC 2024)."
+  - date: "2025"
+    text: "Sharma, Dey, Sarkar and Maitra re-estimate that attack at 2^178.12 time and add results for 7.25 and 7.5 rounds; they state that this does not affect the full 20 rounds."
+  - date: "2026-11"
+    text: "ePrint 2026/3089 implements ChaCha20 on edge AI accelerators. It is engineering, not cryptanalysis; the tracker rated it noise for this problem."
+tags: ["stream cipher", "ARX", "cryptography", "symmetric", "RFC 8439", "WireGuard", "TLS 1.3", "Salsa20", "Grover"]
+---
+import ChaCha20Viz from '../../components/viz/ChaCha20Viz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/chacha20.json';
+
+<ChaCha20Viz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+Imagine a deck of cards where the dealer follows a fixed recipe: add two numbers, spin one of them around, and mix it with another. Do that a few dozen times and the numbers you started with are scrambled beyond recognition. That recipe is ChaCha20.
+
+You start with a secret number (the key), a counter and a few fixed words. The recipe turns them into a long string of random-looking bytes. To hide a message you mix it with those bytes, and the person who knows the secret number can run the same recipe and undo the mix. Nobody else can predict the bytes.
+
+It uses only three tricks that every computer does very fast: adding, rotating the bits and mixing with XOR. So it runs well on a phone that has no special hardware for encryption, and it takes the same time whatever the secret is, which closes a class of leaks. That is why WireGuard, SSH, many HTTPS connections and the random number generator in Linux use it.
+
+The experts have attacked a shortened version with 7 of the 20 mixing rounds. Nobody has beaten the full recipe.
+
+</Level>
+
+
+<Level id="eli18">
+
+A stream cipher turns a key into an endless keystream and encrypts by XOR: $c = p \oplus \text{keystream}$. If the keystream looks random to anyone who does not hold the key, so does the ciphertext. ChaCha20 builds its keystream out of a block function that produces 64 bytes at a time.
+
+ARX design. The only operations are modular addition of 32-bit words, rotations and XOR (hence ARX: add, rotate, xor). No lookup tables, no data-dependent branches, so the running time does not depend on the key. This is the opposite of AES in software, where table lookups can leak through the cache.
+
+The state is a 4×4 grid of 32-bit words: four constants (the ASCII of "expand 32-byte k"), the 256-bit key (8 words), a block counter and a 96-bit nonce. The core is the quarter round on four words $a, b, c, d$:
+
+$$a \mathrel{+}= b;\ d \mathrel{\oplus}= a;\ d \lll 16;\quad c \mathrel{+}= d;\ b \mathrel{\oplus}= c;\ b \lll 12;\quad a \mathrel{+}= b;\ d \mathrel{\oplus}= a;\ d \lll 8;\quad c \mathrel{+}= d;\ b \mathrel{\oplus}= c;\ b \lll 7.$$
+
+A round is four quarter rounds, and they alternate: first one on each column, then one on each diagonal, so that each word eventually influences all the others. ChaCha20 runs 20 rounds, that is 10 such column and diagonal pairs (80 quarter rounds), and then adds the starting state to the result word by word. That final addition matters: the 20 rounds alone are an invertible permutation, and the addition is what keeps anyone from running it backwards to the key.
+
+The first tab above runs this algorithm step by step and checks itself against the official test vector in RFC 8439. The second tab flips one bit of the key and counts how many of the 512 state bits differ after each round: after about 3 or 4 rounds it is already around half, which is the avalanche effect you want.
+
+Where you meet it: TLS 1.3 offers ChaCha20-Poly1305 as one of its cipher suites, WireGuard uses it for every packet, OpenSSH has a `chacha20-poly1305@openssh.com` cipher, and the Linux random number generator uses a ChaCha20 block. The reason people choose it over AES is speed in software without AES hardware instructions, plus constant-time behavior by construction.
+
+Security idea: a 256-bit key means $2^{256}$ guesses classically. Against a quantum computer, Grover's algorithm square-roots that to about $2^{128}$ sequential steps, which is why a 256-bit symmetric key is the standard answer to "what do we do about quantum computers": nothing dramatic, just keep the key long. That is why the site lists ChaCha20 in the post-quantum crypto tier, as a symmetric primitive that stays standing, not as something that breaks.
+
+</Level>
+
+
+<Level id="tech">
+
+## History
+
+Salsa20 is a 2005 design of Daniel J. Bernstein. ChaCha, dated January 2008, is a variant of Salsa20 meant to diffuse more per round at similar speed; Bernstein's slides say it was not an eSTREAM candidate. ChaCha20 is the 20-round version with the 32-bit counter and 96-bit nonce layout of RFC 8439.
+
+## The block function (RFC 8439)
+
+State, in the order used by the visualization (words 0 to 15, little-endian):
+
+- words 0 to 3: constants `0x61707865 0x3320646e 0x79622d32 0x6b206574`;
+- words 4 to 11: the 256-bit key as eight little-endian words;
+- word 12: the block counter (32 bits, so at most $2^{32}$ blocks, 256 GB, per key and nonce);
+- words 13 to 15: the 96-bit nonce.
+
+The quarter round is the 12-step sequence shown above, with rotation distances 16, 12, 8, 7. Column rounds use the index quadruples $(0,4,8,12), (1,5,9,13), (2,6,10,14), (3,7,11,15)$ and diagonal rounds use $(0,5,10,15), (1,6,11,12), (2,7,8,13), (3,4,9,14)$. After 20 rounds, the output state $S'$ is combined with the input state: the keystream block is $S' + S \bmod 2^{32}$ word by word, serialized little-endian. The same state with the counter incremented gives the next block.
+
+The RFC 8439 test vectors I used: the quarter round on $a = \mathtt{11111111}$, $b = \mathtt{01020304}$, $c = \mathtt{9b8d6f43}$, $d = \mathtt{01234567}$ gives $\mathtt{ea2a92f4}, \mathtt{cb1cf8ce}, \mathtt{4581472e}, \mathtt{5881c4bb}$ (section 2.1.1), and the block function with key bytes `00 01 ... 1f`, nonce `00 00 00 09 00 00 00 4a 00 00 00 00` and counter 1 gives the state `837778ab ... 4e3c50a2` after 20 rounds and `e4e7f110 ... 4e3c50a2` after the feed-forward (section 2.3.2). I took the values from the RFC text and the visualization recomputes both, so a mismatch would show on the page.
+
+## Use
+
+- TLS 1.3 (RFC 8446, section 9.1): `TLS_AES_128_GCM_SHA256` is the suite every compliant application MUST implement; `TLS_AES_256_GCM_SHA384` and `TLS_CHACHA20_POLY1305_SHA256` are SHOULD.
+- WireGuard: its protocol page says it uses ChaCha20Poly1305 as the AEAD, as in RFC 7539, and the XChaCha20-Poly1305 variant with a random 24-byte nonce for cookie replies.
+- OpenSSH: `chacha20-poly1305@openssh.com` takes 512 bits of key material and uses two ChaCha20 instances: one for the 4-byte packet length and one, with Poly1305, for the rest of the packet (from a summary of OpenSSH's PROTOCOL file).
+- Linux: `drivers/char/random.c` generates its output with `chacha20_block` (key erasure after each use) and pools entropy with BLAKE2s. That is from reading the source; the comments do not spell out the algorithm names.
+
+## Security claim
+
+RFC 8439, section 4, says ChaCha20 "is designed to provide 256-bit security". The practical security risks are not in the rounds but in the use: the RFC says the nonce must never repeat under one key, because a repeated nonce makes both the keystream and the one-time Poly1305 key identical across messages.
+
+## Cryptanalysis
+
+The state of the art is attacks on reduced rounds. All these figures are from abstracts I read or saw in search results, and a smaller number of rounds means a weaker cipher, so the numbers say how far the attacks are from 20.
+
+- Aumasson, Fischer, Khazaei, Meier and Rechberger (FSE 2008, ePrint 2007/472) introduced a differential attack inspired by correlation attacks and based on probabilistic neutral bits (PNB), breaking 6 and 7 rounds of ChaCha. I did not read their complexities.
+- Beierle, Leander and Todo (CRYPTO 2020) improved differential-linear attacks and applied them to ChaCha and Chaskey, "significantly" improving on earlier attacks (I read only that statement).
+- Dey, Garai, Sarkar and Sharma (EUROCRYPT 2022) lowered the time for the 256-bit version to about $2^{221.95}$ from $2^{230.86}$ and gave an attack on 6.5-round ChaCha with a 128-bit key at about $2^{123.04}$.
+- Xu, Xu, Tan and Qi (ToSC 2024(2)) combine a 4-round differential-linear distinguisher with PNB and report 7-round key recovery at about $2^{189.7}$ time (and 7.25 rounds at about $2^{223.9}$), improving the previous best by $2^{17.1}$.
+- Sharma, Dey, Sarkar and Maitra (ePrint 2025/428) re-estimate the 7-round attack at $2^{178.12}$ time and $2^{101.09}$ data (against $2^{189.7}$ and $2^{102.63}$) and add results for 7.25 and 7.5 rounds. Their abstract says the results "do not affect the security claims of the complete algorithm with 20 rounds". I could not read the sources enough to say whether another paper has since lowered these numbers, so "current best" means the best I found.
+
+The conclusion that holds in every source I opened: the best published attacks reach about 7 to 7.5 rounds out of 20, at costs beyond $2^{170}$, which is a long way from 20 rounds and from the $2^{256}$ of brute force. Even the 6.5-round result at $2^{123.04}$ is on the 128-bit-key variant, where brute force is $2^{128}$.
+
+## Quantum
+
+Grover's algorithm searches $N$ keys in about $\sqrt N$ steps (Grover, 1996), so about $2^{128}$ steps for a 256-bit key. NIST's post-quantum FAQ makes the practical argument that Grover does not parallelize well and concludes that the symmetric key sizes in use remain acceptable; for 256-bit keys the margin is large. I know of no structural quantum attack on ChaCha20 in the sources I read.
+
+## 2026 status
+
+I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math), the google-deepmind/formal-conjectures file list and this site's feed, looking for ChaCha or Salsa cryptanalysis. I found none. The one 2026 item that names ChaCha20, ePrint 2026/3089, implements SHA-3, AES, ChaCha20 and others bit-exactly on edge AI accelerators, which is engineering. This is a statement about what I could find, not a proof that nothing exists.
+
+</Level>
+
+
+<Level id="lean">
+
+Mathlib has no ChaCha20, no stream-cipher security definitions and no pseudorandomness theorems. Lean 4 core has `BitVec`, the fixed-width bit vector type with wrapping addition, bitwise xor and `BitVec.rotateLeft`, which is the natural way to write the 32-bit words of an ARX cipher. I found no Lean formalization of ChaCha20 in the sources I checked, and the formal-conjectures tree has no cipher files.
+
+To see how small the specification is, I wrote and compiled the quarter round in Lean 4 core, and the RFC 8439 section 2.1.1 vector closes with `decide`:
+
+```lean
+def rotl (x : BitVec 32) (n : Nat) : BitVec 32 := x.rotateLeft n
+def quarterRound (a b c d : BitVec 32) : BitVec 32 × BitVec 32 × BitVec 32 × BitVec 32 :=
+  let a := a + b; let d := rotl (d ^^^ a) 16
+  let c := c + d; let b := rotl (b ^^^ c) 12
+  let a := a + b; let d := rotl (d ^^^ a) 8
+  let c := c + d; let b := rotl (b ^^^ c) 7
+  (a, b, c, d)
+
+example : quarterRound 0x11111111#32 0x01020304#32 0x9b8d6f43#32 0x01234567#32
+    = (0xea2a92f4#32, 0xcb1cf8ce#32, 0x4581472e#32, 0x5881c4bb#32) := by decide
+```
+
+That is a check of one concrete input, not a proof about the cipher, and I did not write the rest of the block function in Lean.
+
+Two different things could be formalized, and they differ in difficulty. Correctness of an implementation against RFC 8439 is a finite, if long, verification, and a Lean model would also give invertibility of the round permutation almost for free. Security is not like that: "no algorithm distinguishes 20-round ChaCha from random bytes faster than brute force" is a lower bound on all algorithms, and nobody knows how to prove such a bound for any concrete cipher. The security results in the literature are either reductions (for example, from the pseudorandomness of the block function to the security of the stream cipher) or measured costs of attacks, both of which sit on assumptions.
+
+The map below shows the pieces. Gray is Lean core, blue are definitions, green are results (none in Lean, the descriptions say where each comes from), and pink is what is missing. Click a node for details.
+
+</Level>
+
+
+</Levels>
+
+<LeanGraph data={graph} client:visible />

@@ -1,0 +1,96 @@
+{
+  "title": "ChaCha20: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has no ChaCha20 and no stream-cipher security notions; BitVec and its rotateLeft are in Lean 4 core. I found no Lean formalization of ChaCha20, and the formal work I know of for this kind of code is in other proof assistants, which I did not check.",
+  "nodes": [
+    {
+      "id": "bitvec",
+      "label": "BitVec 32",
+      "kind": "mathlib",
+      "plain": "Lean 4 core type of fixed-width bit vectors with wrapping addition, bitwise xor and rotation (BitVec.rotateLeft). It is the natural building block for the 32-bit words of ChaCha, and a Lean model of the cipher would start here. It is in Lean core, not in Mathlib.",
+      "ref": "BitVec, BitVec.rotateLeft"
+    },
+    {
+      "id": "qr",
+      "label": "Quarter round",
+      "kind": "def",
+      "plain": "Four words (a, b, c, d) go through 12 steps: a += b; d ^= a; d <<<= 16; c += d; b ^= c; b <<<= 12; a += b; d ^= a; d <<<= 8; c += d; b ^= c; b <<<= 7. A teaching sketch in Lean 4 core, not code taken from a project.",
+      "lean": "def rotl (x : BitVec 32) (n : Nat) : BitVec 32 := x.rotateLeft n\ndef quarterRound (a b c d : BitVec 32) : BitVec 32 × BitVec 32 × BitVec 32 × BitVec 32 :=\n  let a := a + b; let d := rotl (d ^^^ a) 16\n  let c := c + d; let b := rotl (b ^^^ c) 12\n  let a := a + b; let d := rotl (d ^^^ a) 8\n  let c := c + d; let b := rotl (b ^^^ c) 7\n  (a, b, c, d)"
+    },
+    {
+      "id": "round",
+      "label": "Column and diagonal rounds",
+      "kind": "def",
+      "plain": "A column round applies the quarter round to the four columns of the 4x4 state; a diagonal round applies it to the four diagonals (0,5,10,15), (1,6,11,12), (2,7,8,13), (3,4,9,14). Twenty rounds are ten column and diagonal pairs."
+    },
+    {
+      "id": "state",
+      "label": "Initial state",
+      "kind": "def",
+      "plain": "Sixteen 32-bit words: four constants (the ASCII of expand 32-byte k), the eight words of the 256-bit key, a 32-bit block counter and a 96-bit nonce (RFC 8439 layout)."
+    },
+    {
+      "id": "block",
+      "label": "Block function",
+      "kind": "def",
+      "plain": "Runs the 20 rounds on a copy of the state and then adds the original state word by word, modulo 2^32. The sum is the 64-byte keystream block. The addition is what makes the block function hard to invert even though the round permutation is invertible."
+    },
+    {
+      "id": "stream",
+      "label": "Keystream and encryption",
+      "kind": "def",
+      "plain": "Block i of the keystream comes from counter value i. Encryption is plaintext xor keystream; decryption is the same operation, so the cipher is its own inverse as long as no (key, nonce) pair is reused."
+    },
+    {
+      "id": "vector",
+      "label": "RFC 8439 test vectors",
+      "kind": "lemma",
+      "plain": "RFC 8439 gives concrete input and output values for the quarter round (section 2.1.1) and the block function (section 2.3.2). Checking them is a finite computation. I compiled the quarter-round sketch above with the installed Lean 4 toolchain and the section 2.1.1 vector closes with decide; I did not formalize the full block function. The interactive demo above runs both checks in JavaScript."
+    },
+    {
+      "id": "perm",
+      "label": "Round permutation is invertible",
+      "kind": "lemma",
+      "plain": "Each quarter-round step (add, xor, rotate) can be undone, so the 20-round map is a permutation of the 512-bit state. Easy to state and prove on paper; I know of no Lean statement of it for ChaCha."
+    },
+    {
+      "id": "prp",
+      "label": "Pseudorandom function (assumption)",
+      "kind": "gap",
+      "plain": "The security claim for ChaCha20 is that, for a secret random key, its keystream blocks are indistinguishable from random bytes. This is an assumption backed by years of failed cryptanalysis, not a theorem, and no proof of it for any concrete cipher is known."
+    },
+    {
+      "id": "dl7",
+      "label": "Reduced-round key recovery (7 rounds)",
+      "kind": "theorem",
+      "plain": "Differential-linear attacks with probabilistic neutral bits recover the key of 7-round ChaCha in about 2^189.7 time (Xu, Xu, Tan, Qi, ToSC 2024; a 2025 paper re-estimates 2^178.12). Peer reviewed, a computation of attack cost rather than a proof of security, not in Lean."
+    },
+    {
+      "id": "grover",
+      "label": "Grover search: 2^128",
+      "kind": "lemma",
+      "plain": "A quantum computer finds a 256-bit key in about 2^128 sequential steps with Grover's algorithm. A generic bound for any 256-bit key cipher, not specific to ChaCha, and not formalized in Lean as far as I know."
+    },
+    {
+      "id": "gapfull",
+      "label": "Full ChaCha20 is secure",
+      "kind": "gap",
+      "plain": "Missing, and probably unprovable with today's tools: any theorem that no algorithm distinguishes 20-round ChaCha from random, or recovers the key, faster than brute force. Security rests on failed attacks, and no Lean statement of it exists in the sources I found."
+    }
+  ],
+  "edges": [
+    { "from": "bitvec", "to": "qr" },
+    { "from": "qr", "to": "round" },
+    { "from": "bitvec", "to": "state" },
+    { "from": "round", "to": "block" },
+    { "from": "state", "to": "block" },
+    { "from": "block", "to": "stream" },
+    { "from": "block", "to": "vector" },
+    { "from": "round", "to": "perm" },
+    { "from": "block", "to": "dl7" },
+    { "from": "stream", "to": "prp" },
+    { "from": "dl7", "to": "gapfull" },
+    { "from": "grover", "to": "gapfull" },
+    { "from": "perm", "to": "gapfull" },
+    { "from": "prp", "to": "gapfull" }
+  ]
+}

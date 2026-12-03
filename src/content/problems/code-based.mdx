@@ -1,0 +1,142 @@
+---
+title: "Code-based cryptography (McEliece, HQC)"
+short: "Encryption that hides a message inside an error-correcting code. Classic McEliece went decades without a break. In August 2026 a preprint gave the first quasi-polynomial attack on it, with no standard parameter set broken."
+kind: algorithm
+area: "Cryptography / post-quantum"
+status: open
+verification: manuscript
+breakRisk: 40
+riskNote: "I found no practical break of any standardised or proposed parameter set of Classic McEliece or HQC, so the status is open. The risk is well above that of SHA-256 or AES because of a real asymptotic result: ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun, August 2026) gives a provable classical distinguisher for Goppa-McEliece public keys in time n^O(log n), which the authors say applies to all Classic McEliece parameter sets considered in the NIST process, plus heuristic decryption and key-recovery attacks. Its authors call the concrete estimates improved but not yet practical, and a follow-up (ePrint 2026/1984) lowers the estimated key-recovery cost but still calls it nowhere near practical, with heuristic steps tested only on small keys. Both are manuscripts, not peer reviewed. The cap is not 85 because nothing concrete is broken; it is 40 rather than 15 because a quasi-polynomial attack on the assumption itself is exactly the kind of thing that later gets sharpened. HQC, the NIST-selected code-based KEM, is a different construction and I found nothing against it. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on this problem."
+year:
+  posed: 1978
+solvers: []
+leanGraph: code-based
+sources:
+  - label: "Ghoshal, Ishai, Jain, Sun, Quasipolynomial Cryptanalysis of the McEliece Cryptosystem (or: PIR Meets McEliece), ePrint 2026/1630, received 2026-08-07, revised 2026-08-27 (abstract read)"
+    url: "https://eprint.iacr.org/2026/1630"
+  - label: "Weis, Improving GIJS Key Recovery for Classic McEliece, ePrint 2026/1984 (abstract read)"
+    url: "https://eprint.iacr.org/2026/1984"
+  - label: "PostQuantum.com, Classic McEliece Distinguisher Is Not a Break (2026-08-10, secondary commentary)"
+    url: "https://postquantum.com/security-pqc/mceliece-quasipolynomial-distinguisher/"
+  - label: "NIST IR 8545, Status Report on the Fourth Round of the NIST PQC Standardization Process (March 2025)"
+    url: "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf"
+  - label: "NIST, HQC announced as a 4th round selection (2025-03-11)"
+    url: "https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection"
+  - label: "Classic McEliece, project site (designers)"
+    url: "https://classic.mceliece.org/"
+  - label: "HQC, project site (designers): key and ciphertext sizes"
+    url: "https://pqc-hqc.org/"
+  - label: "IETF draft, HQC-KEM for TLS 1.3 (October 2026): sizes, and a note that FIPS 207 is unpublished"
+    url: "https://www.ietf.org/archive/id/draft-preussmattsson-tls-hqckem-03.html"
+  - label: "NIST FIPS 203: ML-KEM (Table 3 gives the key and ciphertext sizes used in the comparison)"
+    url: "https://csrc.nist.gov/pubs/fips/203/final"
+  - label: "Berlekamp, McEliece and van Tilborg, On the inherent intractability of certain coding problems (IEEE Trans. Inf. Theory, 1978)"
+    url: "https://doi.org/10.1109/TIT.1978.1055873"
+  - label: "McEliece, A public-key cryptosystem based on algebraic coding theory (DSN Progress Report 42-44, 1978)"
+    url: "https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.html"
+  - label: "Prange, The use of information sets in decoding cyclic codes (IRE Trans. Inf. Theory, 1962)"
+    url: "https://doi.org/10.1109/TIT.1962.1057777"
+timeline:
+  - date: "1962"
+    text: "Prange introduces information sets for decoding cyclic codes, the idea behind every generic attack on code-based cryptography since."
+  - date: "1978"
+    text: "McEliece proposes a public-key system based on algebraic coding theory, with Goppa codes (DSN Progress Report 42-44). In the same year Berlekamp, McEliece and van Tilborg prove that decoding a general linear code is NP-complete."
+  - date: "2016-2022"
+    text: "NIST runs its post-quantum competition. Classic McEliece, BIKE and HQC reach the fourth round, with SIKE (broken in 2022)."
+  - date: "2025-03"
+    text: "NIST selects HQC for standardization and publishes IR 8545. Classic McEliece is not selected for the NIST process, but is under consideration by ISO/IEC. IR 8545 says NIST remains confident in its security, while noting that recent cryptanalysis somewhat undermines the case for treating it as an especially conservative choice."
+  - date: "2026-07"
+    text: "HAWK, a lattice-based signature scheme (not code-based), is withdrawn by its team after a key-recovery attack. It is a separate story."
+  - date: "2026-08-07"
+    text: "ePrint 2026/1630 appears: a classical quasi-polynomial distinguisher for Classic McEliece public keys, with heuristic decryption and key-recovery attacks (revised 2026-08-27 with details of key recovery)."
+  - date: "2026-09/10"
+    text: "ePrint 2026/1984 (Weis, affiliation listed as Anthropic) improves the key-recovery estimates and recovers the key of a toy-sized challenge instance, while saying none of it is close to practical for the NIST parameters."
+  - date: "2026-10"
+    text: "An IETF draft notes that FIPS 207, the planned HQC standard, has not been published, not even as an initial public draft."
+tags: ["post-quantum", "McEliece", "Classic McEliece", "HQC", "Goppa codes", "syndrome decoding", "KEM"]
+---
+import CodeBasedViz from '../../components/viz/CodeBasedViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/code-based.json';
+
+<CodeBasedViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+When a message crosses a noisy line, some bits flip. Engineers fix this with a code: they add extra bits in a clever pattern, so the receiver can spot which bits flipped and repair them. Anyone who knows the pattern can do it.
+
+McEliece turned this upside down in 1978. Take a code with a secret pattern, then shake it until it looks like random noise and publish it. To lock a message, anyone can encode it with the shaken version and flip a few bits on purpose. Only the owner, who knows the secret pattern, can undo the damage and read the message. Everyone else faces a pile of bits with errors and no pattern to lean on.
+
+It has held for almost fifty years, and it is not threatened by quantum computers in the way RSA is. The price is size: the public key is as big as a small photo. In 2026 a paper showed a new way to tell the shaken code from pure noise. It is slow, and it does not read anyone's message. But it is the first crack in the idea itself, so the experts are watching closely.
+</Level>
+
+<Level id="eli18">
+A binary linear code is a set of bit strings that you get as $c = mG$, where $m$ is a message of $k$ bits and $G$ is a $k \times n$ generator matrix over the bits (addition is XOR). If you flip a few bits of $c$ on the way, you receive $r = mG + e$ with $e$ sparse. A parity-check matrix $H$ with $HG^T = 0$ gives the syndrome $Hr^T = He^T$, which depends only on the error. Decoding means finding the lightest $e$ with that syndrome. For a code with a nice structure there are fast decoders. For a code without structure, this is syndrome decoding, which Berlekamp, McEliece and van Tilborg proved NP-complete in 1978. That is a worst-case statement about general codes, and it does not by itself say that a particular random-looking code is hard.
+
+McEliece's 1978 idea: take a binary Goppa code, which has a fast decoder that corrects $t$ errors, and publish a scrambled generator matrix $G' = SGP$, where $S$ is a secret invertible matrix and $P$ a secret permutation. Encrypt by $c = mG' + e$ with $e$ of weight $t$. The owner undoes $P$, decodes with the Goppa decoder, and undoes $S$. Niederreiter's variant publishes the parity-check matrix and sends a syndrome. The security assumption has two parts: decoding a random code is hard, and the scrambled Goppa code is indistinguishable from a random code. The first has the NP-hardness backing in the worst case. The second is only an assumption, and it is the one the 2026 paper attacks.
+
+The best known generic attacks are information-set decoding (ISD): guess $k$ positions that contain no errors, solve a linear system, check, repeat. Prange described the idea in 1962, and later variants (Stern, BJMM and others) shave the exponent, but it stays exponential, and quantum computers only give a modest square-root-type speed-up on such search, so the parameters are enlarged to compensate.
+
+Classic McEliece, the KEM version, is a NIST-process submission that was not selected (NIST cited its large public key and limited interest) and is under consideration at ISO/IEC. HQC, a different code-based KEM with small keys, was selected by NIST in March 2025 as the second KEM standard after ML-KEM. Its security rests on syndrome decoding for quasi-cyclic codes, not on hiding a Goppa code.
+
+What happened in 2026: Ghoshal, Ishai, Jain and Sun found a classical algorithm that tells a McEliece public key from a random matrix in time $n^{O(\log n)}$, which is faster than any exponential. It came out of a failed attempt to build private information retrieval from algebraic locally decodable codes. They also give heuristic attacks that recover the message or an equivalent secret key in the same time, and they say the concrete estimates are improved but not practical. Read the details in the next level, because the difference between a distinguisher, a decryption attack and a key-recovery attack matters.
+</Level>
+
+<Level id="tech">
+## Definitions
+
+Fix a field $\mathbb{F}_2$. An $[n,k]$ code $C$ is a $k$-dimensional subspace of $\mathbb{F}_2^n$. A generator matrix $G\in\mathbb{F}_2^{k\times n}$ has rows spanning $C$ and a parity-check matrix $H\in\mathbb{F}_2^{(n-k)\times n}$ satisfies $C=\{c: Hc^T=0\}$. The minimum distance $d$ is the least Hamming weight of a non-zero codeword, and any word within $\lfloor (d-1)/2\rfloor$ errors of $C$ has a unique closest codeword.
+
+Syndrome decoding (SD): given $H$, a syndrome $s$ and a weight $t$, find $e$ with $|e|\le t$ and $He^T=s$. Berlekamp, McEliece and van Tilborg (1978) showed the decision version NP-complete. Cryptography uses the average case: the distribution of $(H,s)$ for a random $H$ and a random $t$-sparse $e$.
+
+## Classic McEliece
+
+A binary Goppa code is defined by a monic irreducible polynomial $g$ of degree $t$ over $\mathbb{F}_{2^m}$ and a support $L=(\alpha_1,\dots,\alpha_n)$ of distinct elements of $\mathbb{F}_{2^m}$. It has dimension $k\ge n-mt$ and corrects $t$ errors with an efficient algebraic decoder. The McEliece public key is a basis of the code, scrambled so that it hides $g$ and $L$; the Classic McEliece KEM uses the Niederreiter form, a parity-check matrix in systematic form, and the ciphertext is essentially the syndrome of a weight-$t$ error. The designers' site describes the system this way: the public key specifies a random binary Goppa code, a ciphertext is a codeword plus random errors, and the private key allows efficient decoding.
+
+Sizes from NIST IR 8545, Table 8 (bytes): for mceliece348864 (category 1; the name encodes $n=3488$, $t=64$) the public key is 261,120, the secret key 6,492 and the ciphertext 96. For mceliece460896: 524,160 / 13,608 / 156. For mceliece6688128: 1,044,992 / 13,932 / 208. For mceliece6960119: 1,047,319 / 13,948 / 194. For mceliece8192128: 1,357,824 / 14,120 / 208.
+
+## Generic attacks
+
+Information-set decoding picks a set $I$ of $k$ positions, hopes that the error avoids it, and recovers the message from the $k$ positions by linear algebra. Prange (1962) is the baseline; Stern and later work (including BJMM) improve the exponent. The cost is $2^{c\,n(1+o(1))}$ for a constant $c$, and Grover-style quantum speed-ups only reduce the exponent modestly. I do not state concrete ISD bit costs here, because I did not read them in a primary source. The point is that these are search attacks with exponential cost, while the 2026 attacks below exploit algebraic structure.
+
+## HQC
+
+HQC is based on quasi-cyclic syndrome decoding (the designers' site names QCSD as the assumption). Sizes in bytes, from the designers' site and an IETF draft that quotes them: HQC-128 has a public key of 2,241 and a ciphertext of 4,433; HQC-192 has 4,514 and 8,978; HQC-256 has 7,237 and 14,421. The round-4 specification summarised in NIST IR 8545 listed slightly larger figures (2,249 and 4,497 for HQC-128), so the sizes changed between versions and may change again in the standard. For comparison, FIPS 203 gives ML-KEM-512 an encapsulation key of 800 bytes and a ciphertext of 768 bytes.
+
+NIST selected HQC on 2025-03-11; its announcement says a draft will be released for public comment and a final version published in about two years. In October 2026 an IETF draft still noted that FIPS 207 (the planned HQC standard) had not been published, not even as an initial public draft. I did not find a later publication.
+
+## Where Classic McEliece stands at NIST and ISO
+
+NIST IR 8545 says Classic McEliece is no longer under consideration in the current NIST process, but that it is under consideration by ISO, and NIST may consider developing a standard based on the ISO one afterwards. Its overall assessment: NIST remains confident in the security of Classic McEliece, although recent progress in cryptanalysis somewhat undermines the case for treating it as an especially conservative choice, and its large public key makes it unattractive for most applications while being excellent where ciphertext size matters and public keys are rarely transmitted. That report predates the 2026 papers. I did not verify any statement by BSI (the German federal office) about Classic McEliece, so I make none here.
+
+## The 2026 papers
+
+ePrint 2026/1630, Ghoshal, Ishai, Jain and Sun (abstract read). In the asymptotic regime with code length $n$, extension degree $m=\Theta(\log n)$, Goppa degree $t=\Theta(n/\log n)$ and dimension $k=\Theta(n)$, they give a classical algorithm that runs in time $n^{O(\log n)}$ and distinguishes the McEliece public key from the uniform distribution over $\mathbb{F}_2^{k\times n}$ with advantage $1-o(1)$. They say it applies to all Classic McEliece parameter sets considered in the NIST process and yields improved, though not yet practical, concrete attack estimates. It came out of a failed attempt to build doubly efficient private information retrieval from algebraic locally decodable codes. They then extend the provable distinguisher to two heuristic $n^{O(\log n)}$ attacks: a ciphertext-decryption attack that recovers the message from a noisy codeword, and a key-recovery attack that outputs an equivalent decryption key. The abstract says the decryption attack is not concretely efficient and the key-recovery attack is much closer to the distinguisher and may be relevant to NIST security levels. The revision of 2026-08-27 adds details of the key-recovery algorithm.
+
+A distinguisher breaks the assumption that the scrambled Goppa code looks random. It does not by itself decrypt anything. The decryption and key-recovery attacks are heuristic, which means their analysis relies on unproved assumptions.
+
+ePrint 2026/1984, Weis (abstract read; the author's affiliation is listed as Anthropic). It improves the key-recovery attack and estimates the core sparse linear-algebra step at about $2^{89}$ to $2^{98}$ bit operations per run, about $2^{107}$ to $2^{117}$ with memory access charged at square-root cost, and about $2^{117}$ to $2^{128}$ under the Classic McEliece guide's rule of charging the whole memory for every operation. One method needs 100 to 1,400 runs and the other a single run. The paper compares these with its stated generic decoding costs and says they are below them, rests on four heuristic assumptions tested only on small keys, and says none of it is close to practical. It recovers the secret key of a toy-sized challenge instance ($m=8$, $t=9$, $n=214$) not solved before.
+
+A commentary on the first paper (PostQuantum.com, secondary) reports the authors' estimate for the distinguisher at about $2^{114}$ to $2^{124}$ operations across the five parameter sets and that no parameter set is broken. I did not verify those exact figures in the paper itself. I also saw an unsourced article quoting 2^94 and BSI advice for Classic McEliece; I do not repeat those numbers because I found no primary source for them.
+
+## Reading it correctly
+
+Today nobody has decrypted a real Classic McEliece ciphertext or recovered a real key at a NIST parameter set. But the assumption that a scrambled Goppa code is indistinguishable from random is now known to be false asymptotically, with a quasi-polynomial algorithm, and the follow-up work pushes the heuristic key-recovery estimates down towards, but not under, the generic-attack costs the designers claim. If heuristics hold at full size, parameters could need to grow. If they do not, the standard parameter sets stand. HQC, a different construction, is not covered by these papers. (HAWK, a lattice signature, was withdrawn in July 2026 after a separate attack and is not related.)
+</Level>
+
+<Level id="lean">
+I found no Lean formalisation of McEliece, Goppa codes, HQC or syndrome decoding, in Mathlib or elsewhere. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math, and none has anything on this problem. The two 2026 attack papers are manuscripts and come with no Lean artefact. This is the opposite of the lattices page, where the 2026 results are Lean-checked.
+
+What Mathlib does have is the beginning of the foundations. The field of two elements is `ZMod 2`. The Hamming distance and weight are `hammingDist` and `hammingNorm` (in `Mathlib/InformationTheory/Hamming.lean`, where `hammingDist x y` counts the places where `x` and `y` differ and `hammingNorm x` counts the non-zero entries). Matrices, row spaces and kernels give a linear code and its parity-check matrix, although I did not find a dedicated definition of a linear code. A formalisation would add a Goppa code definition, the decoder, the scrambling, and then a security notion on top, none of which exist in Mathlib as far as I found.
+
+Two things in the map below are theorems on paper. NP-hardness of decoding general linear codes (Berlekamp, McEliece, van Tilborg, 1978) is peer reviewed. The 2026 distinguisher is a preprint with a proof of the distinguishing part and heuristics for the rest. The pink node is what is missing everywhere: a proof that Classic McEliece or HQC is secure. As with SHA-256, their security is the record of failed attacks plus cost estimates, not a theorem, and the 2026 papers show how that record can change.
+
+In the map, gray nodes are in Mathlib, the others are definitions, lemmas and results (one theorem peer reviewed, one a preprint), and the pink node is what is missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+</Level>
+
+</Levels>
