@@ -7,6 +7,7 @@ import feed from '../../data/feed.json';
 import formalConjectures from '../../data/repos/formal-conjectures.json';
 import type { FeedItem } from '../../data/types';
 import { mathText } from '../../components/mathText';
+import Replay from '../../components/Replay.astro';
 import { url } from '../../components/url';
 
 export async function getStaticPaths() {
@@ -63,6 +64,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
         ))}</ul>
       </section>
     )}
+
+    <Replay slug={p.id} />
 
     <section>
       <h2>Latest signals</h2>

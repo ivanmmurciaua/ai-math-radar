@@ -1,0 +1,317 @@
+{
+  "repo": "carlostoledo1891/cert-machine",
+  "sha": "964459f692660e00a68ba23ad74549d8216fa0ac",
+  "fetchedAt": "2026-12-03T16:04:41.396Z",
+  "license": "MIT",
+  "problems": {
+    "riemann": {
+      "headline": "partial",
+      "rows": [
+        {
+          "id": "QuasiRiemannHypothesis",
+          "label": "openai/math QuasiRiemannHypothesis (family 003)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "SiegelZeros",
+          "label": "openai/math SiegelZeros (family 003)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "DirichletSevenEighths",
+          "label": "openai/math DirichletSevenEighths (family 003)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "HeckeSevenEighths",
+          "label": "openai/math HeckeSevenEighths (family 003)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "alpoge-grh",
+          "label": "Alpöge's Lean release of RH and GRH, check by check",
+          "verdict": "PARTIAL",
+          "why": "12 CERTIFIED, 1 COMPUTED, 4 REFUSED. REFUSED checks there were stopped on cost or memory, not failed; see the record.",
+          "date": "2026-11-20",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/alpoge-grh-lean.json"
+        }
+      ]
+    },
+    "hodge": {
+      "headline": "not-confirmed",
+      "rows": [
+        {
+          "id": "HodgeConjectureCMAbelianVarieties",
+          "label": "openai/math HodgeConjectureCMAbelianVarieties (family 032)",
+          "verdict": "REFUSED",
+          "why": "the job ended (failure) in the step \"comparator, Lean's kernel and nanoda\" without uploading a result: the runner terminated it (GitHub: Process completed with exit code 143.)",
+          "date": "2026-10-27",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel-7ef5c0cc.json"
+        }
+      ]
+    },
+    "navier-stokes": {
+      "headline": "certified",
+      "rows": [
+        {
+          "id": "ForcedNavierStokesComputation",
+          "label": "openai/math ForcedNavierStokesComputation (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "NavierStokesVelocity",
+          "label": "openai/math NavierStokesVelocity (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "NavierStokesAlternating",
+          "label": "openai/math NavierStokesAlternating (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "SolenoidalSheetPrograms",
+          "label": "openai/math SolenoidalSheetPrograms (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "BalancedBoxRouting",
+          "label": "openai/math BalancedBoxRouting (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "BalancedThreeStack",
+          "label": "openai/math BalancedThreeStack (family 376)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "navier-stokes-openai-2026",
+          "label": "finite-time blowup for the 3D Navier–Stokes equations with finite energy (Clay alternatives C and D)",
+          "verdict": "CERTIFIED",
+          "why": "at f9e8bc5b (2026-09-10) the Lean proves the paper's Theorem 1.1 as stated, finite energy included (theorem_1_1, its statement read here clause by clause), and derives Clay's (C) and (D) from it — 486 changed or dependent modules rebuilt here over the pin's build, only the standard axioms for all 7 declarations asked; at the announced commit 8937a8f4 the finite-energy clause was not formal (PARTIAL, kept as history). Comparator judged (C) and (D) at 8937a8f4 and was not re-run at f9e8bc5b; Theorem 1.1's statement is OpenAI's own, not Comparator-judged",
+          "date": "2026-10-05",
+          "url": "https://carlostoledo.co/reports/navier-stokes.html"
+        }
+      ]
+    },
+    "matrix-multiplication": {
+      "headline": null,
+      "rows": [
+        {
+          "id": "MatrixMultiplication",
+          "label": "openai/math MatrixMultiplication (family 107)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "MatrixFields",
+          "label": "openai/math MatrixFields (family 107)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        }
+      ]
+    },
+    "hadwiger": {
+      "headline": "certified",
+      "rows": [
+        {
+          "id": "HadwigerCounterexample",
+          "label": "openai/math HadwigerCounterexample (family 157)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "ListHadwiger",
+          "label": "openai/math ListHadwiger (family 157)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        }
+      ]
+    },
+    "factoring-rsa": {
+      "headline": null,
+      "rows": [
+        {
+          "id": "ExactQuantumFactoring",
+          "label": "openai/math ExactQuantumFactoring (family 279)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        }
+      ]
+    },
+    "eth": {
+      "headline": "certified",
+      "rows": [
+        {
+          "id": "SubexponentialSAT",
+          "label": "openai/math SubexponentialSAT (family 378)",
+          "verdict": "REFUSED",
+          "why": "the job ended (failure) in the step \"comparator, Lean's kernel and nanoda\" without uploading a result: the runner terminated it (GitHub: Process completed with exit code 143.)",
+          "date": "2026-10-27",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel-7ef5c0cc.json"
+        },
+        {
+          "id": "eth-openai-378",
+          "label": "the Exponential Time Hypothesis is false, in Lean: OpenAI, openai/math family 378 (SubexponentialSAT), the theorem OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat (leanprover/lean4:v4.34.1, Mathlib d13f23b7)",
+          "verdict": "CERTIFIED",
+          "why": "the formal statement checks: Comparator exit 0; Lean's kernel and nanoda both accept; every main theorem's axioms are among propext, Classical.choice, Quot.sound; leanchecker --fresh: REPLAYED. It does NOT mean that the Lean statement is the paper's theorem, nor that ETH is false: no machine checks that, and both claimants say so (Anthropic's README; OpenAI's scope note lean/docs/378.md states a weaker bound than its manuscript).",
+          "date": "2026-10-28",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-anthropic-formal-math",
+          "label": "the Exponential Time Hypothesis is false, in Lean: Anthropic, anthropics/formal-math eth/ (MainResults), the theorems MainResults.ethIsFalse and MainResults.mainTheorem (leanprover/lean4:v4.33.1, Mathlib 0df444a3)",
+          "verdict": "CERTIFIED",
+          "why": "the formal statement checks: Comparator exit 0; Lean's kernel and nanoda both accept; every main theorem's axioms are among propext, Classical.choice, Quot.sound; leanchecker --fresh: REPLAYED. It does NOT mean that the Lean statement is the paper's theorem, nor that ETH is false: no machine checks that, and both claimants say so (Anthropic's README; OpenAI's scope note lean/docs/378.md states a weaker bound than its manuscript).",
+          "date": "2026-10-28",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-tsavo-bridge",
+          "label": "a Lean bridge from OpenAI's claimed refutation of ETH to Anthropic's: Bridge.ethIsFalse_of_claim : OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.Claim → MainResults.ETHIsFalse (OpenAI's challenge statement, as a proposition, implies Anthropic's ETHIsFalse)",
+          "verdict": "CERTIFIED",
+          "why": "CERTIFIED here means the statements are the two labs' own (checked byte for byte against our pins), the theorem states exactly Claim → ETHIsFalse, uses only propext, Classical.choice and Quot.sound, and two independently written kernels accept it. It does NOT mean that ETH is false: the implication needs OpenAI's Claim, which OpenAI proved (certs/eth-kernel.json) on another Lean and Mathlib (see gaps), and no machine checks that MainResults.ETH is the textbook hypothesis (corpus/eth-refutation/readings/).",
+          "date": "2026-10-28",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-hawkley-bridge",
+          "label": "a Lean bridge from OpenAI's claimed refutation of ETH to Anthropic's, the light theorem: OAI.Bridges.AnthropicETH.not_positiveRateETH_implies_ethIsFalse : ¬ OAI.ParityWL.Complexity.PositiveRateETH → MainResults.ETHIsFalse (OpenAI ParityLifts' ETH predicate, negated, implies Anthropic's ETHIsFalse)",
+          "verdict": "CERTIFIED",
+          "why": "CERTIFIED here means the statements are the two labs' own bytes (Anthropic's MainResults.lean byte for byte; OpenAI's ParityLifts definitions sliced byte for byte, checked against our pins), the theorem states exactly ¬ PositiveRateETH → ETHIsFalse, uses only propext, Classical.choice and Quot.sound, and two independently written kernels accept it. It does NOT mean that ETH is false, nor that OpenAI's checked theorem implies Anthropic's: the hypothesis is ParityLifts' predicate, whose link to OpenAI's checked statement is the claimant's separate, heavier theorem, not replayed here (gaps).",
+          "date": "2026-11-03",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-hawkley-heavy",
+          "label": "the heavy link of the same bridge: OAI.Bridges.ETH.not_positiveRateETH : ¬ OAI.ParityWL.Complexity.PositiveRateETH, proved from OpenAI's original_sat_main (so OpenAI's accepted theorem reaches Anthropic's ETHIsFalse inside OpenAI's Lean)",
+          "verdict": "CERTIFIED",
+          "why": "CERTIFIED here means the clone and every file at the pins (OpenAI’s unchanged but the lakefile’s six-line block), lake update moving no dependency, the claimant’s build exit 0, #print axioms (our file) only the three standard axioms for his theorem and OpenAI’s, nanoda accepting the theorem’s exported closure and rejecting the negative control; leanchecker counted when it ran. No Comparator challenge exists for this theorem in the claimant’s tree: its statement is read from the pinned bytes of lean/OAI/Bridges/ETH/FinalImplication.lean (¬ OAI.ParityWL.Complexity.PositiveRateETH, no premise), not compared by Comparator against a trusted file; the kernels decide the proof, the bytes decide the statement.",
+          "date": "2026-11-03",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-cslib-d1",
+          "label": "the Exponential Time Hypothesis is false, natively in Lean on cslib's multitape Turing machine: cslib-community/complexitylib's native ETH refutation (PR #1338) and its word-RAM simulation (PR #2027), the headline theorem ComplexityAbstracts.SubexponentialSATAbstract.not_eth (leanprover/lean4:v4.36.0-rc2)",
+          "verdict": "CERTIFIED",
+          "why": "The headlines not_eth, not_seth, exact_count, satExponent_eq_zero, length_encCNF (abstract), executes_simProgram and ComputableInPolyTime.exists_wordRAM compile at the pin and rest on the three standard axioms; nanoda accepts not_eth, exact_count and executes_simProgram with every declaration beneath them; leanchecker --fresh replays the abstract module. This is the closest a Lean statement of ETH has come to the textbook model; that it IS the textbook ETH stays a reading. It is a native re-proof, not a bridge from either lab's own Lean statement.",
+          "date": "2026-11-04",
+          "url": "https://carlostoledo.co/eth/"
+        },
+        {
+          "id": "eth-anthropic-chain",
+          "label": "ETH (complexitylib's, on cslib's deterministic multitape Turing machine with encCNF) is false, from Anthropic's own proof through C2, every step elaborated and checked in one Lean (v4.36.0-rc2): no step from Anthropic's proof to the standard machine crosses a version seam (EthBridge.AnthropicChain.not_eth)",
+          "verdict": "CERTIFIED",
+          "why": "Decided: the statement byte-equal to the pin, MainResults.lean byte-equal to Anthropic's, the three standard axioms, nanoda accepting all 77,276 declarations beneath it, leanchecker --fresh, the three planted variants refused, and lake comparator --paranoid accepting with all six checkers (con-leche and con-ron: 74,801 declarations). The proof that checks here is a modified copy of Anthropic's: 47 of its 809 files were changed to build on the newer Lean and Mathlib (renames, imports, tactic repairs; 45 declarations changed text only by a forced rename; every change listed with both sha256s in PORT.md). claimbox and cert-machine have the same operator: this decision separates the roles of author and checker; it is not a second party.",
+          "date": "2026-11-04",
+          "url": "https://carlostoledo.co/reports/eth-chain.html"
+        },
+        {
+          "id": "eth-openai-chain",
+          "label": "ETH (complexitylib's, on cslib's deterministic multitape Turing machine with encCNF) is false, from OpenAI's own proof through Hawkley's two links and C2, every step elaborated and checked in one Lean (v4.36.0-rc2): no step from OpenAI's proof to the standard machine crosses a version seam (EthBridge.OpenAIChain.not_eth)",
+          "verdict": "CERTIFIED",
+          "why": "Decided: the statement byte-equal to the pin, MainResults.lean byte-equal to Anthropic's, every ported file byte-equal to its scout pin (3,190) or modified as PORT.md declares (20), Hawkley's two theorem types as pinned, the three standard axioms, nanoda accepting all 101,618 declarations beneath it, leanchecker --fresh, the three planted variants refused, and lake comparator accepting with its named checkers (lean4lean-fuel, nanoda-pinned, paranoid, Lean default). As shipped, lake comparator --paranoid accepts with Lean paranoid and Lean default and its four bundled checkers stop at their own limits (nanoda: a worker thread's stack; lean4lean: its fuel; con-leche and con-ron: a compiled fuel constant, \"never a verdict\" in their charter) — recorded, not counted as a rejection. OpenAI's own Comparator challenge (its SubexponentialSAT.lean at 7ef5c0cc, unchanged; the path in p3.challenge) accepts the ported proof of exact_count_and_sat in the new Lean with the same named checkers. The proof that checks here is a modified copy of OpenAI's and Hawkley's: 20 of its 3,210 files were changed to build on the newer Lean and Mathlib (every change listed with both sha256s in OpenAIEth/PORT.md, and every file checked here against the scout pins: byte-equal to its pin, or modified exactly as declared, nothing else). The verdict reads the judge re-run with checkers that can finish: leanchecker-paranoid, our pinned nanoda with a 1 GiB thread stack, lean4lean with its fuel raised 100×, and Lean's default kernel. con-leche and con-ron are not among them; nothing here is their verdict either way. The amendment is dated in the pre-registration. claimbox and cert-machine have the same operator: this decision separates the roles of author and checker; it is not a second party.",
+          "date": "2026-11-05",
+          "url": "https://carlostoledo.co/reports/eth-chain.html"
+        }
+      ]
+    },
+    "unique-games": {
+      "headline": "certified",
+      "rows": [
+        {
+          "id": "UniqueGamesTheorem",
+          "label": "openai/math UniqueGamesTheorem (family 102)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
+          "date": "2026-11-09",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "OptimalMaxCut",
+          "label": "openai/math OptimalMaxCut (family 102)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
+          "date": "2026-11-09",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "VertexCover",
+          "label": "openai/math VertexCover (family 102)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
+          "date": "2026-11-09",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "MinUncut",
+          "label": "openai/math MinUncut (family 102)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
+          "date": "2026-11-09",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        },
+        {
+          "id": "DirectedFeedback",
+          "label": "openai/math DirectedFeedback (family 102)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
+          "date": "2026-11-09",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        }
+      ]
+    },
+    "vp-vnp": {
+      "headline": null,
+      "rows": [
+        {
+          "id": "PermanentCubic",
+          "label": "openai/math PermanentCubic (family 108)",
+          "verdict": "CERTIFIED",
+          "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
+          "date": "2026-10-10",
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/964459f692660e00a68ba23ad74549d8216fa0ac/certs/openai-math-kernel.json"
+        }
+      ]
+    }
+  }
+}

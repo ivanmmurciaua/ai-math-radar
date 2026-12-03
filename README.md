@@ -44,4 +44,4 @@ npm run build
 
 Exception: `src/data/repos/openai.json`, `src/data/repos/anthropic.json` and `src/data/repos/formal-conjectures.json` contain titles,
 abstracts and statements taken from [openai/math](https://github.com/openai/math), [anthropics/formal-math](https://github.com/anthropics/formal-math)
-and [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), all under Apache-2.0; that content keeps its original license and authorship.
+and [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), all under Apache-2.0; `src/data/repos/cert-machine.json` holds verdicts and links from [cert-machine](https://github.com/carlostoledo1891/cert-machine) (MIT); that content keeps its original license and authorship.

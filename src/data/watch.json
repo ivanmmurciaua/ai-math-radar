@@ -18,7 +18,19 @@
     "verification": "none",
     "formalConjectures": [
       "FormalConjectures/Millennium/RiemannHypothesis.lean"
-    ]
+    ],
+    "replay": {
+      "challenges": [
+        "QuasiRiemannHypothesis",
+        "SiegelZeros",
+        "DirichletSevenEighths",
+        "HeckeSevenEighths"
+      ],
+      "alpogeGrh": true,
+      "headline": [
+        "alpoge-grh"
+      ]
+    }
   },
   "p-vs-np": {
     "title": "P vs NP",
@@ -75,7 +87,15 @@
     "symbol": "H^{p,p}",
     "status": "partial",
     "verification": "lean-partial",
-    "note": "openai/math family 32: rational Hodge conjecture for CM abelian varieties, with Lean formalization; the general conjecture is open."
+    "note": "openai/math family 32: rational Hodge conjecture for CM abelian varieties, with Lean formalization; the general conjecture is open.",
+    "replay": {
+      "challenges": [
+        "HodgeConjectureCMAbelianVarieties"
+      ],
+      "headline": [
+        "HodgeConjectureCMAbelianVarieties"
+      ]
+    }
   },
   "navier-stokes": {
     "title": "Navier–Stokes",
@@ -91,7 +111,23 @@
     "verification": "none",
     "formalConjectures": [
       "FormalConjectures/Millennium/NavierStokes.lean"
-    ]
+    ],
+    "replay": {
+      "challenges": [
+        "ForcedNavierStokesComputation",
+        "NavierStokesVelocity",
+        "NavierStokesAlternating",
+        "SolenoidalSheetPrograms",
+        "BalancedBoxRouting",
+        "BalancedThreeStack"
+      ],
+      "ledger": [
+        "navier-stokes-openai-2026"
+      ],
+      "headline": [
+        "navier-stokes-openai-2026"
+      ]
+    }
   },
   "yang-mills": {
     "title": "Yang–Mills and the mass gap",
@@ -185,7 +221,13 @@
     "symbol": "n^{\\omega}",
     "status": "claimed",
     "verification": "lean-partial",
-    "note": "openai/math families 107 and 379 claim ω = 9/4, with Lean formalization; community review unchecked."
+    "note": "openai/math families 107 and 379 claim ω = 9/4, with Lean formalization; community review unchecked.",
+    "replay": {
+      "challenges": [
+        "MatrixMultiplication",
+        "MatrixFields"
+      ]
+    }
   },
   "linear-programming": {
     "title": "Strongly polynomial linear programming (Smale's 9th problem)",
@@ -216,7 +258,16 @@
     "arxiv": "ti:Hadwiger",
     "status": "disproved",
     "verification": "lean-verified",
-    "note": "Disproved in openai/math family 157 (manuscript dated 2026-09-23): arbitrarily large graphs with independence number at most 2 and chromatic number above the Hadwiger number; the Lean statement not_hadwiger_conjecture uses the standard clique-minor definition. Independently replayed with Comparator under Lean's kernel and nanoda by cert-machine (C. Toledo), CERTIFIED on 2026-10-10. No peer-reviewed confirmation yet."
+    "note": "Disproved in openai/math family 157 (manuscript dated 2026-09-23): arbitrarily large graphs with independence number at most 2 and chromatic number above the Hadwiger number; the Lean statement not_hadwiger_conjecture uses the standard clique-minor definition. Independently replayed with Comparator under Lean's kernel and nanoda by cert-machine (C. Toledo), CERTIFIED on 2026-10-10. No peer-reviewed confirmation yet.",
+    "replay": {
+      "challenges": [
+        "HadwigerCounterexample",
+        "ListHadwiger"
+      ],
+      "headline": [
+        "HadwigerCounterexample"
+      ]
+    }
   },
   "factoring-rsa": {
     "title": "Integer factoring / RSA",
@@ -238,7 +289,12 @@
     "verification": "none",
     "formalConjectures": [
       "FormalConjectures/Wikipedia/IntegerFactorization.lean"
-    ]
+    ],
+    "replay": {
+      "challenges": [
+        "ExactQuantumFactoring"
+      ]
+    }
   },
   "ecdlp": {
     "title": "Elliptic-curve discrete logarithm",
@@ -415,7 +471,26 @@
     "symbol": "2^{o(n)}",
     "status": "disproved",
     "verification": "lean-verified",
-    "note": "Refuted in 2026: anthropics/formal-math/eth (Lean, comparator) and openai/math family 378 (Lean)."
+    "note": "Refuted in 2026: anthropics/formal-math/eth (Lean, comparator) and openai/math family 378 (Lean).",
+    "replay": {
+      "challenges": [
+        "SubexponentialSAT"
+      ],
+      "ledger": [
+        "eth-openai-378",
+        "eth-anthropic-formal-math",
+        "eth-tsavo-bridge",
+        "eth-hawkley-bridge",
+        "eth-hawkley-heavy",
+        "eth-cslib-d1",
+        "eth-anthropic-chain",
+        "eth-openai-chain"
+      ],
+      "headline": [
+        "eth-openai-378",
+        "eth-anthropic-formal-math"
+      ]
+    }
   },
   "unique-games": {
     "title": "Unique Games Conjecture",
@@ -428,7 +503,19 @@
     "symbol": "x_i - x_j \\equiv c",
     "status": "claimed",
     "verification": "lean-partial",
-    "note": "openai/math family 102 claims a proof of the Unique Games Conjecture, with Lean formalization; community review unchecked."
+    "note": "openai/math family 102 claims a proof of the Unique Games Conjecture, with Lean formalization; community review unchecked.",
+    "replay": {
+      "challenges": [
+        "UniqueGamesTheorem",
+        "OptimalMaxCut",
+        "VertexCover",
+        "MinUncut",
+        "DirectedFeedback"
+      ],
+      "headline": [
+        "UniqueGamesTheorem"
+      ]
+    }
   },
   "vp-vnp": {
     "title": "VP vs VNP (permanent vs determinant)",
@@ -447,7 +534,12 @@
     "symbol": "\\mathrm{perm} \\neq \\det",
     "status": "solved",
     "verification": "lean-verified",
-    "note": "VP ≠ VNP proved in 2026: anthropics/formal-math/vp-vnp (Lean, comparator); also openai/math family 379. Not peer reviewed; does not settle P vs NP."
+    "note": "VP ≠ VNP proved in 2026: anthropics/formal-math/vp-vnp (Lean, comparator); also openai/math family 379. Not peer reviewed; does not settle P vs NP.",
+    "replay": {
+      "challenges": [
+        "PermanentCubic"
+      ]
+    }
   },
   "invariant-subspace": {
     "title": "Invariant subspace problem (Hilbert space)",
