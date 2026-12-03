@@ -10,3 +10,4 @@ Examples (lines starting with `<!--` are ignored):
 
 ## Pending
 
+- https://www.anthropic.com/news/joint-statement-post-quantum-cryptography #factoring-rsa #ecdlp Joint statement (2026-12-02) by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backing U.S. guidance to migrate to NIST PQC as soon as possible. Cloudflare's CEO said on X to assume RSA/ECC are affected, with details not yet public. Gauges raised to 50 by hand; rate as a strong signal, not a break, unless a primary technical source appears.

@@ -5,13 +5,15 @@ kind: algorithm
 area: "Cryptography / number theory"
 status: open
 verification: none
-breakRisk: 10
-riskNote: "Breaking RSA would need one of two things: a classical algorithm that factors in polynomial time (none is known, and nobody has a proof that none exists), or a large fault-tolerant quantum computer running Shor's algorithm (published estimates for 2048 bits are around a million noisy qubits running for days, and no such machine is publicly known). The 2026 records are engineering: Cognition's RSA-260 and Weis's RSA-896 both used the existing number field sieve on GPUs, and both authors say RSA-2048 is not meaningfully affected. Records grow by tens of bits, not by orders of magnitude, so the rating is low. A rumor of an RSA-2048 break in late November 2026 had no named lab and no evidence."
+breakRisk: 50
+riskNote: "Updated 2026-12-03: raised from 10 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Breaking RSA would need one of two things: a classical algorithm that factors in polynomial time (none is known, and nobody has a proof that none exists), or a large fault-tolerant quantum computer running Shor's algorithm (published estimates for 2048 bits are around a million noisy qubits running for days, and no such machine is publicly known). The 2026 records are engineering: Cognition's RSA-260 and Weis's RSA-896 both used the existing number field sieve on GPUs, and both authors say RSA-2048 is not meaningfully affected. Records grow by tens of bits, not by orders of magnitude, so the rating is low. A rumor of an RSA-2048 break in late November 2026 had no named lab and no evidence."
 year:
   posed: 1977
 solvers: []
 leanGraph: factoring-rsa
 sources:
+  - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
+    url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
   - label: "Weis, RSA-896 (2026-09-19): factored with Claude, CADO-NFS ported to GPUs, about 30 GPU-years over 10 days"
     url: "https://saweis.net/posts/rsa-896.html"
   - label: "Lu (Cognition), Factoring RSA-260 (2026-09-09): about 4,900 GPU-days, about $400k, RSA-1024 estimate"
@@ -65,6 +67,8 @@ timeline:
     text: "Eric Lu factors RSA-270 (895 bits). Wikipedia lists it as filling in the gap below RSA-896."
   - date: "2026-11-28"
     text: "A rumor that an AI lab had broken RSA-2048 spreads online. It names no lab and gives no evidence, and this page treats it as noise."
+  - date: "2026-12-02"
+    text: "Joint statement by eight tech companies (including Anthropic, Google, Microsoft, OpenAI and Cloudflare) urging migration to NIST post-quantum cryptography as soon as possible; no break published."
 tags: ["RSA", "factoring", "number field sieve", "Shor", "cryptography", "GPU", "AI-assisted", "Lean 4"]
 ---
 import FactoringViz from '../../components/viz/FactoringViz.tsx';

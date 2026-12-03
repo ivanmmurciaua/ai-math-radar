@@ -5,13 +5,15 @@ kind: algorithm
 area: "Cryptography / elliptic curves"
 status: open
 verification: none
-breakRisk: 15
-riskNote: "Classically the problem is untouched: for well-chosen curves the best known attack is still the generic Pollard rho, about the square root of the group order, so a 256-bit curve costs about 2^128 operations and no one has found a subexponential method, unlike factoring. The risk is quantum. Shor's algorithm solves ECDLP in polynomial time, and in 2026 Google Quantum AI and co-authors estimated that 256-bit ECDLP needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical superconducting qubits for minutes. That is a resource estimate, not a break, and no machine that can run it exists today. So the number is low, but it is not tiny: the hardware, not the mathematics, is what stands between the problem and a break, and the post-quantum standards are the planned response."
+breakRisk: 50
+riskNote: "Updated 2026-12-03: raised from 15 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Classically the problem is untouched: for well-chosen curves the best known attack is still the generic Pollard rho, about the square root of the group order, so a 256-bit curve costs about 2^128 operations and no one has found a subexponential method, unlike factoring. The risk is quantum. Shor's algorithm solves ECDLP in polynomial time, and in 2026 Google Quantum AI and co-authors estimated that 256-bit ECDLP needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical superconducting qubits for minutes. That is a resource estimate, not a break, and no machine that can run it exists today. So the number is low, but it is not tiny: the hardware, not the mathematics, is what stands between the problem and a break, and the post-quantum standards are the planned response."
 year:
   posed: 1985
 solvers: []
 leanGraph: ecdlp
 sources:
+  - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
+    url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
   - label: "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, arXiv:2603.28846 (v1 30 March 2026, v2 15 April 2026)"
     url: "https://arxiv.org/abs/2603.28846"
   - label: "Wikipedia: Elliptic-curve cryptography (Koblitz and Miller 1985, MOV, anomalous curves, the 112-bit record, quantum resource estimates)"
@@ -59,6 +61,8 @@ timeline:
     text: "Bernstein, Engels, Lange, Niederhagen, Paar, Schwabe and Zimmermann announce a generic 117.35-bit ECDLP solved on a binary curve with 64 to 576 FPGAs in about six months (per Wikipedia). It is the largest record I could confirm."
   - date: "2026-03-30"
     text: "Babbush, Gidney, Boneh and co-authors post arXiv:2603.28846 with resource estimates for Shor's algorithm against 256-bit ECDLP; revised on 2026-04-15."
+  - date: "2026-12-02"
+    text: "Joint statement by eight tech companies (including Anthropic, Google, Microsoft, OpenAI and Cloudflare) urging migration to NIST post-quantum cryptography as soon as possible; no break published."
 tags: ["ECDLP", "elliptic curves", "secp256k1", "Shor", "post-quantum", "Pollard rho", "Mathlib"]
 ---
 import EcdlpViz from '../../components/viz/EcdlpViz.tsx';
