@@ -68,6 +68,12 @@ A static site that explains the big math problems, solved and open, at four leve
 - Goldbach page.
 - Twin primes page.
 
+## Deferred
+
+Parked by the owner; not tasks until moved to Pending. The brain does not read this section.
+
+- Visit analytics for the GitHub Pages site (deferred 2026-12-03). Pages has no built-in analytics and the repo's Traffic tab counts github.com views, not the site. Recommended: GoatCounter (free for non-commercial use, open source, no cookies, so no consent banner); alternative: Cloudflare Web Analytics (free, cookieless, needs a Cloudflare account). The owner creates the account and passes the site id; then add the script to `src/layouts/Base.astro` and a one-line privacy note in the footer.
+
 ## History
 
 - 2026-12-01: MVP built: Astro site, Poincaré and Collatz pages, tracker for openai/math, anthropics/formal-math and arXiv, inbox, GitHub Actions. Name chosen (`ai-math-radar`) and the whole project translated to English. Mathlib names in the Lean graphs checked against mathlib4, the Collatz bound fixed to every n < 2^71 (Barina, 2025), and the Riemann page added. Repo published, ruleset applied, Pages live. Local daily tracking agent set up (systemd timer, Opus). Navier–Stokes page added (PR #2). Riemann Hypothesis proof (Alpöge, certified 2026-11-21) found by the first tracker run and the page rewritten as solved (PR #3). Tier list of 25 problems, ePrint source, crypto reports queued in the inbox for the agent to verify. Pending work split into concrete tasks; Lattices, ETH and VP vs VNP pages; GitHub Actions on Node 24; Navier–Stokes references verified.
