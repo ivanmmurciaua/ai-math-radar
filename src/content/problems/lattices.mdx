@@ -13,6 +13,8 @@ solvers:
   - "Anthropic internal research Claude model (2026); formalization written by AI models"
 leanGraph: lattices
 sources:
+  - label: "PQCVisualizer (Valens Research): interactive comparison of post-quantum signature and ML-KEM sizes (external tool)"
+    url: "https://pqcvisualizer.com/"
   - label: "anthropics/formal-math, lattices/README.md (four papers and their Lean 4 formalization)"
     url: "https://github.com/anthropics/formal-math/blob/main/lattices/README.md"
   - label: "Paper 1: Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF, November 2026)"
@@ -77,6 +79,8 @@ A lattice is the set of all integer combinations of a few vectors. In 2D, pictur
 Learning with errors (LWE), introduced by Oded Regev in 2005, wraps this in algebra. A secret vector $s$ is hidden. You are given many equations $\langle a_i, s\rangle + e_i = b_i \pmod q$, where each $e_i$ is a small random error. Without the errors, Gaussian elimination recovers $s$ at once. With them, every step of the elimination blows the errors up, and recovering $s$ amounts to finding the closest lattice point to a noisy one. Regev also proved that being able to do this on average would solve hard lattice problems in the worst case, which is rare in cryptography: usually you only hope that random instances are hard. Ajtai had proved the first connection of this kind in 1996.
 
 Why is it believed to be quantum-safe? Shor's algorithm breaks factoring and discrete logarithms because they have a hidden periodic structure. No such structure is known for lattices, and the best known attacks, classical or quantum, take exponential time. The standards ML-KEM (FIPS 203, key exchange) and ML-DSA (FIPS 204, signatures) use the module version of LWE, which is faster and smaller. NIST standardized them in 2024.
+
+They are still bigger on the wire than the elliptic-curve and RSA schemes they replace. To see by how much, [PQCVisualizer](https://pqcvisualizer.com/), an independent tool by Valens Research, compares the sizes of post-quantum signatures and ML-KEM objects with classical ones interactively.
 
 What changed in 2026: a set of four papers in anthropics/formal-math, whose results were discovered by an internal research Claude model, gives a quantum algorithm that solves search Module-LWE in quasi-polynomial time, for every fixed rank and large enough degree. That is far below the exponential time everyone expected, in that regime.
 

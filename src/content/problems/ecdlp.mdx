@@ -12,6 +12,8 @@ year:
 solvers: []
 leanGraph: ecdlp
 sources:
+  - label: "PQCVisualizer (Valens Research): interactive comparison of post-quantum signature and ML-KEM sizes (external tool)"
+    url: "https://pqcvisualizer.com/"
   - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
     url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
   - label: "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, arXiv:2603.28846 (v1 30 March 2026, v2 15 April 2026)"
@@ -134,7 +136,7 @@ I did not use press claims about other companies or about other qubit counts: I 
 
 ## What breaking it would take
 
-A machine with the stated resources does not exist. Today's devices have no error-corrected logical qubits at that scale or gate count, so a break would need a hardware jump, not a new idea. The standard response is migration. NIST's post-quantum standards include ML-KEM for key exchange and ML-DSA for signatures. The Lattice cryptography page of this site covers the 2026 quantum result on Module-LWE and why those standards still stand. For a blockchain the migration is hard, and the abstract of the whitepaper names the enduring concern of abandoned assets, whose owners cannot move them.
+A machine with the stated resources does not exist. Today's devices have no error-corrected logical qubits at that scale or gate count, so a break would need a hardware jump, not a new idea. The standard response is migration. NIST's post-quantum standards include ML-KEM for key exchange and ML-DSA for signatures. They are much larger than ECDSA or Ed25519 keys and signatures; [PQCVisualizer](https://pqcvisualizer.com/), an independent tool by Valens Research, lets you compare the sizes interactively. The Lattice cryptography page of this site covers the 2026 quantum result on Module-LWE and why those standards still stand. For a blockchain the migration is hard, and the abstract of the whitepaper names the enduring concern of abandoned assets, whose owners cannot move them.
   </Level>
 
   <Level id="lean">
