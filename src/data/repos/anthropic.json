@@ -1,13 +1,13 @@
 {
   "repo": "anthropics/formal-math",
-  "sha": "487d55985d80f85f6b749248c513ec43eae38336",
-  "fetchedAt": "2026-12-02T08:44:16.000Z",
+  "sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "fetchedAt": "2026-12-03T07:46:55.932Z",
   "projects": [
     {
       "dir": "zeta23",
       "statement": "More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line (Alpöge–Furman, arXiv:2608.13637)",
       "toolchain": "`leanprover/lean4:v4.33.0-rc2` / Mathlib `v4.33.0-rc2`",
-      "url": "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/zeta23",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23",
       "theorems": [
         {
           "name": "statements",
@@ -135,7 +135,7 @@
       "dir": "3sum-apsp",
       "statement": "Programs of a word RAM solve 3SUM in O(n^1.9992) steps and the (min,+)-product and APSP in O(n^2.99942) steps, on integers of polynomial size; also bounds for Exact Triangle and Zero-Weight k-Clique, and further results of the paper, item by item (Alman–Vassilevska Williams, arXiv:2610.06783)",
       "toolchain": "`leanprover/lean4:v4.33.1` / Mathlib `v4.33.1`",
-      "url": "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/3sum-apsp",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/3sum-apsp",
       "theorems": [
         {
           "name": "endStatement_theorem_19",
@@ -828,7 +828,7 @@
       "dir": "eth",
       "statement": "One deterministic Turing machine counts the satisfying assignments of every k-CNF with m ≥ 2 clauses on n ≥ 4 variables, each of which occurs, in 2^O(min{k^2 n log log n/√log n, km/√log m}) steps, which refutes the Exponential Time Hypothesis (Claude, paper in the folder)",
       "toolchain": "`leanprover/lean4:v4.33.1` / Mathlib `v4.33.1`",
-      "url": "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/eth",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/eth",
       "theorems": [
         {
           "name": "MainResults.ethIsFalse",
@@ -846,7 +846,7 @@
       "dir": "vp-vnp",
       "statement": "For every field, circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than m^(c (log m)^(1/3)) gates for all large m, also for approximating circuits; so VP ≠ VNP and VNP is not contained in the closure of VP (Claude, paper in the folder)",
       "toolchain": "`leanprover/lean4:v4.33.1` / Mathlib `0df444a`",
-      "url": "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/vp-vnp",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/vp-vnp",
       "theorems": [
         {
           "name": "mainTheorem",
@@ -879,7 +879,7 @@
       "dir": "lattices",
       "statement": "The main theorems of four papers on lattice problems and lattice-based cryptography, among them galactic quasi-polynomial quantum algorithms for integral and module lattices, stated for programs of a quantum word RAM (Claude, papers in the folder)",
       "toolchain": "`leanprover/lean4:v4.34.1` / Mathlib `d13f23b7`",
-      "url": "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/lattices",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices",
       "theorems": [
         {
           "name": "turing_simulates_machine",
@@ -2805,6 +2805,29 @@
           "name": "QL.P04.choicesExist",
           "doc": null,
           "file": "lattices/Challenge/Papers2to4.lean"
+        }
+      ]
+    },
+    {
+      "dir": "isp-hilbert-spaces",
+      "statement": "There is a bounded operator on ℓ² whose only closed invariant subspaces are {0} and ℓ², so the invariant subspace problem on separable complex Hilbert space has a negative answer (Claude, paper in the folder)",
+      "toolchain": "`leanprover/lean4:v4.34.1` / Mathlib `v4.34.1`",
+      "url": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces",
+      "theorems": [
+        {
+          "name": "onL2",
+          "doc": null,
+          "file": "isp-hilbert-spaces/Challenge.lean"
+        },
+        {
+          "name": "not_ISP",
+          "doc": null,
+          "file": "isp-hilbert-spaces/Challenge.lean"
+        },
+        {
+          "name": "hilbert_space_form",
+          "doc": null,
+          "file": "isp-hilbert-spaces/Challenge.lean"
         }
       ]
     }
