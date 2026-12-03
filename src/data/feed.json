@@ -1,5 +1,19 @@
 [
   {
+    "id": "4c04906c1251",
+    "date": "2026-12-03",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "web",
+    "url": "https://github.com/tristanbuckmaster/navier-stokes",
+    "title": "Alpöge and Buckmaster: Finite-time blow-up for the Navier–Stokes equations (unforced)",
+    "summary": "On 20 November 2026 Levent Alpöge and Tristan Buckmaster posted a 79-page manuscript claiming finite-time blow-up for the unforced 3D incompressible Navier–Stokes equations, with a Lean 4 package (about 600,000 lines). The repository says the key computer-assisted step, checking a numerical certificate with interval arithmetic, is not part of the formalization and the certificate is not in the repository; Terence Tao called the paper technically human-readable but in need of a professional write-up. If it holds, it settles the unforced question that OpenAI's forced proof left open; for now it is a manuscript, partly in Lean, not peer reviewed.",
+    "signal": "breakthrough",
+    "riskDelta": 15,
+    "addedBy": "claude"
+  },
+  {
     "id": "608b8dd03302",
     "date": "2026-12-03",
     "problems": [],
@@ -19,9 +33,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02559",
     "title": "Improved sieve for the finite range of the 1+2 Goldbach problem",
-    "summary": "In our earlier proof of the global $1+2$ Goldbach theorem, we treated $42.83\\le\\log N\\le43$ separately and divided the rest of the finite range into 2,019 intervals. We now use a single choice of sieve weights to obtain a uniform positive lower bound throughout $42.83\\le\\log N\\le4600$.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Li and Shen tighten their own earlier proof of an explicit \"1+2\" theorem (every large even number is a prime plus a number with at most two prime factors, Chen-style) by covering the finite range 42.83 ≤ log N ≤ 4600 with one sieve weight instead of 2,019 intervals. A cleaner proof of a known Chen-type result, not a step closer to Goldbach itself.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "9bbbc6cd743e",
@@ -32,22 +47,22 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02859",
     "title": "Hasse principles from BSD for small Selmer corank",
-    "summary": "We discuss conditional results on the Hasse principle obtained by Swinnerton-Dyer's method that became unconditional after the proof by OpenAI of the Birch and Swinnerton-Dyer conjecture for elliptic curves over Q of Selmer corank at most 1. The Hasse principle with the Brauer--Manin obstruction is established for explicit families of Kummer surfaces and quartic del Pezzo surfaces of Picard rank…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Colliot-Thélène and Skorobogatov use the claimed OpenAI proof of BSD for elliptic curves over Q of Selmer corank at most 1 to make conditional Hasse-principle results unconditional, for explicit families of Kummer and quartic del Pezzo surfaces. Not new evidence for BSD itself, but two leading arithmetic geometers are building on the OpenAI partial result, a sign it is being taken seriously; it is still a manuscript.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 5
   },
   {
     "id": "c44610ff09a6",
     "date": "2026-12-03",
-    "problems": [
-      "collatz"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.02914",
     "title": "The Collatz--Wielandt spectral theory for order-preserving homogeneous systems with nonlocal dispersal",
-    "summary": "In this paper, we develop a Collatz--Wielandt spectral theory for a class of nonlinear, order-preserving, and homogeneous systems with nonlocal dispersal. Under local positivity assumptions on the dispersal kernels and an irreducible lower-bound condition on a shifted reaction map, we prove that the lower and upper Collatz--Wielandt quantities coincide and obtain a sup--inf/inf--sup…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A spectral theory for nonlinear order-preserving systems named after the Collatz–Wielandt formula for Perron eigenvalues. Unrelated to the Collatz 3n+1 conjecture; matched only by the name.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "0c8d8b0a3cb8",
@@ -58,9 +73,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03144",
     "title": "The Riemann Hypothesis for humans",
-    "summary": "Following Alp\\\"oge/Claude Lean proof, its simplification by Sernau, and Rubinstein's exposition, we provide a short derivation of the Riemann Hypothesis from a one-sided average of a weighted inert-prime sum at the integers $j^4$. The sampling preserves every pole of the relevant Mellin transform in $\\Re s>1/2$. A quadratic large sieve supplies a twist for which a proposed zeta zero survives in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Olga Holtz gives a 6-page derivation of the Riemann Hypothesis that follows the Alpöge/Claude Lean proof, sampling a weighted inert-prime sum at fourth powers. A step toward the human-readable account the Lean proof still lacks, though by its own abstract one key arithmetic bound is not derived in the paper; the RH gauge is already at 100.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "ccba67621e8e",
@@ -71,9 +87,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03668",
     "title": "After ETH: Foundations of Subexponential Parameterized Algorithms",
-    "summary": "The Exponential Time Hypothesis (ETH) has guided the search for tight running-time lower bounds in parameterized complexity. Recent work by OpenAI and Anthropic reports subexponential algorithms for deciding satisfiability and counting satisfying assignments of fixed-width CNF formulas. If these bounds hold, which problems previously thought to require exponential time admit substantially faster…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Kundu, Panolan, Saurabh, Xue and Zehavi work out what follows if the OpenAI and Anthropic subexponential algorithms for fixed-width CNF hold: subexponential parameterized algorithms for d-Hitting Set, Cluster Editing, Max Leaf Spanning Tree and others, plus limits (for some problems such a bound would imply FPT = W[1]). Experts mapping the fallout of the ETH refutation; it does not change its status.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "efb3f3c113f2",
@@ -84,35 +101,34 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03693",
     "title": "Bounded Gaps Between Primes: An Upper Bound of 176",
-    "summary": "Let $p_n$ denote the $n$th prime and define $H_1:=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$. Zhang [Zha14] proved $H_1<7\\times 10^7$. Polymath8a [Pol14a] lowered the upper bound to $4680$, Maynard [May15] to $600$, and Polymath8b [Pol14b] to $246$. Stadlmann [Sta26] obtained $240$, and Song and Yue [SY26] obtained $236$. Axiom [CHL+26] reported $212$, OpenAI [Ope26a] reported $186$, and Sharifi [Sha26]…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Song and Yue claim, in a 324-page preprint, that infinitely many pairs of consecutive primes differ by at most 176, below the 186 reported by OpenAI and earlier 2026 bounds. Continued progress on bounded gaps, but the twin prime conjecture needs a gap of 2 and sieve methods are believed unable to get below 6.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "2cad861c7960",
     "date": "2026-12-03",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04030",
     "title": "Reversed Mixed-Norm Space-Time Estimates for the Schr\\\"odinger Evolution",
-    "summary": "We explore reversed mixed-norm estimates for the free Schr\\\"odinger evolution in dimensions $n\\geq 3$, focusing on their geometric structure, range of validity and sharp Sobolev regularity. First, by means of linear projections and pushforward measures, we derive global maximal estimates along affine lines from weighted restriction estimates for Frostman measures. By interpolating the maximal…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Harmonic analysis of the free Schrödinger evolution (maximal and Strichartz-type estimates). Unrelated to the Riemann Hypothesis; matched by a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "efba6c43e3df",
     "date": "2026-12-03",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04045",
     "title": "A (Too) Simple Recap of Ruggeri's First Hyperbolized Navier-Stokes-Fourier Equations",
-    "summary": "Ruggeri's hyperbolic relaxed Navier-Stokes-Fourier system was the ignition spark for the development of Rational Extended Thermodynamics. In the present elementary didactical note that closely follows parts of his original 1983 paper, we contrast, at the example of this pathbreaking model, two general perspectives taken by Godunov, Friedrichs, Lax, and Boillat on symmetric hyperbolic systems of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A didactic note on Ruggeri's 1983 hyperbolic relaxation of the Navier–Stokes–Fourier system. Expository and about a different model; no bearing on the Navier–Stokes regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "2d3206f68198",
@@ -123,9 +139,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04205",
     "title": "Normalizations and recursions in the Lean proof of GRH",
-    "summary": "In previous studies on the moment conjectures of the Riemann zeta function, the following has been observed: these conjectures take a simpler form when the Hardy phase is used, which corresponds to a normalization at the infinite places respectful of a global norm equal to 1; and lower order terms of the moments can be obtained through Giambelli identities, which provide more elegant…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Dehaye and Fröhlich use Lean to rewrite parts of the formalized GRH proof for Dirichlet L-functions in a condensed form, guided by the normalizations that simplify moment conjectures for zeta. Self-described as partial and preliminary; part of the effort to understand the Lean proof, not a change to its status.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a93e680cf860",
@@ -136,9 +153,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04283",
     "title": "Primes between consecutive real powers under the Riemann hypothesis",
-    "summary": "Assume the Riemann hypothesis. We prove that, for every real $x \\ge 1$ and every $\\alpha \\ge 2.2158$, the interval $[x^\\alpha,(x+1)^\\alpha]$ contains a prime. To our knowledge, this improves the best previously established exponent for all real $x \\ge 1$, namely $2.25$, due to Chamberland and Straub, and their indicated refinement $2.2253$. The proof combines the explicit prime-interval argument…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Assuming RH, Varadarajan proves that [x^α, (x+1)^α] contains a prime for every real x ≥ 1 and α ≥ 2.2158 (previously 2.25). A consequence of RH, now unconditional if the Lean-verified proof stands; it says nothing about RH itself.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "8d0681d6fb8e",
@@ -149,35 +167,34 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03567",
     "title": "McEliece-type cryptosystem based on propelinear codes",
-    "summary": "Propelinear codes were introduced in 1989 by J. Rif\\`{a}, J. M. Basart and L. Huguet, as a generalization of linear codes. In this paper we propose a cryptosystem based on propelinear codes with elementary abelian group structure that generalizes the cryptosystem based on linear codes that was introduced by R. J. McEliece in 1978.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proposes a McEliece-type cryptosystem built on propelinear codes, generalizing the linear codes of classic McEliece. A new design, not an attack: it does not affect the security of Classic McEliece or HQC.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "54d8df521355",
     "date": "2026-12-03",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03704",
     "title": "The Semi-Infinite Ising Model Revisited: Sharpness of the Surface Phase Transition and Exponential Decay of Truncated Correlations off Criticality",
-    "summary": "Consider the ferromagnetic Ising model on the semi-infinite lattice $\\mathbb{Z}^{d-1}\\times\\mathbb{Z}_{\\ge0}$ in dimensions $d\\ge3$, with coupling constant $J$ between neighbouring spins in the boundary layer and coupling constant $K$ on all other edges. In the 1980s, Fr\\\"ohlich and Pfister studied various aspects of this model in a series of two papers [Comm. Math. Phys., (1987a) (1987b)]. In…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Statistical mechanics of the semi-infinite Ising model (surface phase transition, decay of correlations). Unrelated to the Riemann Hypothesis; keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "59d18f1d018a",
     "date": "2026-12-03",
-    "problems": [
-      "p-vs-np"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04002",
     "title": "The Longest Induced Path Problem: Approximation Hardness, Primal Heuristics, and MIP Formulations",
-    "summary": "The longest induced path problem (LIP) seeks a maximum-cardinality vertex subset that induces a simple path in a graph. We first establish an exact identity linking the longest induced path in the 1-subdivision of a graph to the longest path in the original graph, and show that this transformation preserves approximation ratios. Consequently, LIP admits no polynomial-time constant-factor…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Approximation hardness and MIP formulations for the longest induced path problem, under standard complexity assumptions. Ordinary NP-hardness work that does not bear on P vs NP itself.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "96f6415e6457",
@@ -188,74 +205,70 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2605.03951",
     "title": "Factoring $2048$ bit RSA integers with a half-million-qubit modular atomic processor",
-    "summary": "Shor's algorithm is one of the most promising applications of quantum computers. However, since $\\sim 10^6$ physical qubits are believed to be required for established approaches, the algorithm will need to be distributed across many modules. In this paper, we provide a distributed compilation of Shor's algorithm (DShor) on a modular atomic processor. We present an end-to-end compilation and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Revised version (2 Dec 2026) of Xue and Covey's compilation of Shor's algorithm across modules of a neutral-atom quantum computer: about half a million physical qubits could factor RSA-2048 at roughly 10% more time than a single huge module. A resource estimate for hardware that does not exist yet, not a factoring result.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "dfa089b2b60d",
     "date": "2026-12-03",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2605.17502",
     "title": "Resolving the viscosity operator ambiguity on Riemannian manifolds via a kinematic selection principle",
-    "summary": "On a general Riemannian manifold the Navier-Stokes equations admit several inequivalent formulations, differing in the choice of viscous operator: the Hodge Laplacian, the Bochner Laplacian, or the deformation Laplacian. We assemble, from classical ingredients, a Lagrangian kinematic construction, in which the strain rate is built from the rate of change of inner products of Lie-dragged…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Discusses which Laplacian should appear in the Navier–Stokes equations on a curved Riemannian manifold. A modelling question; no bearing on blow-up or regularity in R^3 or on the torus.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "95aa62d82cd7",
     "date": "2026-12-03",
-    "problems": [
-      "goldbach"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.31811",
     "title": "How Far Apart Are Two Proofs? Measuring Proof Dissimilarity in a Proof Kernel and in Lean/Mathlib",
-    "summary": "We now live in the age of machine-generated mathematics: AI systems produce research-level proofs faster than the human mathematical community can read them. Verification is only part of the challenge. We also need to know whether a \"new proof\" is indeed new, whether a thousand generated proofs contain one idea or many, and where each sits relative to human mathematics. All of these require…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proposes ways to measure how different two proofs are, in a proof kernel and in Lean/Mathlib, to tell whether machine-generated proofs bring new ideas. Interesting for AI-for-math, but not about Goldbach; keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "3ffcce2551bb",
     "date": "2026-12-03",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.36980",
     "title": "Global strong solutions of the three-dimensional quantum Navier-Stokes-Poisson system with large initial data",
-    "summary": "We prove that the three-dimensional quantum Navier--Stokes--Poisson system, with density-proportional viscosity, matched viscous and quantum coefficients, and pressure $P(\\rho)=\\rho^\\gamma$, $1\\le\\gamma\\le3$, has a unique global strong solution with positive density on the unit torus $\\mathbb{T}^3$ and in the whole space $\\mathbb{R}^3$, for arbitrarily large initial data. The constant background…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global strong solutions for the quantum Navier–Stokes–Poisson system, a compressible model with quantum and electric terms, for large data. A different system from the incompressible Navier–Stokes equations of the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a34b4102b2e3",
     "date": "2026-12-03",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.37008",
     "title": "Global strong solutions to the three-dimensional quantum Navier-Stokes-Poisson system with far-field vacuum",
-    "summary": "We prove global existence and uniqueness in a Sobolev class for the repulsive quantum Navier--Stokes--Poisson system on $\\mathbb{R}^3$ with zero background charge, viscosities $\\mu(\\rho)=\\rho$, $\\lambda(\\rho)=0$, capillarity $\\kappa(\\rho)=1/\\rho$, and pressure $\\rho^\\gamma$, $1\\le\\gamma\\le3$. The initial density $\\rho_0\\in L^1\\cap H^3$ is everywhere positive, although this class already implies…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global existence and uniqueness for the repulsive quantum Navier–Stokes–Poisson system with far-field vacuum. A different, compressible model; no bearing on the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a652f8a96ff2",
     "date": "2026-12-03",
-    "problems": [
-      "vp-vnp"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38525",
     "title": "Asymptotic Spectral Geometry and the Complexity of Tensors",
-    "summary": "We develop asymptotic spectral geometry over arbitrary fields. At a spectral point, general-format and graph-format capacities are geometric median and fractional matching optima. Equality for all local dimension budgets characterizes real-tree spectral hulls. Leg relocation yields local deformation retractions and path-connectedness. Third-order edge weights form a spectrahedron, answering…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Develops asymptotic spectral geometry for tensors over arbitrary fields (capacities, spectral hulls). Tensor-complexity theory with no direct claim about VP vs VNP; keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "986b362f9bd5",
@@ -266,22 +279,22 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.28575",
     "title": "Global smooth solutions by high mode Lie-Transport noise for Logarithmically Hyperdissipative Navier-Stokes equations",
-    "summary": "We study a logarithmically hyperviscous Navier-Stokes model on the three-dimensional torus with Lie-transport noise, which includes both transport and stretching. We prove that, for noise of sufficiently large intensity and high frequency, the system admits a unique global smooth solution with probability arbitrarily close to one. Unlike previous works, this physically motivated noise does not…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global smooth solutions, with probability close to one, for a logarithmically hyperdissipative Navier–Stokes model driven by strong high-frequency transport noise. Both the extra dissipation and the noise change the equations, so the Clay problem is untouched.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "73e53b02c9d6",
     "date": "2026-12-03",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2609.10649",
     "title": "An exposition on some viscosity dependent issues in refined potential flow theory",
-    "summary": "This study evaluates viscosity-dependent limitations in refined potential flow theory (RPT) applied to incompressible flow over an impulsively started circular cylinder. RPT adapts classical potential flow theory to account for viscous effects, flow fluctuations, and three-dimensional variables. By utilizing a quasi-irrotational viscous stream function, the framework solves the continuity and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An engineering study of refined potential flow theory for flow past an impulsively started cylinder. Applied fluid mechanics; unrelated to the Navier–Stokes regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "b46468efe527",

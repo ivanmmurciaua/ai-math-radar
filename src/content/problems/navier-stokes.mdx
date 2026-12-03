@@ -6,7 +6,7 @@ area: "PDE / fluid dynamics"
 status: solved
 verification: lean-verified
 breakRisk: 100
-riskNote: "The Clay problem is answered by alternatives (C) and (D) of its official statement: breakdown with a smooth force. OpenAI proved them in September 2026 and formalized them in Lean; DeepMind’s formal-conjectures project independently states (C) and (D) and marks them solved. The unforced existence-and-smoothness alternatives (A) and (B), the version most people mean, remain open. A critique preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language paper. OpenAI says it does not intend to claim the prize, and no Clay decision is known."
+riskNote: "The Clay problem is answered by alternatives (C) and (D) of its official statement: breakdown with a smooth force. OpenAI proved them in September 2026 and formalized them in Lean; DeepMind’s formal-conjectures project independently states (C) and (D) and marks them solved. The unforced existence-and-smoothness alternatives (A) and (B), the version most people mean, are not settled. Updated 2026-12-03: on 20 November 2026 Levent Alpöge and Tristan Buckmaster posted a 79-page manuscript claiming finite-time blow-up for the unforced 3D equations, with a Lean 4 package; by the repository’s own description the computer-assisted certificate check is not part of the formalization, and the paper is not peer reviewed, so this counts as a manuscript partly in Lean and (A)/(B) stay marked open here until it is checked. A critique preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language paper. OpenAI says it does not intend to claim the prize, and no Clay decision is known."
 year:
   posed: 2000
   solved: 2026
@@ -27,6 +27,10 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean"
   - label: "Bastounis, Circelli and Hansen, Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs (arXiv:2610.08144, preprint)"
     url: "https://arxiv.org/abs/2610.08144"
+  - label: "Alpöge and Buckmaster, Finite-time blow-up for the Navier–Stokes equations (unforced; manuscript of 2026-11-20 and Lean 4 package)"
+    url: "https://github.com/tristanbuckmaster/navier-stokes"
+  - label: "Tao, Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis (blog, 2026-11-20)"
+    url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
   - label: "Tao, Finite time blowup for an averaged three-dimensional Navier–Stokes equation, J. Amer. Math. Soc. 29 (2016), 601–674"
     url: "https://doi.org/10.1090/jams/838"
   - label: "Buckmaster and Vicol, Nonuniqueness of weak solutions to the Navier–Stokes equation, Annals of Mathematics 189 (2019)"
@@ -90,6 +94,8 @@ timeline:
     text: "OpenAI posts manuscripts (family 376 of openai/math, also one dated 2026-10-06) on universal computation in forced Navier–Stokes flows, with Lean comparator statements. A secondary result next to the breakdown proof; raw research data, not reviewed by the community."
   - date: "2026-10-06"
     text: "Bastounis, Circelli and Hansen post arXiv:2610.08144 (preprint, not peer reviewed). It argues that AI autoformalisation can fail to be faithful to the natural-language text, and shows that the formalized Lean proof does not correspond to the natural-language proof of blow-up. The abstract does not claim that the Lean theorem is false."
+  - date: "2026-11-20"
+    text: "Levent Alpöge and Tristan Buckmaster post the manuscript “Finite-time blow-up for the Navier–Stokes equations” (79 pages) with a Lean 4 package of about 600,000 lines (github.com/tristanbuckmaster/navier-stokes), claiming blow-up with no outside force. The repository says the interval-arithmetic check of its numerical certificate is not formalized and the certificate is not included. The same day Terence Tao writes that the paper is technically human-readable but needs a professional write-up, and points to a separate Lean-formalized proof of unforced 3D Euler blow-up by Alpöge, Buckmaster and Coiculescu. Not peer reviewed; found by the tracker on 2026-12-03."
   - date: "2026-11"
     text: "Recent activity in our feed: arXiv papers on a potential type II singular model of the Navier–Stokes equations (2026-11-19) and on local Reynolds number criteria for regularity (2026-11-23). Their correctness is not assessed here."
 tags: ["fluid dynamics", "PDE", "blow-up", "Millennium Prize", "vorticity", "Lean 4"]
