@@ -7,7 +7,7 @@ status: partial
 verification: lean-verified
 breakRisk: 30
 riskNote: "The 2026 quantum Module-LWE algorithm is galactic and asymptotic: its authors say it is not practical for ML-KEM and ML-DSA parameters and the standards are not broken, but the asymptotic safety argument is weakened."
-riskDetail: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone."
+riskDetail: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone. A separate August 2026 OpenAI result (ten-proofs, Lean) goes the other way: deterministic NP-hardness of Euclidean CVP within n^(1/400), which is evidence that lattice problems are hard but does not reach the approximation factors, or the average-case problems, that LWE-based cryptography uses, so it does not move this number."
 variants:
   - name: "ML-KEM-512"
     usedIn: "Key encapsulation (FIPS 203), module rank 2"
@@ -79,6 +79,10 @@ sources:
     url: "https://csrc.nist.gov/pubs/fips/203/final"
   - label: "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)"
     url: "https://csrc.nist.gov/pubs/fips/204/final"
+  - label: "OpenAI, Ten advances in mathematics and theoretical computer science (PDF, updated 2026-08-06), Chapter 7: n^(1/400)-hardness of the Euclidean closest vector problem"
+    url: "https://cdn.openai.com/pdf/ten-proofs-oai.pdf"
+  - label: "openai/ten-proofs (README, formalization.yaml and GapCVP.lean; the headline theorem is GapCVP.Comparator.gapCVP400IsNPHard)"
+    url: "https://github.com/openai/ten-proofs"
   - label: "Bernstein, Understanding lattice risks (blog post, 2026-06-30; background on lattice risk, written before the 2026 papers)"
     url: "https://blog.cr.yp.to/20260630-risk.html"
 timeline:
@@ -96,6 +100,8 @@ timeline:
     text: "NIST publishes FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), standards based on Kyber and Dilithium."
   - date: "2026-06"
     text: "Bernstein publishes Understanding lattice risks, a post on the gap between the marketing and the reality of lattice security claims."
+  - date: "2026-08"
+    text: "OpenAI publishes Ten advances in mathematics and theoretical computer science and the Lean repository openai/ten-proofs (repository created 2026-08-05, paper updated 2026-08-06). Result 7 is a deterministic reduction from 3SAT showing that the Euclidean closest vector problem is NP-hard to approximate within a factor n^(1/400). It is a hardness result, not an attack. The Lean file has no sorry."
   - date: "2026-11"
     text: "Four papers on lattices appear in anthropics/formal-math with a Lean 4 formalization. Paper 1 gives galactic quasi-polynomial quantum algorithms, including one for search Module-LWE. The README says the algorithms are not practical for ML-KEM and ML-DSA parameters."
 tags: ["post-quantum", "LWE", "Module-LWE", "ML-KEM", "ML-DSA", "lattices", "quantum algorithms", "Lean 4"]
@@ -128,6 +134,8 @@ They are still bigger on the wire than the elliptic-curve and RSA schemes they r
 
 What changed in 2026: a set of four papers in anthropics/formal-math, whose results were discovered by an internal research Claude model, gives a quantum algorithm that solves search Module-LWE in quasi-polynomial time, for every fixed rank and large enough degree. That is far below the exponential time everyone expected, in that regime.
 
+A different 2026 result points the other way. In August 2026 OpenAI showed that the closest vector problem (CVP) is NP-hard to approximate even within a factor $n^{1/400}$, where $n$ is the dimension. That is evidence that lattice problems are hard, not an attack. It is not about the problem the standards use, though: ML-KEM and ML-DSA rely on average-case problems with small noise, not on worst-case NP-hardness of CVP.
+
 What did not change: the algorithm is galactic. The bound has the rank in the exponent to the eighth power and an unspecified constant, and it only holds asymptotically. The authors say it is not practical for the ML-KEM and ML-DSA parameters. The standards are not broken, but the neat argument that they rest on a problem that is hard for large sizes is now in doubt.
   </Level>
 
@@ -156,6 +164,14 @@ For fixed $k$, $T = 2^{c' (\log_2 n)^2} = n^{c'\log_2 n}$: quasi-polynomial, $n^
 
 A galactic algorithm is one whose asymptotics beat everything else, but only at sizes beyond any real input. Here the culprits are the constants hidden in the exponent. At $n=256$, $(\log_2 n)^2=64$ and $k^8 = 256,\ 6561,\ 65536$ for $k=2,3,4$, so the exponent is $64c$ times $256$, $6561$ or $65536$: already $16384$ bits for $k=2$ if $c=1$, versus the $128$ to $256$ bits of classical security the standards target. Doubling the rank from 2 to 4 multiplies the exponent by $256$. In addition, the theorem holds for all large enough $n$, with a threshold the statement does not make explicit, so it does not directly apply to the specific pair $(n=256,k)$. The tab above lets you move an illustrative $c$; the README does not give one.
 
+## A hardness result from August 2026: CVP within $n^{1/400}$
+
+OpenAI's Ten advances paper (updated 2026-08-06; Chapter 7, result 7 of ten) proves, with a deterministic polynomial-time many-one reduction from 3SAT, that the Euclidean closest vector problem is NP-hard to approximate within $n^{1/400}$. Precisely, $\mathrm{GapCVP}^{(2)}_{\gamma}$ with $\gamma(n)=n^{1/400}$ takes a nonsingular integer basis $B\in\mathbb{Z}^{n	imes n}$, a target $t$ and a radius $r$ and asks to tell $\mathrm{dist}_2(t,L(B))\le r$ (YES) from $\mathrm{dist}_2(t,L(B))>\gamma(n)\,r$ (NO). Theorem 1 maps a 3SAT formula to such an instance, with no randomness, no PCP theorem and no Projection Games Conjecture. The same construction gives $n^{1/200}$ for binary nearest codeword and syndrome decoding and $n^{1/(200p)}$ for $\ell_p$ closest vector with fixed rational $p\ge 1$. The paper's own related-work section says the earlier unconditional factor was $n^{a/\log\log n}$ (Dinur, Kindler, Raz and Safra), which is not $n^c$ for any fixed $c>0$, and that fixed-polynomial factors were known only under the Projection Games Conjecture or with randomized reductions.
+
+What it means for lattice cryptography, by my reading and not the paper's claim. First, it is good news in the weak sense that a lattice problem is NP-hard at a polynomial factor. Second, it does not reach the regime that matters. The paper itself notes that the cryptographic applications rely on structured or average-case assumptions, not directly on the worst-case NP-hardness of CVP. The worst-case problems behind LWE (Regev) are approximate GapSVP and SIVP with factors of order $\tilde O(n)$ and up, far above $n^{1/400}$, and the exponent $1/400$ is a long way from the barrier at $\sqrt n$: Aharonov and Regev showed $\mathrm{GapCVP}_{C\sqrt n}\in \mathsf{NP}\cap\mathsf{coNP}$ (as the paper cites), so NP-hardness at that scale would imply $\mathsf{NP}=\mathsf{coNP}$. The paper leaves open the largest $c\in[1/400,1/2)$ with $\mathrm{GapCVP}_{n^c}$ NP-hard. It is also CVP, not SVP, and NP-hardness says nothing about average-case instances such as LWE with a small secret and Gaussian noise. So it neither weakens nor strengthens ML-KEM and ML-DSA in any concrete way.
+
+Lean status: `openai/ten-proofs/GapCVP.lean` (about 130,000 lines) contains no `sorry` and no `axiom` declaration by grep, and the repository's `formalization.yaml` lists the headline `GapCVP.Comparator.gapCVP400IsNPHard` with sorry count 0 and axioms `propext`, `Classical.choice`, `Quot.sound`. The statement is that a promise problem on integer-basis instances (dimension, square integer matrix, rational target and radius; YES: some integer vector within distance $r$; NO: all integer vectors farther than $n^{1/400}r$) is NP-hard. I did not build it myself, and the repository's Comparator check is the authors' claim; the paper and the formalization were produced by an OpenAI model and I found no independent review.
+
 ## Reading it correctly
 
 The result does not say that ML-KEM or ML-DSA can be attacked, and the authors say it cannot be used that way. It says that the hope that Module-LWE needs exponential time for fixed rank and growing degree is false in the stated regime, against quantum algorithms. Bernstein's post of 2026-06-30 (tagged asymptotics and worst-case) predates the papers and discusses differences between marketing and reality in lattice security claims. Whether the techniques (Gaussian sampling on duals, canonical filtrations of module lattices) can be pushed to practical sizes is open.
@@ -182,6 +198,8 @@ Reading it: one `program` and one natural number `c` exist, uniform in everythin
 The checks: 132 main statements are checked by Comparator, plus 190 intermediate ones and the 63 machine theorems. Comparator verifies that `Solution/` proves exactly the statements in `Challenge/` (where the proofs are `sorry` on purpose), from only `propext`, `Classical.choice` and `Quot.sound`, and replays the proofs in Lean's kernel and in the independent kernel `nanoda`. The statements assume no conjecture and no published theorem: the cited results are formalized as well.
 
 What a reader has to trust: the statements and the definitions they use (`CryptoDefs/`, `PaperDefs/`, `PaperDetails/`, `ConsistencyDefs/`, Mathlib), `Challenge/`, the configuration files and the checkers. That the statements say what the papers say is for the reader to judge. Also, running times count machine steps, so some bounds differ from the printed ones by logarithmic factors (`docs/departures.md`), and two remarks are not formalized.
+
+OpenAI's separate repository `openai/ten-proofs` has a Lean file `GapCVP.lean` for the August 2026 CVP hardness result (NP-hardness within $n^{1/400}$, headline theorem `gapCVP400IsNPHard`, no `sorry` by grep). It is a different development from the one above and it is not in the dependency graph below.
 
 A Lean proof does not say that the model matches real quantum hardware, or that the result is practical. The README adds, in plain words, that the results are asymptotic and the algorithms are not practical for the ML-KEM and ML-DSA parameter sets.
 

@@ -7,7 +7,7 @@ status: solved
 verification: lean-verified
 breakRisk: 100
 riskNote: "Anthropic's Claude model proved VP ≠ VNP over every field, with a Lean 4 development checked by Comparator. AI wrote the paper and code, no human has checked it, and it is not peer reviewed."
-riskDetail: "Anthropic's research Claude model proved VP ≠ VNP over every field, with a Lean 4 development whose statements are checked by Comparator (anthropics/formal-math, vp-vnp). The paper and the Lean code were written by AI and no human mathematician has checked the proof; it is not peer reviewed. OpenAI's family 379 contains a related result (the ‘VP and VNP are different’ manuscript of 2026-11-23, later subsumed), review status unchecked. The Lean statement is the main thing to audit: Lean checks proofs, not that the statement says what is claimed."
+riskDetail: "Anthropic's research Claude model proved VP ≠ VNP over every field, with a Lean 4 development whose statements are checked by Comparator (anthropics/formal-math, vp-vnp). The paper and the Lean code were written by AI and no human mathematician has checked the proof; it is not peer reviewed. OpenAI's family 379 contains a related result (the ‘VP and VNP are different’ manuscript of 2026-11-23, later subsumed), review status unchecked. OpenAI's earlier ten-proofs result (August 2026, Lean, no sorry by grep) gives only polynomial permanent bounds, Ω(n² log log n) for division-free circuits and Ω(n⁴ / log n) for formulas, so it does not change this assessment. The Lean statement is the main thing to audit: Lean checks proofs, not that the statement says what is claimed."
 year:
   posed: 1979
   solved: 2026
@@ -22,6 +22,10 @@ sources:
     url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean"
   - label: "anthropics/formal-math, vp-vnp/Challenge.lean (the five theorems, with sorry, for Comparator)"
     url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Challenge.lean"
+  - label: "OpenAI, Ten advances in mathematics and theoretical computer science (PDF, updated 2026-08-06), Chapter 5: circuit and formula lower bounds for the permanent"
+    url: "https://cdn.openai.com/pdf/ten-proofs-oai.pdf"
+  - label: "openai/ten-proofs (README, formalization.yaml and Permanent.lean; headline theorem PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound)"
+    url: "https://github.com/openai/ten-proofs"
   - label: "openai/math, family 379: Euclidean tensor geometry and its applications (scope of the Lean formalization)"
     url: "https://github.com/openai/math/blob/main/lean/docs/379.md"
   - label: "openai/math, VPVNP.lean (comparator statement, exact VP and VNP)"
@@ -59,6 +63,8 @@ timeline:
     text: "Mignon and Ressayre prove a quadratic lower bound on the determinantal complexity of the m×m permanent. Later work (Cai–Chen–Li 2010, Yabe 2015, and Landsberg–Manivel–Ressayre 2013 for the border version) keeps it quadratic."
   - date: "2017–2019"
     text: "Ikenmeyer–Panova and Bürgisser–Ikenmeyer–Panova show that occurrence obstructions, which the original GCT plan relied on, cannot give superpolynomial lower bounds."
+  - date: "2026-08"
+    text: "OpenAI publishes Ten advances (repository openai/ten-proofs created 2026-08-05, paper updated 2026-08-06). Result 5: division-free circuits for the n×n permanent need Ω(n² log log n) gates, and formulas, even with valid division, need Ω(n⁴ / log n) leaves (previously Ω(n³)). The Lean file has no sorry."
   - date: "2026-09-24"
     text: "OpenAI posts a manuscript (family 108) with Lean statements: the border determinantal complexity of the complex m×m permanent is Ω(m^3). Review status: unchecked."
   - date: "2026-11-23"
@@ -130,7 +136,7 @@ Anthropic's paper ‘VP ≠ VNP over every field’ (by Claude) proves: there is
 
 $$m^{\,c\,(\log_2 m)^{1/3}}=2^{\,c\,(\log_2 m)^{4/3}}$$
 
-gates. Consequently $\mathsf{VP}\subsetneq\mathsf{VNP}$ over every field. The exponent $1/3$ is not claimed to be optimal. The bound is superpolynomial (the exponent $c(\log m)^{1/3}$ is unbounded) and subexponential, while the best known upper bound is $2^{O(m)}$ (Ryser and its improvements). Before it, the best general lower bound was $\Omega(n\log d)$ for $n$ variables and degree $d$ (Strassen; Baur–Strassen), so no bound larger than order $m^2\log m$ was known for $\mathrm{perm}_m$, which has $m^2$ variables and degree $m$.
+gates. Consequently $\mathsf{VP}\subsetneq\mathsf{VNP}$ over every field. The exponent $1/3$ is not claimed to be optimal. The bound is superpolynomial (the exponent $c(\log m)^{1/3}$ is unbounded) and subexponential, while the best known upper bound is $2^{O(m)}$ (Ryser and its improvements). Before it, the best general lower bound was $\Omega(n\log d)$ for $n$ variables and degree $d$ (Strassen; Baur–Strassen), so no bound larger than order $m^2\log m$ was known for $\mathrm{perm}_m$, which has $m^2$ variables and degree $m$. (OpenAI had reported in August 2026 an $\Omega(m^2\log\log m)$ bound for division-free circuits, see the section on formula lower bounds below.)
 
 ## Border complexity and the closure of VP
 
@@ -147,6 +153,14 @@ The paper gives only the shape here: the proof splits into a contracting case an
 ## What it does and does not say
 
 Algebraic circuits must work for all inputs in the field and its extensions, while Boolean circuits and Turing machines may inspect bits. So the result says nothing about whether NP-complete problems have fast algorithms. The known relationship is one-directional: proving $\mathsf{VP}=\mathsf{VNP}$ over an appropriate field would give $\mathsf{P/poly}=\mathsf{NP/poly}$ (Bürgisser 2000), so, for example, $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ would imply $\mathsf{VP}\neq\mathsf{VNP}$ over $\mathbb{C}$ under the Riemann hypothesis for Dedekind zeta functions. No implication is known from $\mathsf{VP}\neq\mathsf{VNP}$ to $\mathsf{P}\neq\mathsf{NP}$. P vs NP is still open.
+
+## Formula lower bounds: OpenAI's August 2026 result
+
+A different and much weaker result about the permanent appeared earlier, in OpenAI's Ten advances in mathematics and theoretical computer science (updated 2026-08-06; Chapter 5, result 5 of ten, with a Lean repository, `openai/ten-proofs`). It has two parts, over $\mathbb{C}$. First, division-free arithmetic circuits for $\mathrm{per}_n$ need $\Omega(n^2\log\log n)$ gates (Theorem 1.1, for $n\ge 2^{16}$). Second, arithmetic formulas, circuits in which every intermediate value is used once, need at least $n^4/(128\log_2 n)$ variable leaves without division (Theorem 1.2, $n\ge 32$) and $n^4/(192\log_2 n)$ with valid division (Theorem 1.3). In terms of the $N=n^2$ entries that is $\Omega(N\log\log N)$ for circuits and $\Omega(N^2/\log N)$ for formulas.
+
+Where it sits. The paper says that before it the best unrestricted formula bound for the permanent was $\Omega(n^3)$ (the classical bound surveyed by Kayal and Saptharishi; Kalorkoti 1985 proved a cubic bound for the determinant even with division), and the best general circuit bound was $\Omega(n^2)$. So it moves the formula exponent from 3 to 4, up to a $\log$ factor. It is polynomial, though: a formula of size $n^4$ would be tiny compared with the Ryser formula of size $O(n^2 2^n)$, so it says nothing close to VP versus VNP. The paper itself says the formula, circuit and determinantal-complexity statements are different, and its circuit bound is below what the Anthropic theorem gives for division-free circuits (superpolynomial, $m^{c(\log m)^{1/3}}$), which would also give a superpolynomial formula bound without division. What the August result adds is the polynomial range with explicit constants and the case of formulas with valid division, which the circuit theorem above does not cover. It also says the arguments use properties of the permanent and do not directly give the same bound for the determinant.
+
+Lean status: `openai/ten-proofs/Permanent.lean` (about 27,500 lines) has no `sorry` and no `axiom` declaration by grep. The repository's `formalization.yaml` lists the headline `PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound` (the $n^4/(192\log_2 n)$ bound with division, hence the division-free case as well) with sorry count 0 and axioms `propext`, `Classical.choice`, `Quot.sound`. I did not build it and found no independent replay or human review; the paper was produced by an OpenAI model.
 
 ## Relation to OpenAI's results
 

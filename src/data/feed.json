@@ -1,19 +1,5 @@
 [
   {
-    "id": "9cef87e0fc90",
-    "date": "2026-12-03",
-    "problems": [
-      "ecdlp"
-    ],
-    "source": "industry",
-    "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-    "title": "Keeping HTTPS Connections Safe in Chrome",
-    "summary": "Chrome Security Team: from 2027-03-15 Chrome intends to stop trusting certification-authority keys using ECDSA P-256 (secp256r1), with a full-page interstitial for sites whose chain includes one; replacement CAs should ideally be CNSA 1.0 compliant, and sites are urged to move their own keys off P-256 and adopt hybrid ML-KEM (X25519MLKEM768). First concrete deadline for a specific curve; no technical reason and no break stated. Read on blog.google (primary). Missed by the tracker, which did not read Google's security blog; ECDLP gauge raised from 50 to 60 by hand.",
-    "signal": "progress",
-    "addedBy": "claude",
-    "riskDelta": 10
-  },
-  {
     "id": "276e5717eafe",
     "date": "2026-12-04",
     "problems": [
@@ -426,6 +412,20 @@
     "summary": "Singapore's Cyber Security Agency calls Anthropic's lattice results 'a theoretical advancement' that 'does not currently pose a practical threat' to ML-KEM and ML-DSA, notes the U.S. disclosure of 2 December, and says RSA and ECC remain among the most vulnerable algorithms. It keeps its migration timelines unchanged and keeps recommending ML-KEM and ML-DSA. A government reading that matches the current gauges.",
     "signal": "progress",
     "addedBy": "claude"
+  },
+  {
+    "id": "9cef87e0fc90",
+    "date": "2026-12-03",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "industry",
+    "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+    "title": "Keeping HTTPS Connections Safe in Chrome",
+    "summary": "Chrome Security Team: from 2027-03-15 Chrome intends to stop trusting certification-authority keys using ECDSA P-256 (secp256r1), with a full-page interstitial for sites whose chain includes one; replacement CAs should ideally be CNSA 1.0 compliant, and sites are urged to move their own keys off P-256 and adopt hybrid ML-KEM (X25519MLKEM768). First concrete deadline for a specific curve; no technical reason and no break stated. Read on blog.google (primary). Missed by the tracker, which did not read Google's security blog; ECDLP gauge raised from 50 to 60 by hand.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 10
   },
   {
     "id": "4c04906c1251",
@@ -2118,6 +2118,17 @@
     "addedBy": "claude"
   },
   {
+    "id": "41399a0e70f6",
+    "date": "2026-11-14",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-quantum-computation",
+    "title": "New repository google-deepmind/formal-quantum-computation: A Lean 4 library for formally specifying and verifying quantum programs, grounded in quantum Hoare logic with classical variables.",
+    "summary": "Created 2026-11-14, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "45f9e68b5547",
     "date": "2026-11-11",
     "problems": [],
@@ -2319,6 +2330,17 @@
     "addedBy": "claude"
   },
   {
+    "id": "aa6f069445d9",
+    "date": "2026-10-30",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/anthropics/FlashProve",
+    "title": "New repository anthropics/FlashProve: A research prototype for zero-knowledge proofs of AI inference. Not maintained.",
+    "summary": "Created 2026-10-30, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "c39bf6c9921c",
     "date": "2026-10-29",
     "problems": [
@@ -2346,6 +2368,28 @@
     "addedBy": "action"
   },
   {
+    "id": "267bca3dc924",
+    "date": "2026-10-26",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/code-verification",
+    "title": "New repository google-deepmind/code-verification: Verifying Signal's security at the machine-code level",
+    "summary": "Created 2026-10-26, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cc7f19801d3a",
+    "date": "2026-10-09",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/cryptids",
+    "title": "New repository google-deepmind/cryptids: Some Cryptids and Lean proofs",
+    "summary": "Created 2026-10-09, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "1fa72f27a148",
     "date": "2026-10-07",
     "problems": [
@@ -2357,6 +2401,98 @@
     "title": "openai/math · Withdrawals",
     "summary": "In “Algebraicity of Weil classes on split abelian eightfolds” a sign error invalidates a stabilization-trace cancellation argument and the construction used by two dependent papers. As a result, we have withdrawn the following three manuscripts:",
     "signal": "retraction",
+    "addedBy": "action"
+  },
+  {
+    "id": "b3fd1a995a0f",
+    "date": "2026-09-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "github",
+    "url": "https://github.com/openai/NavierStokesAndEuler",
+    "title": "New repository openai/NavierStokesAndEuler: Lean certificates accompanying Navier-Stokes and Euler results",
+    "summary": "Created 2026-09-08, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "984869145512",
+    "date": "2026-09-04",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/anthropics/fermats-last-theorem",
+    "title": "New repository anthropics/fermats-last-theorem",
+    "summary": "Created 2026-09-04, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b2f43e90daf9",
+    "date": "2026-09-02",
+    "problems": [
+      "twin-primes"
+    ],
+    "source": "github",
+    "url": "https://github.com/openai/PrimeGaps186",
+    "title": "New repository openai/PrimeGaps186: Conditional Lean formalization and numerical certificate for prime gaps at most 186.",
+    "summary": "Created 2026-09-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "95e6e1dc7343",
+    "date": "2026-09-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/openai/LongGapsBetweenPrimes",
+    "title": "New repository openai/LongGapsBetweenPrimes: A Lean formalization of a bound concerning long gaps between primes",
+    "summary": "Created 2026-09-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "de7395a018be",
+    "date": "2026-08-05",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/openai/ten-proofs",
+    "title": "New repository openai/ten-proofs: Lean certificates accompanying ten proofs in mathematics and theoretical computer science",
+    "summary": "Created 2026-08-05, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ae960477c541",
+    "date": "2026-07-26",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/anthropics/cryptography-research-demo",
+    "title": "New repository anthropics/cryptography-research-demo",
+    "summary": "Created 2026-07-26, main language C. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "25f9204a463b",
+    "date": "2026-06-24",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/openai/cdc-lean",
+    "title": "New repository openai/cdc-lean",
+    "summary": "Created 2026-06-24, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "24fd3235da5a",
+    "date": "2026-05-13",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/alphaproof-nexus-results",
+    "title": "New repository google-deepmind/alphaproof-nexus-results: Lean math proofs generated by AlphaProof Nexus and accompanying natural language prose proofs.",
+    "summary": "Created 2026-05-13, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
     "addedBy": "action"
   }
 ]
