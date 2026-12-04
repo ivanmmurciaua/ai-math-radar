@@ -1461,6 +1461,19 @@
     "addedBy": "claude"
   },
   {
+    "id": "e9dafa6a8eba",
+    "date": "2026-12-01",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3136",
+    "title": "HatTrick: Efficient Dishonest-Majority MPC with Half-Authenticated Triples",
+    "summary": "Secure multiparty computation (MPC) with malicious security against a dishonest majority is classically achieved using authenticated multiplication triples (AMTs), which for three or more parties are far costlier to produce than semi-honest triples. A recent line of work instead evaluates the circuit semi-honestly and verifies all multiplications at once with a distributed zero-knowledge (DZK)…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "4268d98e8624",
     "date": "2026-11-30",
     "problems": [
