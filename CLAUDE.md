@@ -32,6 +32,7 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Features built
 
+- Header: a GitHub link and a "radar temperature" thermometer, the break risk of the tier-list problems weighted by tier (6 for tier 1 down to 1 for tier 6; fallen problems count at 100, problems without a page are left out), explained in the legend.
 - Radar home page: a "What breaks if it falls" tier list of 25 problems (6 tiers, inspired by a community meme; sober labels chosen by the owner) coloured by current status; problems sorted by break risk, a "watched, no page yet" queue and the latest signals. A "How to read this page" legend (#legend, linked from every gauge) explains the break-risk bands (cold, warm, hot, settled), the statuses and the verification levels, generated from `src/components/labels.ts`.
 - Poincaré page: loop test on a sphere vs a torus, and Ricci flow with surgery.
 - Collatz page: orbit chart with BigInt, inverse tree and stopping times; `Collatz.lean` compiles with core Lean.

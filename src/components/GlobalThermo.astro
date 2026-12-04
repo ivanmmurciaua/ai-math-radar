@@ -1,0 +1,24 @@
+---
+/** Header thermometer: weighted break risk of the tier list (see thermometer.ts and the legend). */
+import { globalThermometer } from './thermometer';
+import { riskBand } from './labels';
+import { url } from './url';
+const { value, hottest, missing } = await globalThermometer();
+const { word, color } = riskBand(value);
+const title = `Radar temperature ${value}/100 (${word}): weighted mean break risk of the tier list, tier 1 weighs most. `
+  + `Biggest contributions now: ${hottest.map((h) => `${h.title} ${h.risk}`).join(', ')}.`
+  + (missing.length ? ` Not counted yet (no page): ${missing.join(', ')}.` : '');
+---
+<a class="thermo" href={url('/#legend')} title={title} aria-label={title}>
+  <span class="tube"><span class="fill" style={`height:${Math.max(value, 6)}%;background:${color}`}></span></span>
+  <span class="mono val" style={`color:${color}`}>{value}°</span>
+  <span class="word">{word}</span>
+</a>
+<style>
+  .thermo { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8rem; white-space: nowrap; flex: none; }
+  .thermo:hover { text-decoration: none; color: var(--text); }
+  .tube { width: 8px; height: 22px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--line); display: flex; align-items: flex-end; overflow: hidden; }
+  .fill { display: block; width: 100%; border-radius: 99px; }
+  .val { font-size: .85rem; }
+  @media (max-width: 640px) { .word { display: none; } }
+</style>

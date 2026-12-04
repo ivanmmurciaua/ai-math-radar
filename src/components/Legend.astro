@@ -1,6 +1,8 @@
 ---
 /** How to read the site: the break-risk gauge, the status labels and the verification levels. */
 import { STATUS, VERIFICATION, RISK_BANDS, REPLAY } from './labels';
+import { TIER_WEIGHT, globalThermometer } from './thermometer';
+const thermo = await globalThermometer();
 const bands = [...RISK_BANDS].reverse();
 ---
 <div class="legend">
@@ -15,6 +17,11 @@ const bands = [...RISK_BANDS].reverse();
         </li>
       ))}
     </ul>
+  </div>
+  <div class="block">
+    <h3>Radar temperature (header)</h3>
+    <p class="muted">One number for the whole radar: the mean break risk of the tier-list problems, weighted by what breaks if they fall (tier 1 weighs {TIER_WEIGHT[1]}, then {TIER_WEIGHT[2]}, {TIER_WEIGHT[3]}, {TIER_WEIGHT[4]}, {TIER_WEIGHT[5]} and {TIER_WEIGHT[6]} for tier 6). Problems that already fell count at 100, so the temperature only drops when a gauge is lowered.</p>
+    <p class="muted">Today: <span class="mono">{thermo.value}</span> from {thermo.parts.length} problems{thermo.missing.length ? `; not counted until they have a page: ${thermo.missing.join(', ')}` : ''}.</p>
   </div>
   <div class="block">
     <h3>Status</h3>
