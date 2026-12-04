@@ -1,0 +1,178 @@
+{
+  "title": "Pairing-based cryptography: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has the elliptic-curve group law but, as far as I found, no Weil or Tate pairing; every security statement is outside Lean.",
+  "nodes": [
+    {
+      "id": "wcurve",
+      "label": "WeierstrassCurve R",
+      "kind": "mathlib",
+      "plain": "Mathlib structure of Weierstrass coefficients, in Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean. The curves behind pairings (the curve of EIP-197 is y² = x³ + 3 over F_p) are all of this form.",
+      "ref": "WeierstrassCurve"
+    },
+    {
+      "id": "point",
+      "label": "Affine.Point",
+      "kind": "mathlib",
+      "plain": "Mathlib inductive type of the points of a Weierstrass curve: the point at infinity or an affine point with a proof of nonsingularity (Affine/Point.lean). Over ZMod p it gives the group G1 of a pairing.",
+      "ref": "WeierstrassCurve.Affine.Point"
+    },
+    {
+      "id": "group",
+      "label": "Point.instAddCommGroup",
+      "kind": "mathlib",
+      "plain": "Mathlib theorem that nonsingular points of an elliptic curve over a field form an additive commutative group (Affine/Point.lean). This is the group law that a pairing takes as input.",
+      "ref": "WeierstrassCurve.Affine.Point.instAddCommGroup"
+    },
+    {
+      "id": "divpoly",
+      "label": "Division polynomials",
+      "kind": "mathlib",
+      "plain": "Mathlib has a DivisionPolynomial folder (Basic.lean, Degree.lean) for the polynomials that cut out n-torsion points. The n-torsion is where the Weil pairing lives. I only checked that the folder exists, not how far the development goes."
+    },
+    {
+      "id": "weil",
+      "label": "Weil and Tate pairings",
+      "kind": "gap",
+      "plain": "The bilinear, non-degenerate maps e : E[r] × E[r] → μ_r (Weil) and the Tate variant. A code search of Mathlib for Weil pairing and weilPairing returned nothing, and the elliptic-curve folder has no pairing file, so I did not find either pairing formalised."
+    },
+    {
+      "id": "bilin",
+      "label": "Bilinearity",
+      "kind": "def",
+      "plain": "The property e(aP, bQ) = e(P, Q)^(ab). A sketch of mine, not in Mathlib and not compiled: e is a pairing if it is multiplicative in each argument and not identically 1.",
+      "lean": "def IsPairing (e : G₁ → G₂ → Gₜ) : Prop :=\n  (∀ P P' Q, e (P + P') Q = e P Q * e P' Q) ∧\n  (∀ P Q Q', e P (Q + Q') = e P Q * e P Q') ∧\n  ∃ P Q, e P Q ≠ 1"
+    },
+    {
+      "id": "miller",
+      "label": "Miller's algorithm",
+      "kind": "def",
+      "plain": "Computes the Tate and Weil pairings in about log r steps by evaluating line functions along double-and-add. The first tab runs a version of it. I found no Lean formalisation."
+    },
+    {
+      "id": "mov",
+      "label": "MOV attack (1993)",
+      "kind": "theorem",
+      "plain": "Menezes, Okamoto and Vanstone (1993): the Weil pairing maps the discrete log on a curve to a discrete log in F_{p^k}^×, which is easy when k is small (supersingular curves). Peer reviewed, not formalised."
+    },
+    {
+      "id": "joux",
+      "label": "Joux, tripartite DH (2000)",
+      "kind": "theorem",
+      "plain": "Joux (ANTS-IV, 2000): with a pairing, three parties get a shared key e(P,P)^(abc) in one round. Peer reviewed, not formalised."
+    },
+    {
+      "id": "bf",
+      "label": "Boneh–Franklin IBE (2001)",
+      "kind": "theorem",
+      "plain": "Boneh and Franklin (CRYPTO 2001): identity-based encryption from the Weil pairing, chosen-ciphertext secure in the random oracle model under a pairing Diffie-Hellman assumption. Peer reviewed, not formalised."
+    },
+    {
+      "id": "bls",
+      "label": "BLS signatures (2001)",
+      "kind": "theorem",
+      "plain": "Boneh, Lynn and Shacham (ASIACRYPT 2001): short signatures σ = sk·H(m) checked by e(σ, G) = e(H(m), pk), with aggregation. Peer reviewed, not formalised."
+    },
+    {
+      "id": "groth",
+      "label": "Groth16 and KZG",
+      "kind": "theorem",
+      "plain": "Groth (EUROCRYPT 2016): a SNARK whose proof is 3 group elements checked with 3 pairings. Kate, Zaverucha and Goldberg (ASIACRYPT 2010): constant-size polynomial commitments. Peer reviewed, security proved on paper, not in Lean."
+    },
+    {
+      "id": "tnfs",
+      "label": "exTNFS (2016)",
+      "kind": "lemma",
+      "plain": "Kim and Barbulescu (CRYPTO 2016): a faster number field sieve for F_{p^k} with composite k. It lowered BN254 from its designed 128 bits to about 100 by the IETF draft's count. A cost estimate, not formalised."
+    },
+    {
+      "id": "shor",
+      "label": "Shor (1994/1997)",
+      "kind": "theorem",
+      "plain": "A quantum computer computes discrete logarithms in any group in polynomial time, so in G1, G2 and GT alike. Peer reviewed, not formalised."
+    },
+    {
+      "id": "hard",
+      "label": "Pairing hardness assumptions",
+      "kind": "gap",
+      "plain": "No proof. Security rests on the discrete log being hard in G1, G2 and GT, plus Diffie-Hellman-type assumptions on the triple. Open assumptions, as for ECDLP."
+    }
+  ],
+  "edges": [
+    {
+      "from": "wcurve",
+      "to": "point"
+    },
+    {
+      "from": "point",
+      "to": "group"
+    },
+    {
+      "from": "wcurve",
+      "to": "divpoly"
+    },
+    {
+      "from": "group",
+      "to": "weil"
+    },
+    {
+      "from": "divpoly",
+      "to": "weil"
+    },
+    {
+      "from": "weil",
+      "to": "bilin"
+    },
+    {
+      "from": "miller",
+      "to": "bilin"
+    },
+    {
+      "from": "bilin",
+      "to": "mov"
+    },
+    {
+      "from": "bilin",
+      "to": "joux"
+    },
+    {
+      "from": "bilin",
+      "to": "bf"
+    },
+    {
+      "from": "bilin",
+      "to": "bls"
+    },
+    {
+      "from": "bilin",
+      "to": "groth"
+    },
+    {
+      "from": "tnfs",
+      "to": "hard"
+    },
+    {
+      "from": "mov",
+      "to": "hard"
+    },
+    {
+      "from": "shor",
+      "to": "hard"
+    },
+    {
+      "from": "bls",
+      "to": "hard"
+    },
+    {
+      "from": "groth",
+      "to": "hard"
+    },
+    {
+      "from": "bf",
+      "to": "hard"
+    },
+    {
+      "from": "joux",
+      "to": "hard"
+    }
+  ]
+}

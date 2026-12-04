@@ -1,0 +1,110 @@
+{
+  "title": "HAWK signatures: problem map",
+  "note": "Map of the problem, not an extracted Lean project. I found no Lean formalization of HAWK, of the Lattice Isomorphism Problem or of the 2026 attack, and none in the AI-math repositories this site tracks. Gray nodes are Mathlib names I checked exist; the rest are conceptual.",
+  "nodes": [
+    {
+      "id": "gl",
+      "label": "Matrix.GeneralLinearGroup",
+      "kind": "mathlib",
+      "plain": "Invertible matrices over a ring. The unimodular matrices U of the page are the invertible integer matrices, GL(n, Z), whose determinant is 1 or minus 1. Mathlib has the group; nothing about lattices being isomorphic is stated with it.",
+      "ref": "Matrix.GeneralLinearGroup"
+    },
+    {
+      "id": "posdef",
+      "label": "Matrix.PosDef",
+      "kind": "mathlib",
+      "plain": "Positive definite matrices. A Gram matrix Q = U^T U of a basis is positive definite, and the public key of HAWK is such a matrix (Hermitian over the cyclotomic ring in the real scheme).",
+      "ref": "Matrix.PosDef"
+    },
+    {
+      "id": "zlat",
+      "label": "IsZLattice",
+      "kind": "mathlib",
+      "plain": "Mathlib has a notion of a Z-lattice: a discrete subgroup of a real vector space that spans it. Mathlib has no lattice isomorphism problem, no SVP and no Gaussian sampling on lattices.",
+      "ref": "IsZLattice"
+    },
+    {
+      "id": "lip",
+      "label": "Lattice Isomorphism Problem (LIP)",
+      "kind": "def",
+      "plain": "Given two Gram matrices Q and Q' of lattices of the same rank, decide (or find) a unimodular U with Q' = U^T Q U. Searching for U is search LIP. Not in Mathlib."
+    },
+    {
+      "id": "zlip",
+      "label": "Search LIP for Z^n",
+      "kind": "def",
+      "plain": "The case where the target lattice is the integer lattice Z^n, with Gram matrix the identity: given Q = U^T U, find a unimodular U' with U'^T U' = Q. Key recovery in HAWK is this problem with extra module structure."
+    },
+    {
+      "id": "mlip",
+      "label": "Module LIP over cyclotomic rings",
+      "kind": "def",
+      "plain": "LIP where the lattice is a module over Z[zeta] for zeta a primitive 2^l-th root of unity, and the matrices are over that ring. HAWK's secret key is a 2x2 matrix B over the ring with determinant 1 and the public key is the Hermitian Gram matrix Q = B*B."
+    },
+    {
+      "id": "sign",
+      "label": "Hash-and-sign with Gaussian sampling",
+      "kind": "def",
+      "plain": "The scheme's mechanism: to sign, hash the message to a target and sample a lattice point close to it, which is easy with the secret basis because Z^n is simple. Forgery is reduced in the random oracle model to a problem called one more short vector (per the designers' paper). Conceptual here."
+    },
+    {
+      "id": "reg",
+      "label": "Worst-case to average-case for module LIP",
+      "kind": "theorem",
+      "plain": "The HAWK paper gives a worst-case to average-case reduction for module LIP (abstract read). Peer review status of that statement: the paper is an ePrint I read in abstract only. No Lean version."
+    },
+    {
+      "id": "cocycle",
+      "label": "Galois involution and cocycle lattice",
+      "kind": "lemma",
+      "plain": "The new attack uses the Galois involution that sends zeta to minus zeta. From the public key Q alone one builds a rank-n lattice whose shortest vectors are ± the cocycle V = B^{-1} tau(B), and that lattice is isometric to a near-hypercubic lattice (the attack paper, Proposition 4.5). Manuscript, designers confirmed it. No Lean."
+    },
+    {
+      "id": "reduction",
+      "label": "Key recovery reduces to SVP in dimension n/2 + 1",
+      "kind": "theorem",
+      "plain": "Straznickas and Weis prove an unconditional deterministic reduction from HAWK-n key recovery to poly(n) calls of an exact SVP oracle in dimension n/2 + 1 (their Theorem 6.1). Before, the designers had set block sizes 211, 452 and 940 for n = 256, 512 and 1024. A paper proof on the Anthropic site, not formalised in Lean."
+    },
+    {
+      "id": "cost",
+      "label": "HAWK-512: 2^150 to 2^108 gates",
+      "kind": "theorem",
+      "plain": "In the gate-count model of Albrecht, Gheorghiu, Postlethwaite and Schanck, the attack lowers key recovery for HAWK-512 from 2^150 to at most 2^108 and for HAWK-1024 from 2^288 to at most 2^182. An estimate in a cost model, not a computed run at these sizes."
+    },
+    {
+      "id": "demo",
+      "label": "HAWK-256 key recovered",
+      "kind": "theorem",
+      "plain": "The authors report that their implementation recovers HAWK-256 secret keys end to end in a few hours on one server, and that the recovered keys pass the reference sign and verify check. HAWK-256 is a challenge parameter set. This is a computation, and it can be rerun with the demo code; it is not a proof."
+    },
+    {
+      "id": "zquantum",
+      "label": "Quantum algorithm for search Z^n-LIP",
+      "kind": "theorem",
+      "plain": "ePrint 2026/3129 (Jiang, Wang, Wang; abstract read) claims a quantum algorithm for orthogonal lattice decomposition in exp(O(log^2 n)) poly(l) operations, which also solves search Z^n-LIP. Manuscript, no Lean, not checked by this site. Related to what the Lattices page describes for the Lean-checked 2026 papers on rotations of Z^m."
+    },
+    {
+      "id": "gapproof",
+      "label": "Lean proof of the attack or of a secure variant",
+      "kind": "gap",
+      "plain": "Missing: any Lean statement of HAWK's key-recovery problem, of the reduction above, or of a fixed parameter set that resists it. Without that, security rests on cryptanalysis, which is exactly the process that just failed here."
+    }
+  ],
+  "edges": [
+    { "from": "gl", "to": "lip" },
+    { "from": "posdef", "to": "lip" },
+    { "from": "zlat", "to": "lip" },
+    { "from": "lip", "to": "zlip" },
+    { "from": "lip", "to": "mlip" },
+    { "from": "mlip", "to": "sign" },
+    { "from": "mlip", "to": "reg" },
+    { "from": "mlip", "to": "cocycle" },
+    { "from": "cocycle", "to": "reduction" },
+    { "from": "reduction", "to": "cost" },
+    { "from": "reduction", "to": "demo" },
+    { "from": "zlip", "to": "zquantum" },
+    { "from": "reg", "to": "gapproof" },
+    { "from": "cost", "to": "gapproof" },
+    { "from": "zquantum", "to": "gapproof" }
+  ]
+}

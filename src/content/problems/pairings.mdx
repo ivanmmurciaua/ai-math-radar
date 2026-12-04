@@ -1,0 +1,153 @@
+---
+title: "Pairing-based cryptography (zk-SNARKs)"
+short: "A pairing lets you multiply hidden exponents, which powers BLS signatures, Groth16 proofs and KZG commitments on Ethereum and Zcash. No curve in use has been broken classically, BN254 lost about 28 bits of margin in 2016, and a quantum computer would break all of it like ECDLP."
+kind: algorithm
+area: "Cryptography / elliptic curves"
+status: open
+verification: none
+breakRisk: 40
+riskNote: "I found no published break of BLS12-381 or BN254 in 2026. I searched the web for 2026 attacks on either curve and read the current IETF pairing-friendly-curves draft, which still lists BLS12-381 as recommended and BN254 at about 100 bits, a figure that dates from the 2016 exTNFS attack, not from 2026. A 2026 ePrint (2026/1776) reports forgery attacks on hinted scalar multiplication inside SNARK circuits, which I saw only in a search snippet (abstract level, not opened): it concerns an implementation check, not the hardness of the curves. I also checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on pairings. The feed has one item tagged to this problem, arXiv 2612.04934 on binary quintic forms, which is unrelated and was mis-tagged. The number is capped at the ECDLP page's 50 and set below it. Pairing groups are elliptic-curve groups, so a quantum computer running Shor's algorithm breaks them as it breaks ECDLP, and the ECDLP gauge went from 15 to 50 on 2026-12-03 after the eight-company post-quantum joint statement of 2026-12-02 (no algorithm named, no public break) and a Cloudflare CEO warning that RSA and elliptic-curve cryptography should be assumed affected. I did not find a resource estimate specific to BLS12-381, so I do not transfer the ECDLP numbers. I put 40 because the exposure is the same in kind as ECDLP's, the evidence is only the shared strong signal, and BN254 has an extra classical margin problem that is old and priced in."
+year:
+  posed: 1993
+solvers: []
+leanGraph: pairings
+sources:
+  - label: "EIP-197: Precompiled contracts for optimal ate pairing check on the elliptic curve alt_bn128 (Buterin and Reitwiessner; Final)"
+    url: "https://eips.ethereum.org/EIPS/eip-197"
+  - label: "EIP-2537: Precompile for BLS12-381 curve operations (Final); EIP-7600 lists it among the Core EIPs of Pectra"
+    url: "https://eips.ethereum.org/EIPS/eip-2537"
+  - label: "EIP-7600: Hardfork Meta - Pectra (Final)"
+    url: "https://eips.ethereum.org/EIPS/eip-7600"
+  - label: "EIP-4844: Shard Blob Transactions (Final): KZG commitments, point evaluation precompile at 0x0A, 4,096 field elements of 32 bytes per blob"
+    url: "https://eips.ethereum.org/EIPS/eip-4844"
+  - label: "Ethereum consensus-specs, phase0 beacon chain: BLS12-381 public keys in G1, signatures in G2, bls.Verify and bls.FastAggregateVerify"
+    url: "https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/beacon-chain.md"
+  - label: "IETF CFRG draft: Pairing-Friendly Curves (BN254 about 100 bits after exTNFS, BLS12-381 about 126, BN462 134; compressed sizes 48 and 96 bytes)"
+    url: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/"
+  - label: "IETF CFRG draft: BLS Signatures (sizes, aggregation, n + 1 pairings; Informational draft, not a standard)"
+    url: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/"
+  - label: "Kim and Barbulescu, Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case, CRYPTO 2016, ePrint 2015/1027"
+    url: "https://eprint.iacr.org/2015/1027"
+  - label: "Barbulescu and Duquesne, Updating key size estimations for pairings, J. Cryptology 2018/2019 (ePrint 2017/334; abstract read)"
+    url: "https://eprint.iacr.org/2017/334"
+  - label: "Electric Coin Company, A new SNARK-friendly curve, 2017-03-11 (BLS12-381 chosen for Sapling; BN near 110 bits)"
+    url: "https://zodl.com/new-snark-curve/"
+  - label: "Groth, On the Size of Pairing-based Non-interactive Arguments, EUROCRYPT 2016, ePrint 2016/260 (3 group elements, 3 pairings)"
+    url: "https://eprint.iacr.org/2016/260"
+  - label: "Boneh and Franklin, Identity-Based Encryption from the Weil Pairing, CRYPTO 2001, ePrint 2001/090"
+    url: "https://eprint.iacr.org/2001/090"
+  - label: "Boneh, Lynn and Shacham, Short signatures from the Weil pairing, ASIACRYPT 2001 (DOI resolves; abstract not read)"
+    url: "https://doi.org/10.1007/3-540-45682-1_30"
+  - label: "Joux, A one round protocol for tripartite Diffie-Hellman, ANTS-IV 2000 (DOI resolves; abstract not read)"
+    url: "https://doi.org/10.1007/10722028_23"
+  - label: "Kate, Zaverucha and Goldberg, Constant-size commitments to polynomials and their applications, ASIACRYPT 2010 (DOI resolves; abstract not read)"
+    url: "https://doi.org/10.1007/978-3-642-17373-8_11"
+  - label: "Menezes, Okamoto and Vanstone, Reducing elliptic curve logarithms to logarithms in a finite field, IEEE Trans. Inf. Theory 39 (1993)"
+    url: "https://doi.org/10.1109/18.259647"
+  - label: "Shor, Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer, SIAM J. Comput. 26 (1997)"
+    url: "https://doi.org/10.1137/S0097539795293172"
+  - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
+    url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  - label: "Mathlib: elliptic-curve group law (Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean"
+timeline:
+  - date: "1993"
+    text: "Menezes, Okamoto and Vanstone use the Weil pairing as an attack: it maps the discrete log on certain curves into a finite-field extension, which rules those curves out. The pairing enters cryptography as a weapon."
+  - date: "2000"
+    text: "Joux gives a one-round protocol for tripartite Diffie-Hellman (ANTS-IV), the first constructive use of a pairing."
+  - date: "2001"
+    text: "Boneh and Franklin build identity-based encryption from the Weil pairing (CRYPTO 2001), and Boneh, Lynn and Shacham publish short signatures from the Weil pairing (ASIACRYPT 2001), the BLS signatures."
+  - date: "2010"
+    text: "Kate, Zaverucha and Goldberg publish constant-size polynomial commitments (ASIACRYPT 2010), later called KZG."
+  - date: "2016"
+    text: "Groth publishes a pairing-based SNARK with a 3-element proof checked with 3 pairings (EUROCRYPT 2016). Kim and Barbulescu publish the extended tower number field sieve (CRYPTO 2016), which lowers the security of curves such as BN254."
+  - date: "2017-03-11"
+    text: "Electric Coin Company announces BLS12-381 as the new SNARK curve for Zcash's planned Sapling upgrade, partly because the BN curve it replaced was estimated near 110 bits after the new attack."
+  - date: "2017-02-06"
+    text: "EIP-197, the alt_bn128 pairing-check precompile, is created on 2017-02-06 and is specified to activate at the Byzantium fork."
+  - date: "2024-2025"
+    text: "EIP-4844 brings KZG-committed blobs and the point evaluation precompile; EIP-2537 adds BLS12-381 precompiles, listed among the Core EIPs of Pectra. I did not confirm the activation dates."
+  - date: "2026-12-02"
+    text: "Eight tech companies issue a joint statement urging migration to NIST post-quantum cryptography. It names no algorithm and claims no break, but it applies to every elliptic-curve group, pairing groups included."
+tags: ["pairings", "BLS12-381", "BN254", "BLS signatures", "Groth16", "KZG", "zk-SNARKs", "Weil pairing", "Shor", "post-quantum"]
+---
+import PairingsViz from '../../components/viz/PairingsViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/pairings.json';
+
+<PairingsViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+Imagine a box with two slots. You drop a locked safe into each slot, and a light turns on that tells you whether the two combinations are related in a certain way. The box never opens either safe. It only tests a relation between the hidden numbers.
+
+That is a pairing. Normally, a secret number hidden in a public point is a dead end: you can compare two such points, but you cannot do arithmetic on what is inside. The box lets you do exactly one multiplication on the hidden numbers, and only the yes or no of the result comes out.
+
+One multiplication turns out to be enough for a lot. A signature can be checked without anyone seeing the key. A thousand signatures can be folded into one and checked together. A zero-knowledge proof can convince you that someone did a long calculation correctly, in a size that does not depend on how long it was.
+
+This is why Ethereum validators sign with it and why some privacy coins and rollups prove with it. It is also why it counts as niche: your browser's secure connection does not use it. And like the other curve tricks, a large quantum computer would break it.
+</Level>
+
+<Level id="eli18">
+Start with an elliptic-curve group of prime order $r$ and a point $P$ that generates it. A secret $a$ is hidden as $aP$, and finding $a$ from $aP$ is the discrete-log problem (see the ECDLP page of this site). A pairing is a map
+
+$$e : G_1 \times G_2 \to G_T$$
+
+that takes two curve points and returns an element of a third group, with two properties. It is bilinear, meaning $e(aP, bQ) = e(P, Q)^{ab}$, and it is non-degenerate, meaning $e(P, Q) \ne 1$ for generators. So the box multiplies hidden exponents: from $aP$ and $bQ$ it gives you $e(P,Q)^{ab}$ without telling you $a$ or $b$.
+
+The target group $G_T$ lives in an extension field $\mathbb{F}_{p^k}$, not on the curve. The smallest $k$ with $r \mid p^k - 1$ is the embedding degree, and it has to be small enough for the pairing to be computable and large enough for the discrete log in $\mathbb{F}_{p^k}$ to stay hard. The standard way to compute a pairing is Miller's algorithm, in the Weil and Tate versions. The first tab runs a Tate pairing on a toy curve over $\mathbb{F}_{12107}$ with $k = 2$, and you can check $e(aP, bQ) = e(P,Q)^{ab}$ for any $a$ and $b$.
+
+The history has a twist. In 1993 Menezes, Okamoto and Vanstone used the pairing to attack: for supersingular curves it moves a discrete log from the curve to $\mathbb{F}_{p^k}^\times$, where it is easier. Then people turned it around. Joux (2000) gave a one-round Diffie-Hellman among three parties. Boneh and Franklin (2001) built identity-based encryption, where your email address is your public key. Boneh, Lynn and Shacham (2001) built the BLS signature: the signature is $\sigma = sk \cdot H(m)$ and verification is $e(\sigma, G) = e(H(m), pk)$. Because $e$ is bilinear, signatures on different messages can be added into one point, which is the second tab.
+
+Where it runs today: Ethereum's consensus layer signs with BLS12-381 and aggregates the attestations. Ethereum also has a precompile for the BN254 curve (EIP-197, called alt_bn128 there), used to verify Groth16 zk-SNARK proofs, and for BLS12-381 (EIP-2537). KZG polynomial commitments, which hold the data blobs of EIP-4844, are built on a BLS12-381 pairing. Zcash announced BLS12-381 for its proofs in 2017, for the Sapling upgrade.
+
+The security story is about the field $\mathbb{F}_{p^k}$. In 2016 Kim and Barbulescu found a faster number field sieve for the case where $k$ is composite, which includes the BN and BLS12 families ($k = 12$). BN254 was thought to give 128 bits and now gives about 100. That is the third tab. The curves in current use were chosen with the new attack in mind, and none has a published break. The remaining threat is quantum: Shor's algorithm computes discrete logs in all three groups.
+</Level>
+
+<Level id="tech">
+## Definition
+
+Let $G_1, G_2, G_T$ be groups of prime order $r$, written additively for the first two and multiplicatively for $G_T$. A pairing is a map $e : G_1 \times G_2 \to G_T$ that is bilinear, $e(aP, bQ) = e(P,Q)^{ab}$, non-degenerate, and efficiently computable. On an elliptic curve $E$ over $\mathbb{F}_p$ with a subgroup of prime order $r$, $G_1$ is the subgroup of $E(\mathbb{F}_p)$, $G_2$ a subgroup of $E$ over $\mathbb{F}_{p^k}$ (in practice a twist, over a smaller field), and $G_T$ is the order-$r$ subgroup of $\mathbb{F}_{p^k}^\times$. The embedding degree is the least $k$ with $r \mid p^k - 1$. The Weil and Tate pairings provide the maps, computed by Miller's algorithm. This page names the algorithm; I did not check its details against a primary source, and the toy in the visualization is my own implementation, verified by the algebraic identities below, not an extract of a library.
+
+In the toy tab the curve is the supersingular $y^2 = x^3 + x$ over $\mathbb{F}_p$ with $p = 12107 \equiv 3 \pmod 4$, so it has $p + 1 = 12108$ points, and the subgroup has order $r = 1009$, with $k = 2$. A distortion map $(x, y) \mapsto (-x, iy)$ with $i^2 = -1$ moves the second argument out of $E(\mathbb{F}_p)$ so that the pairing of two points of the same subgroup is not trivial. In Node, with 300 random pairs $(a, b)$ I checked $e(aP, bQ) = e(P,Q)^{ab}$ and that $e(P,Q)$ has order $r$ and is not 1; I also checked additivity in the first argument and the MOV identity $e(P, aP) = e(P,P)^a$. There is no published test vector for this toy curve, so those identities are the test.
+
+## What it is used for
+
+- BLS signatures (Boneh, Lynn, Shacham 2001). Public key $pk = sk \cdot G$, signature $\sigma = sk \cdot H(m)$, check $e(\sigma, G) = e(H(m), pk)$. Signatures add. In the IETF BLS draft (Informational, not a standard) for BLS12-381 there are two variants: public keys of 48 bytes and signatures of 96 bytes (the draft recommends this for aggregation) or the reverse. Verifying $n$ aggregated signatures on distinct messages takes $n + 1$ pairings instead of $2n$. Ethereum's consensus specification defines public keys as compressed G1 points and signatures as compressed G2 points and uses `bls.Verify` and `bls.FastAggregateVerify`.
+- Groth16 (Groth 2016). A zk-SNARK proof is 3 group elements and verification is one equation with 3 pairings. The cost of verifying is almost independent of the size of the computation. EIP-197 gives the precompile at address 0x8 for the alt_bn128 pairing check, priced at 80,000 gas per pair plus 100,000.
+- KZG commitments (Kate, Zaverucha, Goldberg 2010). A 48-byte commitment to a polynomial, with constant-size opening proofs checked by a pairing. EIP-4844 uses them for blobs of 4,096 field elements of 32 bytes (128 KiB) and adds a point-evaluation precompile at 0x0A for 50,000 gas.
+- Identity-based encryption (Boneh and Franklin 2001) and one-round tripartite Diffie-Hellman (Joux 2000).
+- EIP-2537 adds BLS12-381 precompiles, among them a pairing check at 0x0F; EIP-7600 lists it among the Core EIPs of Pectra.
+
+## Security
+
+Three groups, three discrete-log problems. Generic attacks in $G_1$ and $G_2$ cost about $\sqrt{r}$ (Pollard rho, see the ECDLP page), so $r$ must have about 256 bits for 128 bits of security. The target group $\mathbb{F}_{p^k}^\times$ is attacked with the number field sieve, which is subexponential, so $p^k$ must be large; for $k = 12$ and a 381-bit prime $p$ that is about 4,572 bits. That mismatch between the sizes of $r$ and $p^k$ is the design problem of pairing-friendly curves.
+
+- MOV and Frey–Rück (1993). On supersingular curves of small embedding degree the discrete log in $G_1$ reduces to a discrete log in $\mathbb{F}_{p^k}$. Pairing-friendly curves are chosen so that $k$ is small enough to compute and large enough to resist.
+- exTNFS. Kim and Barbulescu (CRYPTO 2016, ePrint 2015/1027) lower the asymptotic cost of the discrete log in $\mathbb{F}_{p^n}$ for composite $n$ in the medium-prime case, from $L_Q(1/3, \sqrt[3]{96/9})$ to $L_Q(1/3, \sqrt[3]{48/9})$ by their abstract, and say it applies when $n = 6$ or $n = 12$. Barbulescu and Duquesne (J. Cryptology) re-estimated key sizes for pairings after it (abstract read; I did not read the PDF).
+- Numbers I can cite. The IETF pairing-friendly-curves draft says BN254, widely adopted as a 128-bit curve, is now estimated at about 100 bits (citing Barbulescu–Duquesne), BLS12-381 about 126 bits, BN462 134 bits. Electric Coin Company's March 2017 post, written before the final analyses, put a BN curve of about 254 bits near 110 bits "conservatively" and chose BLS12-381 (a 381-bit field, a 255-bit scalar field). The estimates differ by method and date, and I report both rather than pick one.
+- Implementation issues are not breaks of the curves. The one 2026 paper I met on BLS12-381 and BN254 (ePrint 2026/1776) concerns forgeries against a hinted scalar multiplication check in circuits, which I saw only as a search result and did not open.
+
+## Quantum
+
+Shor's algorithm computes discrete logs in any group in polynomial time, so $G_1$, $G_2$ and $G_T$ all fall to a quantum computer large enough. Pairing curves are not post-quantum. The 2026 estimate for 256-bit ECDLP (fewer than 1,200 logical qubits, see the ECDLP page) is about a different curve and I did not find one for BLS12-381; the sizes differ, so I do not transfer the numbers. In practice, what depends on pairings here is Ethereum consensus signatures, rollup proofs and blobs, so the migration problem is the blockchain one. A web server's TLS does not depend on pairings, which is the reason this page sits in the niche tier of the tier list.
+
+## 2026
+
+I found no 2026 break or new classical attack on BLS12-381 or BN254. The site's feed has only one item tagged to this page, arXiv 2612.04934 on binary quintic forms, which is unrelated and was tagged by keyword. The ECDLP gauge sits at 50 after the 2026-12-02 joint statement by eight companies and the Cloudflare CEO's warning that RSA and elliptic-curve cryptography should be assumed affected; both are signals, not results, and neither names a pairing curve. A quantum break of ECDLP would also break the pairing groups, so this page stays below the ECDLP gauge and moves with it.
+</Level>
+
+<Level id="lean">
+Mathlib has the group, not the pairing. Under `Mathlib/AlgebraicGeometry/EllipticCurve/` it defines Weierstrass curves and proves that their points form an abelian group (`WeierstrassCurve.Affine.Point.instAddCommGroup`, in `Affine/Point.lean`). That group is the input of a pairing. A folder `DivisionPolynomial` exists as well, for the polynomials that cut out torsion points, but I only checked that it is there.
+
+What I did not find: a Weil or Tate pairing. A code search of Mathlib for "Weil pairing" and for `weilPairing` returned no results, and the elliptic-curve folder has no file about pairings, torsion groups or Miller's algorithm. A talk on the elliptic-curve library that came up in my search lists the n-torsion subgroup and the Tate module as future work. I read that as a plan, not a statement of the current state. Nor did I find BLS signatures, Groth16, KZG or exTNFS in Lean, and none of the three formal repositories I checked (`google-deepmind/formal-conjectures`, `openai/math`, `anthropics/formal-math`) has anything on pairings.
+
+So no security claim on this page is machine-checked. The map below is mine. Gray nodes are in Mathlib, the blue node is a sketch of what bilinearity says (not compiled), green nodes are peer-reviewed papers with no Lean proof, the lemma node is the exTNFS cost estimate, and the pink nodes are the pieces that are missing or assumed: the pairing itself, which would have to be defined in Lean before any security claim could be, and the hardness assumptions. Click a node to read it.
+</Level>
+
+</Levels>
+
+<LeanGraph data={graph} client:visible />

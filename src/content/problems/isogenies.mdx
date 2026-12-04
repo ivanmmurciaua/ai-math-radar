@@ -1,0 +1,191 @@
+---
+title: "Isogeny-based cryptography"
+short: "Locks built from walks between elliptic curves. SIKE fell to a classical attack in 2022 because its public keys leaked extra points, not because path finding got easy. In 2026 the generic path-finding exponent improved from 1/2 to a heuristic 1/3, and SQIsign's authors say its parameters need revising."
+kind: algorithm
+area: "Cryptography / post-quantum"
+status: open
+verification: manuscript
+breakRisk: 20
+riskNote: "I found no break of the general supersingular isogeny problem, and no practical attack on CSIDH or SQIsign parameters. But 2026 is not a quiet year. Wesolowski (ePrint 2026/1486, July 2026) gives a heuristic algorithm in time and memory p^(1/3+o(1)) against the previous p^(1/2); he notes a superpolynomial overhead in the o(1) and a high memory need. SQIsign's v3.0 specification (2026-09-01) says the attack leaves it in a state of uncertainty about the exact security of its parameters and revised them, and independent analyses (Mamah, ePrint 2026/1821) find the new algorithm beats the older Delfs-Galbraith methods only around NIST level I once memory is counted. Udovenko (2026/1575) gives an unconditional p^(2/5+o(1)) attack, called theoretical by its author. These are manuscripts, not proofs of a break. I rate it 20 because the problem is open, the best attack just got an exponential improvement, and a neighbouring scheme (SIKE) showed in 2022 how fast a niche scheme can fall, yet nothing standardised is broken. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on this problem. ePrint 2026/3122, in this site's feed, is a cost-accounting refinement of the vOW variant, not a break."
+year:
+  posed: 2006
+solvers: []
+leanGraph: isogenies
+sources:
+  - label: "Charles, Goren and Lauter, Cryptographic hash functions from expander graphs, J. Cryptology 2009 (ePrint 2006/021, abstract read)"
+    url: "https://eprint.iacr.org/2006/021"
+  - label: "De Feo, Jao and Plût, Towards quantum-resistant cryptosystems from supersingular elliptic curve isogenies (ePrint 2011/506, abstract read)"
+    url: "https://eprint.iacr.org/2011/506"
+  - label: "NIST IR 8413, Status Report on the Third Round of the NIST PQC Standardization Process (July 2022; abstract read, SIKE advances to round 4)"
+    url: "https://csrc.nist.gov/pubs/ir/8413/final"
+  - label: "Castryck and Decru, An efficient key recovery attack on SIDH (ePrint 2022/975, abstract read)"
+    url: "https://eprint.iacr.org/2022/975"
+  - label: "Maino and Martindale, An attack on SIDH with arbitrary starting curve (ePrint 2022/1026, abstract read)"
+    url: "https://eprint.iacr.org/2022/1026"
+  - label: "Robert, Breaking SIDH in polynomial time (ePrint 2022/1038, abstract read)"
+    url: "https://eprint.iacr.org/2022/1038"
+  - label: "Wikipedia: Supersingular isogeny key exchange (SIKE timings on one core, as reported there)"
+    url: "https://en.wikipedia.org/wiki/Supersingular_isogeny_key_exchange"
+  - label: "Castryck, Lange, Martindale, Panny and Renes, CSIDH: An efficient post-quantum commutative group action (ePrint 2018/383, abstract read)"
+    url: "https://eprint.iacr.org/2018/383"
+  - label: "Bonnetain and Schrottenloher, Quantum security analysis of CSIDH (ePrint 2018/537, abstract read)"
+    url: "https://eprint.iacr.org/2018/537"
+  - label: "Peikert, He gives C-sieves on the CSIDH (ePrint 2019/725, abstract read)"
+    url: "https://eprint.iacr.org/2019/725"
+  - label: "SQIsign: project site, with specification v3.0 (2026-09-01), sizes table"
+    url: "https://sqisign.org/"
+  - label: "SQIsign specification v3.0 (PDF, 2026-09-01; Table 1 sizes, the section on concrete security in flux)"
+    url: "https://sqisign.org/spec/sqisign-20260901.pdf"
+  - label: "SQIsign specification v2.0.1 (PDF, 2025-07-07; Table 4 sizes)"
+    url: "https://sqisign.org/spec/sqisign-20250707.pdf"
+  - label: "NIST: Additional digital signature schemes, round 3 (SQIsign listed; HAWK withdrawn)"
+    url: "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures"
+  - label: "NIST: Additional digital signature schemes, round 2 (SQIsign listed)"
+    url: "https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures"
+  - label: "Wesolowski, The supersingular isogeny problem in time and memory p^(1/3+o(1)) (ePrint 2026/1486, abstract read)"
+    url: "https://eprint.iacr.org/2026/1486"
+  - label: "Udovenko, Solving the supersingular isogeny problem in time p^(2/5+o(1)) using bivariate multipoint evaluation (ePrint 2026/1575, abstract read)"
+    url: "https://eprint.iacr.org/2026/1575"
+  - label: "Mamah, Complexity analysis and security implications of the new isogeny-path algorithm (ePrint 2026/1821, abstract read)"
+    url: "https://eprint.iacr.org/2026/1821"
+  - label: "Panny, Rueger, Sferlazza and Udovenko, HyperSolver: accelerating the Delfs-Galbraith attack (ePrint 2026/1823, abstract read)"
+    url: "https://eprint.iacr.org/2026/1823"
+  - label: "Qian, Refined complexity of supersingular isogeny path finding via smooth cyclic isogenies (ePrint 2026/3122, abstract read)"
+    url: "https://eprint.iacr.org/2026/3122"
+  - label: "Sutherland, Classical modular polynomials (the coefficients of Phi_2 used in the graph)"
+    url: "https://math.mit.edu/~drew/ClassicalModPolys.html"
+  - label: "NIST FIPS 204: ML-DSA (Table 2, sizes)"
+    url: "https://csrc.nist.gov/pubs/fips/204/final"
+  - label: "NIST FIPS 205: SLH-DSA (Table 2, sizes)"
+    url: "https://csrc.nist.gov/pubs/fips/205/final"
+  - label: "Falcon: Fast-Fourier lattice-based compact signatures over NTRU (specification, sizes table)"
+    url: "https://falcon-sign.info/falcon.pdf"
+timeline:
+  - date: "2006"
+    text: "Charles, Goren and Lauter propose hash functions whose collision resistance depends on finding isogenies between supersingular curves (ePrint 2006/021; J. Cryptology 2009)."
+  - date: "2011"
+    text: "De Feo, Jao and Plût propose a key exchange (SIDH) that sends images of torsion points along with the curve (ePrint 2011/506)."
+  - date: "2018"
+    text: "CSIDH is posted (ePrint 2018/383): a commutative group action with 64-byte public keys at a conjectured AES-128-equivalent level."
+  - date: "2022-07-05"
+    text: "NIST IR 8413 announces that SIKE, with BIKE, Classic McEliece and HQC, advances to a fourth round as an alternate candidate."
+  - date: "2022-07-30"
+    text: "Castryck and Decru post a classical key recovery attack on SIDH (ePrint 2022/975); their abstract says SIKEp434 falls in about ten minutes on one core, Wikipedia reports about an hour for the first version."
+  - date: "2022-08"
+    text: "Maino and Martindale (2022/1026, 8 August) and Robert (2022/1038, 10 August) extend the attack to arbitrary starting curves and to polynomial time. Their abstracts say CSIDH and SQIsign are not affected."
+  - date: "2026-07-20"
+    text: "Wesolowski posts a heuristic p^(1/3+o(1)) algorithm for the supersingular isogeny problem (ePrint 2026/1486); Udovenko follows on 2026-07-31 with an unconditional p^(2/5+o(1)) one."
+  - date: "2026-09-01"
+    text: "SQIsign specification v3.0, NIST round 3 version: revised parameters and sizes (83-byte public key, 200-byte signature at level I); it says the new attack leaves the parameters' exact security uncertain."
+  - date: "2026-11-30"
+    text: "ePrint 2026/3122 (Qian) refines the cost accounting of the van Oorschot-Wiener variant of Wesolowski's algorithm. A cost refinement, not a break."
+tags: ["post-quantum", "isogenies", "SIKE", "SIDH", "CSIDH", "SQIsign", "supersingular", "expander graphs"]
+---
+import IsogeniesViz from '../../components/viz/IsogeniesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/isogenies.json';
+
+<IsogeniesViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+Imagine a huge city of identical-looking rooms. Every room has exactly three doors, and the doors lead to other rooms in a tangled way. I walk a secret route of a few hundred steps and tell you only the room where I ended up and the room where I started. To work out my route you would have to find a path between the two rooms in a city with more rooms than atoms in the universe, and the tangle is built so that nothing guides you.
+
+That is isogeny-based cryptography. The rooms are special curves, the doors are maps between them, and the secret is a walk.
+
+In 2022 one of these locks, SIKE, was opened in an hour on a laptop. It was not because walking got easier. The lock handed out a few extra hints about how the secret walk behaved, and mathematicians found a clever way to read the route from those hints. The locks that do not give hints, such as CSIDH and SQIsign, were not touched by that trick. In 2026 someone found a faster way to wander the city in general, but it needs an enormous amount of memory and nothing is broken yet.
+
+</Level>
+
+<Level id="eli18">
+
+An elliptic curve is a curve like $y^2 = x^3 + ax + b$ whose points can be added (see the elliptic-curve discrete logarithm page of this site, which explains the addition and the finite-field version). An isogeny is a map $\varphi: E \to E'$ between two elliptic curves, given by rational functions, that sends the zero to the zero and so respects addition: $\varphi(P + Q) = \varphi(P) + \varphi(Q)$. Its kernel is a finite subgroup, and the size of that kernel is the degree of the isogeny. For each subgroup there is one isogeny (up to isomorphism), so a curve has exactly $\ell + 1$ isogenies of prime degree $\ell$: with $\ell = 2$, three of them.
+
+Now take the supersingular curves over a prime field's extension $\mathbb{F}_{p^2}$. There are about $p/12$ of them. Make a graph whose nodes are those curves (identified by their $j$-invariant, a number in $\mathbb{F}_{p^2}$ that names the curve) and with an edge for each $\ell$-isogeny. Every node has $\ell + 1$ neighbours. This graph is an expander: a random walk spreads out over it in about $\log p$ steps, so a walk of a few hundred steps lands on an essentially random curve. The first tab above builds this graph for real for small $p$, using the modular polynomial $\Phi_2$ to find the three neighbours of each node.
+
+The hard problem: given two curves in this graph, find a path between them. For $p$ of hundreds of bits the graph has far too many nodes to explore. The idea first appeared as a hash function (Charles, Goren and Lauter, 2006): the message bits choose which door to take, and a collision would be two paths between the same curves.
+
+The key exchange SIDH (De Feo, Jao and Plût, 2011) went further: Alice walks a secret path and publishes the end curve, plus where her isogeny sends a few fixed points of a torsion subgroup. Those extra points are what lets Bob, who walked a different path of a different degree, complete the shared secret. They are also what killed it. In July 2022 Castryck and Decru used them, via Kani's criterion on isogenies out of products of curves, to recover the secret classically. SIKE, the NIST candidate built on SIDH and then in round 4 as an alternate, was out of the race within weeks.
+
+What survived is the schemes that do not publish those points. CSIDH publishes only a curve, SQIsign only a curve and signatures, and the 2022 papers say their attack does not apply to either. Page 2 of the visualization shows the difference.
+
+2026 changed the picture again. Wesolowski gave a heuristic algorithm that finds paths in about $p^{1/3}$ time and memory, where the best known cost had been about $p^{1/2}$. The memory is the catch: it needs as much memory as time, which in practice means a time-memory tradeoff, and the SQIsign team writes that, with memory accounted for, a full factor-3/2 increase of its parameters would be an overreaction, so it chose a middle path. SQIsign's v3.0 specification revised its parameters, and its public key and signature grew from 65 and 148 bytes to 83 and 200 bytes at level I (third tab).
+
+</Level>
+
+<Level id="tech">
+
+## Isogenies and the graph
+
+An isogeny $\varphi: E \to E'$ is a non-constant morphism of curves with $\varphi(O) = O$. It is a group homomorphism with finite kernel, its degree is $\deg\varphi = |\ker\varphi|$ for separable maps, and every isogeny has a dual $\hat\varphi$ with $\hat\varphi\circ\varphi = [\deg\varphi]$. Over $\overline{\mathbb{F}_p}$, a curve is supersingular if $E[p] = 0$; there are $\lfloor p/12 \rfloor + \epsilon$ such curves up to isomorphism, where $\epsilon = 0, 1, 1, 2$ for $p \equiv 1, 5, 7, 11 \pmod{12}$, and all of their $j$-invariants lie in $\mathbb{F}_{p^2}$.
+
+For a prime $\ell \ne p$ the supersingular $\ell$-isogeny graph has these curves as nodes and one edge for each subgroup of order $\ell$, so every node has $\ell+1$ out-edges. The classical modular polynomial $\Phi_\ell(X, Y)$ is symmetric and cuts out the pairs of $j$-invariants of $\ell$-isogenous curves. For $\ell = 2$,
+
+$$\Phi_2(X,Y) = X^3 + Y^3 - X^2Y^2 + 1488(X^2Y + XY^2) - 162000(X^2 + Y^2) + 40773375\,XY + 8748000000(X+Y) - 157464000000000.$$
+
+The roots in $Y$ of $\Phi_2(j, Y)$ are the three neighbours of $j$. I took the coefficients from Sutherland's table and checked in Node that $\Phi_2(1728, 287496) = 0$ and $\Phi_2(0, 54000) = 0$. The visualization builds the graph for $p \in \{59, 107, 179, 431\}$ by exhaustive root search in $\mathbb{F}_{p^2} = \mathbb{F}_p[i]/(i^2+1)$ starting at $j = 1728$, and the number of nodes it finds equals $\lfloor p/12 \rfloor + 2$ in each case (6, 10, 16, 37), with exactly three out-edges per node. Some edges are repeated or loops (at $j = 1728$ the neighbour $287496 \bmod p$ appears twice), which is why the pictures show thicker lines.
+
+Pizer showed this graph is Ramanujan: apart from the trivial eigenvalue $\ell+1$, the eigenvalues of the adjacency operator have absolute value at most $2\sqrt{\ell}$ (the CGL paper, which I read as an abstract, states that Pizer's graphs are Ramanujan expanders). That gives rapid mixing: the distance to the stationary distribution shrinks by a factor about $2\sqrt{\ell}/(\ell+1)$ per step ($\approx 0.94$ for $\ell = 2$), so mixing needs about $\log p$ steps up to a constant. The first tab computes the exact total variation distance on the small graphs.
+
+## The hard problem and the hash
+
+Problem: given supersingular $E_1, E_2$ over $\mathbb{F}_{p^2}$ find an isogeny $E_1 \to E_2$ (of any smooth degree). Via polynomial-time reductions this is essentially as hard as computing the endomorphism ring of a supersingular curve. Charles, Goren and Lauter built a hash function on walks in this graph; collision resistance relies on this problem (their abstract).
+
+## SIDH and the 2022 break
+
+SIDH has Alice take a secret isogeny $\varphi_A$ of degree $2^a$ and Bob $\varphi_B$ of degree $3^b$ out of a common curve $E_0$. Alice sends $E_A$ together with $\varphi_A(P_B), \varphi_A(Q_B)$, the images of a basis of $E_0[3^b]$ (and Bob symmetrically), so that both can compute the common curve. SIKE was the NIST-submitted version; NIST IR 8413 (July 2022) advanced it to round 4 as an alternate key-establishment candidate.
+
+Castryck and Decru (ePrint 2022/975, received 2022-07-30) used Kani's reducibility criterion on isogenies out of products of elliptic curves, relying strongly on the torsion point images, to recover the secret. Their abstract reports that the Magma implementation breaks SIKEp434, aimed at NIST level 1, in about ten minutes on a single core. Wikipedia reports about 1 hour for SIKEp434, 2 hours for SIKEp503, 8 hours for SIKEp610 and 21 hours for SIKEp751 (the figures of the first version; I did not find the later breakdown in the abstract). Maino and Martindale (2022/1026, subexponential, arbitrary starting curve) and Robert (2022/1038, polynomial time) removed the assumption on the starting curve. None needs a quantum computer. I did not find a primary NIST statement of a SIKE withdrawal, so I only say that it did not go on.
+
+The lesson, as the abstracts frame it: the attack uses the torsion images, the extra information SIDH reveals, not a faster way to find paths in the graph. The general problem was untouched.
+
+## What survived
+
+- CSIDH (ePrint 2018/383): a commutative group action of a class group on supersingular curves over $\mathbb{F}_p$; the abstract claims 64-byte public keys at a conjectured AES-128-equivalent level. Its quantum security is the debate: Bonnetain and Schrottenloher (2018/537) conclude that the proposed parameters do not meet their expected quantum security, and Peikert (2019/725) estimates, for CSIDH-512, about $2^{16}$ quantum evaluations and $2^{40}$ bits of quantum-accessible classical memory, arguing it falls short of NIST level 1. These attack Kuperberg-style hidden shift, not the path-finding problem, and show parameters, not the idea, in trouble.
+- SQIsign: a signature scheme whose security is the endomorphism-ring problem. It is in NIST's additional-signatures round 3 (the NIST page I opened lists SQIsign among nine round 3 candidates; HAWK is shown withdrawn). The project site lists higher-dimensional variants (SQIsignHD, 2023; SQIsign2D-West and SQIsign2D-East, 2024), and the v3.0 specification's signer computes its response through a two-dimensional ideal-to-isogeny algorithm. The same Kani machinery that broke SIDH is used here to compute, not to attack. Sizes at NIST level I: public key 83 bytes, signature 200 bytes in v3.0 (65 and 148 in v2.0.1); levels III and V in v3.0 are 129/306 and 169/406.
+
+## 2026
+
+- Wesolowski, ePrint 2026/1486 (received 2026-07-20): an algorithm in time and memory $p^{1/3+o(1)}$, under a heuristic about smooth random integers; he notes a superpolynomial overhead in the $o(1)$ and the high memory. Before it, the best cost was about $p^{1/2}$.
+- Udovenko, ePrint 2026/1575: unconditional $p^{2/5+o(1)}$ time and memory using bivariate multipoint evaluation; the author states it does not threaten cryptosystems in practice.
+- SQIsign v3.0 (2026-09-01) says the new attack does not compromise the viability but leaves the exact security of parameters uncertain, that memory makes a time-memory tradeoff $t^2 w = \tilde O(p)$ the credible way to run it, versus $t^2 = \tilde O(p)$ before, and that the team chose revised, "middle-of-the-road" parameters.
+- Mamah (2026/1821): the algorithm likely beats the state of the art only at NIST level I once memory is counted; at higher levels the memory demand cancels the gain.
+- Panny, Rueger, Sferlazza and Udovenko (2026/1823, ASIACRYPT 2026): HyperSolver, a faster memoryless Delfs-Galbraith variant, with a 100-bit-characteristic instance solved in under 100 GPU hours.
+- Qian (2026/3122): a bound for batching modular decoding across trails in the vOW variant of Wesolowski's algorithm, estimated modular work of about $\tilde O(bL^{5/2})$ per budgeted call; it also compares numbers at SQIsign v3.0 parameters. A cost-accounting refinement, not a break.
+
+I searched for a 2026 attack that breaks CSIDH or SQIsign parameters and found none. Side-channel work exists (a 2026 power-analysis paper on the round 3 source code, ePrint 2026/2508, and a kleptographic scenario for CSIDH, 2026/2283), which concern implementations or subverted devices, not the hard problem; I only saw those two as search-result snippets and did not open them.
+
+## Status
+
+Open. The problem is not proved hard, and in 2026 its best generic attack improved by an exponential factor, though on heuristics, with huge memory needs and without breaking a parameter set. Treat the field as a younger, narrower cousin of lattices: smaller keys, much less cryptanalysis, a recent record of fast surprises.
+
+</Level>
+
+<Level id="lean">
+
+I found no Lean formalisation of isogeny-based cryptography, of any attack on it, or of isogeny graphs. Mathlib has the first layer: `WeierstrassCurve`, nonsingular points, and the proof that the points of an elliptic curve over a field form an additive commutative group (`WeierstrassCurve.Affine.Point.instAddCommGroup`), plus `ZMod`. An isogeny is a map of those groups given by rational functions, and I did not find a definition of isogenies, of supersingular curves, or of the classical modular polynomials in Mathlib. In `google-deepmind/formal-conjectures`, `openai/math` and `anthropics/formal-math` there is nothing on this problem (the elliptic-curve entries there are about ranks and Birch and Swinnerton-Dyer).
+
+A sketch of what the first definition might look like, written by me and not compiled:
+
+```lean
+structure Isogeny (E E' : WeierstrassCurve F) where
+  toFun : E.Point → E'.Point
+  map_add : ∀ P Q, toFun (P + Q) = toFun P + toFun Q
+  finiteKernel : {P | toFun P = 0}.Finite
+```
+
+A faithful definition would also require that the map is algebraic (given by rational functions); the group homomorphism alone is not enough, which is why this is only a sketch.
+
+Everything on this page that is a computation is checked outside Lean: the number of supersingular $j$-invariants matches $\lfloor p/12 \rfloor + \epsilon$ for the four primes of the first tab, and $\Phi_2(1728, 287496) = \Phi_2(0, 54000) = 0$ in exact integer arithmetic. The security statements are peer-reviewed or manuscript results: the Ramanujan property (Pizer, used in the CGL paper), the 2022 attacks (Castryck-Decru and Robert are marked as published at EUROCRYPT 2023 on their ePrint pages), and the 2026 manuscripts.
+
+In the map below, gray nodes are in Mathlib, blue ones are definitions (none formalised), green ones are theorems from the literature, the lemma nodes are schemes and constructions, and the pink node is the open assumption on which everything rests: that finding a path between two supersingular curves is hard. Click a node to read it.
+
+<LeanGraph data={graph} client:visible />
+
+</Level>
+
+</Levels>
