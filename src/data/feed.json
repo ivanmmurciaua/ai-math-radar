@@ -9,9 +9,9 @@
     "source": "inbox",
     "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
     "title": "Joint statement on transition to post-quantum cryptography",
-    "summary": "Joint statement (2026-12-02) by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backing U.S. guidance to migrate to NIST PQC as soon as possible. Cloudflare's CEO said on X to assume RSA/ECC are affected, with details not yet public. Gauges raised to 50 by hand; rate as a strong signal, not a break, unless a primary technical source appears.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed U.S. guidance to move to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break; it is a strong warning, not a result. The RSA and ECDLP gauges were already raised to 50 by hand on 2026-12-03, so no further change.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "d6bd0686b89a",
@@ -22,9 +22,9 @@
     "source": "inbox",
     "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
     "title": "formal-math/isp-hilbert-spaces at main · anthropics/formal-math",
-    "summary": "Anthropic (2026-12-02): a bounded operator on l^2 with no non-trivial closed invariant subspace, i.e. a negative answer to the invariant subspace problem on Hilbert space; paper and Lean proof (Comparator, Lean kernel and nanoda). Not peer reviewed.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Anthropic's negative answer to the invariant subspace problem on Hilbert space (2026-12-02): an operator on l^2 with no non-trivial closed invariant subspace, with a paper and a Lean proof checked by Comparator under Lean's kernel and nanoda. Not peer reviewed. Same result as the formal-math snapshot already in the feed; the page already reflects it.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "598b006d4c9e",
@@ -36,9 +36,9 @@
     "source": "inbox",
     "url": "https://github.com/carlostoledo1891/cert-machine",
     "title": "GitHub - carlostoledo1891/cert-machine: Independent exact certification of machine-generated mathematics — exact arithmetic, no code shared with the claimant, refusal as a verdict.",
-    "summary": "Independent replay of openai/math Comparator challenges (2026-10-10): HadwigerCounterexample (family 157) CERTIFIED under Lean's kernel and nanoda. The same replay could not confirm family 102 (Unique Games): the Comparator step failed.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "cert-machine independently replays Comparator challenges from openai/math. Its newest records show the Hadwiger counterexample (family 157) CERTIFIED on 2026-10-10 and the Unique Games theorem (family 102) CERTIFIED on 2026-11-09; the inbox note about Unique Games came from an older run that could not finish, which is not a refutation. Both pages already show these verdicts.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "64ec2c6a299c",
@@ -49,9 +49,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04463",
     "title": "An explicit threshold for (1+1.70) in Goldbach's problem and a bound for all even integers",
-    "summary": "In the Li--Liu formulation \\cite{liliu}, an even integer $N$ satisfies $1+\\alpha$ if it can be written as $N=p+rq$, where $p$ and $q$ are primes, $r$ is either $1$ or a prime, and $r\\le q^{\\alpha-1}$. For all sufficiently large even integers, we lower the best known unconditional exponent to $1.699998$. For this exponent, we give $N_0=E_7(14000)$, the first explicit threshold known to us for a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Lowers the best unconditional exponent in the Chen-type '1+α' Goldbach problem (every large even N = p + rq with r ≤ q^(α−1)) to 1.699998, with an explicit, astronomically large threshold, and shows every even N ≥ 4 satisfies 1+1.9996. A real improvement on a Chen-type variant, not a step that brings Goldbach itself close.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "40915a288799",
@@ -62,48 +62,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04656",
     "title": "Subexponential parameterized algorithms for graph modification problems",
-    "summary": "OpenAI and Anthropic recently refuted the Exponential Time Hypothesis with independently developed subexponential-time algorithms for {3-SAT. Using these results, we show that for every fixed finite family $\\mathcal{H}$ of forbidden induced subgraphs, $\\mathcal{H}$-free Vertex Deletion admits a $2^{o(k)} n^{O(1)}$-time algorithm whenever it has a kernel with $O(k)$ vertices, where $k$ is the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Dekel Tsur uses the 2026 subexponential 3-SAT algorithms of OpenAI and Anthropic (which refuted ETH) to give 2^o(k)·poly(n) algorithms for many vertex-deletion problems with linear kernels. A consequence of ETH being false, already reflected on the page; it shows the fallout spreading through parameterized complexity.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "d830eb920e98",
     "date": "2026-12-04",
-    "problems": [
-      "invariant-subspace"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04660",
     "title": "Many-body symmetry protected bulk-boundary correspondences for Bosonic dynamical matrices",
-    "summary": "The tenfold way of Fermionic insulators and superconductors owes much of its experimental reach to many-body symmetries: an experiment can respect or break the physical, many-body symmetries that protect a boundary mode. We carry out the equivalent program of grounding Bosonic topology on many-body symmetries without assuming dynamic or thermodynamic stability of the quadratic Bosonic…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Topological physics of bosonic quadratic systems; 'invariant subspace' appears only in the linear-algebra sense. Not about the invariant subspace problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "098eff757da7",
     "date": "2026-12-04",
-    "problems": [
-      "twin-primes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04763",
     "title": "Average-Case Shellsort: Pass-Comparison Tradeoffs and Deterministic Construction",
-    "summary": "We study ordinary Shellsort with an input-independent decreasing gap table, charging all key comparisons. Let $A_p(n)$ be its minimum uniform-permutation mean among tables of at most $p$ passes. We construct an explicitly sampleable distribution showing, for an absolute constant $C$ and all $n\\ge2$, $p\\ge1$, $ A_p(n)\\le Cnp \\bigl(n^3\\lceil\\log_2(2n)\\rceil\\bigr)^{1/(p+3/2)}. $ The construction…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Average-case analysis of Shellsort gap tables. Unrelated to twin primes.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "aa35e3b7fbd5",
     "date": "2026-12-04",
-    "problems": [
-      "code-based"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04812",
     "title": "An $O(p^{-1})$ Scaling Law for Counterdiabatic-Inspired QAOA",
-    "summary": "Parameter training in the quantum approximate optimization algorithm (QAOA) becomes prohibitively expensive at large circuit depths, motivating the use of prescribed (zero-training) parameter schedules. For certain parameter schedules, we analyze how the residual energy decays with the circuit depth $p$. A baseline analysis of piecewise-constant schedules gives a residual-energy upper bound of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Scaling law for QAOA parameter schedules in quantum optimization. Unrelated to code-based cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b69e97a38b65",
@@ -114,22 +108,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04863",
     "title": "The (1 + 1.745928) Bound in Goldbach's Problem via a Quadratic Refinement of Chen's Weight",
-    "summary": "For every sufficiently large even integer $N$, at least $1.98819H_N$ primes $p<N$ leave a remainder $N-p\\ge2$ with at most two prime factors counted with multiplicity. At least $(1/400000)H_N$ prime summands admit $N=p+rq$, with $q$ prime, $r=1$ or prime, and $r\\le q^{0.745928}$. Here $H_N=C(N)N/(\\log N)^2$ with the Chen singular factor $C(N)$. The weight adds $\\binom{v_2}{2}$, where $v_2$ counts…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A refinement of Chen's weight gives the Chen-type '1+1.745928' bound for large even integers, with the main theorem checked in Lean 4 relative to cited published results. Weaker than the same day's 1.699998 exponent; incremental Chen-type progress, not Goldbach.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "62f663351a49",
     "date": "2026-12-04",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04934",
     "title": "Finite Fourier transform of doubly singular binary quintic forms",
-    "summary": "Let $f$ be a binary quintic form over a finite field $\\mathbb{F}_p$. We compute the finite Fourier transform of the indicator function of binary quintic forms with at most three distinct roots over $\\overline{\\mathbb{F}}_p$, or equivalently, forms whose discriminant is strongly divisible by $p^2$. Using Sylvester's canonical form for binary forms of odd degree together with the classical ring of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Fourier analysis of binary quintic forms over finite fields. Not about pairing-based cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0ef3e0812a92",
@@ -140,22 +132,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05104",
     "title": "A Restricted Primorial Criterion Equivalent to the Riemann Hypothesis",
-    "summary": "Let $p_1=2<p_2<\\cdots$ be the primes, and write $N_k=\\prod_{i=1}^{k}p_i$. For a fixed integer $k\\ge1$, let $N_j^{(k)}=\\prod_{i=k+1}^{k+j}p_i$ be the product of the next $j$ primes after $p_k$, and set $e^{\\gamma_k}=e^\\gamma\\prod_{i=1}^{k}(1-1/p_i)$. We prove that the Riemann Hypothesis is equivalent to $ \\frac{N_j^{(k)}}{\\varphi(N_j^{(k)})}>e^{\\gamma_k}\\log\\log N_j^{(k)}\\qquad(j\\ge1). $ The proof…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A new criterion equivalent to the Riemann Hypothesis, a variant of Nicolas's primorial criterion. It does not prove or disprove anything, and RH is already solved (Lean certified, 2026-11-21).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9e87d9ab4213",
     "date": "2026-12-04",
-    "problems": [
-      "vp-vnp"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05160",
     "title": "One Helicity Flip and the Complexity of Gluon and Graviton Tree Amplitudes",
-    "summary": "With two negative helicities, a four-dimensional graviton tree reduces to a determinant and one gluon color component to a product. After one flip, the residue in each selected factorization channel is a product of two such trees. Summing over leg assignments yields a general permanent. Chiral collinear limits and color exchange recover it from the color- and helicity-summed squared gluon matrix…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Physics: gluon and graviton scattering amplitudes reduce to determinants and permanents. Mentions the permanent but says nothing about VP vs VNP.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d776d4469130",
@@ -166,48 +156,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05167",
     "title": "DNFs and d-Ds are Superpolynomially Separated",
-    "summary": "We observe that the arithmetic circuit lower bound used to prove the recent $\\mathrm{VP}\\ne\\mathrm{VNP}$ result of Claude (2026) allows us to construct a family of DNFs whose d-Ds require superpolynomial size. When taken together with earlier results of Bova et al. (2016), \\v{C}epek and Chrom\\'{y} (2020), and Van den Broeck (2026), this makes all succinctness comparisons in the knowledge…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Van Bremen and Pote use the arithmetic circuit lower bound behind the 2026 VP ≠ VNP proof by Claude (Anthropic) to separate DNFs from d-Ds, making the whole Darwiche–Marquis knowledge-compilation map unconditional. Early evidence that researchers are building on the VP ≠ VNP result; the result itself is unchanged.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "f58c25513348",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05483",
     "title": "On the large-distance asymptotic structure of time-periodic Navier-Stokes flows in 3D under forces with critical decay",
-    "summary": "In this paper, we study the spatial asymptotic structure of time-periodic Navier-Stokes flows in the whole space and in exterior domainsunder forces with critical decay, to be pricise, with homogeneity of degree $(-3)$ asymptotically. The class of such forces covers the one in the existing litereture on this issue. It is proved that the leading term is given by a steady $(-1)$-homogeneous…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Spatial asymptotics of time-periodic Navier–Stokes flows with decaying forces. Standard analysis, unrelated to global regularity or blow-up.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "92837fe66edb",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05584",
     "title": "Blow-up criteria for the three-dimensional compressible Navier-Stokes/Cahn-Hilliard system with vacuum",
-    "summary": "We investigate finite-time blow-up criteria for strong solutions to the three-dimensional compressible Navier-Stokes/Cahn-Hilliard system in a bounded smooth domain, allowing the initial density to vanish. The main difficulty lies in recovering the phase field regularity needed for continuation, since the phase field equations degenerate at vacuum and the nonlinear capillary stress couples them…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Blow-up criteria for a compressible Navier–Stokes/Cahn–Hilliard model. Different system; does not bear on the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ba5059af483c",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05588",
     "title": "Logarithmically improved blow-up criteria for the three-dimensional incompressible Navier-Stokes-Landau-Lifshitz system with Dzyaloshinskii-Moriya interaction and $V$-flow",
-    "summary": "In this paper, we establish two logarithmically improved blow-up criteria for local strong solutions to the three-dimensional incompressible Navier-Stokes-Landau-Lifshitz system with Dzyaloshinskii-Moriya interaction and $V$-flow. Let $T_*$ be the maximal existence time of a local strong solution $(u,d)$. We prove that, if $T_* < +\\infty$, then \\begin{align*} \\int_{0}^{T_*} \\frac{\\|\\nabla_h…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Blow-up criteria for a coupled Navier–Stokes–Landau–Lifshitz system. Different system; does not bear on the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "8fdd90b75bbe",
@@ -218,23 +202,22 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05927",
     "title": "Subexponential-Time Algorithms for $k$-Set Cover and Hamiltonicity via Containers",
-    "summary": "We give subexponential-time algorithms for $k$-Set Cover and Hamiltonicity. Given a family of sets of size at most $k$ on an $n$-element universe, we compute the minimum size of a set cover in $2^{O\\left(kn(\\log\\log n)/\\sqrt{\\log n}\\right)}$ time. This refutes the Set Cover Conjecture of Cygan et al. [ACM Trans. Algorithms 12(3), 2016]. More generally, the algorithm runs in subexponential time…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Koana, Kumabe and Nederlof give subexponential algorithms for k-Set Cover and directed Hamiltonicity, refuting the Set Cover Conjecture of Cygan et al.; their abstract credits the 2026 ETH-refuting algorithms of Anthropic and OpenAI. Another conjecture falls as a consequence of ETH being false.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "5539588877d9",
     "date": "2026-12-04",
     "problems": [
-      "factoring-rsa",
-      "lattices"
+      "factoring-rsa"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.06046",
     "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
-    "summary": "Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task. One such problem is the square-free decomposition of integers, which has received much attention in computational number theory and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Cheaper quantum circuits for square-free decomposition, a structured factoring problem; the abstract expects an advantage around 960-bit numbers with square-free part up to 320 bits. It does not threaten general RSA moduli (products of two primes).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6077087c7c4c",
@@ -245,9 +228,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.06113",
     "title": "On Gabriel's convexity theorem and zeros in the extended Selberg class",
-    "summary": "We prove a weighted analogue of Gabriel's convexity theorem and some consequences for the extended Selberg class in connection with the Lindel\\\"of hypothesis. In particular, under the zero-density hypothesis of Bombieri and Friedlander, we show that power savings for the frequencies of polynomially large values on the critical line and of short intervals containing $\\gg \\log T$ zeros off the line…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Convexity estimates and zero-frequency results in the extended Selberg class, conditional on a zero-density hypothesis. Technical analytic number theory; does not change the status of RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ce1a4b433d53",
@@ -258,48 +241,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.04720",
     "title": "Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations",
-    "summary": "Hou, Wang and Yang gave a computer-assisted proof that suitable Leray-Hopf solutions of the unforced three-dimensional Navier-Stokes equations are not unique: infinitely many of them share one compactly supported initial datum. We formalize their proof in Lean 4, including the construction of an exact self-similar profile and unstable eigenpair, the analytic estimates, and over 117,000 numerical…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "George, Yang, Song, Hou and Anandkumar formalize in Lean 4 the computer-assisted proof by Hou, Wang and Yang that Leray–Hopf weak solutions of the unforced 3D Navier–Stokes equations are not unique, including over 117,000 numerical certificate checks in Lean's kernel. Non-uniqueness of weak solutions is not the Clay regularity question, but it is another large analysis result with its numerics inside Lean.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "74260fdcd680",
     "date": "2026-12-04",
-    "problems": [
-      "linear-programming"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05064",
     "title": "When Waves Compete: Complexity and the Price of Decoupling in Multi-Wave Bottleneck Transportation",
-    "summary": "We study a multi-wave extension of the capacitated two-stage time-minimisation transportation problem. Waves of prescribed volume share origin supplies and link capacities, and the first wave must meet destination minima. We minimise the sum of the wave completion times, each the longest link time used. With the number of waves part of the input, the problem is strongly polynomial when the later…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Complexity of a multi-wave transportation problem. Not about strongly polynomial linear programming.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bb9b6314bb9d",
     "date": "2026-12-04",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.05934",
     "title": "An Optimal Algorithm for Computing Minimal Homology Presentation and Resolution in $2$-parameter",
-    "summary": "Algorithms for computing minimal homology presentations from input chain complexes in $2$-parameter are known to run in cubic time $O(n^3)$, where $n$ is the largest rank of the input free chain modules in three consecutive degrees defining the homology. We show that these presentations and their extension to resolutions can be computed in time $\\Theta(n^\\omega)$, assuming multiplication of two…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Topological data analysis algorithm that runs in matrix-multiplication time O(n^ω). Uses ω, does not improve it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d3fdd00bcb82",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2503.03279",
     "title": "Well-posedness of the nonhomogeneous incompressible Navier-Stokes/Allen-Cahn system",
-    "summary": "In this paper, we investigate a system coupled by nonhomogeneous incompressible Navier-Stokes equations and Allen-Cahn equations describing a diffuse interface for two-phase flow of viscous fluids with different densities in a bounded domain $\\Omega\\subset\\mathbb R^d (d=2, 3)$. The mobility is allowed to depend on phase variable but non-degenerate. We first prove the existence of global weak…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Well-posedness for a Navier–Stokes/Allen–Cahn two-phase model. Different system; does not bear on the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9656f1788a50",
@@ -310,48 +287,42 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2506.09334",
     "title": "Lower bounds for high moments of zeta sums",
-    "summary": "For $2\\le x\\le T$, put $L=\\min(x,T/x)$. We prove the unconditional lower bound $ \\frac1T\\int_T^{2T}\\left|\\sum_{n\\le x}n^{-it}\\right|^{2k}\\dd t \\gg_k x^k\\bigl(\\log(2L)\\bigr)^{(k-1)^2} $ for each fixed real $k\\ge2$. Under the Riemann hypothesis we obtain a matching upper bound for every fixed real $k>2$, uniformly in $x$. For positive integral $k$, the Steinhaus moment asymptotic of Harper,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Lower bounds for high moments of zeta sums, with matching upper bounds under RH. Useful analytic number theory, no change to the status of RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1eebfbe55016",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2601.20684",
     "title": "Spectral stability of shock profiles for the Navier-Stokes-Poisson system",
-    "summary": "We investigate the spectral stability of small-amplitude shock profiles for the one-dimensional isothermal Navier-Stokes-Poisson system, which describes ion dynamics in a collision-dominated plasma. Specifically, we establish (i) bounds on the essential spectrum, (ii) bounds on the point spectrum, and (iii) simplicity of the zero eigenvalue for the linearized operator about the profile in $L^2$.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Spectral stability of 1D Navier–Stokes–Poisson shock profiles. Unrelated to the 3D regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6ebd40e45467",
     "date": "2026-12-04",
-    "problems": [
-      "factoring-rsa"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2602.04740",
     "title": "Resource-Efficient Digitized Adiabatic Quantum Factorization",
-    "summary": "Digitized adiabatic quantum factorization is a hybrid algorithm that exploits the advantage of digitized quantum computers to implement efficient adiabatic algorithms for factorization through gate decompositions of analog evolutions. In this paper, we harness the flexibility of digitized computers to derive a digitized adiabatic algorithm able to reduce the gate-demanding costs of implementing…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Gate-cost reductions for digitized adiabatic quantum factoring on small instances. No bearing on RSA-sized moduli.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "fd3ff7e1faad",
     "date": "2026-12-04",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2608.03672",
     "title": "Effective Brinkman's term for the steady-state Navier-Stokes equations with prescribed flux or pressure drop in a junction of pipes",
-    "summary": "The steady motion of a viscous incompressible fluid in a junction of pipes, containing several small particles of diameter $\\eps^3$ and mutual distance $\\eps$, is modeled through the Navier-Stokes equations with mixed boundary conditions. Apart from inhomogeneous Dirichlet boundary conditions on the particles, these involve the Bernoulli pressure and the tangential velocity on the outlets, while…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Homogenization of steady Navier–Stokes flow in pipe junctions. Unrelated to the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "464e7241382b",
@@ -362,9 +333,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2608.29977",
     "title": "A New Algebraic Algorithm for LWE",
-    "summary": "The Learning With Errors (LWE) problem, introduced by Regev in 2005, is central to modern cryptography and post-quantum security. The algorithms to solve the search version of the problem, Search-LWE, can be broadly categorised into algebraic, combinatorial and lattice-based. In this work we propose a new algebraic algorithm for the Search-LWE problem. At a high level, the algorithm combines…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Revised version (PKC 2027) of an algebraic, Gröbner-style algorithm for Search-LWE with a polynomial improvement over earlier algebraic approaches. Algebraic attacks are far from the lattice-reduction attacks that set ML-KEM parameters; no impact on deployed schemes.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "df09efe35bb3",
@@ -375,35 +346,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.24900",
     "title": "All totally real abelian number fields of class number one are Euclidean",
-    "summary": "It is a famous result of Narkiewicz that there are at most two real quadratic and at most one totally real cubic Galois extensions $K/\\mathbb Q$, whose ring of integers $\\mathcal O_K$ is a unique factorization domain (UFD), but not Euclidean. As predicted by another famous result due to Weinberger, these exceptions should in fact not exist, as their existence would contradict a version of the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Grobner shows that for totally real abelian number fields, class number one implies Euclidean, building on recent progress on GRH-type statements for Hecke characters. A nice consequence in algebraic number theory; it does not change the status of RH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "44bdc499b924",
     "date": "2026-12-04",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.38413",
     "title": "Long-time asymptotic behavior of the defocusing mKdV equation with a finite-genus algebro-geometric background",
-    "summary": "In this paper, we investigate long-time asymptotics of the defocusing modified Korteweg--de Vries equation with a finite-genus algebro-geometric background by utilizing the nonlinear steepest descent analysis. Using the critical lines arising from the collision between phase points and branch points, we divide the $(x,t)$-half plane into four types of asymptotic regions…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Long-time asymptotics of the defocusing mKdV equation via Riemann–Hilbert methods. Unrelated to the Riemann Hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e22119ade810",
     "date": "2026-12-04",
-    "problems": [
-      "invariant-subspace"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.03680",
     "title": "Observable Dynamic Mode Decomposition for Goal-Oriented Model Reduction",
-    "summary": "Modeling and model reduction of stochastic dynamics commonly aim to preserve the dominant dynamical processes of a system. However, these processes are not necessarily those most relevant to a particular observable. In this work, we develop an operator-theoretic framework for identifying low-dimensional representations that are both dynamically closed and informative for predicting future values…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Data-driven model reduction with invariant subspaces of Koopman operators. Not about the invariant subspace problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "010a9adc0cfd",
@@ -430,6 +397,21 @@
     "summary": "Google DeepMind's formal-conjectures lists the Lean statement Invariant_subspace_problem_l1 (Wikipedia/InvariantSubspaceProblem.lean) as solved and links a Lean proof: https://github.com/zblore/fc-read-l1/blob/57ceaa0ecdea86e90d82c1fd241c17e3bdb93e2d/ReadL1/Main.lean#L24-L27",
     "signal": "formalization",
     "addedBy": "action"
+  },
+  {
+    "id": "dc06753a6a3a",
+    "date": "2026-12-04",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "lattices"
+    ],
+    "source": "web",
+    "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/",
+    "title": "Singapore CSA advisory AD-2026-020: recent post-quantum research findings",
+    "summary": "Singapore's Cyber Security Agency calls Anthropic's lattice results 'a theoretical advancement' that 'does not currently pose a practical threat' to ML-KEM and ML-DSA, notes the U.S. disclosure of 2 December, and says RSA and ECC remain among the most vulnerable algorithms. It keeps its migration timelines unchanged and keeps recommending ML-KEM and ML-DSA. A government reading that matches the current gauges.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "4c04906c1251",
@@ -785,15 +767,14 @@
     "date": "2026-12-03",
     "problems": [
       "factoring-rsa",
-      "ecdlp",
-      "lattices"
+      "ecdlp"
     ],
     "source": "industry",
     "url": "https://blog.cloudflare.com/project-quantum-leap/",
     "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-    "summary": "Post on blog.cloudflare.com. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Cloudflare moves its deadline to be fully post-quantum, including authentication, from 2029 to 2027, citing AI-accelerated cryptanalysis rather than quantum computers. It quotes the U.S. statement that recent advances 'do not present an immediate and widespread threat' and claims no break of RSA or elliptic curves. Consistent with the gauges already raised on 2026-12-03.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "4debd8bd0134",
@@ -1352,6 +1333,21 @@
     "addedBy": "claude"
   },
   {
+    "id": "60e1c15d2546",
+    "date": "2026-12-02",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "lattices"
+    ],
+    "source": "web",
+    "url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095",
+    "title": "NSA advises immediate transition to post-quantum cryptography (The Register)",
+    "summary": "On 2026-12-02 the NSA urged that post-quantum adoption accelerate immediately, saying frontier AI companies had responsibly disclosed 'recent discoveries that impact the security of some cryptographic systems currently in use'. A joint statement with ONCD and CISA says these advances 'do not present an immediate and widespread threat'. No algorithm, attack or break is named, and quantum computers are not given as the cause. Already reflected in the RSA and ECDLP gauges raised on 2026-12-03.",
+    "signal": "progress",
+    "addedBy": "claude"
+  },
+  {
     "id": "de6a6b768afb",
     "date": "2026-12-01",
     "problems": [
@@ -1430,29 +1426,25 @@
     "id": "7bf28fedb3c0",
     "date": "2026-12-01",
     "problems": [
-      "factoring-rsa",
-      "ecdlp",
       "lattices"
     ],
     "source": "industry",
     "url": "https://blog.cloudflare.com/pq-is-still-safe/",
     "title": "Post-quantum cryptography is still safe",
-    "summary": "Post on blog.cloudflare.com. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Cloudflare's reading of Anthropic's 2026 quantum algorithms for Module-LWE and Module-SIS: a 'galactic algorithm' needing billions of logical qubits and, by the papers' own estimates, far more work against ML-DSA than classical attacks. Cloudflare says it does not affect deployed ML-KEM or ML-DSA and that quantum computers are far more likely to break RSA and elliptic curves first. Supports the current lattice gauge.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "9487af2fc4e8",
     "date": "2026-12-01",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3134",
     "title": "On Some Computational Problems in Function Fields",
-    "summary": "In 1941, Kurt Mahler initiated a study of an analogue of Minkowski's ``Geometry of Numbers\" in the case that the ground field is a field of formal Laurent series. The lattice points are those points whose coordinates are in a polynomial ring. The non-Archimedean nature of the distance function plays a crucial role. In this paper, we formulate several computational problems in these polynomial…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Decidability of SVP, CVP and SIVP for polynomial lattices over function fields. No statement about the security of lattice cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4268d98e8624",
@@ -1463,9 +1455,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3129",
     "title": "Quantum Algorithms for Orthogonal Lattice Decomposition",
-    "summary": "We give a quantum algorithm for the unique orthogonal decomposition of a lattice given by a positive definite rational Gram matrix. In rank $n$ and input bit length $\\ell$, it returns integral bases of the indecomposable summands with probability at least $2/3$ in $\\exp(O(\\log^2(n+2)))\\mathsf{poly}(\\ell)$ elementary operations. In particular, we solve the search version of the $\\mathbb{Z}^n$…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Jiang, Wang and Wang (Tsinghua) give a quantum algorithm that finds the orthogonal decomposition of a lattice given by a rational Gram matrix in quasi-polynomial time exp(O(log^2 n))·poly(ℓ), which also solves the search version of the Z^n lattice isomorphism problem. HAWK's security rests on a module version of that problem, though the abstract does not discuss HAWK; HAWK was already withdrawn by its designers in July 2026. A preprint, not yet reviewed.",
+    "signal": "breakthrough",
+    "addedBy": "claude"
   },
   {
     "id": "319fe551e1f1",
@@ -1476,9 +1468,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3122",
     "title": "Refined Complexity of Supersingular Isogeny Path Finding via Smooth Cyclic Isogenies",
-    "summary": "We give a fixed-cohort bound for batching modular decoding across independent trails in the van Oorschot--Wiener (vOW) variant of Wesolowski's supersingular isogeny-path algorithm. The bound charges incomplete prime layers explicitly and accounts for auxiliary workspace. We also derive exact prime-multiplicity identities for uniformly indexed cyclic kernels and give a reproducible root selector…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Refined cost accounting for batching inside the van Oorschot–Wiener variant of the generic supersingular isogeny-path attack, with an estimate at SQIsign parameters. A bookkeeping improvement under stated assumptions, not a new attack on SQIsign or CSIDH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7c4bc2c9091e",
