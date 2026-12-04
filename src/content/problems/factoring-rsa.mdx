@@ -6,7 +6,37 @@ area: "Cryptography / number theory"
 status: open
 verification: none
 breakRisk: 50
-riskNote: "Updated 2026-12-03: raised from 10 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Breaking RSA would need one of two things: a classical algorithm that factors in polynomial time (none is known, and nobody has a proof that none exists), or a large fault-tolerant quantum computer running Shor's algorithm (published estimates for 2048 bits are around a million noisy qubits running for days, and no such machine is publicly known). The 2026 records are engineering: Cognition's RSA-260 and Weis's RSA-896 both used the existing number field sieve on GPUs, and both authors say RSA-2048 is not meaningfully affected. Records grow by tens of bits, not by orders of magnitude, so the rating is low. A rumor of an RSA-2048 break in late November 2026 had no named lab and no evidence."
+riskNote: "Raised to 50 on 2026-12-03: eight tech companies urge moving to NIST post-quantum standards and Cloudflare's CEO says to assume RSA is affected, but no paper or break exists; the 2026 factoring records are engineering."
+riskDetail: "Updated 2026-12-03: raised from 10 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Breaking RSA would need one of two things: a classical algorithm that factors in polynomial time (none is known, and nobody has a proof that none exists), or a large fault-tolerant quantum computer running Shor's algorithm (published estimates for 2048 bits are around a million noisy qubits running for days, and no such machine is publicly known). The 2026 records are engineering: Cognition's RSA-260 and Weis's RSA-896 both used the existing number field sieve on GPUs, and both authors say RSA-2048 is not meaningfully affected. Records grow by tens of bits, not by orders of magnitude, so the rating is low. A rumor of an RSA-2048 break in late November 2026 had no named lab and no evidence."
+variants:
+  - name: "RSA-1024"
+    usedIn: "Legacy keys"
+    security: "80 bits or less (SP 800-57)"
+    status: open
+    risk: 80
+    note: "Cognition estimates about $30M per number by GNFS scaling from RSA-260; the page says 1024-bit keys are already not safe."
+    source: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf"
+  - name: "RSA-2048"
+    usedIn: "Most TLS certificates, code signing"
+    security: "112-bit (SP 800-57)"
+    status: open
+    risk: 50
+    note: "The page's reference size: the 2026 records stop at 896 bits, but Gidney estimates under a million noisy qubits for Shor."
+    source: "https://arxiv.org/abs/2505.15917"
+  - name: "RSA-3072"
+    usedIn: "NIST 128-bit level, CNSA 1.0 profile"
+    security: "128-bit (SP 800-57)"
+    status: open
+    risk: 50
+    note: "Same quantum and policy exposure as RSA-2048 (NIST IR 8547 deprecates all after 2030). Bare GNFS formula: about 10^6.6 times harder."
+    source: "https://csrc.nist.gov/pubs/ir/8547/final"
+  - name: "RSA-4096"
+    usedIn: "Largest modulus in the CNSA 1.0 profile"
+    security: "between 128 and 192 bits (SP 800-57)"
+    status: open
+    risk: 50
+    note: "Same exposure to Shor and to the 2030/2035 deadlines; only the classical gap grows (about 10^11.9 over RSA-2048, bare formula)."
+    source: "https://www.rfc-editor.org/rfc/rfc9151"
 year:
   posed: 1977
 solvers: []

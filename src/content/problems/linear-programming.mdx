@@ -6,7 +6,8 @@ area: "Optimization and polyhedral geometry"
 status: claimed
 verification: lean-partial
 breakRisk: 80
-riskNote: "OpenAI's two manuscripts (2026-11-24, openai/math family 380) claim a deterministic strongly polynomial algorithm for linear programming with arbitrary real coefficients and a family of simple polytopes whose diameter beats every polynomial. The Lean scope covers less than the headline: rational data only, on a RAM model that OpenAI defines itself, with comparator statements that fix what is claimed. The real-number theorem, the one Smale asked about, is stated only on paper. The repository lists community review as unchecked, nothing is peer reviewed, and I have not read the proofs or run the checker. Set to 80, under the cap of 90 for claims without a confirmed machine check: the rational case has fixed Lean statements, but I could not confirm that their proofs were checked."
+riskNote: "OpenAI's manuscripts claim a strongly polynomial algorithm for real-coefficient LP. Lean covers only rational data in OpenAI's own model, the real case is on paper only, and nothing is peer reviewed. Set to 80."
+riskDetail: "OpenAI's two manuscripts (2026-11-24, openai/math family 380) claim a deterministic strongly polynomial algorithm for linear programming with arbitrary real coefficients and a family of simple polytopes whose diameter beats every polynomial. The Lean scope covers less than the headline: rational data only, on a RAM model that OpenAI defines itself, with comparator statements that fix what is claimed. The real-number theorem, the one Smale asked about, is stated only on paper. The repository lists community review as unchecked, nothing is peer reviewed, and I have not read the proofs or run the checker. Set to 80, under the cap of 90 for claims without a confirmed machine check: the rational case has fixed Lean statements, but I could not confirm that their proofs were checked."
 year:
   posed: 1998
   solved: 2026

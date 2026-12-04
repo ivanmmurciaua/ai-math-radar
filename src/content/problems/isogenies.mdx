@@ -6,7 +6,40 @@ area: "Cryptography / post-quantum"
 status: open
 verification: manuscript
 breakRisk: 20
-riskNote: "I found no break of the general supersingular isogeny problem, and no practical attack on CSIDH or SQIsign parameters. But 2026 is not a quiet year. Wesolowski (ePrint 2026/1486, July 2026) gives a heuristic algorithm in time and memory p^(1/3+o(1)) against the previous p^(1/2); he notes a superpolynomial overhead in the o(1) and a high memory need. SQIsign's v3.0 specification (2026-09-01) says the attack leaves it in a state of uncertainty about the exact security of its parameters and revised them, and independent analyses (Mamah, ePrint 2026/1821) find the new algorithm beats the older Delfs-Galbraith methods only around NIST level I once memory is counted. Udovenko (2026/1575) gives an unconditional p^(2/5+o(1)) attack, called theoretical by its author. These are manuscripts, not proofs of a break. I rate it 20 because the problem is open, the best attack just got an exponential improvement, and a neighbouring scheme (SIKE) showed in 2022 how fast a niche scheme can fall, yet nothing standardised is broken. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on this problem. ePrint 2026/3122, in this site's feed, is a cost-accounting refinement of the vOW variant, not a break."
+riskNote: "No break of the general isogeny problem and no practical attack on CSIDH or SQIsign, but a 2026 p^(1/3) algorithm (manuscript) improves the best attack and forced SQIsign to revise its parameters. SIKE is already broken."
+riskDetail: "I found no break of the general supersingular isogeny problem, and no practical attack on CSIDH or SQIsign parameters. But 2026 is not a quiet year. Wesolowski (ePrint 2026/1486, July 2026) gives a heuristic algorithm in time and memory p^(1/3+o(1)) against the previous p^(1/2); he notes a superpolynomial overhead in the o(1) and a high memory need. SQIsign's v3.0 specification (2026-09-01) says the attack leaves it in a state of uncertainty about the exact security of its parameters and revised them, and independent analyses (Mamah, ePrint 2026/1821) find the new algorithm beats the older Delfs-Galbraith methods only around NIST level I once memory is counted. Udovenko (2026/1575) gives an unconditional p^(2/5+o(1)) attack, called theoretical by its author. These are manuscripts, not proofs of a break. I rate it 20 because the problem is open, the best attack just got an exponential improvement, and a neighbouring scheme (SIKE) showed in 2022 how fast a niche scheme can fall, yet nothing standardised is broken. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on this problem. ePrint 2026/3122, in this site's feed, is a cost-accounting refinement of the vOW variant, not a break."
+variants:
+  - name: "SIKEp434 (SIDH)"
+    usedIn: "Withdrawn; was a NIST round 4 alternate"
+    security: "NIST level 1 target"
+    status: broken
+    risk: 100
+    note: "Broken in 2022: Castryck and Decru recover keys in about ten minutes on one core using the torsion-point images."
+    source: "https://eprint.iacr.org/2022/975"
+  - name: "CSIDH-512"
+    usedIn: "Research, not standardised"
+    security: "conjectured AES-128-equivalent"
+    risk: 25
+    note: "Not hit by the 2022 attack; Peikert and others argue its quantum security falls short of NIST level 1. A judgment above the page number."
+    source: "https://eprint.iacr.org/2019/725"
+  - name: "SQIsign level I"
+    usedIn: "NIST additional signatures round 3"
+    security: "public key 83 bytes, signature 200 bytes (v3.0)"
+    risk: 20
+    note: "The only level where the 2026 algorithm likely beats older methods once memory is counted (Mamah); parameters revised in v3.0."
+    source: "https://sqisign.org/spec/sqisign-20260901.pdf"
+  - name: "SQIsign level III"
+    usedIn: "NIST additional signatures round 3"
+    security: "public key 129 bytes, signature 306 bytes (v3.0)"
+    risk: 12
+    note: "At higher levels the memory demand cancels the gain of the 2026 algorithm, per Mamah."
+    source: "https://eprint.iacr.org/2026/1821"
+  - name: "SQIsign level V"
+    usedIn: "NIST additional signatures round 3"
+    security: "public key 169 bytes, signature 406 bytes (v3.0)"
+    risk: 12
+    note: "Same exposure as level III: memory cancels the gain; the problem itself is still open."
+    source: "https://eprint.iacr.org/2026/1821"
 year:
   posed: 2006
 solvers: []

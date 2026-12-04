@@ -8,6 +8,7 @@ import formalConjectures from '../../data/repos/formal-conjectures.json';
 import type { FeedItem } from '../../data/types';
 import { mathText } from '../../components/mathText';
 import Replay from '../../components/Replay.astro';
+import Variants from '../../components/Variants.astro';
 import { url } from '../../components/url';
 
 export async function getStaticPaths() {
@@ -37,7 +38,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
         <Badges status={d.status} verification={d.verification} />
         {d.solvers.length > 0 && <span class="muted">by {d.solvers.join(', ')}</span>}
       </div>
-      <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} /></div>
+      <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} detail={d.riskDetail} /></div>
+      <Variants variants={d.variants} />
     </header>
 
     <div class="body"><Content /></div>
