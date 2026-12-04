@@ -1,0 +1,97 @@
+{
+  "title": "Goldbach Conjecture: problem map",
+  "note": "Map of the problem. The statements come from google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/GoldbachConjecture.lean), where both are stated with a sorry body: they are formal statements, not formal proofs. Pink nodes are what remains to be proved.",
+  "nodes": [
+    {
+      "id": "prime",
+      "label": "Nat.Prime",
+      "kind": "mathlib",
+      "plain": "Mathlib's definition of a prime number: at least 2 and with no divisors other than 1 and itself. Everything below is stated with primes.",
+      "ref": "Nat.Prime"
+    },
+    {
+      "id": "gold_stmt",
+      "label": "GoldbachConjecture.goldbach",
+      "kind": "def",
+      "plain": "The strong (binary) conjecture as stated in formal-conjectures: every even n greater than 2 is the sum of two primes. It is tagged research open and its proof is sorry, so the statement is formalised and nothing more.",
+      "lean": "@[category research open, question, AMS 11]\ntheorem goldbach :\n    ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q := by\n  sorry"
+    },
+    {
+      "id": "tern_stmt",
+      "label": "ternaryGoldbach",
+      "kind": "def",
+      "plain": "The weak (ternary) statement: every odd n greater than 5 is a sum of three primes, repeats allowed. formal-conjectures tags it research solved and notes that Helfgott's solution is not yet in a peer-reviewed journal but is generally accepted. The Lean body is still sorry: the proof is on paper, not in Lean.",
+      "lean": "@[category research solved, AMS 11]\ntheorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :\n    ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by\n  sorry"
+    },
+    {
+      "id": "vino",
+      "label": "Vinogradov 1937",
+      "kind": "theorem",
+      "plain": "Every sufficiently large odd number is a sum of three primes (circle method plus exponential sums over primes). Peer reviewed on paper; not formalised in Lean as far as I found. The 'large' threshold was astronomically big, which is why a finite check was impossible for decades."
+    },
+    {
+      "id": "helf",
+      "label": "Helfgott (2013)",
+      "kind": "theorem",
+      "plain": "Closes the gap to all odd numbers above 5, using the circle method, the large sieve and an improved minor-arc estimate. arXiv 1312.7748; per formal-conjectures not yet published in a journal, though generally accepted. Not in Lean."
+    },
+    {
+      "id": "verif",
+      "label": "Check up to 4·10^18",
+      "kind": "theorem",
+      "plain": "Oliveira e Silva, Herzog and Pardi (Math. Comp. 2014) verified every even n up to 4·10^18 by computer. It is a computation, not a proof, and it is not in Lean. It can only find a counterexample, never prove the conjecture."
+    },
+    {
+      "id": "chen",
+      "label": "Chen 1973 (1+2)",
+      "kind": "theorem",
+      "plain": "Every sufficiently large even number is a prime plus a number with at most two prime factors. A sieve-theory result on paper, not formalised in Lean."
+    },
+    {
+      "id": "mv",
+      "label": "Montgomery–Vaughan 1975",
+      "kind": "theorem",
+      "plain": "The even numbers below N that are not a sum of two primes number at most C·N^(1−c). So such exceptions, if any, have density zero. Paper only."
+    },
+    {
+      "id": "alpha2026",
+      "label": "1+α exponents (2026)",
+      "kind": "theorem",
+      "plain": "Three arXiv manuscripts from 1 to 3 December 2026 push Chen-type results toward the pure Goldbach end: exponent 1.699998 for large N, 1.745928 for large N (main theorem said to be checked in Lean 4 relative to cited published results, which I did not audit), and 1.9996 for every even N ≥ 4. None is peer reviewed, and none touches α = 1."
+    },
+    {
+      "id": "ostmann",
+      "label": "Ostmann's inverse Goldbach",
+      "kind": "theorem",
+      "plain": "OpenAI, 2026: no set that differs from the primes by finitely many elements is a sumset A+B with at least two elements in each. The openai/math repository links a Lean formalisation (lean/docs/013.md, files OstmannComplete.lean and OstmannPrimes.lean). I did not audit it for sorry or extra axioms. It is a result about the structure of the primes, not about Goldbach itself."
+    },
+    {
+      "id": "gap_binary",
+      "label": "Binary case for all even n",
+      "kind": "gap",
+      "plain": "The missing step: show that r(n) is positive for every even n ≥ 4, i.e. α = 1 in the 1+α family. Known methods (sieves, circle method) stop at a prime plus a P2, or at almost all n. This is the 'parity barrier' region for sieves: no known idea crosses it."
+    },
+    {
+      "id": "main",
+      "label": "Goldbach Conjecture",
+      "kind": "main",
+      "plain": "Every even integer greater than 2 is the sum of two primes. Stated 1742, open since."
+    }
+  ],
+  "edges": [
+    { "from": "prime", "to": "gold_stmt" },
+    { "from": "prime", "to": "tern_stmt" },
+    { "from": "vino", "to": "helf" },
+    { "from": "helf", "to": "tern_stmt" },
+    { "from": "prime", "to": "ostmann" },
+    { "from": "chen", "to": "alpha2026" },
+    { "from": "prime", "to": "chen" },
+    { "from": "prime", "to": "mv" },
+    { "from": "prime", "to": "verif" },
+    { "from": "mv", "to": "gap_binary" },
+    { "from": "alpha2026", "to": "gap_binary" },
+    { "from": "verif", "to": "gap_binary" },
+    { "from": "gold_stmt", "to": "main" },
+    { "from": "gap_binary", "to": "main" }
+  ]
+}

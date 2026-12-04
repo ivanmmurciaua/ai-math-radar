@@ -1,0 +1,222 @@
+---
+title: "Birch and Swinnerton-Dyer Conjecture"
+short: "Does an elliptic curve have infinitely many rational points exactly when its L-function vanishes at 1? Known when the zero is simple or absent. In 2026 OpenAI claims the full formula for curves of low Selmer corank, as a manuscript with no Lean."
+kind: millennium
+area: "Number theory / elliptic curves"
+status: partial
+verification: manuscript
+breakRisk: 35
+riskNote: "Updated 2026-12-04. The general conjecture is open and nothing in the 2026 results settles it. What exists is a claimed partial result: on 6 and 7 October 2026 OpenAI posted manuscripts proving the full Birch and Swinnerton-Dyer leading-term formula for every elliptic curve over Q whose full q-power Selmer group has corank 0 or 1 at some prime, including finiteness of the Tate-Shafarevich group (openai/math family 2; no Lean statement, lean is null in the repository snapshot). The repository describes its contents as raw research data, with some results possibly having issues, and no peer review. I checked whether the 7 October withdrawals touched BSD: they listed three Hodge-related manuscripts (a sign error in Weil classes); the BSD paper was only revised, to remove an obsolete citation to a removed supporting manuscript. Independent uptake counts for something: Colliot-Thélène and Skorobogatov (arXiv 2612.02859, abstract read) make Hasse-principle results unconditional by using the OpenAI claim, which suggests experts take it seriously, but it is still not a verification. Corank 0 or 1 forces rank 0 or 1, the cases already known classically (Gross-Zagier, Kolyvagin) for curves with a simple zero or none, so what is new is the exact formula and the extension beyond what was provable; curves of rank 2 or more stay untouched, and that is where the Millennium problem is hard. Two unrelated 2026 arXiv papers also move special cases: the full formula for CM curves of analytic rank one (Wan, Xiang, Xu; abstract read) and the p-part of Darmon's refined Heegner-point formula (Castella, Sano; abstract read). I picked 35 because a large part of the problem may be done if the manuscripts hold, yet the Clay statement covers all curves and rank 2 and above has no method. I also checked google-deepmind/formal-conjectures (weakBSD and strongBSD, both open, proved by sorry), openai/math (family 2 and the Goldfeld family 6) and anthropics/formal-math (nothing on BSD). No independent replay exists."
+year:
+  posed: 1965
+solvers: []
+leanGraph: bsd
+sources:
+  - label: "Clay Mathematics Institute: Birch and Swinnerton-Dyer Conjecture (Millennium Prize Problem; its official description is by Andrew Wiles)"
+    url: "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+  - label: "Wikipedia: Birch and Swinnerton-Dyer conjecture (statement with the leading-coefficient formula; history; Coates-Wiles 1977, Gross-Zagier 1986, Kolyvagin 1989, modularity 2001)"
+    url: "https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture"
+  - label: "Bhargava, Skinner and Zhang, A majority of elliptic curves over Q satisfy the Birch and Swinnerton-Dyer conjecture, arXiv:1407.1826 (abstract read)"
+    url: "https://arxiv.org/abs/1407.1826"
+  - label: "Bhargava and Shankar, Ternary cubic forms having bounded invariants, and the existence of a positive proportion of elliptic curves having rank 0, arXiv:1007.0052 (abstract read)"
+    url: "https://arxiv.org/abs/1007.0052"
+  - label: "openai/math, family 2: The full BSD formula from low Selmer corank (manuscripts, no Lean)"
+    url: "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
+  - label: "OpenAI, The two-primary Birch-Swinnerton-Dyer formula in Selmer corank at most one (6 October 2026, manuscript in openai/math)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf"
+  - label: "OpenAI, The Selmer converse for elliptic curves at every prime (7 October 2026, manuscript in openai/math)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026/main.pdf"
+  - label: "OpenAI, Goldfeld's analytic density conjecture and the 2-converse (7 October 2026, openai/math family 6; the twist result used with family 2)"
+    url: "https://github.com/openai/math/blob/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026/paper.pdf"
+  - label: "openai/math repository (raw research data, review status unchecked; README)"
+    url: "https://github.com/openai/math"
+  - label: "Colliot-Thélène and Skorobogatov, Hasse principles from BSD for small Selmer corank, arXiv:2612.02859 (submitted 1 December 2026, abstract read)"
+    url: "https://arxiv.org/abs/2612.02859"
+  - label: "Wan, Xiang and Xu, The Birch and Swinnerton-Dyer formula for CM elliptic curves of analytic rank one, arXiv:2611.29641 (22 November 2026, abstract read)"
+    url: "https://arxiv.org/abs/2611.29641"
+  - label: "Castella and Sano, On the equivariant Heegner point main conjecture and refined conjectures of Birch-Swinnerton-Dyer type, arXiv:2611.34704 (25 November 2026, abstract read)"
+    url: "https://arxiv.org/abs/2611.34704"
+  - label: "formal-conjectures: BSD.lean (WeakBSD, StrongBSD, bsdQuotient; weakBSD and strongBSD are research open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
+  - label: "LMFDB: elliptic curve 37.a1 (rank 1, a_p, generator)"
+    url: "https://www.lmfdb.org/EllipticCurve/Q/37/a/1"
+  - label: "LMFDB: elliptic curve 389.a1 (rank 2)"
+    url: "https://www.lmfdb.org/EllipticCurve/Q/389/a/1"
+  - label: "LMFDB: elliptic curve 5077.a1 (rank 3, smallest conductor of a rank 3 curve)"
+    url: "https://www.lmfdb.org/EllipticCurve/Q/5077/a/1"
+  - label: "LMFDB: elliptic curve 32.a3 (y^2 = x^3 - x, rank 0)"
+    url: "https://www.lmfdb.org/EllipticCurve/Q/32/a/3"
+  - label: "Mathlib: Weierstrass curves (Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean"
+  - label: "Mathlib: group law on the points of a Weierstrass curve (Affine/Point.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean"
+timeline:
+  - date: "1922"
+    text: "Mordell proves that the rational points of an elliptic curve over Q form a finitely generated abelian group (per Wikipedia)."
+  - date: "Early 1960s"
+    text: "Swinnerton-Dyer uses the EDSAC-2 computer to count points of curves modulo many primes. With Birch he conjectures a growth law tied to the rank, which is the experiment in the first tab above."
+  - date: "1965"
+    text: "Birch and Swinnerton-Dyer publish the L-function formulation (Notes on elliptic curves II)."
+  - date: "1977"
+    text: "Coates and Wiles show that for a CM curve over an imaginary quadratic field of class number 1, L(E, 1) different from 0 implies a finite group of points (per Wikipedia)."
+  - date: "1986"
+    text: "Gross and Zagier: a modular elliptic curve whose L-function has a simple zero at s = 1 has a rational point of infinite order."
+  - date: "1989"
+    text: "Kolyvagin: for a modular elliptic curve, L(E, 1) different from 0 implies rank 0 and a simple zero implies rank 1."
+  - date: "2000"
+    text: "The Clay Mathematics Institute lists the conjecture as a Millennium Prize Problem; Andrew Wiles writes the official description."
+  - date: "2001"
+    text: "Breuil, Conrad, Diamond and Taylor prove that every elliptic curve over Q is modular, which extends the Gross-Zagier and Kolyvagin results to all curves over Q."
+  - date: "2010"
+    text: "Bhargava and Shankar show that the average 3-Selmer group has size 4, so the average rank is below 1.17 and a positive proportion of curves have rank 0; with Skinner-Urban's work a positive proportion have analytic rank 0 and satisfy BSD (abstract read)."
+  - date: "2014"
+    text: "Bhargava, Skinner and Zhang show that more than 66% of elliptic curves over Q, ordered by height, satisfy the rank part of BSD (abstract read)."
+  - date: "2026-10-06"
+    text: "OpenAI posts The two-primary BSD formula in Selmer corank at most one and a paper on the mean analytic rank of quadratic twists (openai/math)."
+  - date: "2026-10-07"
+    text: "OpenAI posts Exact Birch-Swinnerton-Dyer Formula from Low Selmer Corank, The Selmer converse for elliptic curves at every prime, and Goldfeld's analytic density conjecture. On the same day it withdraws three Hodge-related manuscripts (a sign error); the BSD paper is only revised, to drop an obsolete citation to a removed supporting manuscript."
+  - date: "2026-11-22"
+    text: "Wan, Xiang and Xu post a proof of the full BSD formula for CM elliptic curves over Q of analytic rank one (arXiv:2611.29641)."
+  - date: "2026-11-25"
+    text: "Castella and Sano prove the p-part of Darmon's refined Heegner-point formula for good ordinary split primes (arXiv:2611.34704); a refined statement of BSD type, not BSD itself."
+  - date: "2026-12-01"
+    text: "Colliot-Thélène and Skorobogatov submit a paper that treats the OpenAI proof of BSD for Selmer corank at most 1 as input and makes Hasse-principle results for Kummer and quartic del Pezzo surfaces unconditional (arXiv:2612.02859)."
+tags: ["BSD", "elliptic curves", "L-functions", "Selmer groups", "Tate-Shafarevich", "Millennium Prize", "Lean 4", "openai/math"]
+---
+import BsdViz from '../../components/viz/BsdViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/bsd.json';
+
+<BsdViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+Take a curve drawn by a nice equation, such as $y^2 = x^3 - x$. Some points on it have whole-number or fraction coordinates, like $(1, 0)$. Those are the rational points. Here is a surprise: on some of these curves there are only a few rational points, and on others there are infinitely many, and one can take two and add them to get a third (the second tab above does it).
+
+How do you tell which curves have infinitely many? Hunting for points can go on forever without telling you that none exist.
+
+Birch and Swinnerton-Dyer tried something different in the 1960s. For every small prime number $p$ they counted how many points the curve has in a tiny world where only $p$ numbers exist. Then they multiplied lots of these counts together. For curves with more rational points, the product grew faster. The first tab above repeats that experiment, and you can see the curve with rank 0 (few points) grow slowly and the curve with rank 3 grow quickly.
+
+The conjecture says this is no accident. A single number built from all those prime counts, evaluated at one special place, tells you exactly how many independent rational points the curve has, and even more details.
+
+It is known to hold when the answer is 0 or 1. Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD. In October 2026 OpenAI posted papers claiming a big new case. They are raw research that experts are only starting to check, and curves with two or more independent points are still not covered.
+
+</Level>
+
+<Level id="eli18">
+
+An elliptic curve over $\mathbb{Q}$ can be written $y^2 = x^3 + ax + b$ with $4a^3 + 27b^2 \ne 0$ (if you have read the ECDLP page, this is the same kind of curve, now over the rationals and not over a finite field). Its rational points $E(\mathbb{Q})$ form a group. Mordell proved in 1922 that it is finitely generated, so
+
+$$E(\mathbb{Q}) \cong \mathbb{Z}^r \oplus T,$$
+
+where $T$ is a finite torsion group and the integer $r$ is the rank. Rank 0 means finitely many points; rank 1 means every point is a multiple of one generator, up to torsion. No general algorithm to compute $r$ is known.
+
+The bridge to analysis is point counting. For a prime $p$ where the curve has good reduction, let $N_p$ be the number of points of $E$ over the field with $p$ elements (counting the point at infinity) and put $a_p = p + 1 - N_p$. Hasse's bound says $|a_p| \le 2\sqrt p$. The L-function is the Euler product
+
+$$L(E, s) = \prod_{p \text{ good}} \frac{1}{1 - a_p p^{-s} + p^{1 - 2s}} \times (\text{bad primes}),$$
+
+which converges for $\operatorname{Re}(s) > 3/2$. By modularity it extends to the whole plane. The point $s = 1$ is the centre of its critical strip.
+
+The conjecture. In two parts:
+
+- Weak BSD: the rank $r$ equals the order of vanishing of $L(E, s)$ at $s = 1$ (the analytic rank).
+- Strong BSD: the first nonzero Taylor coefficient is given by arithmetic data,
+
+$$\frac{L^{(r)}(E, 1)}{r!} = \frac{\#\text{Ш}(E) \cdot \Omega_E \cdot R_E \cdot \prod_p c_p}{(\#E(\mathbb{Q})_{\text{tors}})^2},$$
+
+where $\Omega_E$ is the real period, $R_E$ the regulator (built from canonical heights of generators), $c_p$ the Tamagawa numbers at the bad primes, and Ш the Tate-Shafarevich group, whose finiteness is part of the statement.
+
+The original experiment. Heuristically, $L(E, 1)$ is $\prod_p N_p / p$ read the wrong way up, and if $L$ vanishes to order $r$ at 1 you expect
+
+$$\prod_{p \le X} \frac{N_p}{p} \sim C \, (\log X)^r.$$
+
+That is the plot in the first tab: against $\log\log X$ the logarithm of the product is a line of slope about $r$. The precise asymptotic is conditional, and convergence is slow, so the fitted slope is only a rough match to the rank.
+
+What is known. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, nothing is known, for any single curve, in the sources I read.
+
+</Level>
+
+<Level id="tech">
+
+## Statement over Q
+
+Let $E/\mathbb{Q}$ be an elliptic curve of conductor $N$ with $L(E, s) = \sum a_n n^{-s}$ (the $a_p$ above at good primes, local factors at bad ones). By the modularity theorem it has an analytic continuation and a functional equation relating $s$ and $2 - s$. Let $r_{an} = \operatorname{ord}_{s=1} L(E, s)$ and $r = \operatorname{rank} E(\mathbb{Q})$.
+
+BSD, rank part: $r = r_{an}$. BSD, formula part: $\text{Ш}(E/\mathbb{Q})$ is finite and
+
+$$\frac{L^{(r)}(E, 1)}{r!} = \frac{\#\text{Ш}(E) \, \Omega_E \, R_E \prod_{p \mid N} c_p}{(\#E(\mathbb{Q})_{\text{tors}})^2}.$$
+
+The group Ш measures the failure of a local-to-global principle for torsors of $E$; its finiteness is not known for any curve of rank at least 2 in the sources I read. The Clay problem (Wiles) states the conjecture over $\mathbb{Q}$, with the rank part as the headline.
+
+## Selmer groups, the tool behind the 2026 claim
+
+For a prime $q$, the $q^\infty$-Selmer group $\mathrm{Sel}_{q^\infty}(E/\mathbb{Q})$ sits in an exact sequence
+
+$$0 \to E(\mathbb{Q}) \otimes \mathbb{Q}_q/\mathbb{Z}_q \to \mathrm{Sel}_{q^\infty}(E) \to \text{Ш}(E)[q^\infty] \to 0.$$
+
+Its $\mathbb{Z}_q$-corank is at least the rank $r$, with equality exactly when $\text{Ш}[q^\infty]$ is finite. Selmer groups are computable from the cohomology side, which is why the "Selmer converse" matters: if the corank is 0 or 1 then analytic rank and Mordell-Weil rank equal that number. This is the converse direction, which the manuscripts claim for all curves over $\mathbb{Q}$.
+
+## What is classical
+
+- Rank 0 and rank 1 for analytic rank 0 or 1: Gross-Zagier (1986), Kolyvagin (1989), plus modularity (Breuil, Conrad, Diamond, Taylor 2001). These give $r = r_{an}$ and finite Ш in those cases (per Wikipedia).
+- Averages: Bhargava and Shankar (2010) show that the average size of the 3-Selmer group is 4, so the average rank is below 1.17, and a positive proportion of curves have analytic rank 0 and satisfy BSD (with Skinner-Urban). Bhargava, Skinner and Zhang (2014) show that more than 66% of curves, ordered by height, satisfy the rank conjecture.
+- Rank 2 and above: no proof for any single curve in the sources I read. Numerical checks, such as the rank 2 curve 389a and the rank 3 curve 5077a used above, are strong evidence, not proof.
+
+## The 2026 claims and their verification level
+
+Manuscripts in openai/math, family 2, dated 6 and 7 October 2026:
+
+- Exact Birch-Swinnerton-Dyer Formula from Low Selmer Corank: the full formula, with all prime factors, for every elliptic curve over $\mathbb{Q}$ whose full $q$-power Selmer group has corank 0 or 1 at some prime $q$, with finite Ш. The abstract says that it needs no extra hypotheses on reduction, torsion, isogenies, complex multiplication or the residual Galois representation.
+- The two-primary BSD formula in Selmer corank at most one: the same for the prime 2, and, with the quadratic-twist Selmer distribution, the exact two-primary formula for a density-one set of twists, whose common rank is 0 or 1 with density one half each.
+- The Selmer converse for elliptic curves at every prime: corank 0 or 1 implies equal analytic and Mordell-Weil rank and finite Ш, for all $p$. A consequence: every prime $\ell \equiv 4, 7, 8 \pmod 9$ is a sum of two rational cubes.
+- Family 6 (Goldfeld's conjecture): among quadratic twists of any curve over $\mathbb{Q}$, analytic ranks 0 and 1 each have density 1/2 and the mean analytic rank tends to 1/2. With it, the BSD claim gives full BSD for a density-one set of quadratic twists of every curve.
+
+Verification level: manuscript. The repository calls its contents raw research data and warns some results could have issues, there is no Lean statement for family 2, and no independent replay. On 2026-10-07 the project withdrew three Hodge-related manuscripts over a sign error. I read the withdrawal notice: BSD was not among them; the exact-formula paper was revised to remove an obsolete citation. Experts building on it is a signal, not a check: Colliot-Thélène and Skorobogatov (arXiv:2612.02859, abstract read) say their Hasse-principle results became unconditional after OpenAI's proof of BSD for Selmer corank at most 1.
+
+Two other papers of November 2026 (abstracts read): Wan, Xiang and Xu claim the full formula for CM elliptic curves over $\mathbb{Q}$ of analytic rank 1, and Castella and Sano prove the $p$-part of Darmon's refined Heegner-point formula for good ordinary split primes. These are manuscripts too and they cover narrow families.
+
+## What stays open
+
+If the manuscripts hold, BSD is proved for curves of Selmer corank 0 or 1 at some prime, which forces rank 0 or 1. The conjecture for curves of rank 2 or more, where Selmer corank is at least 2 at every prime, is untouched: no method is known there in the sources I read. The Millennium problem asks for all curves.
+
+</Level>
+
+<Level id="lean">
+
+## What Mathlib has
+
+Mathlib has the basics of elliptic curves in Weierstrass form: the structure `WeierstrassCurve`, the typeclass `WeierstrassCurve.IsElliptic`, the invariants and the discriminant, and the chord-and-tangent group law on the points over a field (`WeierstrassCurve.Affine.Point` with an `AddCommGroup` instance). It also has `NumberField.discr`, `Module.finrank`, and `meromorphicOrderAt` with `meromorphicTrailingCoeffAt` for orders and leading coefficients of meromorphic functions. It does not have the L-function of an elliptic curve, the Tate-Shafarevich group, Tamagawa numbers, canonical heights and regulator, or the Mordell-Weil theorem, as far as I checked.
+
+## What formal-conjectures states
+
+The file FormalConjectures/Millennium/BSD.lean defines, for an elliptic curve `E` over a number field `K`:
+
+```lean
+def WeakBSD : Prop :=
+  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧
+    meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
+
+def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,
+  HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
+    Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
+```
+
+where `bsdQuotient` is the period times the regulator times the size of Ш times the Tamagawa product, divided by the square root of the absolute discriminant of the field times the square of the torsion order (following Dokchitser and Dokchitser). The theorems `weakBSD` and `strongBSD`, over a number field and specialised to $\mathbb{Q}$, are marked `research open` and proved by `sorry`. The existence of a meromorphic continuation of the L-series is asserted inside the statement and not assumed. The period, regulator, Tamagawa product and Ш are defined in the repository's support library, not in Mathlib. The Mordell-Weil theorem is used as a local instance: in that repository its Lean proof is itself a `sorry` (with a link to a separate formalization), so the rank in the statement is meaningful only given that fact.
+
+## What is not formalised
+
+openai/math family 2 has no Lean statement or proof (`lean` is null in the repository snapshot), so the 2026 BSD claim is outside any proof assistant. Compare the Hodge claim, which does have a Lean formalization. A future formal statement would have to prove `StrongBSD` for the curves with Selmer corank 0 or 1, which would also need Selmer groups, Iwasawa-theoretic main conjectures and modularity in Lean, none of which exist in Mathlib today. No cert-machine replay exists either.
+
+## How to read the graph
+
+Gray nodes are in Mathlib. Blue nodes are definitions in formal-conjectures or its support library. The yellow star is the full statement `StrongBSD`. The pink octagons are not proved in Lean: the low-corank claim exists only as a manuscript, and the general problem is open. Click a node for an explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>
