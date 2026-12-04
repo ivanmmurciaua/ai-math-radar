@@ -1,5 +1,19 @@
 [
   {
+    "id": "9cef87e0fc90",
+    "date": "2026-12-03",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "industry",
+    "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+    "title": "Keeping HTTPS Connections Safe in Chrome",
+    "summary": "Chrome Security Team: from 2027-03-15 Chrome intends to stop trusting certification-authority keys using ECDSA P-256 (secp256r1), with a full-page interstitial for sites whose chain includes one; replacement CAs should ideally be CNSA 1.0 compliant, and sites are urged to move their own keys off P-256 and adopt hybrid ML-KEM (X25519MLKEM768). First concrete deadline for a specific curve; no technical reason and no break stated. Read on blog.google (primary). Missed by the tracker, which did not read Google's security blog; ECDLP gauge raised from 50 to 60 by hand.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 10
+  },
+  {
     "id": "276e5717eafe",
     "date": "2026-12-04",
     "problems": [
