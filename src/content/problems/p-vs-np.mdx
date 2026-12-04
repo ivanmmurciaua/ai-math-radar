@@ -1,0 +1,176 @@
+---
+title: "P vs NP"
+short: "Is every problem whose answer is quick to check also quick to solve? Open since 1971. The 2026 shake-up of complexity theory (ETH refuted, VP ≠ VNP proved) comes close to it from the side and leaves it exactly where it was."
+kind: millennium
+area: "Computational complexity"
+status: open
+verification: none
+breakRisk: 10
+riskNote: "No 2026 result attacks P vs NP itself, but the fine-grained and algebraic neighbours moved at once, so I raised it a little above cold. Barriers (relativization, natural proofs, algebrization) still apply to the methods in use."
+riskDetail: "I found no accepted or even credible claim for P vs NP in 2026. In openai/math, the results tagged with this problem in the feed are the ETH manuscript (2026-10-26), VP and VNP are different (2026-11-23) and the family 379 and 380 batch (2026-11-24); none claims P vs NP, and the site's own ETH and VP vs VNP pages say so. Anthropic's formal-math repository has the ETH and VP ≠ VNP Lean developments, again not P vs NP. google-deepmind/formal-conjectures lists P_ne_NP as research open with proof sorry. The only P = NP claim I saw is a single-author arXiv preprint from the feed whose Lean development, per its own README as summarised there, keeps key results as axioms; I did not read the paper and treat it as noise. I put 10 rather than 3 because three complexity hypotheses fell within weeks of each other and the shock changes how confident one should be about this field, not because of any attack on P vs NP: the old barriers still say that relativizing, natural and algebrizing proofs cannot settle it."
+year:
+  posed: 1971
+solvers: []
+leanGraph: p-vs-np
+sources:
+  - label: "Clay Mathematics Institute, P vs NP (the problem statement is Stephen Cook's official description, linked from the page)"
+    url: "https://www.claymath.org/millennium/p-vs-np/"
+  - label: "google-deepmind/formal-conjectures, FormalConjectures/Millennium/PvsNP.lean (theorem P_ne_NP, research open, proof sorry)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/PvsNP.lean"
+  - label: "google-deepmind/formal-conjectures, FormalConjecturesForMathlib/Computability/Complexity.lean (the Lean definitions of P and NP)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Computability/Complexity.lean"
+  - label: "google-deepmind/formal-conjectures, FormalConjectures/Wikipedia/ComplexityClasses.lean (P ⊆ NP, NP ≠ coNP and related statements)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ComplexityClasses.lean"
+  - label: "Cook, The complexity of theorem-proving procedures, STOC 1971"
+    url: "https://doi.org/10.1145/800157.805047"
+  - label: "Karp, Reducibility among combinatorial problems, in Complexity of Computer Computations (1972)"
+    url: "https://doi.org/10.1007/978-1-4684-2001-2_9"
+  - label: "Wikipedia: Cook–Levin theorem (for Levin's independent 1973 result, Problems of Information Transmission 9(3))"
+    url: "https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem"
+  - label: "Wikipedia: Karp's 21 NP-complete problems"
+    url: "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
+  - label: "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM J. Comput. 4 (1975), 431-442"
+    url: "https://doi.org/10.1137/0204037"
+  - label: "Razborov and Rudich, Natural proofs, J. Comput. Syst. Sci. 55 (1997)"
+    url: "https://doi.org/10.1006/jcss.1997.1494"
+  - label: "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, ACM Trans. Comput. Theory (2009)"
+    url: "https://doi.org/10.1145/1490270.1490272"
+  - label: "Impagliazzo, A personal view of average-case complexity, Structure in Complexity Theory 1995 (the five worlds)"
+    url: "https://doi.org/10.1109/SCT.1995.514853"
+  - label: "Horowitz and Sahni, Computing partitions with applications to the knapsack problem, J. ACM 21 (1974)"
+    url: "https://doi.org/10.1145/321812.321823"
+  - label: "Wikipedia: P versus NP problem (overview, five worlds)"
+    url: "https://en.wikipedia.org/wiki/P_versus_NP_problem"
+  - label: "Koana, Kumabe and Nederlof, Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers, arXiv 2612.05927 (abstract read)"
+    url: "https://arxiv.org/abs/2612.05927"
+  - label: "Anthropic, formal-math/eth: the 2026 refutation of ETH (Lean 4)"
+    url: "https://github.com/anthropics/formal-math/tree/main/eth"
+  - label: "Anthropic, formal-math/vp-vnp: VP ≠ VNP (Lean 4)"
+    url: "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
+  - label: "openai/math, history.md (entries of 2026-10-26, 2026-11-23 and 2026-11-24)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "Mathlib: Turing.FinTM2 and TM2ComputableInPolyTime (Mathlib/Computability/TuringMachine/Computable.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Computability/TuringMachine/Computable.lean"
+timeline:
+  - date: "1971"
+    text: "Cook proves that Boolean satisfiability is NP-complete (STOC 1971). Levin reaches an equivalent result independently, published in 1973 in the Soviet Union."
+  - date: "1972"
+    text: "Karp shows that 21 well known combinatorial problems are NP-complete by reducing SAT to them."
+  - date: "1975"
+    text: "Baker, Gill and Solovay build oracles relative to which P = NP and others relative to which P ≠ NP: proofs that relativize cannot settle the question."
+  - date: "1979"
+    text: "Valiant defines VP and VNP, the algebraic analogue of P and NP (see the VP vs VNP page)."
+  - date: "1995"
+    text: "Impagliazzo describes five possible worlds, from Algorithmica (P = NP) to Cryptomania, depending on average-case hardness."
+  - date: "1997"
+    text: "Razborov and Rudich introduce natural proofs, a barrier to circuit lower bounds."
+  - date: "2008–2009"
+    text: "Aaronson and Wigderson introduce algebrization, a further barrier (conference version 2008, journal 2009)."
+  - date: "2026-10-26"
+    text: "OpenAI publishes the manuscript The Exponential Time Hypothesis is False, and Anthropic's paper and Lean development follow. Neither claims anything about P vs NP."
+  - date: "2026-11-23"
+    text: "OpenAI releases VP and VNP are different (obtained 2026-11-06); on 2026-11-24 it adds a family of tensor-geometry papers that subsume it. Anthropic publishes a Lean-checked VP ≠ VNP."
+  - date: "2026-12-03"
+    text: "Koana, Kumabe and Nederlof post arXiv 2612.05927, which refutes the Set Cover Conjecture as a consequence of the ETH-refuting algorithms."
+tags: ["P vs NP", "NP-complete", "SAT", "Millennium Prize", "complexity", "reductions", "barriers"]
+---
+import PvsNpViz from '../../components/viz/PvsNpViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/p-vs-np.json';
+
+<PvsNpViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+Think of a Sudoku. If a friend hands you a filled grid, you can check it in a minute: every row, column and box has to be right. But finding the filled grid from the clues can take far longer, and for huge puzzles nobody knows a way that does not blow up as the puzzle grows.
+
+P vs NP asks whether that gap is real. P is the set of problems a computer can solve fast. NP is the set where a proposed answer can be checked fast. Everything in P is also in NP, because if you can solve it fast you can certainly check it fast. The big question is the other direction: is every checkable problem also quickly solvable? Almost everybody believes no, nobody has proved it, and it is one of the seven Clay Millennium Prize problems.
+
+In autumn 2026 AI systems made several big surprises in the neighbouring area. They showed that one famous guess about how hard puzzle-solving must be, called the Exponential Time Hypothesis, is false, and that a cousin question about formulas built from adding and multiplying has an answer too. Those are real news, and the visualization has a map of them. But none of them answers the big question. The puzzle solver they found is still much slower than anything you could call fast.
+
+Also, if somebody did find a fast way to solve every puzzle, the internet would not break the next day. A method that is fast on paper can still be far too slow to run. It would matter for what mathematics is, a lot more than for your bank.
+
+</Level>
+
+<Level id="eli18">
+
+Formally, a decision problem is a yes/no question about bit strings. P is the set of problems a deterministic computer solves in time polynomial in the input length $n$, meaning at most $n^c$ steps for some constant $c$. NP is the set of problems with a short certificate that can be checked in polynomial time: $x$ is a yes-instance if and only if some witness $w$, of length at most polynomial in $|x|$, makes a polynomial-time verifier accept $(x, w)$. Subset sum is the standard example. Given numbers and a target, a subset that hits it is the certificate, checked with a few additions. Finding it seems to need a search over $2^n$ subsets.
+
+$\mathsf{P} \subseteq \mathsf{NP}$ is easy (ignore the witness). The question is whether $\mathsf{P} = \mathsf{NP}$. Cook (1971) and Levin (1973, independently) proved that SAT, deciding whether a Boolean formula has a satisfying assignment, is NP-complete: it is in NP, and every problem in NP can be translated into it in polynomial time. Karp (1972) then showed that 21 other problems (Clique, Vertex Cover, Hamiltonian cycle and more) are NP-complete too, by a chain of translations called reductions. The second tab of the visualization runs one of them: a formula becomes a graph, and the formula is satisfiable if and only if the graph has an independent set of a given size. So one fast algorithm for any NP-complete problem would give a fast algorithm for all of NP.
+
+Why it matters for security. If $\mathsf{P} = \mathsf{NP}$ with an algorithm that is practical, then breaking a cipher, forging a signature or inverting a hash is a search problem with a quickly checkable answer, so it becomes fast, and most of modern cryptography goes. But the converse fails. $\mathsf{P} \neq \mathsf{NP}$ is about the worst case, whereas a secure scheme needs problems that are hard on typical instances. Impagliazzo (1995) described five possible worlds. In Algorithmica, $\mathsf{P} = \mathsf{NP}$ or close to it. In Heuristica, NP is hard in the worst case but easy on average. In Pessiland, hard-on-average problems exist but one-way functions do not. In Minicrypt, one-way functions exist but public-key cryptography does not. In Cryptomania, public-key cryptography exists. We do not know which world we are in.
+
+And why P = NP might change little. The definition of P allows $n^{100}$ steps, which is useless in practice, and a proof of $\mathsf{P} = \mathsf{NP}$ could be non-constructive or have an enormous exponent. That is the "galactic algorithm" idea, and a theme of this site. A proof that $\mathsf{P} \ne \mathsf{NP}$ would be a landmark in mathematics but would not, by itself, make any cipher safer.
+
+Three known barriers explain why the problem is hard. Relativization: Baker, Gill and Solovay (1975) built a world (an oracle) where P = NP and another where P ≠ NP, so any proof that treats the machine as a black box fails. Natural proofs: Razborov and Rudich (1997) showed that a common style of circuit lower bound cannot work if strong pseudorandom generators exist. Algebrization: Aaronson and Wigderson showed that the algebraic extensions of relativization also fail.
+
+</Level>
+
+<Level id="tech">
+
+## Definitions
+
+Fix a deterministic multi-tape Turing machine model. $\mathsf{P}$ is the class of languages $L \subseteq \{0,1\}^*$ decidable in time $n^{O(1)}$. $\mathsf{NP}$ is the class of $L$ for which there are a polynomial $p$ and a polynomial-time relation $R$ with $x \in L \iff \exists w,\ |w| \le p(|x|),\ R(x,w)$. $L$ is NP-hard if every language in NP reduces to it by a polynomial-time many-one (Karp) reduction, and NP-complete if it is also in NP. The Cook–Levin theorem says that SAT, and already 3-SAT, is NP-complete. Cook's 1971 reduction is Turing-style, Karp's 1972 paper uses many-one reductions and lists 21 problems, and Levin's 1973 paper proves the equivalent statement for universal search problems. The Clay Institute's official statement is by Cook.
+
+## Where it stands in practice
+
+Everything below is background, none of it is new. $\mathsf{P} \ne \mathsf{NP}$ is widely believed and has no proof, no accepted proof sketch and, as far as I could see, no recognised partial result that separates P from NP in the standard model. Known unconditional results are of the type "NP is not contained in smaller classes": for example the time hierarchy theorem separates P from EXPTIME, and the barriers below show why the obvious tools stall.
+
+## Barriers
+
+- Relativization. Baker, Gill and Solovay (SIAM J. Comput. 4, 1975) give oracles $A$ and $B$ with $\mathsf{P}^A = \mathsf{NP}^A$ and $\mathsf{P}^B \ne \mathsf{NP}^B$. A proof technique that works unchanged with any oracle cannot decide the question. Diagonalization is such a technique.
+- Natural proofs. Razborov and Rudich (JCSS 55, 1997): a circuit lower bound proof is natural if it uses a property of Boolean functions that is large (holds for a noticeable fraction of functions) and constructive (checkable in time polynomial in the truth table). If strong pseudorandom function generators exist, no natural proof gives superpolynomial circuit lower bounds. Most known lower bound proofs for restricted circuit classes are natural.
+- Algebrization. Aaronson and Wigderson (STOC 2008, ACM TOCT 2009): a technique that survives also when the oracle is replaced by its low-degree algebraic extension, which includes the arithmetisation used for IP = PSPACE, cannot resolve P vs NP or several related questions either.
+
+## Cryptographic meaning
+
+If $\mathsf{P} = \mathsf{NP}$, every one-way function can be inverted in polynomial time (inversion is an NP search problem), so one-way functions, pseudorandom generators and public-key encryption cannot exist. The converse does not hold: $\mathsf{P} \ne \mathsf{NP}$ does not give a one-way function, because NP-hardness is a worst-case notion. Impagliazzo's five worlds are Algorithmica, Heuristica, Pessiland, Minicrypt and Cryptomania, ordered by how much hardness exists. Modern deployed schemes (RSA, ECDLP, lattices, codes) rest on specific average-case assumptions. The site has a page on each: factoring, elliptic-curve discrete log, lattices and code-based cryptography. A galactic-algorithm proof of $\mathsf{P} = \mathsf{NP}$, for example with running time $n^{10^6}$, would be a mathematical landmark and would not endanger any real key size.
+
+## The 2026 context (none of it settles P vs NP)
+
+All of these are already on the site, each with its own verification label.
+
+- ETH is refuted. Anthropic (Lean-verified, not peer reviewed, not human-checked) and OpenAI (manuscript plus a weaker Lean statement) show that $\#k$-SAT is solvable in time $2^{o(n)}$. For 3-SAT this means that for every $\delta > 0$ there is an algorithm running in $2^{\delta n}$ time for large $n$, so the constant $\delta$ that ETH said exists cannot be positive. The new bound is about $2^{n/\sqrt{\log n}}$ up to the details in the papers, which is still not polynomial. ETH was a stronger assumption than $\mathsf{P} \ne \mathsf{NP}$: it implies it. The refutation removes one reason for believing $\mathsf{P} \ne \mathsf{NP}$ is true with a wide margin, and gives no polynomial algorithm. See the ETH page for the exact statement and the caveats.
+- VP ≠ VNP is proved over every field (Anthropic's Lean development, not human-checked, not peer reviewed). This is Valiant's algebraic analogue, about arithmetic circuits for the permanent and the Hamiltonian cycle polynomial, where the lower bound is of the form $m^{c(\log m)^{1/3}}$. It says nothing about Boolean circuits or Turing machines. The known relation between the two problems is one-directional and does not go from VP ≠ VNP to P ≠ NP. See the VP vs VNP page.
+- The Set Cover Conjecture is refuted. Koana, Kumabe and Nederlof (arXiv 2612.05927, 3 December 2026, abstract read) give subexponential algorithms for $k$-Set Cover and for directed Hamiltonicity, and say that the results follow from the algorithms that refute ETH. It is a manuscript, not peer reviewed, and again a statement about the exponent of an exponential, not about polynomial time.
+- What openai/math added. The feed tags three openai/math entries with this problem: 2026-10-26 (the ETH manuscript, together with a wave-equation paper), 2026-11-23 (VP and VNP are different, obtained on 6 November) and 2026-11-24 (nine manuscripts in families 379 and 380, including the tensor-geometry papers that subsume the VP and VNP result, and strongly polynomial linear programming). None claims P vs NP.
+- A single-author arXiv preprint in the feed claims P = NP via a pedigree-polytope algorithm with a Lean development. The feed summary says its own README lists key external results as Lean axioms and leaves one direction as an axiom, so the Lean check does not certify it. I have not read the paper and treat it as noise, not as a claim.
+
+## What to take from this
+
+The year 2026 shows that subexponential algorithms for 3-SAT existed, which was not believed, and that a super-polynomial arithmetic circuit lower bound is provable with AI help. That tells us the fine structure inside NP is less rigid than assumed, and also shows that all three barriers are still in force. It does not give a polynomial algorithm for any NP-complete problem and does not give a Boolean circuit lower bound of the kind that would separate P from NP.
+
+## Verification
+
+Status open, verification none. No claim reaches the manuscript level for P vs NP itself. The neighbouring results carry their own labels: ETH (Lean-verified), VP vs VNP (Lean-verified), Set Cover Conjecture (manuscript).
+
+</Level>
+
+<Level id="lean">
+
+The formal-conjectures file `FormalConjectures/Millennium/PvsNP.lean` states the problem in one theorem, in the namespace `ComplexityTheory`:
+
+```lean
+@[category research open, AMS 68]
+theorem P_ne_NP : P ≠ NP := by sorry
+```
+
+The module docstring says the file "states the P versus NP problem" and points to Wikipedia and the Clay Institute. The `sorry` is intentional: the repository tags the statement as `research open`, so Lean accepts the file without a proof. There is no formal proof of P ≠ NP or of P = NP in any of the three repositories I checked (openai/math, anthropics/formal-math, google-deepmind/formal-conjectures).
+
+What the statement formalises is decided by the definitions in `FormalConjecturesForMathlib/Computability/Complexity.lean`. A decision problem is a function `List Bool → Bool`, a complexity class is a set of them, and `P` is the set of `L` with `IsPolyTime L`. `IsPolyTime` is built on Mathlib's `Turing.TM2ComputableInPolyTime`, a structure that packages a `Turing.FinTM2` machine with a polynomial step bound, for canonical bitstring encodings of the input and the output. `NP` is defined the way Arora and Barak do (Definition 2.1): a polynomial `p` and a polynomial-time relation `R` such that `L x` holds exactly when some witness of length at most `p (x.length)` makes `R (x, w)` true. The same file also defines `coNP` and `BPP`.
+
+What to check when you read it. The definition of NP quantifies over polynomials in `ℕ` and over witnesses as lists of booleans, so it is the standard textbook class, as long as `IsPolyTime` matches polynomial time on an ordinary Turing machine, which in turn relies on Mathlib's multi-stack machine model. A sibling file, `FormalConjectures/Wikipedia/ComplexityClasses.lean`, states `P ⊆ NP` (tagged textbook, with a link to an external Lean proof that I did not read), `NP ≠ coNP` and `P = BPP` (both open). So even the easy inclusion is stated with `sorry` in that file.
+
+What is not in Lean. Cook–Levin, Karp's reductions and the three barriers are not in the sources I looked at; they are classical, peer-reviewed results. On the neighbouring side, the ETH refutation (about `Turing.FinTM2` running time) and VP ≠ VNP (about arithmetic circuits) are Lean-verified by Anthropic, but each is its own statement, and neither connects to `P_ne_NP`.
+
+The map below shows the definitions and the open statement. Gray nodes are in Mathlib, blue ones are definitions, green ones are results (classical, peer reviewed, or Lean-verified as the description says), and pink ones are what is not settled. Click a node to see its explanation.
+
+</Level>
+
+</Levels>
+
+<LeanGraph data={graph} client:visible />

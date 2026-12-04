@@ -1,0 +1,164 @@
+---
+title: "Twin primes"
+short: "Are there infinitely many primes p with p + 2 also prime? Gaps are now bounded (246 for sure, 186 and 176 claimed in 2026), but 2 is out of reach."
+kind: famous
+area: "Number theory / primes"
+status: open
+verification: none
+breakRisk: 6
+riskNote: "The 2026 bounds on prime gaps (186, 176) are real progress but not peer reviewed, and the parity barrier blocks the last step from a few hundred to 2. I see no credible route to the twin prime conjecture itself."
+riskDetail: "I found no credible route to gap 2. The unconditional record that is peer reviewed is 246 (Polymath8b, 2014). In 2026 OpenAI posted 186 (30 August, Lean proof conditional on three explicit axioms, not peer reviewed) and Song and Yue posted 176 (arXiv:2612.03693, 324 pages, not peer reviewed), plus several 212 to 240 reports. These are real, fast progress, but they all push the same sieve method, which cannot reach 2: even assuming the generalized Elliott–Halberstam conjecture the method stops at 6, because of the parity barrier. I did not raise the number above single digits for the bound race, since going from 176 to 2 needs a new idea, not another optimisation. I checked google-deepmind/formal-conjectures (the statement is research open with a sorry body), openai/math (only family 26 on large prime gaps, a different question, and family 7 on Chowla-type correlations; the 186 result lives in the separate repository openai/PrimeGaps186) and anthropics/formal-math (nothing on this problem)."
+year:
+  posed: 1849
+solvers: []
+leanGraph: twin-primes
+sources:
+  - label: "Wikipedia: Twin prime (read: de Polignac 1849, Hardy–Littlewood count, Brun, Zhang, Polymath 246, largest known twin prime)"
+    url: "https://en.wikipedia.org/wiki/Twin_prime"
+  - label: "Wikipedia: Brun's theorem (read: Brun 1919, Brun's constant 1.90216058, Sebah and Demichel 2002)"
+    url: "https://en.wikipedia.org/wiki/Brun%27s_theorem"
+  - label: "Wolfram MathWorld: Bounded Gaps Between Primes (read: bound history and the 2026 verification table)"
+    url: "https://mathworld.wolfram.com/BoundedGapsBetweenPrimes.html"
+  - label: "PrimePages (t5k.org): the twin primes record list (read: largest known 2996863034895·2^1290000 − 1, 388,342 digits, September 2016)"
+    url: "https://t5k.org/top20/page.php?id=1"
+  - label: "google-deepmind/formal-conjectures: FormalConjectures/Wikipedia/TwinPrimes.lean (read)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/TwinPrimes.lean"
+  - label: "OpenAI, Improved short gaps between primes (30 August 2026, abstract and introduction read)"
+    url: "https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf"
+  - label: "openai/PrimeGaps186: conditional Lean formalization and numerical certificate (README read)"
+    url: "https://github.com/openai/PrimeGaps186"
+  - label: "Song, Yue, Bounded Gaps Between Primes: An Upper Bound of 176 (arXiv:2612.03693, abstract read)"
+    url: "https://arxiv.org/abs/2612.03693"
+  - label: "openai/math, family 26: Positive lower density of large prime gaps (related, not twin primes; entry in the snapshot)"
+    url: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/026.md"
+timeline:
+  - date: "1849"
+    text: "de Polignac conjectures that for every natural number k there are infinitely many primes p with p + 2k also prime. The case k = 1 is the twin prime conjecture."
+  - date: "1919"
+    text: "Brun proves that the sum of the reciprocals of the twin primes converges (Bull. Sci. Math. 43). The Wikipedia article on twin primes dates the result to 1915; the Wikipedia article on Brun's theorem says 1919 and cites the Bulletin."
+  - date: "2005"
+    text: "Goldston, Pintz and Yıldırım show that the gap between consecutive primes is infinitely often smaller than any fixed fraction of the average gap ln p (the first sieve breakthrough toward bounded gaps)."
+  - date: "2013-04"
+    text: "Zhang announces (17 April 2013) that infinitely many pairs of primes differ by less than 70 million (Annals of Mathematics 2014)."
+  - date: "2013"
+    text: "Polymath8a lowers the bound to 4680, and Maynard (with Tao, independently) to 600 with a multidimensional Selberg sieve."
+  - date: "2014"
+    text: "Polymath8b reaches 246 unconditionally, and 12 and 6 under the Elliott–Halberstam conjecture and its generalized form."
+  - date: "2026-08-30"
+    text: "OpenAI posts a proof of the bound 186, attributed to GPT 6 Astra, with a Lean 4 development conditional on three explicit axioms. Stadlmann reports 240 the next day."
+  - date: "2026-09"
+    text: "Reports of 236 (Kintali, 1 September), 240 (H. Zhang, 2 September) and 212 (Charton et al., AxiomProver, 3 September), each with a different level of formal checking."
+  - date: "2026-12-02"
+    text: "Song and Yue post a 324-page arXiv preprint claiming 176 (arXiv:2612.03693). Not peer reviewed."
+tags: ["primes", "sieve theory", "bounded gaps", "Hardy–Littlewood", "Brun", "parity barrier"]
+---
+import TwinPrimesViz from '../../components/viz/TwinPrimesViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/twin-primes.json';
+
+<TwinPrimesViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+A prime is a number that only divides evenly by 1 and itself. Most primes are lonely. But some come as neighbours separated by just one number in between: 3 and 5, 5 and 7, 11 and 13, 17 and 19, 29 and 31. These pairs are called twin primes.
+
+As you go to bigger numbers, primes get rarer, so the twins get rarer too. Still, nobody has found the last pair. The biggest known has nearly 400,000 digits. The twin prime conjecture says that twins never run out: there are infinitely many.
+
+Nobody can prove it. What mathematicians can prove is a weaker thing: that there are infinitely many pairs of primes that are at most some fixed distance apart. In 2013 Yitang Zhang showed that distance can be 70 million. Within a year others brought it down to 246. In 2026, AI-assisted papers claim 186 and 176. That sounds far from 2, and it is: nobody knows how to get from a few hundred to exactly 2.
+
+The widget above lets you count twin pairs, slide a window of numbers and watch them appear, look at the ladder of the bounds, and see why twin primes are so rare that their reciprocals add up to a finite number.
+
+</Level>
+
+<Level id="eli18">
+
+Write $\pi_2(x)$ for the number of twin pairs $(p, p+2)$ with $p+2 \le x$. Exact counts: $\pi_2(10^3) = 35$, $\pi_2(10^6) = 8169$, $\pi_2(10^7) = 58980$ (computed in the widget by a sieve). The twin prime conjecture says $\pi_2(x) \to \infty$.
+
+Hardy and Littlewood conjectured how fast:
+
+$$ \pi_2(x) \sim 2 C_2 \int_2^x \frac{dt}{(\ln t)^2} \sim 2 C_2 \frac{x}{(\ln x)^2}, \qquad C_2 = \prod_{p \ge 3} \Bigl(1 - \frac{1}{(p-1)^2}\Bigr) \approx 0.6601618. $$
+
+This is the same twin prime constant that appears in the Goldbach page's prediction. The integral version already matches well: the true count divided by the prediction is 0.96 at $10^4$, 0.98 at $10^5$, 0.99 at $10^6$ and 1.00 at $10^7$. It is a conjecture; it implies twin primes but is much stronger than them.
+
+What is proved, in three steps:
+
+- Brun (1919): the sum $\sum (1/p + 1/(p+2))$ over twin pairs converges, to Brun's constant $B_2 \approx 1.9021606$. For all primes $\sum 1/p$ diverges, so twin primes are much sparser. A convergent sum does not decide anything: finitely many twins would also give a finite sum.
+- Bounded gaps. Let $H_1 = \liminf (p_{n+1} - p_n)$. The twin prime conjecture is $H_1 = 2$. Zhang (2013) showed $H_1 < 7 \cdot 10^7$; Polymath8a gave 4680; Maynard and Tao gave 600; Polymath8b gave 246. These are peer reviewed.
+- Conditional: under the Elliott–Halberstam conjecture the method gives $H_1 \le 12$, and under its generalized form $H_1 \le 6$. Not 2.
+
+The 2026 wave. A reported 186 (OpenAI, 30 August 2026, Lean proof conditional on three assumed estimates), 176 (Song and Yue, 2 December 2026, arXiv:2612.03693, 324 pages, no formal check I know of) and several in between (240, 236, 212). They are manuscripts: real, fast progress, but not peer reviewed. The second tab shows them on a log scale.
+
+Why 2 is out of reach. All of these use sieves, and sieves have a built-in blind spot, the parity barrier: a sieve cannot tell whether a number has an even or an odd number of prime factors. Gap 2 needs exactly that distinction. Even with the strongest conjecture the method stops at 6.
+
+</Level>
+
+<Level id="tech">
+
+## Statement and variants
+
+Twin prime conjecture: $\{p : p \text{ and } p+2 \text{ prime}\}$ is infinite. de Polignac's conjecture (1849): for each $k \ge 1$ the set of $p$ with $p+2k$ prime is infinite. Equivalent form: $H_1 = \liminf_{n} (p_{n+1} - p_n) = 2$, since every gap after the first is even and gap 2 recurring forever is exactly the conjecture. Write $H_m = \liminf (p_{n+m} - p_n)$.
+
+## Counting
+
+Hardy–Littlewood: $\pi_2(x) \sim 2 C_2 \, x / (\ln x)^2$, $C_2 \approx 0.6601618158$ (Wikipedia, Twin prime). The widget uses the integral $2 C_2 \int_2^x dt/\ln^2 t$. Checked in a Node test: exact counts 35 ($10^3$), 8169 ($10^6$), 58980 ($10^7$); count over prediction 0.764 at $10^3$, 0.957 at $10^4$, 0.980 at $10^5$, 0.990 at $10^6$, 1.004 at $10^7$. Wikipedia gives 808,675,888,577,436 twin pairs below $10^{18}$.
+
+Unconditional upper bound by Brun's sieve: $\pi_2(x) = O\bigl(x (\ln\ln x)^2 / (\ln x)^2\bigr)$, which is what makes $\sum (1/p + 1/(p+2))$ converge. Brun's constant $B_2 \approx 1.90216058$ (the prime 5 is in two pairs and counted in both). Nicely enumerated twins to $10^{14}$ (while finding the Pentium FDIV bug) and Sebah and Demichel (2002) used twin primes up to $10^{16}$: partial sum 1.830484424658, extrapolated $B_2 \approx 1.902160583104$. The extrapolation rests on the Hardy–Littlewood conjecture, so the digits of $B_2$ are not proved. In the widget, the partial sum up to $10^7$ is 1.7384.
+
+## The bounded gaps ladder
+
+- GPY (2005): $\liminf (p_{n+1} - p_n)/\ln p_n = 0$.
+- Zhang (2013, Annals 2014): $H_1 < 7 \cdot 10^7$, using distribution estimates for primes in arithmetic progressions beyond the Bombieri–Vinogradov range for a restricted family of moduli (as the OpenAI paper describes it).
+- Polymath8a (2014, Algebra & Number Theory): 4680.
+- Maynard (Annals 2015) and, independently, Tao: a multidimensional Selberg sieve gives $H_1 \le 600$ and $H_m < \infty$ for every $m$, with only Bombieri–Vinogradov.
+- Polymath8b (Res. Math. Sci. 2014): 246 unconditionally. Conditional on Elliott–Halberstam: $H_1 \le 12$ (Maynard) and, per the Polymath wiki, $H_2 \le 270$; on its generalized form: $H_1 \le 6$.
+
+All of these go through the same reduction (OpenAI's paper states it): DHL$[k, 2]$ means that every admissible $k$-tuple has infinitely many translates with at least two primes; proving it for a tuple of diameter $D$ gives $H_1 \le D$. A tuple is admissible if it omits a residue class modulo every prime. The OpenAI paper uses a 40-element admissible tuple of diameter 186.
+
+## The 2026 reports
+
+The following table is from MathWorld (status of 7 September 2026), the OpenAI paper and the repository README, and arXiv for the last row. I did not check any of the proofs.
+
+- 240, Stadlmann (31 August): a math argument and a matrix computation, no proof-assistant check reported.
+- 186, OpenAI (30 August, attributed to GPT 6 Astra): combines the Polymath8a and Stadlmann equidistribution estimates with complementary factorization conditions that make products "triply densely divisible", allowing a larger support for the Selberg sieve; proves DHL$[40,2]$. A Lean 4 formalisation (repository openai/PrimeGaps186, declarations `dhl_40_2` and `primeGapLiminf_le_186`) is conditional on three explicit axioms: two Kloosterman-sum bounds ultimately from Deligne's work, and a numerical-integral bound; a Python-FLINT script checks the numerics. As of MathWorld's table, independent verification of the full bound had not been reported.
+- 236, Kintali (1 September), 240, H. Zhang (2 September, attributed to GPT-5.6 Sol), 212, Charton et al. (3 September, AxiomProver, Lean certificate assuming analytic estimates): all with exact-arithmetic or partial checks.
+- 176, Song and Yue (arXiv:2612.03693, submitted 2 December 2026, 324 pages): the abstract lists prior bounds including 212 (Axiom), 186 (OpenAI) and 182 (Sharifi); I could not find the 182 report in any other source I opened, so I do not list it in the ladder.
+
+All of these are manuscripts or conditional formalisations. The peer-reviewed state of the art is 246.
+
+## The parity barrier
+
+A sieve estimates the number of integers in a set with no small prime factor, but cannot distinguish integers with an odd number of prime factors from those with an even number. Concretely, a sieve cannot tell $p+2$ prime (one prime factor) from $p+2$ a product of two primes, which is why sieve results land on forms like Chen's "a prime plus a number with at most two prime factors" (see the Goldbach page for the sibling problem). The Maynard–Tao method, even under the generalized Elliott–Halberstam conjecture, stops at gap 6. I did not open a source that states the barrier in these terms, so read this paragraph as the standard folklore explanation, not a cited theorem.
+
+## Computation
+
+The largest known twin pair is $2996863034895 \cdot 2^{1290000} \pm 1$ with 388,342 digits, found in September 2016 (PrimePages, read 4 December 2026). Rank 3 on the same list, $152748736824915 \cdot 2^{480480} - 1$ (144,654 digits), is from January 2026, so the record has not moved in ten years. Large twin primes tell us nothing about infinitude.
+
+## Related 2026 result, not twin primes
+
+openai/math family 26 (25 September 2026): for every fixed $C > 0$, a positive proportion of consecutive prime gaps exceed $C \ln p_n$. That is about large gaps, an almost opposite regime; it does not give bounded gaps. It links a Lean note, which I did not audit.
+
+</Level>
+
+<Level id="lean">
+
+The statement is formalised, the proof is not. google-deepmind/formal-conjectures has `FormalConjectures/Wikipedia/TwinPrimes.lean`, which I read. It contains one theorem in the namespace `TwinPrimes`:
+
+- `twin_primes`: `{p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite`, tagged `research open`, `question`, `AMS 11`, with the body `sorry`.
+
+The file references the Landau problems and twin prime pages on Wikipedia. Nothing else is in it: no bounded gaps, no Brun, no Hardy–Littlewood. Mathlib has the infinitude of primes (`Nat.exists_infinite_primes`) and the divergence of $\sum 1/p$ (`Nat.Primes.not_summable_one_div`), but, as far as I found, no sieve theory at the depth needed here and no Brun theorem.
+
+The only real formal artefact nearby is OpenAI's repository openai/PrimeGaps186. I read its README: a Lean 4 development proving $\mathrm{DHL}[40,2]$ and $\liminf (p_{n+1} - p_n) \le 186$, with all the Lean results explicitly conditional on three input axioms (Lean `axiom` declarations `kloosterman3_bound`, `kloosterman2_correlation_bound` and `physical_integral_bounds`). The cited analytic estimates and numerics are not turned into Lean proofs, and the paper itself has not been peer reviewed. The README states the result as a conditional formalisation of "the target bound"; I grepped the main file and found no `sorry`, but I did not run the build or audit the code, so I cannot say the Lean part is sound beyond what the repository claims. MathWorld says Comparator checked agreement with the specified formal statements and the Lean kernel and Nanoda checked the proofs conditional on those inputs.
+
+The 176 result (Song and Yue) and the 212 to 240 reports: I found no complete formal check of any of them in the sources I opened (MathWorld mentions exact-arithmetic checks and a Lean certificate for 212 that assumes analytic estimates).
+
+In the map below, grey nodes are in Mathlib, blue is the formal statement and the sieve definition, green are results on paper (with the 186 one partly in Lean), and pink marks what is missing: the parity barrier, and the twin prime conjecture itself. Click a node for its explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>
