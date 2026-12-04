@@ -5,6 +5,7 @@
 // is done afterwards by the scheduled Claude agent: see CLAUDE_TRACKER.md.
 import { ingest } from './ingest-repos.mjs';
 import { ingestCertMachine } from './ingest-certmachine.mjs';
+import { sideRepoItems } from './side-repos.mjs';
 import { appendFeed, clip, getText, idOf, today, loadWatch, matchProblems, plain, readJSON, writeJSON, p } from './lib.mjs';
 
 const DAYS_BACK = Number(process.env.TRACK_DAYS ?? 7);
@@ -84,6 +85,9 @@ try {
     });
   }
 } catch (e) { console.warn(`cert-machine failed: ${e.message}`); }
+
+// New math repositories from OpenAI, Anthropic and Google DeepMind outside the ones ingested above.
+items.push(...await sideRepoItems(DAYS_BACK, watch));
 
 // ── 2. arXiv ─────────────────────────────────────────────────────────────────
 // The arXiv search API (export.arxiv.org) answers 403 to us since 2026-12-02, so we read the
