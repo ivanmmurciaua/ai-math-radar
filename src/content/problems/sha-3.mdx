@@ -6,7 +6,33 @@ area: "Cryptography / hash functions"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "No attack on the full 24 rounds beats the generic bounds (2^128 collisions and 2^256 preimages for SHA3-256). The best results I read are practical collisions on 5-round SHA3-224/256 and SHAKE128 (Guo et al., 2019) and a 2026 preprint with a practical collision on 6-round SHAKE128 with a 160-bit digest (Tu et al., ePrint 2026/2107), plus theoretical attacks on up to 6 rounds (ePrint 2026/3041). That is about a quarter of the rounds, and the Keccak team itself lists the contest records at 5 to 6 rounds. I found no 2026 cryptanalysis breakthrough: the two 2026 items in the daily feed (ePrint 2026/3086 and 2026/3089) are engineering papers on hardware, not attacks. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and none has anything on SHA-3. Low is not zero: the 2026 preprints show the round counts still creeping up."
+riskNote: "No attack on the full 24 rounds beats the generic bounds. Practical collisions reach 5 rounds (SHA3-256) and 6 rounds (SHAKE128, short digest), about a quarter of the rounds, though the count keeps creeping up."
+riskDetail: "No attack on the full 24 rounds beats the generic bounds (2^128 collisions and 2^256 preimages for SHA3-256). The best results I read are practical collisions on 5-round SHA3-224/256 and SHAKE128 (Guo et al., 2019) and a 2026 preprint with a practical collision on 6-round SHAKE128 with a 160-bit digest (Tu et al., ePrint 2026/2107), plus theoretical attacks on up to 6 rounds (ePrint 2026/3041). That is about a quarter of the rounds, and the Keccak team itself lists the contest records at 5 to 6 rounds. I found no 2026 cryptanalysis breakthrough: the two 2026 items in the daily feed (ePrint 2026/3086 and 2026/3089) are engineering papers on hardware, not attacks. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and none has anything on SHA-3. Low is not zero: the 2026 preprints show the round counts still creeping up."
+variants:
+  - name: "SHA3-256"
+    usedIn: "General-purpose hash, ML-KEM H function"
+    security: "256-bit output; 2^128 collisions, 2^256 preimages"
+    risk: 3
+    note: "Practical collisions only to 5 rounds; the 2026 6-round work gives near-collisions."
+    source: "https://doi.org/10.6028/NIST.FIPS.202"
+  - name: "SHA3-512"
+    usedIn: "ML-KEM G function, high-margin hashing"
+    security: "512-bit output; capacity 1024"
+    risk: 2
+    note: "The page lists no attack on it; its capacity and output are the largest of the four hash functions."
+    source: "https://doi.org/10.6028/NIST.FIPS.202"
+  - name: "SHAKE128"
+    usedIn: "ML-KEM matrix expansion, ML-DSA"
+    security: "XOF; collision strength min(d/2, 128)"
+    risk: 3
+    note: "Most attacked: practical 6-round collision, but only with a 160-bit digest (ePrint 2026/2107)."
+    source: "https://eprint.iacr.org/2026/2107"
+  - name: "SHAKE256"
+    usedIn: "ML-KEM PRF and J, ML-DSA hashing"
+    security: "XOF; collision strength min(d/2, 256)"
+    risk: 3
+    note: "Only theoretical collisions on 4 to 6 rounds (ePrint 2026/3041), no colliding messages given."
+    source: "https://eprint.iacr.org/2026/3041"
 year:
   posed: 2008
 solvers: []

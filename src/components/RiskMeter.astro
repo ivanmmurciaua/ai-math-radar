@@ -2,8 +2,8 @@
 import { riskBand } from './labels';
 import { url } from './url';
 /** Gauge for "how likely is this to break soon" (0–100). */
-interface Props { value: number; note?: string; compact?: boolean }
-const { value, note, compact = false } = Astro.props;
+interface Props { value: number; note?: string; detail?: string; compact?: boolean }
+const { value, note, detail, compact = false } = Astro.props;
 const { word, color } = riskBand(value);
 // Compact gauges live inside card links (ProblemCard): a nested <a> would make the browser split the card,
 // so only the full gauge links to the legend.
@@ -14,6 +14,7 @@ const { word, color } = riskBand(value);
     : <a class="eyebrow" href={url('/#legend')} title="How to read the gauge and the labels">Break risk ⓘ</a>}<span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
   <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
   {!compact && note && <p class="muted note">{note}</p>}
+  {!compact && detail && <details class="detail"><summary>Why this number</summary><p class="muted">{detail}</p></details>}
 </div>
 <style>
   .risk { display: grid; gap: .35rem; }
@@ -21,5 +22,7 @@ const { word, color } = riskBand(value);
   .bar { height: 6px; background: var(--bg-3); border-radius: 99px; overflow: hidden; }
   .bar span { display: block; height: 100%; border-radius: 99px; }
   .note { margin: .2rem 0 0; font-size: .85rem; }
+  .detail summary { cursor: pointer; font-size: .8rem; color: var(--accent-2); }
+  .detail p { font-size: .85rem; margin: .4rem 0 0; }
   .compact .head .mono { font-size: .75rem; }
 </style>

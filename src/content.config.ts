@@ -17,7 +17,19 @@ const problems = defineCollection({
     // Verification level of the strongest claim that exists today
     verification: z.enum(['peer-reviewed', 'lean-verified', 'lean-partial', 'manuscript', 'none']),
     breakRisk: z.number().min(0).max(100),   // 0 = nobody close, 100 = already broken
-    riskNote: z.string(),                    // why that number
+    // why that number: a TL;DR of one or two sentences, shown under the gauge and in tooltips
+    riskNote: z.string().max(240),
+    riskDetail: z.string().optional(),       // the full reasoning, shown folded under "Why this number"
+    // Concrete variants of the problem (curves, key sizes, parameter sets) whose risk differs
+    variants: z.array(z.object({
+      name: z.string(),                      // e.g. "P-256 (secp256r1)"
+      usedIn: z.string(),                    // where it is deployed, short
+      security: z.string().optional(),       // e.g. "128-bit classical"
+      status: z.enum(['solved', 'open', 'claimed', 'disproved', 'partial', 'broken']).default('open'),
+      risk: z.number().min(0).max(100),
+      note: z.string().max(200),             // one line, why this variant differs
+      source: z.string().url().optional(),
+    })).default([]),
     year: z.object({ posed: z.number(), solved: z.number().optional() }),
     solvers: z.array(z.string()).default([]),
     leanGraph: z.string().optional(),        // name of src/data/lean/<x>.json

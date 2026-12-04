@@ -6,7 +6,27 @@ area: "Cryptography / block ciphers"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and I could not find an independent check yet, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+riskNote: "No full-cipher attack is near practical: the best saves a factor of about 4 on AES-128, and the 2026 7-round result is reduced-round and paper-only, so the break risk stays at 3."
+riskDetail: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and I could not find an independent check yet, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+variants:
+  - name: "AES-128"
+    usedIn: "TLS, disk encryption, most deployments"
+    security: "128-bit key; Grover about 2^64 sequential steps"
+    risk: 3
+    note: "The 2026 7-round attack (200 to 800 times faster) targets AES-128; the best full-cipher result is the 2011 biclique at 2^126.1."
+    source: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+  - name: "AES-192"
+    usedIn: "Less common; allowed alongside 128 and 256 by NIST"
+    security: "192-bit key"
+    risk: 2
+    note: "Biclique at 2^189.7 and related-key attacks only; the 2026 result is on AES-128, not this size."
+    source: "https://eprint.iacr.org/2011/449"
+  - name: "AES-256"
+    usedIn: "Long-lived secrets, many cautious deployments"
+    security: "256-bit key; Grover about 2^128 sequential steps"
+    risk: 2
+    note: "The 2^99.5 related-key attack needs related keys, which normal use does not allow; single-key biclique is 2^254.4."
+    source: "https://eprint.iacr.org/2009/317"
 year:
   posed: 2001
 solvers: []

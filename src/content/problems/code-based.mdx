@@ -6,7 +6,45 @@ area: "Cryptography / post-quantum"
 status: open
 verification: manuscript
 breakRisk: 40
-riskNote: "I found no practical break of any standardised or proposed parameter set of Classic McEliece or HQC, so the status is open. The risk is well above that of SHA-256 or AES because of a real asymptotic result: ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun, August 2026) gives a provable classical distinguisher for Goppa-McEliece public keys in time n^O(log n), which the authors say applies to all Classic McEliece parameter sets considered in the NIST process, plus heuristic decryption and key-recovery attacks. Its authors call the concrete estimates improved but not yet practical, and a follow-up (ePrint 2026/1984) lowers the estimated key-recovery cost but still calls it nowhere near practical, with heuristic steps tested only on small keys. Both are manuscripts, not peer reviewed. The cap is not 85 because nothing concrete is broken; it is 40 rather than 15 because a quasi-polynomial attack on the assumption itself is exactly the kind of thing that later gets sharpened. HQC, the NIST-selected code-based KEM, is a different construction and I found nothing against it. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on this problem."
+riskNote: "No practical break of any parameter set, but a 2026 manuscript gives a quasipolynomial distinguisher for Classic McEliece keys and heuristic key recovery. HQC is a different construction and nothing was found against it."
+riskDetail: "I found no practical break of any standardised or proposed parameter set of Classic McEliece or HQC, so the status is open. The risk is well above that of SHA-256 or AES because of a real asymptotic result: ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun, August 2026) gives a provable classical distinguisher for Goppa-McEliece public keys in time n^O(log n), which the authors say applies to all Classic McEliece parameter sets considered in the NIST process, plus heuristic decryption and key-recovery attacks. Its authors call the concrete estimates improved but not yet practical, and a follow-up (ePrint 2026/1984) lowers the estimated key-recovery cost but still calls it nowhere near practical, with heuristic steps tested only on small keys. Both are manuscripts, not peer reviewed. The cap is not 85 because nothing concrete is broken; it is 40 rather than 15 because a quasi-polynomial attack on the assumption itself is exactly the kind of thing that later gets sharpened. HQC, the NIST-selected code-based KEM, is a different construction and I found nothing against it. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on this problem."
+variants:
+  - name: "mceliece348864"
+    usedIn: "Classic McEliece, NIST category 1; ISO consideration"
+    security: "category 1; public key 261,120 bytes"
+    risk: 40
+    note: "The 2026 distinguisher applies to all sets; category 1 is the smallest and the likeliest to be reached first, but no per-set figure was read."
+    source: "https://eprint.iacr.org/2026/1630"
+  - name: "mceliece460896"
+    usedIn: "Classic McEliece, larger set"
+    security: "public key 524,160 bytes"
+    risk: 40
+    note: "Same exposure as mceliece348864: the authors say the attack applies to all NIST-process parameter sets."
+    source: "https://eprint.iacr.org/2026/1630"
+  - name: "mceliece6688128"
+    usedIn: "Classic McEliece, larger set"
+    security: "public key 1,044,992 bytes"
+    risk: 40
+    note: "Same exposure as mceliece348864; key-recovery estimates are not given per set in the abstracts read."
+    source: "https://eprint.iacr.org/2026/1984"
+  - name: "mceliece8192128"
+    usedIn: "Classic McEliece, largest set"
+    security: "public key 1,357,824 bytes"
+    risk: 40
+    note: "Same exposure as mceliece348864; asymptotic result, not concrete per set."
+    source: "https://eprint.iacr.org/2026/1984"
+  - name: "HQC-128"
+    usedIn: "NIST-selected KEM (FIPS 207 not yet published)"
+    security: "quasi-cyclic syndrome decoding; public key 2,241 bytes"
+    risk: 10
+    note: "Not covered by the McEliece attack; the lower number reflects no attack found and a standard still unpublished, a judgment not a measurement."
+    source: "https://pqc-hqc.org/"
+  - name: "HQC-256"
+    usedIn: "NIST-selected KEM (FIPS 207 not yet published)"
+    security: "quasi-cyclic syndrome decoding; public key 7,237 bytes"
+    risk: 10
+    note: "Same exposure as HQC-128: same construction, larger parameters."
+    source: "https://pqc-hqc.org/"
 year:
   posed: 1978
 solvers: []

@@ -6,7 +6,51 @@ area: "Cryptography / lattices"
 status: partial
 verification: lean-verified
 breakRisk: 30
-riskNote: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone."
+riskNote: "The 2026 quantum Module-LWE algorithm is galactic and asymptotic: its authors say it is not practical for ML-KEM and ML-DSA parameters and the standards are not broken, but the asymptotic safety argument is weakened."
+riskDetail: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone."
+variants:
+  - name: "ML-KEM-512"
+    usedIn: "Key encapsulation (FIPS 203), module rank 2"
+    security: "NIST category 1"
+    status: open
+    risk: 30
+    note: "Same exposure as the other ML-KEM sets; the bound grows as rank^8, but the algorithm is galactic for every parameter set."
+    source: "https://csrc.nist.gov/pubs/fips/203/final"
+  - name: "ML-KEM-768"
+    usedIn: "Key encapsulation (FIPS 203), module rank 3"
+    security: "NIST category 3"
+    status: open
+    risk: 30
+    note: "Same exposure as ML-KEM-512; no parameter set is claimed attackable."
+    source: "https://csrc.nist.gov/pubs/fips/203/final"
+  - name: "ML-KEM-1024"
+    usedIn: "Key encapsulation (FIPS 203), module rank 4"
+    security: "NIST category 5"
+    status: open
+    risk: 30
+    note: "Same exposure as ML-KEM-512; no parameter set is claimed attackable."
+    source: "https://csrc.nist.gov/pubs/fips/203/final"
+  - name: "ML-DSA-44"
+    usedIn: "Signatures (FIPS 204), matrix 4x4"
+    security: "NIST category 2"
+    status: open
+    risk: 30
+    note: "Same module-lattice family as ML-KEM. The result covers search Module-LWE; the page does not say it covers the signature hardness assumptions."
+    source: "https://csrc.nist.gov/pubs/fips/204/final"
+  - name: "ML-DSA-65"
+    usedIn: "Signatures (FIPS 204), matrix 6x5"
+    security: "NIST category 3"
+    status: open
+    risk: 30
+    note: "Same exposure as ML-DSA-44. The HAWK attack does not apply to ML-DSA (per Anthropic's paper, see HAWK page)."
+    source: "https://csrc.nist.gov/pubs/fips/204/final"
+  - name: "ML-DSA-87"
+    usedIn: "Signatures (FIPS 204), matrix 8x7"
+    security: "NIST category 5"
+    status: open
+    risk: 30
+    note: "Same exposure as ML-DSA-44; larger rank only makes the galactic bound larger."
+    source: "https://csrc.nist.gov/pubs/fips/204/final"
 year:
   posed: 2005
 solvers:

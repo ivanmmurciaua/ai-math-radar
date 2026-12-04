@@ -6,7 +6,33 @@ area: "Cryptography / hash functions"
 status: open
 verification: none
 breakRisk: 5
-riskNote: "No attack on the full 64 steps beats the generic bounds (2^128 for collisions, 2^256 for preimages). The best published results I read are a practical semi-free-start collision on 39 steps (Li, Liu and Wang, EUROCRYPT 2024) and a theoretical preimage attack on 42 steps at 2^251.7 (Aoki et al., 2009). I found no 2026 SHA-2 cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in the recent IACR ePrint feed. Posts that an AI broke SHA-256 in late November 2026 cite no paper and were rated noise by this site's tracker. Low is not zero: SHA-1 fell the same way, slowly and then in public."
+riskNote: "No attack on the full 64 steps beats the generic bounds. The best results reach 39 steps (collision, free start) and 42 steps (preimage, 2^251.7), and AI-break rumours cite no paper."
+riskDetail: "No attack on the full 64 steps beats the generic bounds (2^128 for collisions, 2^256 for preimages). The best published results I read are a practical semi-free-start collision on 39 steps (Li, Liu and Wang, EUROCRYPT 2024) and a theoretical preimage attack on 42 steps at 2^251.7 (Aoki et al., 2009). I found no 2026 SHA-2 cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in the recent IACR ePrint feed. Posts that an AI broke SHA-256 in late November 2026 cite no paper and were rated noise by this site's tracker. Low is not zero: SHA-1 fell the same way, slowly and then in public."
+variants:
+  - name: "SHA-224"
+    usedIn: "Truncated SHA-256 state, less common"
+    security: "224-bit output; generic collision bound 2^112"
+    risk: 6
+    note: "Smallest margin of the family; a practical free-start collision exists for 40-step SHA-224 (reduced steps only)."
+    source: "https://eprint.iacr.org/2024/349"
+  - name: "SHA-256"
+    usedIn: "Bitcoin, TLS certificates, git objects, most signatures"
+    security: "256-bit output; generic 2^128 collisions, 2^256 preimages"
+    risk: 5
+    note: "Reduced-step results only: 39-step semi-free-start collision and 42-step preimage at 2^251.7."
+    source: "https://doi.org/10.6028/NIST.FIPS.180-4"
+  - name: "SHA-384"
+    usedIn: "TLS cipher suites, some certificates and signatures"
+    security: "384-bit output; generic collision bound 2^192"
+    risk: 4
+    note: "Same design family; the page lists no attack on it, and the longer output gives more margin than SHA-256."
+    source: "https://doi.org/10.6028/NIST.FIPS.180-4"
+  - name: "SHA-512"
+    usedIn: "SHA-512-based signatures and KDFs, SHA-2 on 64-bit CPUs"
+    security: "512-bit output; generic collision bound 2^256"
+    risk: 4
+    note: "Same exposure as SHA-384: no attack read on it, and the largest output of the family."
+    source: "https://doi.org/10.6028/NIST.FIPS.180-4"
 year:
   posed: 2001
 solvers: []

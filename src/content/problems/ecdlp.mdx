@@ -6,7 +6,44 @@ area: "Cryptography / elliptic curves"
 status: open
 verification: none
 breakRisk: 60
-riskNote: "Updated 2026-12-04: raised from 50 to 60. On 2026-12-03 the Chrome Security Team announced that from 2027-03-15 Chrome intends to stop trusting certification-authority keys that use ECDSA P-256 (secp256r1), showing a full-page warning for sites whose certificates chain to one; replacement CAs should ideally be CNSA 1.0 compliant, and site operators are urged to move their own keys off P-256 and to use hybrid ML-KEM key agreement. This is the first concrete deadline that drops a specific curve, not only a call to migrate, but the post gives no technical reason and claims no break. Google singles out P-256 and points CAs to CNSA 1.0, which uses the larger P-384 curve, and Cloudflare cites AI-accelerated cryptanalysis rather than quantum computers for its own 2027 deadline; read together they suggest a concern about 256-bit curves specifically, but that is my inference, not something either company states. Earlier, 2026-12-03: raised from 15 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Classically the problem is untouched: for well-chosen curves the best known attack is still the generic Pollard rho, about the square root of the group order, so a 256-bit curve costs about 2^128 operations and no one has found a subexponential method, unlike factoring. The risk is quantum. Shor's algorithm solves ECDLP in polynomial time, and in 2026 Google Quantum AI and co-authors estimated that 256-bit ECDLP needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical superconducting qubits for minutes. That is a resource estimate, not a break, and no machine that can run it exists today. So the number is low, but it is not tiny: the hardware, not the mathematics, is what stands between the problem and a break, and the post-quantum standards are the planned response."
+riskNote: "Raised to 60 on 2026-12-04: Chrome will stop trusting P-256 CA keys in March 2027 and eight tech companies urge PQC migration, but no attack or break has been published."
+riskDetail: "Updated 2026-12-04: raised from 50 to 60. On 2026-12-03 the Chrome Security Team announced that from 2027-03-15 Chrome intends to stop trusting certification-authority keys that use ECDSA P-256 (secp256r1), showing a full-page warning for sites whose certificates chain to one; replacement CAs should ideally be CNSA 1.0 compliant, and site operators are urged to move their own keys off P-256 and to use hybrid ML-KEM key agreement. This is the first concrete deadline that drops a specific curve, not only a call to migrate, but the post gives no technical reason and claims no break. Google singles out P-256 and points CAs to CNSA 1.0, which uses the larger P-384 curve, and Cloudflare cites AI-accelerated cryptanalysis rather than quantum computers for its own 2027 deadline; read together they suggest a concern about 256-bit curves specifically, but that is my inference, not something either company states. Earlier, 2026-12-03: raised from 15 to 50. On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing U.S. government guidance to migrate to NIST's post-quantum standards as soon as possible. The statement names no algorithm and claims no break. Cloudflare's CEO, in posts on X reported by the press, told users to assume anything using RSA or elliptic-curve cryptography is affected and said there is something he cannot share yet. No paper, no technical details and no public break exist so far, so this is a strong but unverified signal, not a result. Before: Classically the problem is untouched: for well-chosen curves the best known attack is still the generic Pollard rho, about the square root of the group order, so a 256-bit curve costs about 2^128 operations and no one has found a subexponential method, unlike factoring. The risk is quantum. Shor's algorithm solves ECDLP in polynomial time, and in 2026 Google Quantum AI and co-authors estimated that 256-bit ECDLP needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical superconducting qubits for minutes. That is a resource estimate, not a break, and no machine that can run it exists today. So the number is low, but it is not tiny: the hardware, not the mathematics, is what stands between the problem and a break, and the post-quantum standards are the planned response."
+variants:
+  - name: "P-256 (secp256r1)"
+    usedIn: "TLS and CA certificates, WebAuthn ES256 credentials"
+    security: "128-bit classical (256-bit curve)"
+    status: open
+    risk: 60
+    note: "The only curve named in a deadline: Chrome stops trusting P-256 CA keys on 2027-03-15. No attack on the curve is claimed."
+    source: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  - name: "secp256k1"
+    usedIn: "Bitcoin and Ethereum signatures"
+    security: "128-bit classical (256-bit curve)"
+    status: open
+    risk: 55
+    note: "The curve of the only published Shor estimate (<1,200 logical qubits, <90M Toffoli), but no deadline names it."
+    source: "https://arxiv.org/abs/2603.28846"
+  - name: "Curve25519 (X25519, Ed25519)"
+    usedIn: "SSH, TLS key agreement with ML-KEM (X25519MLKEM768), EdDSA signatures"
+    security: "about 128-bit classical (RFC 7748)"
+    status: open
+    risk: 50
+    note: "Same 255-bit size class, no named deadline; Chrome still recommends X25519 inside the ML-KEM hybrid, where the post-quantum half protects it."
+    source: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  - name: "P-384 (secp384r1)"
+    usedIn: "CNSA 1.0 TLS and X.509 profile; suggested for replacement CAs"
+    security: "192-bit classical (SP 800-57)"
+    status: open
+    risk: 40
+    note: "Chrome points CAs to CNSA 1.0 (P-384). Shor still breaks it; the paper says the cost grows only polylogarithmically with size."
+    source: "https://www.rfc-editor.org/rfc/rfc9151"
+  - name: "P-521 (secp521r1)"
+    usedIn: "Largest curve in TLS"
+    security: "256-bit classical (SP 800-57)"
+    status: open
+    risk: 35
+    note: "Needs a slightly larger quantum computer than a 256-bit curve, per the paper; same Shor exposure and no deadline."
+    source: "https://arxiv.org/abs/2603.28846"
 year:
   posed: 1985
 solvers: []

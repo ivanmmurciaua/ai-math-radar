@@ -1,0 +1,43 @@
+---
+/** Per-variant break risk: curves, key sizes or parameter sets of the same problem rarely share one number. */
+import { STATUS, riskBand } from './labels';
+interface V { name: string; usedIn: string; security?: string; status: keyof typeof STATUS; risk: number; note: string; source?: string }
+const { variants } = Astro.props as { variants: V[] };
+---
+{variants.length > 0 && (
+  <div class="variants card">
+    <div class="eyebrow">Variants · break risk of each</div>
+    <table>
+      <thead><tr><th>Variant</th><th>Used in</th><th>Security</th><th>Risk</th><th>Why it differs</th></tr></thead>
+      <tbody>
+        {variants.map((v) => {
+          const b = riskBand(v.risk);
+          const s = STATUS[v.status];
+          return (
+            <tr>
+              <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}</td>
+              <td>{v.usedIn}</td>
+              <td class="mono sec">{v.security ?? '—'}</td>
+              <td class="risk"><span class="mono" style={`color:${b.color}`}>{v.risk}</span><span class="bar"><span style={`width:${v.risk}%;background:${b.color}`}></span></span></td>
+              <td class="muted">{v.note}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+)}
+<style>
+  .variants { margin-top: 1rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: .5rem; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .5rem; border-bottom: 1px solid var(--line); }
+  td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .name { white-space: nowrap; }
+  .st { font-family: var(--sans); font-size: .75rem; }
+  .sec { font-size: .78rem; white-space: nowrap; }
+  .risk { white-space: nowrap; }
+  .risk .mono { display: inline-block; width: 2.2em; }
+  .bar { display: inline-block; vertical-align: middle; width: 48px; height: 5px; background: var(--bg-3); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; }
+</style>

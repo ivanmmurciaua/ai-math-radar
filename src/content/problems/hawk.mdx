@@ -6,7 +6,30 @@ area: "Cryptography / post-quantum"
 status: broken
 verification: manuscript
 breakRisk: 100
-riskNote: "Broken in the sense that the designers accepted: the attack paper (Anthropic, 2026-07-28) lowers key recovery for HAWK-512 from about 2^150 to at most 2^108 gates and for HAWK-1024 from about 2^288 to at most 2^182 in the gate-count model of the specification, and the designers withdrew the scheme on 2026-07-29, writing that it is insecure and should not be used. I give 100 because the designers themselves acknowledged the result, but the paper I read is a posted PDF, not a peer-reviewed publication, so the verification label says manuscript. Broken does not mean someone computed 2^108 gates: that is still far beyond any real computation. It means the cost fell well below the security level the scheme was meant to give. The authors did recover real keys for HAWK-256, a challenge parameter set. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on HAWK."
+riskNote: "Broken: Anthropic's key-recovery attack (2026-07-28) cut the cost far below the claimed level and the designers withdrew HAWK on 2026-07-29. It is a manuscript, and 2^108 gates is still not computable today."
+riskDetail: "Broken in the sense that the designers accepted: the attack paper (Anthropic, 2026-07-28) lowers key recovery for HAWK-512 from about 2^150 to at most 2^108 gates and for HAWK-1024 from about 2^288 to at most 2^182 in the gate-count model of the specification, and the designers withdrew the scheme on 2026-07-29, writing that it is insecure and should not be used. I give 100 because the designers themselves acknowledged the result, but the paper I read is a posted PDF, not a peer-reviewed publication, so the verification label says manuscript. Broken does not mean someone computed 2^108 gates: that is still far beyond any real computation. It means the cost fell well below the security level the scheme was meant to give. The authors did recover real keys for HAWK-256, a challenge parameter set. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on HAWK."
+variants:
+  - name: "HAWK-256 (challenge)"
+    usedIn: "Challenge parameter set, not for deployment"
+    security: "block size 211 down to 129"
+    status: broken
+    risk: 100
+    note: "Keys were recovered end to end in a few hours on one server; the recovered keys passed the reference check."
+    source: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+  - name: "HAWK-512"
+    usedIn: "Level 1 target, withdrawn"
+    security: "claimed level 1; 2^150 gates before"
+    status: broken
+    risk: 100
+    note: "Key recovery drops from about 2^150 to at most 2^108 gates, well below the level it claims."
+    source: "https://www.anthropic.com/document/hawk_key_recovery.pdf"
+  - name: "HAWK-1024"
+    usedIn: "Higher-level set, withdrawn"
+    security: "2^288 gates before"
+    status: broken
+    risk: 100
+    note: "Drops from about 2^288 to at most 2^182 gates; still not computable today, but the designers withdrew the scheme as insecure."
+    source: "https://www.anthropic.com/document/hawk_key_recovery.pdf"
 year:
   posed: 2022
   solved: 2026

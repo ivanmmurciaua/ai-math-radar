@@ -6,7 +6,33 @@ area: "Cryptography / stream ciphers"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "The best published key-recovery attacks I read reach about 7 rounds out of 20 (7 rounds at about 2^189.7 time, Xu, Xu, Tan and Qi, ToSC 2024; a 2025 paper re-estimates that attack at 2^178.12) and about 7.25 and 7.5 rounds at higher cost. None of that is practical, and none comes near the full 20 rounds or the 2^256 brute force. I found no 2026 ChaCha cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in this site's feed; the only 2026 ePrint paper that mentions ChaCha20 (2026/3089) is an engineering paper on AI accelerators. Low is not zero: reduced-round results have preceded real breaks before, but ChaCha has kept a margin of almost 3 to 1 for years."
+riskNote: "The best attacks reach about 7 to 7.5 rounds of 20, at costs above 2^170 and never practical. Nothing in 2026 changes that."
+riskDetail: "The best published key-recovery attacks I read reach about 7 rounds out of 20 (7 rounds at about 2^189.7 time, Xu, Xu, Tan and Qi, ToSC 2024; a 2025 paper re-estimates that attack at 2^178.12) and about 7.25 and 7.5 rounds at higher cost. None of that is practical, and none comes near the full 20 rounds or the 2^256 brute force. I found no 2026 ChaCha cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in this site's feed; the only 2026 ePrint paper that mentions ChaCha20 (2026/3089) is an engineering paper on AI accelerators. Low is not zero: reduced-round results have preceded real breaks before, but ChaCha has kept a margin of almost 3 to 1 for years."
+variants:
+  - name: "ChaCha20 (RFC 8439)"
+    usedIn: "TLS 1.3, OpenSSH, WireGuard, Linux random"
+    security: "256-bit key; designed for 256-bit security"
+    risk: 3
+    note: "20 rounds against attacks that reach about 7.5; the margin is almost 3 to 1."
+    source: "https://www.rfc-editor.org/rfc/rfc8439"
+  - name: "XChaCha20-Poly1305"
+    usedIn: "WireGuard cookie replies (24-byte nonce)"
+    security: "256-bit key"
+    risk: 3
+    note: "Same exposure as ChaCha20: same round function and rounds, only the nonce handling differs."
+    source: "https://www.wireguard.com/protocol/"
+  - name: "ChaCha12"
+    usedIn: "Designer variant, out of scope of RFC 8439; deployments not checked here"
+    security: "256-bit key"
+    risk: 6
+    note: "12 rounds leave about 4.5 rounds over the best 7.5-round attack, less than the 12.5 of ChaCha20."
+    source: "https://www.rfc-editor.org/rfc/rfc8439"
+  - name: "ChaCha8"
+    usedIn: "Designer variant, out of scope of RFC 8439; deployments not checked here"
+    security: "256-bit key"
+    risk: 15
+    note: "8 rounds are barely above the 7 to 7.5 rounds the best attacks reach, so the margin is thin; no 8-round attack was read."
+    source: "https://www.rfc-editor.org/rfc/rfc8439"
 year:
   posed: 2008
 solvers: []
