@@ -1,0 +1,113 @@
+{
+  "title": "Isogeny-based cryptography: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has elliptic curves in Weierstrass form and their group law, but I found no isogenies, no supersingular curves and no modular polynomials there. No isogeny-cryptography result is formalised in Lean as far as I found.",
+  "nodes": [
+    {
+      "id": "wcurve",
+      "label": "WeierstrassCurve R",
+      "kind": "mathlib",
+      "plain": "Mathlib structure holding the coefficients of a Weierstrass equation over a commutative ring R (Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean). Every curve in this page starts here.",
+      "ref": "WeierstrassCurve"
+    },
+    {
+      "id": "group",
+      "label": "Point group law",
+      "kind": "mathlib",
+      "plain": "The nonsingular points of an elliptic curve over a field form an additive commutative group. An isogeny is a map between two such groups that is given by rational functions and respects the addition.",
+      "ref": "WeierstrassCurve.Affine.Point.instAddCommGroup"
+    },
+    {
+      "id": "zmod",
+      "label": "ZMod p",
+      "kind": "mathlib",
+      "plain": "The integers modulo p, a field when p is prime. The graphs of the first tab live over its quadratic extension F_{p^2}, which a Lean model would build on top of this.",
+      "ref": "ZMod"
+    },
+    {
+      "id": "isogeny",
+      "label": "Isogeny E → E'",
+      "kind": "def",
+      "plain": "A non-constant morphism of elliptic curves sending the point at infinity to the point at infinity; it is automatically a group homomorphism with a finite kernel. A sketch of mine, not in Mathlib (I found no isogeny definition there).",
+      "lean": "-- not in Mathlib; sketch only\nstructure Isogeny (E E' : WeierstrassCurve F) where\n  toFun : E.Point → E'.Point\n  map_add : ∀ P Q, toFun (P + Q) = toFun P + toFun Q\n  finiteKernel : {P | toFun P = 0}.Finite"
+    },
+    {
+      "id": "supersing",
+      "label": "Supersingular curve",
+      "kind": "def",
+      "plain": "A curve over a field of characteristic p whose p-torsion is trivial; equivalently its endomorphism ring is a maximal order in a quaternion algebra. Over F_p-bar there are about p/12 of them up to isomorphism, and all have j-invariant in F_{p^2}. Not in Mathlib."
+    },
+    {
+      "id": "phi2",
+      "label": "Modular polynomial Φ₂",
+      "kind": "def",
+      "plain": "The polynomial Φ_2(X, Y) of degree 3 in each variable whose roots Y, for a given j-invariant X, are the j-invariants of the three curves 2-isogenous to it. Its coefficients (1, -162000, 1488, -1, 8748000000, 40773375, -157464000000000) are the ones used by the first tab. A computed object; I found no Lean formalisation."
+    },
+    {
+      "id": "graph",
+      "label": "Isogeny graph",
+      "kind": "def",
+      "plain": "Nodes are supersingular j-invariants over F_{p^2}; there is an edge for each l-isogeny (three edges per node for l = 2). The first tab builds it with Φ_2."
+    },
+    {
+      "id": "expander",
+      "label": "Ramanujan expander",
+      "kind": "theorem",
+      "plain": "Pizer showed the supersingular l-isogeny graph is Ramanujan: its non-trivial eigenvalues are at most 2·sqrt(l) in absolute value, so random walks mix in about log(p) steps. This is the property Charles, Goren and Lauter use. Peer reviewed, not in Lean."
+    },
+    {
+      "id": "cgl",
+      "label": "CGL hash",
+      "kind": "lemma",
+      "plain": "Charles, Goren and Lauter (J. Cryptology 2009): walk along the isogeny graph, with the message bits choosing the edge; collisions give two paths between the same curves. Collision resistance depends on how hard it is to compute isogenies between supersingular curves (ePrint 2006/021, abstract read)."
+    },
+    {
+      "id": "pathprob",
+      "label": "Path-finding / endomorphism ring problem",
+      "kind": "gap",
+      "plain": "Given two supersingular curves, find an isogeny between them (equivalent, via reductions, to computing their endomorphism rings). Best generic classical algorithms: Delfs-Galbraith, about p^(1/2); in July 2026 Wesolowski gave a heuristic p^(1/3+o(1)) time and memory algorithm and Udovenko an unconditional p^(2/5+o(1)) one (both ePrint, abstracts read). Open assumption: nothing proves it is hard."
+    },
+    {
+      "id": "kani",
+      "label": "Kani's criterion",
+      "kind": "theorem",
+      "plain": "Kani's reducibility criterion says when an isogeny from a product of two elliptic curves is a product of isogenies. Used destructively in 2022 and constructively in SQIsign2D. Peer reviewed mathematics; not in Lean."
+    },
+    {
+      "id": "sidh",
+      "label": "SIDH / SIKE",
+      "kind": "lemma",
+      "plain": "Key exchange (De Feo, Jao, Plût, ePrint 2011/506) in which the public key carries a curve plus the images of torsion points. Broken in 2022 by Castryck and Decru (ePrint 2022/975), then by Maino-Martindale (2022/1026) and Robert (2022/1038)."
+    },
+    {
+      "id": "csidh",
+      "label": "CSIDH",
+      "kind": "lemma",
+      "plain": "Commutative group-action key exchange (Castryck, Lange, Martindale, Panny, Renes; ePrint 2018/383). Public key is a single curve. Quantum cost under dispute: Bonnetain-Schrottenloher (2018/537) and Peikert (2019/725) say the original parameters fall short of their targets."
+    },
+    {
+      "id": "sqisign",
+      "label": "SQIsign",
+      "kind": "lemma",
+      "plain": "Signature scheme in NIST's additional-signatures round 3 (checked on csrc.nist.gov). Specification v3.0 (2026-09-01) uses two-dimensional isogenies in the signer. NIST-I sizes: public key 83 bytes, signature 200 bytes."
+    }
+  ],
+  "edges": [
+    { "from": "wcurve", "to": "group" },
+    { "from": "group", "to": "isogeny" },
+    { "from": "zmod", "to": "supersing" },
+    { "from": "isogeny", "to": "supersing" },
+    { "from": "isogeny", "to": "phi2" },
+    { "from": "phi2", "to": "graph" },
+    { "from": "supersing", "to": "graph" },
+    { "from": "graph", "to": "expander" },
+    { "from": "expander", "to": "cgl" },
+    { "from": "graph", "to": "pathprob" },
+    { "from": "pathprob", "to": "cgl" },
+    { "from": "isogeny", "to": "kani" },
+    { "from": "kani", "to": "sidh" },
+    { "from": "pathprob", "to": "sidh" },
+    { "from": "pathprob", "to": "csidh" },
+    { "from": "pathprob", "to": "sqisign" },
+    { "from": "kani", "to": "sqisign" }
+  ]
+}

@@ -1,0 +1,142 @@
+---
+title: "HAWK signatures"
+short: "A lattice signature scheme built on the Lattice Isomorphism Problem. In July 2026 an attack found with Claude cut its key-recovery cost to about 2^108 gates for HAWK-512, and the designers withdrew it the next day."
+kind: algorithm
+area: "Cryptography / post-quantum"
+status: broken
+verification: manuscript
+breakRisk: 100
+riskNote: "Broken in the sense that the designers accepted: the attack paper (Anthropic, 2026-07-28) lowers key recovery for HAWK-512 from about 2^150 to at most 2^108 gates and for HAWK-1024 from about 2^288 to at most 2^182 in the gate-count model of the specification, and the designers withdrew the scheme on 2026-07-29, writing that it is insecure and should not be used. I give 100 because the designers themselves acknowledged the result, but the paper I read is a posted PDF, not a peer-reviewed publication, so the verification label says manuscript. Broken does not mean someone computed 2^108 gates: that is still far beyond any real computation. It means the cost fell well below the security level the scheme was meant to give. The authors did recover real keys for HAWK-256, a challenge parameter set. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and found nothing on HAWK."
+year:
+  posed: 2022
+  solved: 2026
+solvers:
+  - "Zygimantas Straznickas and Stephen A. Weis (Anthropic), with Claude as the discoverer according to the announcement"
+leanGraph: hawk
+sources:
+  - label: "HAWK designers' site: withdrawal notice, timeline and sizes (hawk-sign.info)"
+    url: "https://hawk-sign.info"
+  - label: "Anthropic, Discovering cryptographic weaknesses (post of 2026-07-28 on the HAWK attack)"
+    url: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+  - label: "Straznickas and Weis, HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1 (PDF on anthropic.com; abstract, Table 1, Section 6.1 and Appendix F read)"
+    url: "https://www.anthropic.com/document/hawk_key_recovery.pdf"
+  - label: "NIST pqc-forum thread, HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1 (2026-07-28 and 29; the announcement and replies read, the designers' message not visible in the page I read)"
+    url: "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4"
+  - label: "Ducas, Postlethwaite, Pulles and van Woerden, Hawk: Module LIP makes Lattice Signatures Fast, Compact and Simple (ePrint 2022/1155, abstract read)"
+    url: "https://eprint.iacr.org/2022/1155"
+  - label: "Jiang, Wang and Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (ePrint 2026/3129, abstract read)"
+    url: "https://eprint.iacr.org/2026/3129"
+  - label: "Cryptobriefing recap of AI-found attacks on post-quantum schemes (secondary; only its HAWK part is backed by the primary sources above)"
+    url: "https://cryptobriefing.com/ai-breaks-post-quantum-hawk-mceliece/"
+timeline:
+  - date: "2022-09-05"
+    text: "Ducas, Postlethwaite, Pulles and van Woerden post the Hawk paper on ePrint (2022/1155)."
+  - date: "2023-06-01"
+    text: "Hawk is submitted to NIST's call for additional post-quantum signatures (date from hawk-sign.info)."
+  - date: "2024-10-24"
+    text: "Round 2: Hawk is the only lattice-based scheme among 14 (hawk-sign.info)."
+  - date: "2026-05-14"
+    text: "Round 3: Hawk is one of 9 schemes (hawk-sign.info)."
+  - date: "2026-06"
+    text: "Anthropic says it shared the attack with the HAWK authors in June (its post of 2026-07-28)."
+  - date: "2026-07-28"
+    text: "Straznickas and Weis publish the key-recovery reduction and announce it on the NIST pqc-forum: HAWK-512 from 2^150 to 2^108 gates, HAWK-1024 from 2^288 to 2^182, and a real key recovery for the HAWK-256 challenge set."
+  - date: "2026-07-29"
+    text: "The designers withdraw Hawk and write on their site that it is insecure and should not be used."
+  - date: "2026-11-30"
+    text: "ePrint 2026/3129 claims a quasi-polynomial quantum algorithm for search Z^n-LIP (manuscript, abstract read)."
+tags: ["post-quantum", "signatures", "lattice isomorphism problem", "LIP", "HAWK", "NIST additional signatures", "key recovery", "Anthropic"]
+---
+import HawkViz from '../../components/viz/HawkViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/hawk.json';
+
+<HawkViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+Imagine a huge sheet of graph paper with a dot at every crossing. You hold a secret: a pair of short, perfectly square rulers that measure the paper easily. To show everyone you own them, you publish a long list of numbers that describes your rulers' shape, but only through the ugly tilted rulers they could be rewritten as. Anyone who could turn the ugly description back into the neat square rulers would own your secret.
+
+HAWK is a way of signing messages with this trick. It was quick, and its signatures were small. In 2026 an AI found that the ugly description leaks a hidden symmetry. Using it, the job of finding the square rulers is about as hard as a problem half the size. The designers had counted on the bigger problem, so on their own scale the lock was much weaker than promised, and they took the scheme off the table the next day.
+
+Weaker does not mean open. Picking this lock still takes a number of steps that no real computer can do. It simply takes far fewer steps than the lock was meant to need.
+</Level>
+
+<Level id="eli18">
+A lattice is every integer combination of some basis vectors. The simplest lattice is $\mathbb{Z}^n$, the integer grid. Take a basis written as the columns of a matrix $U$ with integer entries and determinant $\pm 1$ (a unimodular matrix). Its columns generate exactly the same grid, just described in a slanted way. The Gram matrix $Q = U^{\top}U$ records the lengths and angles of those columns. This is the public key of HAWK, and $U$ is the secret key. Recovering any $U'$ with $U'^{\top}U' = Q$ is the Lattice Isomorphism Problem (LIP) for $\mathbb{Z}^n$: find a way to see the slanted description as the plain grid.
+
+In two dimensions this is easy. The first tab above lets you scramble a basis of $\mathbb{Z}^2$ and then undo it with Lagrange-Gauss reduction, which repeatedly subtracts the best integer multiple of the shorter vector from the longer one, like the Euclidean algorithm. In hundreds of dimensions no such shortcut is known, and the best attacks use lattice reduction (BKZ), whose cost grows exponentially with a block size $\beta$.
+
+Signing is where $\mathbb{Z}^n$ pays off. To sign, you hash the message to a target point and use your good basis to sample a lattice point close to it. Sampling Gaussian points of $\mathbb{Z}^n$ is easy, so signing needs no floating-point arithmetic and no rejection sampling. The designers reported signing about four times faster than Falcon and signatures about 15% smaller (abstract of ePrint 2022/1155). HAWK was one of 9 schemes in round 3 of NIST's additional signature process.
+
+What happened in 2026: on 2026-07-28 Anthropic published a key-recovery attack that was found with Claude. It uses a hidden symmetry of the key lattice, the Galois map $\zeta \mapsto -\zeta$ on the cyclotomic ring, to turn key recovery for a scheme of degree $n$ into shortest-vector problems in dimension about $n/2$, instead of about $n$. The second tab shows the effect on cost: a halving of the block size is a large drop in the exponent. For HAWK-512 the estimated cost goes from about $2^{150}$ to about $2^{108}$ gates, and for HAWK-1024 from about $2^{288}$ to $2^{182}$. The designers withdrew HAWK the next day.
+
+Falcon and ML-DSA are not affected, according to the announcement on the NIST mailing list and the paper's appendix on Falcon. The attack needs HAWK's public Gram matrix and a determinant-1 secret basis; Falcon publishes neither.
+</Level>
+
+<Level id="tech">
+## The scheme
+
+HAWK (Ducas, Postlethwaite, Pulles and van Woerden, ePrint 2022/1155) is a hash-and-sign signature based on module LIP. Let $R_n = \mathbb{Z}[\zeta]$, with $\zeta$ a primitive $2^{\ell}$-th root of unity, so $n = 2^{\ell-1}$ is the ring degree. The secret key is a matrix $B \in SL_2(R_n)$ with $\det B = 1$, a basis of the standard lattice $R_n^2$. The public key is the Hermitian Gram matrix $Q = B^{*}B$, where $^{*}$ is the conjugate transpose. Key recovery means finding any $B'$ with $B'^{*}B' = Q$: such a $B'$ can sign in place of $B$ (attack paper, Section 2). The trivial lattice $\mathbb{Z}^{2n}$ is the target, so Gaussian sampling is simple, which is the point of the design. The parameter sets are HAWK-512 and HAWK-1024, targeting NIST levels 1 and 5; HAWK-256 is a challenge set. From hawk-sign.info: HAWK-512 public key 1024 bytes and signature 555 bytes; HAWK-1024 public key 2440 bytes and signature 1221 bytes. The designers' paper also gives a worst-case to average-case reduction for module LIP and reduces forgery to a problem called one more short vector (abstract read).
+
+## The 2026 attack
+
+Straznickas and Weis (Anthropic, 2026-07-28) prove an unconditional, deterministic reduction from HAWK-$n$ key recovery to $\mathrm{poly}(n)$ calls to an exact SVP oracle in dimension $n/2 + 1$. In outline, as I read the abstract and overview:
+
+1. Besides complex conjugation, the field has a second order-2 Galois involution $\tau:\zeta \mapsto -\zeta$. The cocycle $V_\tau = B^{-1}\tau(B)$ is a shortest vector of a publicly computable lattice of rank $n$ built from $Q$ alone.
+2. That lattice is isometric, up to scaling, to $\mathbb{Z}^{n/2+1} \oplus \sqrt{2}\,\mathbb{Z}^{n/2-1}$ (Proposition 4.5). Ducas's block reduction (his 2023 provable reduction for $\mathbb{Z}^n$ with block size $n/2$) finds its shortest vectors with SVP calls in dimension $n/2+1$.
+3. From $V_\tau$, the descent of van Gent and Pulles recovers an equivalent secret key.
+
+Before, the designers set block sizes $\beta_{\mathrm{key}} \in \{211, 452, 940\}$ for HAWK-256, 512 and 1024 (from their Table 7, as quoted by the paper). The attack replaces them by oracle dimensions $129$, $257$ and $513$.
+
+## Numbers I confirmed in the paper
+
+| Set | Block size, spec | Block size, attack | Core-SVP, spec | Core-SVP, attack | Total gates, spec | Total gates, attack |
+|---|---|---|---|---|---|---|
+| HAWK-256 (challenge) | 211 | 129 | $2^{62}$ | $2^{38}$ | not given by the spec | not given |
+| HAWK-512 | 452 | 257 | $2^{132}$ | $2^{75}$ | $2^{150}$ | $2^{108}$ at most |
+| HAWK-1024 | 940 | 513 | $2^{274}$ | $2^{150}$ | $2^{288}$ | $2^{182}$ at most |
+
+The core-SVP column is the paper's own conversion $2^{0.292\beta}$ (the classical sieve rule of Becker, Ducas, Gama and Laarhoven); the specification reports block sizes and gate counts only. The total gates come from the model of Albrecht, Gheorghiu, Postlethwaite and Schanck, as in the specification. The paper says only SVP-oracle calls are priced, on both sides. It also gives a heuristic estimate that goes lower, about $2^{80.8}$ and $2^{146.5}$ gates, which I do not use as the headline.
+
+An important distinction for non-experts: $2^{108}$ gates is not something anyone can compute. Calling HAWK broken means the cost dropped well below the security level it claims (level 1 for HAWK-512). The authors also ran the attack on HAWK-256, a challenge parameter set, and recovered secret keys end to end in a few hours on one server; the recovered keys passed the reference sign and verify check.
+
+## Status and review
+
+The designers' site says the scheme is withdrawn and "Hawk is insecure and should not be used", crediting Anthropic's attack. The announcement on the NIST pqc-forum thanks the HAWK team for verifying the result, and another poster in the thread said it "checks out independently" (the HAWK team's own message was not visible in the page I read). The attack paper is a PDF on Anthropic's site; I did not find a peer-reviewed publication or an ePrint number, so I label it manuscript.
+
+## What is not affected
+
+The announcement says the result "does not impact Falcon, ML-DSA, or other lattice-based schemes", and Appendix F of the paper explains that Falcon escapes for two structural reasons: it publishes $h = g f^{-1} \bmod q$ rather than a Gram matrix, and its secret basis has determinant $q \neq 1$. The paper adds that conductors of the form $p^k$ or $2p^k$ ($p$ an odd prime) evade the construction, and that many other composite conductors probably do not (Section 7, stated as an expectation). I did not independently analyse any of this.
+
+## A second hit on the assumption (manuscript)
+
+ePrint 2026/3129, Jiang, Wang and Wang (Tsinghua), received 2026-11-30, is a quantum algorithm for the unique orthogonal decomposition of a lattice given by a positive definite rational Gram matrix. From the abstract (read, not the full paper): in rank $n$ and input bit length $\ell$ it returns bases of the indecomposable summands with probability at least $2/3$ in $\exp(O(\log^2(n+2)))\,\mathrm{poly}(\ell)$ elementary operations, and in particular it solves the search version of the $\mathbb{Z}^n$ lattice isomorphism problem within the same bound. That is the problem HAWK's key recovery is a module version of, so it is a separate attack on the same family of assumptions. It is a quantum, asymptotic claim in a manuscript, I did not check its proofs, and I did not read what it says about HAWK specifically. The Lattices page of this site describes Anthropic's related Lean-checked 2026 papers that find orthonormal bases of rotations of $\mathbb{Z}^m$.
+
+## What this teaches
+
+The scheme survived three years of public scrutiny and two NIST rounds, and a symmetry in the key structure (not a new reduction algorithm) was enough to halve the effective dimension. NIST's own round-2 report is quoted in the paper as encouraging more analysis of the module-LIP assumption in cyclotomic fields, so the question was already on the table. The cost of the attack was reported by Anthropic as about 60 hours of work and about 100,000 USD of API cost.
+</Level>
+
+<Level id="lean">
+I found no Lean formalization of HAWK, of the Lattice Isomorphism Problem or of the 2026 key-recovery reduction. I checked the file lists of google-deepmind/formal-conjectures, openai/math and anthropics/formal-math; none touches this problem. The attack paper is a LaTeX PDF with proofs on paper, and the authors point to demo code (the anthropics/cryptography-research-demo repository, as named in Anthropic's post; I did not open it) that recovers HAWK-256 keys. A running demo checks one parameter set; it proves nothing about HAWK-512.
+
+In Mathlib I verified that three ingredients exist: `Matrix.GeneralLinearGroup` (the unimodular matrices are the integer ones with determinant $\pm 1$), `Matrix.PosDef` (Gram matrices of bases) and `IsZLattice`. None of them states when two lattices are isomorphic, nor anything about shortest vectors or Gaussian sampling. To state the problem in Lean, one would write something like the following, which is a sketch and not code taken from any project.
+
+```lean
+-- Search LIP for Z^n: given a Gram matrix Q, find a unimodular U with Uᵀ U = Q.
+def SearchZLIP (n : ℕ) (Q : Matrix (Fin n) (Fin n) ℤ) : Prop :=
+  ∃ U : Matrix.GeneralLinearGroup (Fin n) ℤ, (U : Matrix _ _ ℤ).transpose * (U : Matrix _ _ ℤ) = Q
+```
+
+What the map below shows: gray nodes are Mathlib names I checked exist. Pink is the gap: no Lean statement of key recovery, of the reduction or of a secure variant. The green nodes are results (the reduction in the attack paper, the cost estimate, the HAWK-256 recovery, and the manuscript on quantum Z^n-LIP). They are checked on paper or by running code, not in Lean. The graph is a map of the problem and not an extracted Lean project.
+
+The attack is also a good example of what Lean does not give here. A formal proof of the reduction would show that the algorithm is correct, but the gate-count claim $2^{108}$ depends on a cost model for sieving, outside any formal statement of the reduction.
+
+<LeanGraph client:visible data={graph} />
+</Level>
+
+</Levels>
