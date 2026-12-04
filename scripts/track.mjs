@@ -170,8 +170,9 @@ try {
 // ── Industry and government news: security warnings reach us here before any paper ──
 // Added on 2026-12-03 after the eight-company post-quantum statement was missed. Only items about
 // cryptography or quantum computing, or that match a watched problem, get in. (CISA's feed rejects
-// automated clients, and we do not disguise the tracker as a browser.)
-const CRYPTO_HINTS = /post[- ]quantum|quantum|cryptograph|encryption|\bRSA\b|elliptic|\bPQC\b|ML-KEM|ML-DSA|\bTLS\b/i;
+// automated clients, and we do not disguise the tracker as a browser.) Google's security blog was added on
+// 2026-12-04 after Chrome's P-256 distrust announcement (2026-12-03) was missed.
+const CRYPTO_HINTS = /post[- ]quantum|quantum|cryptograph|encryption|\bRSA\b|elliptic|\bPQC\b|ML-KEM|ML-DSA|\bTLS\b|ECDSA|EdDSA|P-256|P-384|secp256|certificate authorit/i;
 const PQC_PROBLEMS = ['factoring-rsa', 'ecdlp', 'lattices'];
 const industryItem = (url, title, text, date) => {
   const problems = matchProblems(`${title} ${text}`, watch);
@@ -183,7 +184,7 @@ const industryItem = (url, title, text, date) => {
     signal: 'discussion', addedBy: 'action',
   };
 };
-for (const feed of ['https://openai.com/news/rss.xml', 'https://blog.cloudflare.com/rss/', 'https://www.nist.gov/news-events/news/rss.xml']) {
+for (const feed of ['https://openai.com/news/rss.xml', 'https://blog.cloudflare.com/rss/', 'https://www.nist.gov/news-events/news/rss.xml', 'https://blog.google/security/rss/']) {
   try {
     const rss = await getText(feed);
     for (const item of rss.split('<item>').slice(1)) {
