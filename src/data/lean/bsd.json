@@ -1,0 +1,124 @@
+{
+  "title": "Birch and Swinnerton-Dyer: problem map",
+  "note": "Map of the statement in google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean, read 2026-12-04) and of what the 2026 OpenAI claim does and does not have in Lean. The OpenAI BSD manuscripts (openai/math family 2) have no Lean formalization. Both formal statements are open (sorry). Not an extracted Lean project.",
+  "nodes": [
+    {
+      "id": "weier",
+      "label": "WeierstrassCurve",
+      "kind": "mathlib",
+      "plain": "Mathlib's structure for an elliptic curve in long Weierstrass form y^2 + a1 xy + a3 y = x^3 + a2 x^2 + a4 x + a6 over any ring, with the invariants b2, b4, b6, b8, c4, c6 and the discriminant.",
+      "ref": "WeierstrassCurve"
+    },
+    {
+      "id": "isell",
+      "label": "IsElliptic",
+      "kind": "mathlib",
+      "plain": "The typeclass saying a Weierstrass curve is an elliptic curve, that is, its discriminant is a unit. Both BSD statements assume it.",
+      "ref": "WeierstrassCurve.IsElliptic"
+    },
+    {
+      "id": "point",
+      "label": "Affine.Point and its group law",
+      "kind": "mathlib",
+      "plain": "The points of the curve over a field, plus the point at infinity, with the chord-and-tangent addition proved to be an abelian group. This is the group E(K) that the rank is the size of.",
+      "ref": "WeierstrassCurve.Affine.Point.instAddCommGroup"
+    },
+    {
+      "id": "finrank",
+      "label": "Module.finrank",
+      "kind": "mathlib",
+      "plain": "The rank of a module as a natural number. BSD uses finrank of E(K) over the integers as the algebraic rank (finite by Mordell-Weil; torsion does not count).",
+      "ref": "Module.finrank"
+    },
+    {
+      "id": "merom",
+      "label": "meromorphicOrderAt, meromorphicTrailingCoeffAt",
+      "kind": "mathlib",
+      "plain": "The order of a meromorphic function at a point (positive for a zero) and its leading coefficient there. They express 'L(E, s) vanishes to order r at s = 1' and 'the first nonzero Taylor coefficient is ...'.",
+      "ref": "meromorphicOrderAt"
+    },
+    {
+      "id": "discr",
+      "label": "NumberField.discr",
+      "kind": "mathlib",
+      "plain": "The absolute discriminant of a number field. It appears in the normalisation of the leading coefficient when the base field is not Q.",
+      "ref": "NumberField.discr"
+    },
+    {
+      "id": "mw",
+      "label": "Mordell-Weil theorem",
+      "kind": "def",
+      "plain": "E(K) is a finitely generated abelian group. In formal-conjectures it is stated as mordell_weil and marked solved, but its Lean proof is a sorry in that repository, with a link to a separate formalization by Michael Stoll. BSD is stated with this fact as a local instance, so the rank is a natural number.",
+      "ref": "EllipticCurveRank.mordell_weil (formal-conjectures)"
+    },
+    {
+      "id": "lseries",
+      "label": "L-series and Hasse-Weil continuation",
+      "kind": "def",
+      "plain": "The Dirichlet series built from the numbers a_p, and the claim that it extends to a meromorphic function on the plane (HasMeromorphicContinuation). The existence of that extension is itself a sorry in formal-conjectures, although for curves over Q it is known (modularity). WeakBSD asserts it instead of assuming it.",
+      "ref": "HasseWeil.HasMeromorphicContinuation"
+    },
+    {
+      "id": "invariants",
+      "label": "period, regulator, Tamagawa, Sha",
+      "kind": "def",
+      "plain": "The definitions of the quantities in the leading coefficient: the real period, the regulator from canonical heights, the product of Tamagawa numbers, and the Tate-Shafarevich group. They are written in the formal-conjectures support library, not in Mathlib.",
+      "ref": "period, Point.regulator, tamagawaProduct, tateShafarevich (formal-conjectures)"
+    },
+    {
+      "id": "quot",
+      "label": "bsdQuotient",
+      "kind": "def",
+      "plain": "The predicted leading coefficient: period times regulator times the size of Sha times the Tamagawa product, divided by the square root of the field discriminant and the square of the torsion order (after Dokchitser and Dokchitser).",
+      "ref": "WeierstrassCurve.Affine.NumberField.bsdQuotient"
+    },
+    {
+      "id": "weak",
+      "label": "WeakBSD",
+      "kind": "def",
+      "plain": "There is a meromorphic continuation L of the L-series whose order at s = 1 equals the rank of E(K). Over Q this is the statement of the Clay problem's first half. The theorem weakBSD, for every elliptic curve over a number field and also for Q, is marked research open and proved by sorry.",
+      "lean": "def WeakBSD : Prop :=\n  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧\n    meromorphicOrderAt L 1 = Module.finrank ℤ E.Point",
+      "ref": "WeierstrassCurve.Affine.NumberField.WeakBSD"
+    },
+    {
+      "id": "strong",
+      "label": "StrongBSD",
+      "kind": "main",
+      "plain": "The full conjecture: the continuation has order the rank at s = 1, Sha is finite and the leading coefficient equals bsdQuotient. This is the statement the 2026 OpenAI manuscripts claim to prove for curves over Q with a Selmer group of corank 0 or 1. There is no Lean proof of that claim, and the formal-conjectures theorem is still sorry.",
+      "lean": "def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,\n  HasMeromorphicContinuation E L ∧\n  meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧\n  Finite E.tateShafarevich ∧\n  meromorphicTrailingCoeffAt L 1 = bsdQuotient E",
+      "ref": "WeierstrassCurve.Affine.NumberField.StrongBSD"
+    },
+    {
+      "id": "lowcork",
+      "label": "Low Selmer corank (OpenAI, 2026)",
+      "kind": "gap",
+      "plain": "The claim of openai/math family 2: the full formula for curves over Q whose q-power Selmer group has corank 0 or 1 at some prime. Manuscripts only, no Lean statement, unchecked. It would prove StrongBSD for those curves only.",
+      "ref": "no Lean statement"
+    },
+    {
+      "id": "highrank",
+      "label": "All curves, rank 2 and up",
+      "kind": "gap",
+      "plain": "The theorems weakBSD and strongBSD for every curve. Open, and nothing in the 2026 claims reaches curves of Selmer corank 2 or more.",
+      "ref": "open"
+    }
+  ],
+  "edges": [
+    {"from": "weier", "to": "isell"},
+    {"from": "weier", "to": "point"},
+    {"from": "isell", "to": "invariants"},
+    {"from": "point", "to": "mw"},
+    {"from": "mw", "to": "finrank"},
+    {"from": "weier", "to": "lseries"},
+    {"from": "lseries", "to": "weak"},
+    {"from": "merom", "to": "weak"},
+    {"from": "finrank", "to": "weak"},
+    {"from": "discr", "to": "quot"},
+    {"from": "invariants", "to": "quot"},
+    {"from": "weak", "to": "strong"},
+    {"from": "quot", "to": "strong"},
+    {"from": "merom", "to": "strong"},
+    {"from": "strong", "to": "lowcork"},
+    {"from": "strong", "to": "highrank"}
+  ]
+}

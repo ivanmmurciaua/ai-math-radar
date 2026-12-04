@@ -1,0 +1,149 @@
+---
+title: "Goldbach Conjecture"
+short: "Is every even number above 2 the sum of two primes? Checked to 4·10^18, still unproved since 1742."
+kind: famous
+area: "Number theory / additive"
+status: open
+verification: none
+breakRisk: 4
+riskNote: "I found no credible route to the binary conjecture. The strongest results stop short of it: Chen's theorem (a prime plus a number with at most two prime factors), almost-all results, and three arXiv manuscripts from 1 to 3 December 2026 on Chen-type exponents (1.699998, 1.745928, 1.9996), which are not peer reviewed and do not touch the exponent 1 that Goldbach needs. The ternary version is a different, weaker statement. I checked google-deepmind/formal-conjectures (the binary statement is research open with a sorry body), openai/math (only Ostmann's inverse Goldbach conjecture, a related structural result) and anthropics/formal-math (nothing on this problem)."
+year:
+  posed: 1742
+solvers: []
+leanGraph: goldbach
+sources:
+  - label: "Wikipedia: Goldbach's conjecture (read: 1742 letter, verification, Chen, Helfgott, Montgomery–Vaughan, Hardy–Littlewood)"
+    url: "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture"
+  - label: "google-deepmind/formal-conjectures: FormalConjectures/Wikipedia/GoldbachConjecture.lean (read)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GoldbachConjecture.lean"
+  - label: "Helfgott, The ternary Goldbach conjecture is true (arXiv:1312.7748, abstract read)"
+    url: "https://arxiv.org/abs/1312.7748"
+  - label: "Oliveira e Silva, Herzog, Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10^18 (Math. Comp. 83, 2014; DOI 10.1090/S0025-5718-2013-02787-1, summary from search result)"
+    url: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+  - label: "Guo, Li, Luo, Shen, Yan, An explicit threshold for (1+1.70) in Goldbach's problem and a bound for all even integers (arXiv:2612.04463, abstract read)"
+    url: "https://arxiv.org/abs/2612.04463"
+  - label: "Wang, Zhu, Song, The (1 + 1.745928) Bound in Goldbach's Problem via a Quadratic Refinement of Chen's Weight (arXiv:2612.04863, abstract read)"
+    url: "https://arxiv.org/abs/2612.04863"
+  - label: "Li, Shen, Improved sieve for the finite range of the 1+2 Goldbach problem (arXiv:2612.02559, abstract read)"
+    url: "https://arxiv.org/abs/2612.02559"
+  - label: "openai/math, Lean notes for family 13 (Ostmann's inverse Goldbach conjecture)"
+    url: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/013.md"
+timeline:
+  - date: "1742"
+    text: "Christian Goldbach writes to Euler (letter of 7 June 1742) with a conjecture about sums of primes; his marginal note, that every integer above 2 is a sum of three primes, is equivalent to the form for even numbers (with the conventions of his day)."
+  - date: "1937"
+    text: "Vinogradov proves that every sufficiently large odd number is a sum of three primes; in the same years Chudakov, van der Corput and Estermann show that almost all even numbers are a sum of two primes."
+  - date: "1973"
+    text: "Chen Jingrun proves that every sufficiently large even number is a prime plus a number with at most two prime factors (Scientia Sinica 16)."
+  - date: "1975"
+    text: "Montgomery and Vaughan show that the even numbers below N that are not a sum of two primes number at most C·N^(1−c)."
+  - date: "2013"
+    text: "Helfgott posts preprints proving the ternary conjecture for all odd numbers above 5 (arXiv:1312.7748, December 2013). formal-conjectures says it is not yet in a peer-reviewed journal but generally accepted."
+  - date: "2014"
+    text: "Oliveira e Silva, Herzog and Pardi finish the check of every even number up to 4·10^18 (published online in November 2013, print year 2014)."
+  - date: "2026-09-24"
+    text: "OpenAI posts a proof of Ostmann's inverse Goldbach conjecture (no finite modification of the primes is a sumset A+B with both sets having at least two elements), with a linked Lean formalisation. A related structural result, not Goldbach."
+  - date: "2026-12"
+    text: "Three arXiv manuscripts on Chen-type '1+α' results appear within three days (2612.02559, 2612.04463, 2612.04863). None proves the binary conjecture."
+tags: ["primes", "circle method", "sieve theory", "Chen's theorem", "computer verification"]
+---
+import GoldbachViz from '../../components/viz/GoldbachViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/goldbach.json';
+
+<GoldbachViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+A prime is a number that can only be divided evenly by 1 and itself: 2, 3, 5, 7, 11, 13… Now take any even number bigger than 2 and try to build it by adding two primes.
+
+4 = 2 + 2. 6 = 3 + 3. 8 = 3 + 5. 10 = 3 + 7 = 5 + 5. 100 can be built in 6 different ways: 3 + 97, 11 + 89, 17 + 83, 29 + 71, 41 + 59 and 47 + 53.
+
+Goldbach, in a letter to Euler in 1742, guessed that this always works, for every even number. Computers have tried every even number up to 4 followed by 18 zeros, and it never failed. As the numbers grow, the number of ways grows too, so it gets easier, not harder.
+
+But "never failed so far" is not a proof. Nobody knows how to show it works for all of them, and after almost three centuries the question is still open. The widget above lets you pick an even number and see all its prime pairs.
+
+</Level>
+
+<Level id="eli18">
+
+Write $r(n)$ for the number of ways to write an even $n$ as $p + q$ with primes $p \le q$ (unordered pairs, so $r(100) = 6$; if you count ordered pairs it is 12). The strong, or binary, conjecture says $r(n) \ge 1$ for every even $n \ge 4$.
+
+There is also a weak, or ternary, version: every odd number greater than 5 is a sum of three primes (repeats allowed). It is called weak because the binary version implies it, not the other way round. The ternary version is now accepted as proved, by Helfgott (2013 preprints, arXiv:1312.7748). Per the formal-conjectures repository his solution had not yet appeared in a peer-reviewed journal, though it is generally accepted.
+
+Why people believe the binary version: the Goldbach comet in the second tab. Count the pairs for each even $n$ and the dots rise with $n$, in clear bands. A heuristic by Hardy and Littlewood predicts the bands: it says $r(n)$ is roughly
+
+$$ r(n) \approx C_2 \prod_{p \mid n,\ p > 2} \frac{p-1}{p-2} \cdot \frac{n}{(\ln n)^2}, \qquad C_2 \approx 0.6601618, $$
+
+where $C_2$ is the twin prime constant. Numbers divisible by 3 get a factor 2, by 5 a factor 4/3, and so on, which makes the stripes. The prediction grows without bound, so a counterexample would be a freak event. It is a conjecture too (it contains the twin prime conjecture as a special case), not a theorem.
+
+What was proved instead, from easiest to hardest to state:
+
+- Almost all even numbers are a sum of two primes. Montgomery and Vaughan (1975): the exceptions below $N$ number at most $C N^{1-c}$.
+- Chen (1973): every sufficiently large even number is $p + P_2$, a prime plus a number with at most two prime factors.
+- Check by computer: Oliveira e Silva, Herzog and Pardi (2014) verified every even number up to $4 \cdot 10^{18}$.
+
+The "1+α" family. A sieve proof naturally lands on forms $N = p + r q$ with $p, q$ prime and $r$ either 1 or a prime, where $r \le q^{\alpha - 1}$. With $\alpha = 1$ the only choice is $r = 1$, which is Goldbach. With $\alpha = 2$ any prime $r \le q$ is allowed, which is Chen's "1+2" (a prime plus a product of two primes). Smaller $\alpha$ means closer to Goldbach. In December 2026 three manuscripts appeared on arXiv: one gets $\alpha = 1.699998$ for all large even $N$ and $1.9996$ for every even $N \ge 4$ (arXiv:2612.04463), one gets $1.745928$ with a refined weight (arXiv:2612.04863), and one tightens an explicit proof of the $\alpha = 2$ case (arXiv:2612.02559). None reaches $\alpha = 1$, and none is peer reviewed.
+
+</Level>
+
+<Level id="tech">
+
+## Statements
+
+Binary (strong): for all even $n \ge 4$, there are primes $p, q$ with $n = p + q$. Ternary (weak): for all odd $n \ge 7$, there are primes $p, q, r$ with $n = p + q + r$. The binary statement implies the ternary one (subtract 3 from an odd number). Goldbach's 1742 letter to Euler (7 June 1742) is the origin; Euler replied on 30 June 1742, and Goldbach's marginal note, a sum of three primes for every integer above 2, is equivalent to the even form under his convention.
+
+## What is proved
+
+- Ternary, large $n$: Vinogradov (1937), circle method plus exponential sums over primes, for all sufficiently large odd $n$.
+- Ternary, all $n$: Helfgott, arXiv:1312.7748 (submitted 30 December 2013, v2 17 January 2014; circle method, large sieve, improved minor-arc estimate). The arXiv page lists no journal reference; formal-conjectures marks it "research solved" with the note that it is "not published in a peer-reviewed journal yet" and "generally accepted". I did not find, in the sources I opened, a final publication status; treat it as an accepted preprint.
+- Almost all even $n$: Chudakov, van der Corput and Estermann (1937–1938, via Vinogradov's method). Quantitative form, Montgomery–Vaughan (Acta Arith. 27, 1975): the number of even $n \le N$ that are not a sum of two primes is at most $C N^{1-c}$ for positive constants $c, C$.
+- Chen (Scientia Sinica 16, 1973): every sufficiently large even $N$ is $p + P_2$, where $P_2$ is a number with at most two prime factors. Sieve methods (a weighted sieve) cannot separate "one prime factor" from "two" because of the parity problem; that is why this is where sieves stop.
+- Numerical: Oliveira e Silva, Herzog and Pardi (Math. Comp. 83(288), 2014): every even $n \le 4 \cdot 10^{18}$, with an independent double check up to $4 \cdot 10^{17}$ per Wikipedia. From a result of Ramaré and Saouter this also gives the ternary conjecture up to $8.37 \cdot 10^{26}$ (as stated in the search summary of the paper). I found no peer-reviewed bound beyond $4 \cdot 10^{18}$; a 2025 preprint on Preprints.org claims one and I did not check it.
+
+## The Hardy–Littlewood prediction
+
+For even $n$, the prediction for ordered representations is $2\,C_2 \prod_{p \mid n,\, p \ge 3} \frac{p-1}{p-2} \cdot \frac{n}{(\ln n)^2}$ (Wikipedia, citing the prime $k$-tuple conjecture), with $C_2 = \Pi_2 \approx 0.66016181584\ldots$. The widget counts unordered pairs, so it uses half of that, and replaces $n/(\ln n)^2$ by the integral $\int_2^{n-2} \frac{dt}{\ln t \,\ln (n-t)}$, which is more accurate for moderate $n$. Checked in a Node test against exact counts: the ratio of true count to prediction is 0.85 at $n=100$, 1.05 at $10^3$, 0.93 at $10^4$, 0.98 at $10^5$ and 0.97 at $10^6$ (where $r(10^6) = 5402$). Unproved: this is a conjecture.
+
+## The 2026 manuscripts (1 to 3 December, all arXiv, not peer reviewed)
+
+Definition used by Li and Liu (as described in 2612.04463): an even $N$ satisfies $1+\alpha$ if $N = p + r q$ with $p, q$ prime, $r = 1$ or prime, and $r \le q^{\alpha-1}$.
+
+- arXiv:2612.04463 (Guo, Li, Luo, Shen, Yan, 2 December): lowers the best known unconditional exponent for all sufficiently large even $N$ to $1.699998$, with an explicit threshold $N_0 = E_7(14000)$ (an iterated exponential, astronomically large), and, building on a "global Chen theorem", shows that every even $N \ge 4$ satisfies $1+1.9996$. (Abstract read, paraphrased.)
+- arXiv:2612.04863 (Wang, Zhu, Song, 3 December): refines Chen's weight with a quadratic correction term, with rational bounds via an Eulerian-number convolution and a four-mark Buchstab expansion. Claims at least $1.98819\,H_N$ primes $p < N$ with $N - p$ having at most two prime factors, and at least $H_N/400000$ prime summands for $N = p + rq$ with $r \le q^{0.745928}$, i.e. $\alpha = 1.745928$ ($H_N$ is a Chen-type singular quantity). The authors state that the main theorem is formally verified in Lean 4 relative to established results.
+- arXiv:2612.02559 (Li, Shen, 1 December): for their earlier proof of the global $1+2$ theorem, the range $42.83 \le \log N \le 43$ was handled separately and the rest of the finite range was cut into 2,019 intervals. A single choice of sieve weights now gives a uniform positive lower bound for $42.83 \le \log N \le 4600$.
+
+These are incremental results in the Chen family, and the exponent they would need for Goldbach is 1, far below 1.699998. I did not read the full papers and I did not check the proofs.
+
+## Related 2026 result, not Goldbach
+
+OpenAI, family 13 in openai/math (24 September 2026): Ostmann's inverse Goldbach conjecture. No set that differs from the primes by finitely many elements can be written as $A + B$ with $A, B \subseteq \mathbb{Z}_{\ge 0}$ each with at least two elements. It says the primes are additively indecomposable; it says nothing about sums of two primes. openai/math links a Lean formalisation (files OstmannComplete.lean and OstmannPrimes.lean). I did not check it for `sorry` or extra axioms.
+
+## Why it resists
+
+Sieves detect numbers with few prime factors but cannot tell one factor from two (parity). The circle method handles three primes because the extra variable makes the minor arcs sufficiently small; with two primes the main term and the error are the same size. Both barriers have stood for decades.
+
+</Level>
+
+<Level id="lean">
+
+Formal statements exist, formal proofs do not. google-deepmind/formal-conjectures has `FormalConjectures/Wikipedia/GoldbachConjecture.lean`, which I read, with two theorems, both with a `sorry` body:
+
+- `GoldbachConjecture.goldbach`: for all natural numbers `n`, `2 < n`, `Even n` implies there are `p q` with `Prime p`, `Prime q` and `n = p + q`. Tagged `research open`.
+- `TernaryGoldbachConjecture.ternaryGoldbach`: for `n` with `5 < n` and `Odd n`, there are `p q r` prime with `n = p + q + r`. Tagged `research solved`, with the comment that Helfgott's solution is not yet in a peer-reviewed journal but seems generally accepted. The Lean proof is still `sorry`: "solved" refers to the paper, not to Lean.
+
+So the binary conjecture is formalised as an open problem, and the ternary one is formalised as a solved problem whose proof has not been turned into Lean. Neither Mathlib nor, as far as I found, any project has the circle method or Chen's theorem formalised at this depth.
+
+Two Lean claims from 2026 are nearby. arXiv:2612.04863 says its main theorem is verified in Lean 4 relative to cited published results (so the cited analytic inputs are assumed, and only the argument from them is checked); I did not inspect that code. OpenAI's Ostmann result links a Lean formalisation, whose `sorry` and axiom status I did not audit. Neither touches the binary conjecture.
+
+In the map below, blue nodes are definitions or statements, green ones are results on paper (or computation) that are not in Lean, and pink ones are what would need to be proved. Click a node for its explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>

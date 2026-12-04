@@ -6,7 +6,7 @@ area: "Cryptography / block ciphers"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, but I found no 2026 result against it in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures, the daily feed or IACR ePrint. The 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+riskNote: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and I could not find an independent check yet, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
 year:
   posed: 2001
 solvers: []
@@ -26,6 +26,12 @@ sources:
     url: "https://cr.yp.to/antiforgery/cachetiming-20050414.pdf"
   - label: "NIST post-quantum FAQ: should we double the key length for AES now? (Grover's algorithm)"
     url: "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"
+  - label: "Anthropic Frontier Red Team, Discovering cryptographic weaknesses with Claude (2026-07-28), the post that reports the reduced-round AES attack (read in full)"
+    url: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+  - label: "Nasr and Carlini (Anthropic), Cryptanalysis of 7-Round AES via the Algebraic Structure of its S-box, the paper behind the attack (read: abstract, introduction, complexity tables; not an independently peer reviewed or ePrint-published paper that I found)"
+    url: "https://anthropic.com/document/aes_mobius_bridge.pdf"
+  - label: "Derbez, Fouque and Jean, Improved Key Recovery Attacks on Reduced-Round AES in the Single-Key Setting, EUROCRYPT 2013 (ePrint 2012/477), the previous best 7-round attack, as cited and summarised in the Nasr and Carlini paper (not opened directly)"
+    url: "https://eprint.iacr.org/2012/477"
   - label: "IACR ePrint 2026/2636, Revisiting AES Key Wrap: Cryptanalysis and Recommendations for NIST SP 800-38F (a mode, not the cipher)"
     url: "https://eprint.iacr.org/2026/2636"
   - label: "Wikipedia: Advanced Encryption Standard"
@@ -51,6 +57,8 @@ timeline:
     text: "Biryukov and Khovratovich give related-key attacks on the full AES-192 and AES-256, about 2^99.5 for AES-256, under a model that lets the attacker use keys related to the target key."
   - date: "2011"
     text: "Bogdanov, Khovratovich and Rechberger publish biclique key recovery on full AES: about 2^126.1 for AES-128, 2^189.7 for AES-192, 2^254.4 for AES-256."
+  - date: "2026-07-28"
+    text: "Anthropic publishes an attack on 7-round AES-128 found autonomously by Claude Mythos Preview: about 2^89.3 to 2^91.4 time with 2^105 chosen plaintexts, against 2^99 for the 2013 best. It does not touch the full 10-round cipher."
   - date: "2026-10-25"
     text: "ePrint 2026/2636 analyzes the AES Key Wrap modes of NIST SP 800-38F and recommends changes. It concerns the mode, not the AES block cipher."
 tags: ["block cipher", "symmetric", "FIPS 197", "wide trail", "biclique", "Grover"]
@@ -71,6 +79,8 @@ It works on a block of 16 letters at a time. It mixes the letters, swaps their p
 
 Could someone guess the secret number? The number has so many possibilities that if every computer on Earth guessed all day for longer than the universe has existed, they would still not get far. People have tried to find shortcuts for more than 25 years, and the best shortcut found only saves about three quarters of the work, which does not matter when the work is that big.
 
+In 2026 an AI model did find a faster way to attack a weakened version with only 7 of the 10 rounds. It still takes an absurd amount of work and does not touch the real thing.
+
 The real dangers are elsewhere: sloppy programs that leak the secret through timing, or someone stealing the number.
   </Level>
 
@@ -81,7 +91,7 @@ AES does this by repeating a simple round. The state is 16 bytes in a 4×4 grid.
 
 How hard is a brute-force search? A 128-bit key has $2^{128} \approx 3.4 \times 10^{38}$ possibilities. Say a machine tests a billion keys per second. A billion such machines test $10^{18}$ per second, and finding the key would still take about $3.4 \times 10^{20}$ seconds, roughly $10^{13}$ years, about 800 times the age of the universe. For a 256-bit key, the number is $1.2 \times 10^{77}$, and no change of hardware helps.
 
-So cryptographers do not worry about brute force. They look for structural shortcuts, and the best known attack on full AES-128 takes about $2^{126.1}$ steps, a factor of 4 better than brute force but still far out of reach. AES is attacked on paper mostly in reduced-round versions, and in the real world through its implementations: timing, power use and faulty code. A big quantum computer could search faster (Grover's algorithm, square root of the work), which is why guidance for long-term secrets tends to prefer 256-bit keys, but NIST's own FAQ says AES-128 should stay secure for decades.
+So cryptographers do not worry about brute force. They look for structural shortcuts, and the best known attack on full AES-128 takes about $2^{126.1}$ steps, a factor of 4 better than brute force but still far out of reach. AES is attacked on paper mostly in reduced-round versions (in July 2026 an AI model improved the best 7-round attack on AES-128, about 200 to 800 times faster, still around $2^{90}$ work), and in the real world through its implementations: timing, power use and faulty code. In July 2026 an AI model found a faster attack on 7-round AES-128, about 200 to 800 times faster than the previous best for that weakened cipher, but still around $2^{90}$ steps, and the real cipher has 10 rounds. A big quantum computer could search faster (Grover's algorithm, square root of the work), which is why guidance for long-term secrets tends to prefer 256-bit keys, but NIST's own FAQ says AES-128 should stay secure for decades.
   </Level>
 
   <Level id="tech">
@@ -111,7 +121,19 @@ All figures below are time complexities of key-recovery attacks on the full ciph
 | AES-256 | biclique (2011) | $2^{254.4}$ | single key |
 | AES-256 | boomerang, related keys (2009) | about $2^{99.5}$ time and data | related keys |
 
-Brute force costs $2^{128}$, $2^{192}$ and $2^{256}$. The biclique result gains a factor of $2^{1.9} \approx 3.7$ for AES-128. It is the first key recovery faster than brute force on the full cipher, and at $2^{126.1}$ it is still far beyond any real computation. The related-key attack assumes the attacker can obtain encryptions under keys that differ from the unknown key in chosen ways. TLS and disk encryption do not give that access, and AES key schedules in good protocols do not feed related keys. Attacks that are really practical, with a few hours of computation, target versions with fewer rounds. I do not list reduced-round results here, since the bounds change with each paper and I have not rechecked them.
+Brute force costs $2^{128}$, $2^{192}$ and $2^{256}$. The biclique result gains a factor of $2^{1.9} \approx 3.7$ for AES-128. It is the first key recovery faster than brute force on the full cipher, and at $2^{126.1}$ it is still far beyond any real computation. The related-key attack assumes the attacker can obtain encryptions under keys that differ from the unknown key in chosen ways. TLS and disk encryption do not give that access, and AES key schedules in good protocols do not feed related keys. Attacks that are really practical, with a few hours of computation, target versions with fewer rounds. ## Reduced-round attacks
+
+Reduced-round results are how cryptanalysts measure the safety margin. The table lists only the 7-round AES-128 line that the 2026 result extends, with figures as given in Nasr and Carlini (D is chosen plaintexts, T time in AES-encryption units, M memory in 128-bit blocks); I did not open the older papers.
+
+| Attack on 7-round AES-128 | D | T | M |
+|---|---|---|---|
+| Dunkelman, Keller, Shamir (2010) | $2^{113}$ | $2^{113}$ | $2^{129}$ |
+| Derbez, Fouque, Jean (2013), with 2^105 plaintexts | $2^{105}$ | $2^{99}$ | $2^{90}$ |
+| Nasr, Carlini (2026) | $2^{105}$ | $2^{89.3}$ to $2^{91.4}$ | not restated in what I read |
+
+The 2013 attack is a meet-in-the-middle attack in the Demirci–Selçuk style: four middle rounds are described by a precomputed table, and the attacker guesses key bytes at both ends. Dunkelman, Keller and Shamir had already removed the guess of one key byte by using a multiset fingerprint, which does not change when the 256 values are permuted. The 2026 paper's Möbius bridge builds a fingerprint that is also invariant to a second guessed byte, which enters after the S-box, by using that $S(a) = M\,a^{-1} \oplus c$ is an inversion followed by an affine map. That removes one of the nine guessed key bytes and saves a factor of $2^8$ in guesses, but computing the fingerprint costs more, so the net gain, after further optimizations, is a factor of $2^{7.6}$ to $2^{9.7}$ (about 200 to 800, depending on how the runtime is counted). The paper also gives a balanced variant with $\max(D, T, M) = 2^{96.3}$, against $2^{99}$ for the 2013 balanced point.
+
+Three things limit what this means. First, it reaches 7 of 10 rounds of AES-128, and the table needs $2^{105}$ chosen plaintexts, so it is far from practical; the authors say they could not run it end to end and instead checked the pieces on a small-scale AES variant and by experiment. Second, a 2013 attack on 7 rounds still at about $2^{99}$ and the full cipher at $2^{126.1}$ show that the margin is large; nothing here changes the 10-round number. Third, the attack was found by Claude Mythos Preview in a scaffold, with researchers who say they are not cryptography experts spending hundreds of hours validating it, and I found no independent review so far, so I treat the claim as a manuscript.
 
 ## Side channels
 
@@ -127,7 +149,7 @@ Grover's algorithm searches $N$ keys in about $\sqrt{N}$ evaluations, so a $k$-b
 
 ## Status
 
-No AES break is known, and no proof of security exists or is expected, because AES is a fixed function, not a function family with an asymptotic security definition. Trust comes from design arguments and from 25 years of public analysis. Rumors of AI breaking encryption in late 2026 had no source I could find: I found no AES cryptanalysis in the 2026 AI math repositories, in the daily feed, or in the ePrint listing apart from the Key Wrap paper above.
+No AES break is known, and no proof of security exists or is expected, because AES is a fixed function, not a function family with an asymptotic security definition. Trust comes from design arguments and from 25 years of public analysis. Rumors of AI breaking AES in late 2026 have no basis for the full cipher: what exists is the reduced-round result above, from July 2026, plus the Key Wrap paper about a mode. I found no break of 10-, 12- or 14-round AES in the 2026 AI math repositories, the daily feed or the ePrint listing.
   </Level>
 
   <Level id="lean">
