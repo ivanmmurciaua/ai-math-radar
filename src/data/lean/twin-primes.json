@@ -1,0 +1,157 @@
+{
+  "title": "Twin primes: problem map",
+  "note": "Map of the problem, not an extracted Lean project. The twin prime statement is formalised (with a sorry body) in google-deepmind/formal-conjectures; the bounded-gaps results are not in Mathlib. The 186 development is a real Lean project (openai/PrimeGaps186) conditional on three axioms.",
+  "nodes": [
+    {
+      "id": "prime",
+      "label": "Prime",
+      "kind": "mathlib",
+      "plain": "Primality in Mathlib. formal-conjectures states the twin prime conjecture with the general `Prime` predicate on natural numbers, which agrees with `Nat.Prime` there.",
+      "ref": "Nat.Prime"
+    },
+    {
+      "id": "euclid",
+      "label": "Infinitely many primes",
+      "kind": "mathlib",
+      "plain": "Euclid's theorem: for every n there is a prime at least n. It is the model that twin primes would extend, and it is the easy part: nobody can copy its argument for primes two apart.",
+      "ref": "Nat.exists_infinite_primes"
+    },
+    {
+      "id": "recip",
+      "label": "Sum of 1/p diverges",
+      "kind": "mathlib",
+      "plain": "The reciprocals of the primes are not summable, in contrast with Brun's theorem for twin primes, which says the twin version does converge.",
+      "ref": "Nat.Primes.not_summable_one_div"
+    },
+    {
+      "id": "statement",
+      "label": "twin_primes (statement)",
+      "kind": "def",
+      "plain": "The formal-conjectures statement: the set of p with Prime p and Prime (p + 2) is infinite. Tagged `research open`, with body `sorry`.",
+      "lean": "theorem twin_primes :\n    {p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite := by\n  sorry",
+      "ref": "TwinPrimes.twin_primes (formal-conjectures)"
+    },
+    {
+      "id": "brun",
+      "label": "Brun's theorem",
+      "kind": "theorem",
+      "plain": "The sum of 1/p + 1/(p+2) over twin pairs is finite (Brun, Bull. Sci. Math. 43, 1919). Peer reviewed, proved with Brun's sieve; I found no Lean version in Mathlib."
+    },
+    {
+      "id": "hl",
+      "label": "Hardy–Littlewood count",
+      "kind": "axiom",
+      "plain": "The conjecture that the number of twin pairs up to x is asymptotic to 2 C2 x / (ln x)^2 with C2 about 0.66016. A conjecture, not a theorem; it implies the twin prime conjecture."
+    },
+    {
+      "id": "dhl",
+      "label": "DHL[k, 2]",
+      "kind": "def",
+      "plain": "The Polymath statement: every admissible k-tuple of shifts has infinitely many translates containing at least two primes. Proving DHL[k, 2] for a tuple of diameter D gives gaps of at most D infinitely often."
+    },
+    {
+      "id": "sieve",
+      "label": "Multidimensional Selberg sieve",
+      "kind": "lemma",
+      "plain": "The Maynard–Tao sieve weights that turn equidistribution of primes in arithmetic progressions into DHL[k, 2]. Peer reviewed on paper; no Lean formalisation in Mathlib."
+    },
+    {
+      "id": "equi",
+      "label": "Equidistribution estimates",
+      "kind": "lemma",
+      "plain": "Bombieri–Vinogradov, Zhang's and Polymath8a's estimates for primes in arithmetic progressions to large moduli. They are the analytic input the sieve needs; the Deligne-type exponential-sum bounds behind the strongest versions are not in Lean."
+    },
+    {
+      "id": "h246",
+      "label": "H1 ≤ 246",
+      "kind": "theorem",
+      "plain": "Polymath8b (2014): infinitely many pairs of consecutive primes differ by at most 246. Peer reviewed, not in Lean."
+    },
+    {
+      "id": "h186",
+      "label": "H1 ≤ 186 (OpenAI)",
+      "kind": "theorem",
+      "plain": "OpenAI, 30 August 2026: DHL[40,2] and hence gaps at most 186. The repository openai/PrimeGaps186 has a Lean 4 proof (declarations dhl_40_2 and primeGapLiminf_le_186) that is conditional on three explicit axioms (two Kloosterman-sum bounds and a numerical-integral bound), and a Python certificate for the numerics. The paper is not peer reviewed."
+    },
+    {
+      "id": "h176",
+      "label": "H1 ≤ 176 (Song–Yue)",
+      "kind": "theorem",
+      "plain": "arXiv:2612.03693, 324 pages, 2 December 2026. A manuscript with no formal check that I know of."
+    },
+    {
+      "id": "parity",
+      "label": "Parity barrier",
+      "kind": "gap",
+      "plain": "Sieve methods cannot distinguish integers with an even number of prime factors from those with an odd number. This is the standard explanation for why they stop short of a gap of 2. Under the generalized Elliott–Halberstam conjecture the same machinery gives 6, not 2."
+    },
+    {
+      "id": "gap",
+      "label": "H1 = 2 (twin primes)",
+      "kind": "gap",
+      "plain": "Missing: any proof that gap 2 occurs infinitely often. The best unconditional bounds are 246 (peer reviewed) and 186 or 176 (2026, not peer reviewed). Even the formal statement has a sorry body."
+    }
+  ],
+  "edges": [
+    {
+      "from": "prime",
+      "to": "euclid"
+    },
+    {
+      "from": "prime",
+      "to": "statement"
+    },
+    {
+      "from": "prime",
+      "to": "recip"
+    },
+    {
+      "from": "statement",
+      "to": "gap"
+    },
+    {
+      "from": "recip",
+      "to": "brun"
+    },
+    {
+      "from": "hl",
+      "to": "gap"
+    },
+    {
+      "from": "equi",
+      "to": "sieve"
+    },
+    {
+      "from": "sieve",
+      "to": "dhl"
+    },
+    {
+      "from": "dhl",
+      "to": "h246"
+    },
+    {
+      "from": "dhl",
+      "to": "h186"
+    },
+    {
+      "from": "dhl",
+      "to": "h176"
+    },
+    {
+      "from": "h246",
+      "to": "parity"
+    },
+    {
+      "from": "h186",
+      "to": "parity"
+    },
+    {
+      "from": "h176",
+      "to": "parity"
+    },
+    {
+      "from": "parity",
+      "to": "gap"
+    }
+  ]
+}

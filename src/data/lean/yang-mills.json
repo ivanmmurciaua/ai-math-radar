@@ -1,0 +1,97 @@
+{
+ "title": "Yang–Mills and the mass gap: problem map",
+ "note": "Map of the problem, not an extracted Lean project. I found no Lean statement of Yang–Mills existence or the mass gap (google-deepmind/formal-conjectures has none) and the nodes are conceptual, not Mathlib names. The one Lean-checked item is a finite-volume correlation decay statement for 2D O(n) models from openai/math family 215, unchecked research data.",
+ "nodes": [
+  {
+   "id": "wilson",
+   "label": "Wilson lattice action",
+   "kind": "def",
+   "plain": "Gauge fields as group elements on the links of a lattice, with an action built from plaquettes (the product of four links around a square). It turns the path integral into a finite-dimensional integral. Not in Mathlib.",
+   "ref": "Wilson, lattice gauge theory (mid 1970s)"
+  },
+  {
+   "id": "rp",
+   "label": "Reflection positivity",
+   "kind": "lemma",
+   "plain": "The Wilson action is reflection positive (Osterwalder and Seiler 1978). This is what lets one rebuild a quantum Hilbert space and a Hamiltonian from the lattice integrals, so that a mass gap is a statement about a spectrum.",
+   "ref": "Osterwalder and Seiler, Gauge theories on the lattice, Ann. Phys. 110 (1978); not formalised"
+  },
+  {
+   "id": "strong",
+   "label": "Lattice gap, strong coupling",
+   "kind": "theorem",
+   "plain": "On the lattice a mass gap is known at strong coupling (small beta), in dimension 3 and higher. This is far from the continuum limit, which needs beta to go to infinity. Not formalised.",
+   "ref": "see the abstract of Shen, arXiv 2611.39042"
+  },
+  {
+   "id": "semi",
+   "label": "Shen 2026: semi-strong couplings",
+   "kind": "theorem",
+   "plain": "A mass gap for an anisotropic lattice model with some plaquette couplings arbitrary and others small, beyond strong coupling. arXiv preprint, abstract read, not formalised.",
+   "ref": "arXiv 2611.39042"
+  },
+  {
+   "id": "misumi",
+   "label": "Misumi 2026: R2 x T2 with flux",
+   "kind": "theorem",
+   "plain": "A glueball bound state and a mass gap at weak coupling for SU(2) on R^2 x T^2 with 't Hooft flux and a fixed number of sites in the compact directions. arXiv preprint, abstract read, not formalised. It is not a four-dimensional lattice.",
+   "ref": "arXiv 2612.00849"
+  },
+  {
+   "id": "balaban",
+   "label": "Balaban's renormalization group",
+   "kind": "lemma",
+   "plain": "Ultraviolet stability of lattice pure gauge theory on a torus in 3D (1985) and a small-field analysis with asymptotic freedom in 4D (1987). A deep partial step, not a complete construction. Not formalised.",
+   "ref": "Balaban, Comm. Math. Phys. 102 (1985) and 109 (1987)"
+  },
+  {
+   "id": "onspin",
+   "label": "2D O(n) spin model",
+   "kind": "def",
+   "plain": "Unit-length n-component spins on a square lattice with nearest-neighbour coupling. For n at least 3 it is asymptotically free and is the usual two-dimensional toy model for Yang–Mills. Defined in the openai/math project, not in Mathlib.",
+   "ref": "openai/math family 215, ClassicalON.lean"
+  },
+  {
+   "id": "ondecay",
+   "label": "Exponential decay for O(n), n at least 3",
+   "kind": "main",
+   "plain": "The only Lean-checked item: for every beta greater than 0 there are A and m greater than 0 with correlation at most A exp(-m |x - y|), on every finite free-boundary square lattice with edge strengths at most beta, uniformly in the size. The infinite-volume limit is not in Lean. Raw research data, review status unchecked.",
+   "ref": "openai/math family 215, lean/docs/215.md (no single theorem name given there)"
+  },
+  {
+   "id": "o3cont",
+   "label": "O(3) continuum limit with a gap",
+   "kind": "theorem",
+   "plain": "OpenAI manuscript, 4 October 2026: a canonical continuum limit of the 2D O(3) model, satisfying the Osterwalder–Schrader axioms, with a unique vacuum and a positive Hamiltonian gap. Manuscript only, not in Lean, unreviewed. It is a toy model with no gauge symmetry.",
+   "ref": "openai/math family 215, manuscript"
+  },
+  {
+   "id": "cont4",
+   "label": "4D continuum Yang–Mills theory",
+   "kind": "gap",
+   "plain": "A non-trivial quantum Yang–Mills theory on R^4 satisfying axioms at least as strong as Wightman or Osterwalder–Schrader. No non-trivial four-dimensional theory of that kind is known. Open.",
+   "ref": "open"
+  },
+  {
+   "id": "gap4",
+   "label": "Mass gap Delta greater than 0 (Clay)",
+   "kind": "gap",
+   "plain": "The Millennium problem: for every compact simple gauge group, the 4D theory above has a mass gap, uniform in the volume. Open. No present idea gives the uniform gap, according to Jaffe and Witten.",
+   "ref": "open"
+  }
+ ],
+ "edges": [
+  {"from": "wilson", "to": "rp"},
+  {"from": "wilson", "to": "strong"},
+  {"from": "strong", "to": "semi"},
+  {"from": "wilson", "to": "misumi"},
+  {"from": "wilson", "to": "balaban"},
+  {"from": "rp", "to": "cont4"},
+  {"from": "balaban", "to": "cont4"},
+  {"from": "semi", "to": "cont4"},
+  {"from": "misumi", "to": "cont4"},
+  {"from": "cont4", "to": "gap4"},
+  {"from": "onspin", "to": "ondecay"},
+  {"from": "onspin", "to": "o3cont"}
+ ]
+}

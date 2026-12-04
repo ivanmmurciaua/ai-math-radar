@@ -1,0 +1,107 @@
+{
+  "title": "P vs NP: problem map",
+  "note": "Map of the problem, not an extracted Lean project. Mathlib has the Turing machine model and polynomial-time computability but no classes P and NP; the definitions of P and NP below are from google-deepmind/formal-conjectures, where P ≠ NP is stated with sorry and tagged open.",
+  "nodes": [
+    {
+      "id": "fintm2",
+      "label": "Turing.FinTM2",
+      "kind": "mathlib",
+      "plain": "Mathlib's model of a deterministic machine with several stacks, a finite set of states and finite alphabets, in Mathlib/Computability/TuringMachine/Computable.lean. It is the machine behind every complexity statement below.",
+      "ref": "Turing.FinTM2"
+    },
+    {
+      "id": "polytime",
+      "label": "Turing.TM2ComputableInPolyTime",
+      "kind": "mathlib",
+      "plain": "Mathlib's structure saying that a function is computed by one such machine within a polynomial number of steps, for a given encoding of inputs and outputs. This is the only notion of 'polynomial time' that formal-conjectures builds on.",
+      "ref": "Turing.TM2ComputableInPolyTime"
+    },
+    {
+      "id": "ispoly",
+      "label": "IsPolyTime",
+      "kind": "def",
+      "plain": "formal-conjectures wraps the Mathlib structure: a function between types with a bitstring encoding is polynomial-time computable when a TM2ComputableInPolyTime exists for the canonical encodings. Defined in FormalConjecturesForMathlib/Computability/Complexity.lean."
+    },
+    {
+      "id": "P",
+      "label": "ComplexityTheory.P",
+      "kind": "def",
+      "plain": "The class P in formal-conjectures: the set of decision problems (functions from List Bool to Bool) that are IsPolyTime. A decision problem is just a yes/no function on bit strings.",
+      "lean": "def P : DecisionComplexityClass :=\n  { L | IsPolyTime L }"
+    },
+    {
+      "id": "NP",
+      "label": "ComplexityTheory.NP",
+      "kind": "def",
+      "plain": "The class NP in formal-conjectures, following Arora and Barak's Definition 2.1: L is in NP when there is a polynomial p and a polynomial-time verifier R such that L x holds exactly when some witness w of length at most p(|x|) makes R (x, w) accept. The witness is the 'certificate' of the first tab of the visualization.",
+      "lean": "def NP : DecisionComplexityClass :=\n  { L | ∃ (p : Polynomial ℕ), ∃ R : (List Bool × List Bool) → Bool,\n      IsPolyTime R ∧\n      ∀ x, L x ↔ ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) }"
+    },
+    {
+      "id": "psubnp",
+      "label": "P ⊆ NP",
+      "kind": "lemma",
+      "plain": "The easy inclusion: a verifier can ignore the witness and just run the decider. In formal-conjectures it is stated as P_subset_NP, tagged textbook, with the statement itself ending in sorry and a link to an external Lean proof (AItoBit/p-subset-np) in its annotation. I did not read that external proof."
+    },
+    {
+      "id": "cook",
+      "label": "Cook–Levin: SAT is NP-complete",
+      "kind": "theorem",
+      "plain": "Every problem in NP reduces in polynomial time to SAT (Cook 1971, Levin 1973). Peer reviewed, classical. I did not find it stated in formal-conjectures or Mathlib, so I mark it as not formalised in the sources I looked at."
+    },
+    {
+      "id": "karp",
+      "label": "Karp's 21 reductions",
+      "kind": "theorem",
+      "plain": "Karp (1972) showed 21 combinatorial problems, among them Clique, Vertex Cover and Hamiltonian cycle, are NP-complete by reducing SAT to them. The second tab of the visualization runs the reduction from 3-SAT to Independent Set (a close relative of Clique). Classical, peer reviewed, no Lean that I know of."
+    },
+    {
+      "id": "barriers",
+      "label": "Three barriers",
+      "kind": "lemma",
+      "plain": "Relativization (Baker, Gill, Solovay 1975), natural proofs (Razborov, Rudich 1997) and algebrization (Aaronson, Wigderson) each show that a broad family of proof techniques cannot, alone, separate P from NP. They are theorems about proof methods, peer reviewed, with no Lean formalisation that I found."
+    },
+    {
+      "id": "eth",
+      "label": "ETH refuted (2026)",
+      "kind": "theorem",
+      "plain": "Anthropic's Lean 4 development in anthropics/formal-math/eth proves that 3-SAT, even counting solutions, is solvable in 2^o(n) time, which refutes the Exponential Time Hypothesis. It uses Mathlib's FinTM2 as the machine. Lean-verified, not peer reviewed, not human-checked. It does not say that SAT is in P."
+    },
+    {
+      "id": "vpvnp",
+      "label": "VP ≠ VNP (2026)",
+      "kind": "theorem",
+      "plain": "Anthropic's Lean 4 proof that the permanent and the Hamiltonian cycle polynomial need more than m^(c (log m)^(1/3)) arithmetic gates. It is about arithmetic circuits, not Turing machines, and no implication to P ≠ NP is known. Lean-verified, not peer reviewed."
+    },
+    {
+      "id": "pne",
+      "label": "P ≠ NP",
+      "kind": "gap",
+      "plain": "Open. In FormalConjectures/Millennium/PvsNP.lean the statement is theorem P_ne_NP : P ≠ NP, tagged research open, AMS 68, with proof sorry. No proof or disproof in Lean or on paper is accepted. A 2026 single-author arXiv claim of P = NP with a Lean development exists, but its own README, as summarised in this site feed, lists key results as axioms, so I treat it as not a verification."
+    },
+    {
+      "id": "cryptogap",
+      "label": "Cryptography from P ≠ NP",
+      "kind": "gap",
+      "plain": "Missing, and not implied: even P ≠ NP does not give one-way functions or secure public-key schemes, which need average-case hardness (Impagliazzo's five worlds). No Lean statement of such a conclusion in the sources I looked at."
+    }
+  ],
+  "edges": [
+    { "from": "fintm2", "to": "polytime" },
+    { "from": "polytime", "to": "ispoly" },
+    { "from": "ispoly", "to": "P" },
+    { "from": "ispoly", "to": "NP" },
+    { "from": "P", "to": "psubnp" },
+    { "from": "NP", "to": "psubnp" },
+    { "from": "P", "to": "pne" },
+    { "from": "NP", "to": "pne" },
+    { "from": "psubnp", "to": "pne" },
+    { "from": "NP", "to": "cook" },
+    { "from": "cook", "to": "karp" },
+    { "from": "cook", "to": "eth" },
+    { "from": "fintm2", "to": "eth" },
+    { "from": "barriers", "to": "pne" },
+    { "from": "eth", "to": "pne" },
+    { "from": "vpvnp", "to": "pne" },
+    { "from": "pne", "to": "cryptogap" }
+  ]
+}
