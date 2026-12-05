@@ -1,7 +1,7 @@
 {
   "repo": "google-deepmind/formal-conjectures",
   "sha": "4cd9f908559b43f5c381bd90efdee87d94377ad2",
-  "fetchedAt": "2026-12-05T08:19:45.014Z",
+  "fetchedAt": "2026-12-05T15:46:37.337Z",
   "license": "Apache-2.0",
   "problems": {
     "riemann": [
@@ -207,6 +207,13 @@
       }
     ],
     "smooth-poincare-4d": [
+      {
+        "theorem": "poincare_conjecture",
+        "status": "solved",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Millennium/Poincare.lean#L51"
+      },
       {
         "theorem": "poincare_conjecture.variants.smooth_known_cases",
         "status": "solved",
