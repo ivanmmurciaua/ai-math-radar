@@ -556,5 +556,27 @@
     "status": "disproved",
     "verification": "lean-verified",
     "note": "Negative answer claimed by Anthropic on 2026-12-02 (anthropics/formal-math/isp-hilbert-spaces): a contraction on l^2 whose only closed invariant subspaces are {0} and l^2, found by an internal Claude research model; Lean proof checked by the repository's CI (Comparator with Lean's kernel and nanoda); Anthropic researchers read and confirmed the paper's argument. Not peer reviewed; formal-conjectures still lists the separable Hilbert space case as open."
+  },
+  "smooth-poincare-4d": {
+    "title": "Smooth 4D Poincaré conjecture",
+    "match": [
+      "smooth poincaré conjecture",
+      "smooth poincare conjecture",
+      "exotic four-sphere",
+      "exotic 4-sphere",
+      "exotic four-spheres",
+      "exotic 4-spheres",
+      "homotopy 4-sphere",
+      "homotopy four-sphere",
+      "smooth 4-dimensional poincaré",
+      "smooth four-dimensional poincaré"
+    ],
+    "arxiv": "ti:\"exotic\" AND ti:\"sphere\"",
+    "status": "claimed",
+    "verification": "lean-partial",
+    "note": "Claimed false by OpenAI on 2026-12-04 (openai/math family 381, six manuscripts, exotic 4-spheres via Khovanov homology and nonabelian monopoles); a sorry-free Lean proof of the headline statement is published, by a route different from the papers, but nobody has reported compiling it (the PR that added it says Lean and Comparator were not run); not peer reviewed, not independently replayed, no expert reaction yet.",
+    "formalConjectures": [
+      "FormalConjectures/Millennium/Poincare.lean"
+    ]
   }
 }

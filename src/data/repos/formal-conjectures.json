@@ -205,6 +205,29 @@
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
         "url": "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L149"
       }
+    ],
+    "smooth-poincare-4d": [
+      {
+        "theorem": "poincare_conjecture.variants.smooth_known_cases",
+        "status": "solved",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Millennium/Poincare.lean#L102"
+      },
+      {
+        "theorem": "poincare_conjecture.variants.smooth_dimension_four",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Millennium/Poincare.lean#L109"
+      },
+      {
+        "theorem": "poincare_conjecture.variants.smooth_other_cases",
+        "status": "open",
+        "proof": null,
+        "file": "FormalConjectures/Millennium/Poincare.lean",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Millennium/Poincare.lean#L115"
+      }
     ]
   }
 }

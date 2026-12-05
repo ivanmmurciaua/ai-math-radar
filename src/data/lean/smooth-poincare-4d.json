@@ -1,0 +1,136 @@
+{
+  "title": "Smooth 4D Poincaré conjecture: problem map",
+  "note": "Map of openai/math family 381 as I read it on 2026-12-05: the Comparator statement (ComparatorChallenges/SmoothPoincare.lean), the proof file (OAI/Geometry/SmoothPoincare.lean) and OAI/Yamabe/ExoticSphere.lean. I did not compile anything. The edges inside the proof are the route the files take, not extracted proof terms; the 1,922 files of OAI/Yamabe are collapsed into two nodes. Not independently replayed, not peer reviewed.",
+  "nodes": [
+    {
+      "id": "charted",
+      "label": "ChartedSpace",
+      "kind": "mathlib",
+      "plain": "Mathlib's class for a topological space covered by charts into a model space. Here the model space is Euclidean 4-space, so a ChartedSpace gives a topological 4-manifold structure with a chosen atlas.",
+      "ref": "ChartedSpace"
+    },
+    {
+      "id": "ismfd",
+      "label": "IsManifold (𝓡 4) ∞",
+      "kind": "mathlib",
+      "plain": "Mathlib's class saying that the coordinate changes of the charts are infinitely differentiable. This is what makes the manifold smooth, not just topological.",
+      "ref": "IsManifold"
+    },
+    {
+      "id": "hequiv",
+      "label": "≃ₕ (HomotopyEquiv)",
+      "kind": "mathlib",
+      "plain": "Mathlib's homotopy equivalence between two spaces: maps both ways whose composites are homotopic to the identities. 'Homotopy 4-sphere' means a manifold with such an equivalence to the standard sphere.",
+      "ref": "ContinuousMap.HomotopyEquiv"
+    },
+    {
+      "id": "sphere",
+      "label": "Metric.sphere",
+      "kind": "mathlib",
+      "plain": "The unit sphere in a metric space. The standard 4-sphere is the unit sphere of Euclidean 5-space.",
+      "ref": "Metric.sphere"
+    },
+    {
+      "id": "diffeo",
+      "label": "≃ₘ⟮𝓡 4, 𝓡 4⟯ (Diffeomorph)",
+      "kind": "mathlib",
+      "plain": "Mathlib's diffeomorphism: a bijection that is smooth with a smooth inverse. This is the notion that fails to hold for the exotic sphere.",
+      "ref": "Diffeomorph"
+    },
+    {
+      "id": "mathlibconj",
+      "label": "NonemptyDiffeomorphSphere",
+      "kind": "mathlib",
+      "plain": "Mathlib's own statement of the smooth Poincaré conjecture in dimension n (file Mathlib/Geometry/Manifold/PoincareConjecture.lean). Its docstring says it is true for n = 1, 2, 3, 5, 6, 12, 56 and 61 and open for n = 4. OpenAI's statement is adapted from this one and from formal-conjectures.",
+      "ref": "ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere"
+    },
+    {
+      "id": "conj",
+      "label": "SmoothConjectureFor 4",
+      "kind": "def",
+      "plain": "The conjecture in dimension n: every Hausdorff smooth n-manifold that is homotopy equivalent to the standard sphere is diffeomorphic to it. This is the definition the Comparator statement quantifies over.",
+      "lean": "def SmoothConjectureFor (n : ℕ) : Prop :=\n  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]\n    [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)",
+      "ref": "OAI.Geometry.SmoothPoincare.SmoothConjectureFor"
+    },
+    {
+      "id": "filling",
+      "label": "filling (torus fillings)",
+      "kind": "def",
+      "plain": "The smooth 4-manifold the proof builds in OAI/Yamabe: a compact piece fitted with copies of T² × D² (torus fillings), the same construction as in the Yamabe-invariant manuscript. Together with its supporting files it is about 1,900 Lean files. The Khovanov homology route is not used.",
+      "ref": "OAI.Yamabe.filling"
+    },
+    {
+      "id": "homeo",
+      "label": "filling_homeomorphic",
+      "kind": "lemma",
+      "plain": "The filling is homeomorphic to the standard 4-sphere. The file argues that it is simply connected with Euler characteristic two, and then applies a sphere recognition theorem formalised in OAI/GeometricTopology/SphereRecognition (the repository also has Lean files on shrinking in the style of Freedman's proof).",
+      "ref": "OAI.Yamabe.filling_homeomorphic"
+    },
+    {
+      "id": "degree",
+      "label": "Nonabelian monopole count",
+      "kind": "lemma",
+      "plain": "The calibrated degree two of the monopole equations on the filling (CountTransfer.Calibrated). If the filling were diffeomorphic to the round sphere, the count would have to vanish. This is the step that rules out a diffeomorphism, directly and without computing the Yamabe invariant, according to the scope note.",
+      "ref": "OAI.Yamabe.filling_has_degree_two_and_is_exotic"
+    },
+    {
+      "id": "exotic",
+      "label": "exotic_four_sphere_exists",
+      "kind": "theorem",
+      "plain": "There is a smooth four-manifold homeomorphic but not diffeomorphic to the standard four-sphere. Proved in OAI/Yamabe/ExoticSphere.lean from the two pieces above, with no sorry in that file or in anything it imports (my text scan, not a compile).",
+      "lean": "theorem exotic_four_sphere_exists : ExoticFourSphereExists :=\n  ⟨filling, inferInstance, inferInstance, filling_has_degree_two_and_is_exotic.2.2⟩",
+      "ref": "OAI.Yamabe.exotic_four_sphere_exists"
+    },
+    {
+      "id": "lift",
+      "label": "liftDiffeomorph (ULift)",
+      "kind": "lemma",
+      "plain": "A bookkeeping step: the exotic sphere lives in Type, while the conjecture ranges over Type u. The proof moves it up with ULift and shows the move keeps the smooth structure, so the counterexample works in every universe.",
+      "ref": "OAI.Geometry.SmoothPoincare.liftDiffeomorph"
+    },
+    {
+      "id": "main",
+      "label": "smooth_dimension_four_false",
+      "kind": "main",
+      "plain": "The smooth Poincaré conjecture fails in dimension four. In ComparatorChallenges/SmoothPoincare.lean the proof is sorry by design: Comparator replaces it with the proof in OAI/Geometry/SmoothPoincare.lean and checks that only propext, Quot.sound and Classical.choice are used. As of 2026-12-05 nobody outside OpenAI has reported running that check, and the pull request says Lean and Comparator were not run for it.",
+      "lean": "theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4 := by\n  sorry",
+      "ref": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false"
+    },
+    {
+      "id": "khov",
+      "label": "Khovanov route (manuscript)",
+      "kind": "gap",
+      "plain": "The first manuscript detects exotic spheres with skein lasagna modules (Khovanov homology of surfaces) and shows that every handle decomposition needs 1- and 3-handles. The scope note says the formal proof differs from the papers' arguments: this route is not in Lean."
+    },
+    {
+      "id": "inf",
+      "label": "Infinitely many; Yamabe invariant; monoid",
+      "kind": "gap",
+      "plain": "The exact Yamabe invariant of the sphere, the infinitely many pairwise nondiffeomorphic smoothings, the knotted 2-sphere and the connected-sum monoid are manuscript results. The pull request says they fall outside the Lean target."
+    },
+    {
+      "id": "review",
+      "label": "Replay and review",
+      "kind": "gap",
+      "plain": "No independent replay (cert-machine has no record), no expert assessment and no peer review as of 2026-12-05. If the Lean proof compiles with standard axioms, the main theorem stands whatever the papers say, so replay is the cheapest next check."
+    }
+  ],
+  "edges": [
+    { "from": "charted", "to": "conj" },
+    { "from": "ismfd", "to": "conj" },
+    { "from": "hequiv", "to": "conj" },
+    { "from": "sphere", "to": "conj" },
+    { "from": "diffeo", "to": "conj" },
+    { "from": "mathlibconj", "to": "conj" },
+    { "from": "filling", "to": "homeo" },
+    { "from": "filling", "to": "degree" },
+    { "from": "homeo", "to": "exotic" },
+    { "from": "degree", "to": "exotic" },
+    { "from": "exotic", "to": "main" },
+    { "from": "lift", "to": "main" },
+    { "from": "conj", "to": "main" },
+    { "from": "main", "to": "khov" },
+    { "from": "main", "to": "inf" },
+    { "from": "main", "to": "review" }
+  ]
+}
