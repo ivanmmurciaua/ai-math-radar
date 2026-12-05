@@ -30,6 +30,8 @@ timeline:
     text: "Perelman is announced as a Fields Medal winner and declines it. Several teams (Kleiner–Lott, Morgan–Tian, Cao–Zhu) fill in the details."
   - date: "2010"
     text: "The Clay Institute awards him the Millennium Prize and Perelman declines it. It remains the only Millennium Problem solved."
+  - date: "2026-12-04"
+    text: "A different problem, the smooth 4-dimensional Poincaré conjecture, is claimed false: OpenAI's openai/math family 381 (six manuscripts, exotic 4-spheres via Khovanov homology and nonabelian monopoles, with a Lean formalization not yet independently checked). The 3D theorem is unaffected."
 sources:
   - label: "Clay Mathematics Institute: Poincaré conjecture"
     url: "https://www.claymath.org/millennium/poincare-conjecture/"
@@ -76,7 +78,7 @@ In dimension 2, the classification of closed surfaces already tells us that the 
 The curious thing is that the 3D case turned out to be the hardest, not the easiest.
 
 - Dimension $n\ge 5$: Smale (1961) proved it using Morse theory and the h-cobordism theorem. There is "plenty of room" to move the pieces around without tangling them.
-- Dimension 4: Freedman (1982) solved the topological case. The smooth case is still open.
+- Dimension 4: Freedman (1982) solved the topological case. The smooth case (is every homotopy 4-sphere diffeomorphic to the standard one?) was long open. On 4 December 2026 OpenAI published six manuscripts in openai/math (family 381) claiming it is false: there are exotic 4-spheres. That claim is not peer reviewed and has not been checked by independent topologists; OpenAI lists a Lean formalization whose proof, by its own scope note, differs from the papers' arguments.
 - Dimension 3: there is little room to maneuver, and the high-dimensional surgery techniques don't work. A completely different method was needed, one from analysis.
 
 That method is Richard Hamilton's Ricci flow: you start from any shape equipped with a metric and let it deform according to an equation similar to the heat equation, which spreads curvature out. The catch is that singularities sometimes form, and Perelman learned to tame them by cutting and capping.
