@@ -1,5 +1,18 @@
 [
   {
+    "id": "ef8cc5743316",
+    "date": "2026-12-05",
+    "problems": [
+      "poincare"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-381",
+    "title": "New family 381: Exotic four-spheres and the smooth Poincaré conjecture",
+    "summary": "The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard $S^4$ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of $S^4$ with Yamabe invariant at most…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
     "id": "276e5717eafe",
     "date": "2026-12-04",
     "problems": [
@@ -412,6 +425,30 @@
     "summary": "Singapore's Cyber Security Agency calls Anthropic's lattice results 'a theoretical advancement' that 'does not currently pose a practical threat' to ML-KEM and ML-DSA, notes the U.S. disclosure of 2 December, and says RSA and ECC remain among the most vulnerable algorithms. It keeps its migration timelines unchanged and keeps recommending ML-KEM and ML-DSA. A government reading that matches the current gauges.",
     "signal": "progress",
     "addedBy": "claude"
+  },
+  {
+    "id": "d8d5c0a5c1df",
+    "date": "2026-12-04",
+    "problems": [
+      "poincare"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "title": "openai/math · New Results Added",
+    "summary": "*Exotic four-spheres and the smooth Poincaré conjecture* (family 381). Six manuscripts give two approaches to constructing exotic four-spheres, one using Khovanov homology and the other using nonabelian monopoles. They also establish results on smooth knotting, the Yamabe invariant, and connected sums.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "fd5d535b2db6",
+    "date": "2026-12-04",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers",
+    "title": "New repository google-deepmind/formal-papers: Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
+    "summary": "Created 2026-12-04, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "9cef87e0fc90",
@@ -1362,6 +1399,369 @@
     "addedBy": "claude"
   },
   {
+    "id": "31e67aaa0f78",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2026",
+    "title": "New repository google-deepmind/formal-papers-2026",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "717ba56f5d82",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2025",
+    "title": "New repository google-deepmind/formal-papers-2025",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6f5daace83fa",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2023",
+    "title": "New repository google-deepmind/formal-papers-2023",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ec103123145a",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2022",
+    "title": "New repository google-deepmind/formal-papers-2022",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5fcd37100b63",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2021",
+    "title": "New repository google-deepmind/formal-papers-2021",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c0a468a76302",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2020",
+    "title": "New repository google-deepmind/formal-papers-2020",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "99b376679e94",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2019",
+    "title": "New repository google-deepmind/formal-papers-2019",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7e7a490353d9",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2018",
+    "title": "New repository google-deepmind/formal-papers-2018",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cb7dc585bd32",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2017",
+    "title": "New repository google-deepmind/formal-papers-2017",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fe3259c2930a",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2016",
+    "title": "New repository google-deepmind/formal-papers-2016",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "66e5d98ce438",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2015",
+    "title": "New repository google-deepmind/formal-papers-2015",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f8690192df5b",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2014",
+    "title": "New repository google-deepmind/formal-papers-2014",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f2420002f1c8",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2013",
+    "title": "New repository google-deepmind/formal-papers-2013",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "db828d1fc624",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2012",
+    "title": "New repository google-deepmind/formal-papers-2012",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c56941fa014e",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2011",
+    "title": "New repository google-deepmind/formal-papers-2011",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b285a4f0fd4a",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2010",
+    "title": "New repository google-deepmind/formal-papers-2010",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "730cd4e2c249",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2009",
+    "title": "New repository google-deepmind/formal-papers-2009",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e16722001055",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2008",
+    "title": "New repository google-deepmind/formal-papers-2008",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5f544577f1b6",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2007",
+    "title": "New repository google-deepmind/formal-papers-2007",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "66196af9aaff",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2006",
+    "title": "New repository google-deepmind/formal-papers-2006",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d5dceaf52adf",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2005",
+    "title": "New repository google-deepmind/formal-papers-2005",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c82fd05ba775",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2004",
+    "title": "New repository google-deepmind/formal-papers-2004",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8b9992bd55fd",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1970s",
+    "title": "New repository google-deepmind/formal-papers-1970s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b7179b517c35",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1950s",
+    "title": "New repository google-deepmind/formal-papers-1950s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6a5895cd5d5d",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1930s",
+    "title": "New repository google-deepmind/formal-papers-1930s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d3444f390362",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1920s",
+    "title": "New repository google-deepmind/formal-papers-1920s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9e2e595f9548",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1910s",
+    "title": "New repository google-deepmind/formal-papers-1910s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c9352b6cde83",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1900s",
+    "title": "New repository google-deepmind/formal-papers-1900s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "150e18db72ef",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1800s",
+    "title": "New repository google-deepmind/formal-papers-1800s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "02eddfe16990",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1700s",
+    "title": "New repository google-deepmind/formal-papers-1700s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9c681b74835d",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1600s",
+    "title": "New repository google-deepmind/formal-papers-1600s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8547ee13a002",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-1500s",
+    "title": "New repository google-deepmind/formal-papers-1500s",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0c61fcec3bf5",
+    "date": "2026-12-02",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-pre1500",
+    "title": "New repository google-deepmind/formal-papers-pre1500",
+    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "de6a6b768afb",
     "date": "2026-12-01",
     "problems": [
@@ -1474,6 +1874,58 @@
     "addedBy": "action"
   },
   {
+    "id": "8d44cb9a5d82",
+    "date": "2026-12-01",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3162",
+    "title": "A Quadratic Modeling of Exact Syndrome Decoding from Carry-Save Adders",
+    "summary": "Algebraic attacks on the Syndrome Decoding Problem (SDP) model it as a system of polynomial equations and solve it with Gr\\\"obner basis techniques. The main difficulty is the Hamming-weight constraint, which is not naturally expressed by low-degree equations. We show that encoding this constraint amounts to building a binary adder circuit that counts the nonzero entries of the error vector. From…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fd0a08885fab",
+    "date": "2026-12-01",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3153",
+    "title": "An Intuitive Guide, Formal Complexity Audit, and $\\mathrm{rank}^4$ Upper-Bound Compression for Galactic Quantum Module-Lattice Algorithms",
+    "summary": "Kernel verification guarantees that a formal proof establishes its stated theorem, but it makes neither a 540-page proof accessible to human readers nor the complexity bounds extracted along the proof automatically tight. This paper provides both a self-contained exposition and a machine-checked complexity audit for the 540-page, 160,666-line Lean 4 monograph \"Galactic quasi-polynomial quantum…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9c095abd632d",
+    "date": "2026-12-01",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3149",
+    "title": "Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE",
+    "summary": "The Ring Learning with Errors (RLWE) problem is widely believed to be computationally hard and underpins many modern lattice-based cryptographic constructions. Its hardness is supported by a quantum worst-case to average-case reduction from the approximate Shortest Vector Problem (SVP) on ideal lattices to average-case instances of RLWE, established by Lyubashevsky, Peikert, and Regev. In this…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "393a66df25ec",
+    "date": "2026-12-01",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3138",
+    "title": "Concretely Accelerating the Claw-Search Attack on the Endomorphism Ring Problem",
+    "summary": "Wesolowski recently showed that the endomorphism ring problem (EndRing) can be solved in time and memory $p^{1/3+o(1)}$, leaving its concrete cost open. In this work, we show that this cost is dominated by root-finding for the specialized modular polynomials $\\Phi_\\ell(j,U)$. For primes $p=f\\cdot 2^e-1$, as used in SQIsign, we give a root-finder based on the norm-one torus that processes all…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "4268d98e8624",
     "date": "2026-11-30",
     "problems": [
@@ -1498,6 +1950,19 @@
     "summary": "Refined cost accounting for batching inside the van Oorschot–Wiener variant of the generic supersingular isogeny-path attack, with an estimate at SQIsign parameters. A bookkeeping improvement under stated assumptions, not a new attack on SQIsign or CSIDH.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "82a0993fd685",
+    "date": "2026-11-30",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3124",
+    "title": "Witness Encryption from Merkle Puzzles",
+    "summary": "Recent advances in cryptanalysis have drawn fresh attention to the assumptions underlying public-key cryptography, and we would like to base cryptography on the weakest assumptions we can. How much of public-key cryptography could we recover if the only primitive we trusted were a cryptographic hash function? Merkle's puzzles give key agreement (and thus public-key encryption) with a quadratic…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "7c4bc2c9091e",
