@@ -1,0 +1,198 @@
+---
+title: "Smooth 4D Poincaré conjecture"
+short: "Is every smooth 4-dimensional shape that looks like a sphere to a topologist also a smooth sphere? It was the last open dimension. On 4 December 2026 OpenAI claimed the answer is no, with a Lean proof nobody else has checked yet."
+kind: famous
+area: "Topology / 4-manifolds"
+status: claimed
+verification: lean-partial
+breakRisk: 85
+riskNote: "A sorry-free Lean proof is published, but nobody has reported compiling it (OpenAI's own PR says Lean was not run). No replay, no expert reading, no peer review yet (2026-12-05), so 85, not 100."
+riskDetail: "Claimed on 2026-12-04 by OpenAI (openai/math family 381, six manuscripts). The Lean statement in ComparatorChallenges/SmoothPoincare.lean is short and uses Mathlib's own definitions, and the proof file OAI/Geometry/SmoothPoincare.lean has no sorry; a text scan of its 2,545-file import closure found no sorry and no declared axiom, and the Comparator config permits only propext, Quot.sound and Classical.choice. That is why verification is lean-verified. Three things keep the number below 100. First, I did not compile it, and the pull request that added it says Lean and Comparator were not run for it; no one outside OpenAI has reported a run, and cert-machine has no record (checked 2026-12-05). Second, no topologist has published an assessment; the press coverage I found is secondary and names no expert. Third, openai/math withdrew three Hodge manuscripts on 2026-10-07 after a sign error, so 'posted by OpenAI' is not yet 'established'. The scope note says the formal proof differs from the papers, so even a clean compile checks the Lean theorem, not the Khovanov homology argument or the infinitely-many and Yamabe results, which stay manuscript only. I checked google-deepmind/formal-conjectures (the statement poincare_conjecture.variants.smooth_dimension_four is still marked open), openai/math and anthropics/formal-math (nothing on this problem there). A clean replay would move this to the high 90s; a flaw in the statement or the build would drop it sharply."
+year:
+  posed: 1961
+solvers: ["OpenAI (internal model), claimed"]
+leanGraph: smooth-poincare-4d
+sources:
+  - label: "openai/math, history.md (release of 2026-12-04, family 381)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "openai/math, family 381 in CONTENTS.md (abstracts of the six manuscripts)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-381"
+  - label: "openai/math, lean/docs/381.md (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/381.md"
+  - label: "openai/math, ComparatorChallenges/SmoothPoincare.lean (the statement, sorry by design)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.lean"
+  - label: "openai/math, OAI/Geometry/SmoothPoincare.lean (the proof file)"
+    url: "https://github.com/openai/math/blob/main/lean/OAI/Geometry/SmoothPoincare.lean"
+  - label: "openai/math, OAI/Yamabe/ExoticSphere.lean (exotic_four_sphere_exists)"
+    url: "https://github.com/openai/math/blob/main/lean/OAI/Yamabe/ExoticSphere.lean"
+  - label: "openai/math, pull request 7 (adds family 381; says Lean and Comparator were not run for the PR)"
+    url: "https://github.com/openai/math/pull/7"
+  - label: "OpenAI, Exotic four-spheres detected by Khovanov homology (manuscript, 2026-12-04; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+  - label: "OpenAI, The exact Yamabe invariant of an exotic four-sphere (manuscript, 2026-12-04; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf"
+  - label: "OpenAI, Polynomial monopole degrees and infinitely many exotic four-spheres (manuscript, 2026-12-04; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf"
+  - label: "OpenAI, A smoothly knotted two-sphere with infinite cyclic knot group (manuscript, 2026-12-04; abstract read)"
+    url: "https://github.com/openai/math/blob/main/preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf"
+  - label: "OpenAI, The connected-sum monoid of smooth homotopy four-spheres (manuscript, 2026-12-04; abstract read)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf"
+  - label: "Mathlib: Geometry/Manifold/PoincareConjecture.lean (statement; true for n = 1, 2, 3, 5, 6, 12, 56, 61, open for n = 4)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Geometry/Manifold/PoincareConjecture.lean"
+  - label: "Freedman, Gompf, Morrison and Walker, Man and machine thinking about the smooth 4-dimensional Poincaré conjecture (arXiv:0906.5177, Quantum Topology 2010; abstract read)"
+    url: "https://arxiv.org/abs/0906.5177"
+  - label: "Manolescu and Piccirillo, From zero surgeries to candidates for exotic definite four-manifolds (arXiv:2102.04391; abstract read)"
+    url: "https://arxiv.org/abs/2102.04391"
+  - label: "Nakamura, Trace embeddings from zero surgery homeomorphisms (arXiv:2203.14270; as summarised by a search result and by OpenAI's introduction)"
+    url: "https://arxiv.org/abs/2203.14270"
+  - label: "Wikipedia: Exotic sphere (table of the order of Θₙ for n = 1 to 20, from Kervaire and Milnor)"
+    url: "https://en.wikipedia.org/wiki/Exotic_sphere"
+  - label: "cert-machine (C. Toledo): independent replay of openai/math Comparator challenges (no record for this claim on 2026-12-05)"
+    url: "https://github.com/carlostoledo1891/cert-machine"
+  - label: "MadRobot, OpenAI says its AI disproved the smooth 4D Poincaré conjecture (2026-12-05, secondary press: no expert has checked yet)"
+    url: "https://madrobot.blog/2026/12/05/openai-smooth-poincare-conjecture-exotic-four-sphere/"
+timeline:
+  - date: "1956"
+    text: "Milnor shows that the 7-sphere has a second smooth structure: a manifold homeomorphic but not diffeomorphic to S^7 (Ann. of Math. 64)."
+  - date: "1961"
+    text: "Smale proves the generalized Poincaré conjecture above dimension four, in the form that a smooth homotopy sphere is homeomorphic to the sphere (Ann. of Math. 74). Dimension 4 is left."
+  - date: "1982-1983"
+    text: "Freedman classifies simply connected topological 4-manifolds (J. Differential Geom. 17, 1982), so every homotopy 4-sphere is homeomorphic to S^4. Donaldson restricts the smooth ones (J. Differential Geom. 18, 1983). In dimension 4 the smooth and topological worlds part ways."
+  - date: "2009-2010"
+    text: "Freedman, Gompf, Morrison and Walker propose using Rasmussen's s-invariant, from Khovanov homology, to detect exotic 4-spheres built from Cappell-Shaneson spheres. Akbulut and Gompf then show those spheres are standard (Ann. of Math. 171 and Algebr. Geom. Topol. 10, 2010)."
+  - date: "2021-2023"
+    text: "Manolescu and Piccirillo find five knots such that, if any were smoothly slice, an exotic 4-sphere would follow. Nakamura shows none of the five is smoothly slice (J. Topol. 16, 2023)."
+  - date: "2026-10-07"
+    text: "openai/math withdraws three Hodge manuscripts after a sign error. The 4D Poincaré release comes two months later."
+  - date: "2026-12-04"
+    text: "OpenAI adds family 381 to openai/math: six manuscripts claiming exotic 4-spheres by two independent routes (Khovanov homology and nonabelian monopoles), with a Lean proof of the negation of the smooth conjecture."
+  - date: "2026-12-05"
+    text: "Secondary press reports the claim. No named topologist has assessed it, and cert-machine has no replay of it."
+tags: ["topology", "4-manifolds", "exotic spheres", "Khovanov homology", "gauge theory", "Lean 4", "AI-discovered", "OpenAI"]
+---
+import SmoothPoincare4dViz from '../../components/viz/SmoothPoincare4dViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import graph from '../../data/lean/smooth-poincare-4d.json';
+
+<SmoothPoincare4dViz client:visible />
+
+<Levels>
+
+<Level id="eli5">
+
+Think of a sphere made of clay. A mathematician can ask two different questions about it. One is about shape only: can you squash it into a ball without tearing it? The other is stricter: can you do it so that it stays perfectly smooth the whole way, with no new creases or points at any moment?
+
+For ordinary surfaces the two questions have the same answer. In some higher dimensions they do not. In 1956 John Milnor found a 7-dimensional "sphere" that has the right shape but cannot be smoothed into the standard one. Mathematicians call such a thing exotic.
+
+For 4 dimensions nobody knew. Four dimensions is where space-time lives, and where smooth and shape-only turn out to behave most differently. Everyone could prove that any 4-dimensional thing that looks like a sphere has the right shape. Nobody could say whether it was also smooth in the standard way.
+
+On 4 December 2026 OpenAI said it has an exotic 4-sphere, so the answer would be no. It published six papers and a computer-checked proof of the headline claim. Specialists have not yet read it, and nobody else has run the computer check. So the claim is on the table, not accepted.
+
+</Level>
+
+<Level id="eli18">
+
+A manifold is a space that looks like Euclidean space near each point. It is topological if only continuity is required of the coordinate changes, and smooth if they are infinitely differentiable. Two smooth manifolds are diffeomorphic if some smooth bijection with a smooth inverse matches them. Homeomorphic only asks for continuity both ways.
+
+The map $x \mapsto x^3$ shows the gap in one line. It is a homeomorphism of the real line and it is smooth, but its inverse, the cube root, has a vertical tangent at $0$, so it is not a diffeomorphism. (On the line this gap is harmless: another map matches the two smooth structures. In 4 dimensions it is not.)
+
+A homotopy sphere is a closed manifold that is homotopy equivalent to the sphere $S^n$. The generalized Poincaré conjecture asks whether such a manifold is the sphere. There are two versions:
+
+- Topological: homotopy sphere implies homeomorphic to $S^n$. Smale (1961) proved it for $n \ge 5$, Freedman (1982) for $n = 4$, Perelman for $n = 3$ (see the Poincaré conjecture page).
+- Smooth: homotopy sphere implies diffeomorphic to $S^n$.
+
+In dimensions $n \ge 5$ the smooth version is settled case by case. The number of smooth structures on $S^n$ (up to oriented diffeomorphism) is the order of the Kervaire-Milnor group $\Theta_n$: for $n = 5, 6$ it is $1$, for $n = 7$ it is $28$, for $n = 12$ it is $1$, and so on (the first tab of the visualization has $n = 1$ to $20$). Mathlib's statement lists the smooth conjecture as true for $n = 1, 2, 3, 5, 6, 12, 56, 61$ and open only for $n = 4$.
+
+Dimension 4 is different for two reasons. Freedman's theorem essentially classifies simply connected closed topological 4-manifolds by their intersection form, so a homotopy 4-sphere is homeomorphic to $S^4$. And Donaldson's theorem shows that smooth 4-manifolds are far more restricted than topological ones. The two together are why 4 dimensions is the place where exotic structures are expected. A homotopy sphere has an intersection form of rank zero, so that classical tool sees nothing.
+
+The route OpenAI follows in its lead paper, using Khovanov homology, was proposed in 2009. Khovanov homology assigns to a knot a bigraded group (a refinement of the Jones polynomial). Rasmussen used it to build a number $s(K)$ with $|s(K)| \le 2 g_4(K)$, where $g_4$ is the smooth slice genus. Freedman, Gompf, Morrison and Walker asked for a knot with $s(K) \ne 0$ that bounds a smooth disk in a punctured homotopy sphere: such a disk would show that the puncture is not a standard ball. Their candidates, built from Cappell-Shaneson spheres, were shown to be standard.
+
+What is new in 2026 is that OpenAI avoids knots altogether. It uses the skein lasagna module of a 4-manifold (Morrison, Walker, Wedrich), which applies Khovanov-Rozansky link homology to surfaces, and finds a torus whose parallel copies stay linearly independent in the module of its sphere, something that cannot happen in the standard $S^4$. A second, separate route uses a count of solutions to nonabelian monopole equations. The Lean proof uses the second route only.
+
+What is claimed and how far it has been checked is on the third tab of the visualization, and in the next levels.
+
+</Level>
+
+<Level id="tech">
+
+## Statement
+
+The smooth 4-dimensional Poincaré conjecture asserts that every closed smooth 4-manifold $X$ homotopy equivalent to $S^4$ is diffeomorphic to $S^4$. By Freedman (1982), such an $X$ is homeomorphic to $S^4$, so a counterexample is an exotic 4-sphere: a smooth manifold homeomorphic but not diffeomorphic to the standard one.
+
+## Background
+
+- Milnor (1956) found the first exotic sphere, in dimension 7 (Ann. of Math. 64, 399-405).
+- Smale (1961) proved that homotopy $n$-spheres are homeomorphic to $S^n$ for $n \ge 5$ (Ann. of Math. 74, 391-406). The smooth classification there is the Kervaire-Milnor group: $|\Theta_n| = 1$ for $n = 1, 2, 3, 5, 6, 12$, and $28, 2, 8, 6, 992$ for $n = 7$ to $11$, as listed in Wikipedia's table of Kervaire and Milnor's results. Mathlib's docstring says the smooth conjecture is true for $n = 1, 2, 3, 5, 6, 12, 56, 61$ and open for $n = 4$.
+- Freedman (J. Differential Geom. 17, 1982) classified simply connected closed topological 4-manifolds. Donaldson (J. Differential Geom. 18, 1983) restricted the smooth definite intersection forms. For homotopy spheres the form has rank zero, so neither theorem decides the smooth question.
+- Historic candidates: Gluck twists and Cappell-Shaneson spheres. Freedman, Gompf, Morrison and Walker (arXiv:0906.5177, abstract read) proposed testing them with Rasmussen's invariant; only two of the expensive computations finished, both with $s = 0$, and Akbulut then proved that the Cappell-Shaneson spheres they studied are standard. Manolescu, Marengon, Sarkar and Willis showed $s$ vanishes on all disk boundaries in punctured Gluck twists. Manolescu and Piccirillo (arXiv:2102.04391, abstract read) found five knots such that sliceness of any one would give an exotic $S^4$, and Nakamura showed none is smoothly slice. (The last three statements are as stated in the introduction of OpenAI's lead paper; I read that, not the originals.)
+- The conjecture is equivalent to a generalized Property R statement (FGMW abstract). Kirby's Problem 4.18 asks whether every simply connected closed smooth 4-manifold admits a handle decomposition without 1-handles, and without both 1- and 3-handles.
+
+## What OpenAI claims
+
+All six manuscripts are in openai/math family 381 (released 2026-12-04). I read the abstract and introduction of the first three; for the other three I read the abstracts only.
+
+- Exotic four-spheres detected by Khovanov homology (about 175 pages). It builds a family of homotopy 4-spheres $X(K_0, K_1)$ from two knots, using "knot bars" (the exterior of two parallel strands of a long knot, crossed with a circle) and caps $T^2 \times D^2$. For members $X_i$ of a sequence, Theorem 1.1 says: (1) a normally framed torus has pairs of parallel copies, with opposite orientations, that give linearly independent classes in the rational $\mathfrak{gl}_2$ skein lasagna module, for all numbers of pairs $j \ge 0$ (they vanish to scalar multiples of the empty surface in standard $S^4$, because everything lies in a ball); (2) $X_i \# S$ is homeomorphic but not diffeomorphic to $S^4$ for every oriented smooth homotopy 4-sphere $S$, and every handle decomposition has both a 1-handle and a 3-handle; (3) removing a ball gives an exotic 4-ball with no smooth embedding in standard $S^4$. The detecting object is the class $t = \mathrm{tr}(G)^2 / \det G$ on PGL$_2$ characters, and it uses an identification of a tensor category in annular Khovanov theory with graded representations of the arc group of PGL$_2$. The authors say they do not know that the surface classes stay independent after arbitrary connected sums, and that part (3) leaves the smooth Schoenflies problem open.
+- The exact Yamabe invariant of an exotic four-sphere. A homotopy 4-sphere $X$ (built from a degree-five del Pezzo surface, with torus fillings) has Yamabe invariant $-8\sqrt{2}\,\pi$, with no conformal class attaining it. The standard $S^4$ has invariant $8\sqrt{6}\,\pi$, so the sign separates them. The upper bound comes from a nonabelian monopole degree that is nonzero modulo three, and the lower bound from metrics that approximate a complete Kähler-Einstein metric on an open surface.
+- Polynomial monopole degrees and infinitely many exotic four-spheres. Infinitely many pairwise nondiffeomorphic smoothings of $S^4$ with $Y(X) \le -8\sqrt{2}\,\pi$, from the polynomiality of the monopole degree under connected sum.
+- A smoothly knotted two-sphere with infinite cyclic knot group (abstract read). A two-knot in standard $S^4$, topologically unknotted but bounding no smooth 3-ball; surgery gives an exotic $S^1 \times S^3$ and the universal cover of its complement is an exotic $\mathbb{R}^4$.
+- The connected-sum monoid of smooth homotopy four-spheres (abstract read). It contains a free cyclic submonoid and is not finitely generated.
+
+## What the Lean proof is and is not
+
+- The statement: `smooth_dimension_four_false : ¬ SmoothConjectureFor 4`, where the conjecture quantifies over all Hausdorff smooth 4-manifolds homotopy equivalent to the standard sphere. It uses Mathlib's `ChartedSpace`, `IsManifold`, homotopy equivalence and `Diffeomorph`, and is adapted from Mathlib's and formal-conjectures' versions.
+- The proof file has no `sorry`. It imports `OAI.Yamabe.ExoticSphere`; a textual scan of the 2,545 files in the import closure (made by me, not by Lean) found no `sorry` and no declared `axiom`. The Comparator config permits only `propext`, `Quot.sound` and `Classical.choice`, and lists nanoda as disabled, as it does for almost every config in the repository (421 of 423).
+- The scope note says: "The formalized proof differs from the arguments in the accompanying papers." It uses the torus fillings of the Yamabe paper and a nonabelian monopole count, and rules out a diffeomorphism directly, without computing the Yamabe invariant. The Khovanov homology argument, the infinite families, the Yamabe invariant, the knotted sphere and the monoid are not in Lean.
+
+## What this means for trust
+
+- If the Lean statement says what it should, and the proof compiles under Comparator with the three standard axioms, then the theorem is true however the papers argue. The statement is short and made of Mathlib notions, which is why a topologist can read it.
+- The papers' own arguments are unchecked, and so are the extra results. Each is a manuscript of tens to a hundred or more pages. A flaw in the Khovanov paper would not affect the Lean theorem, and the other way round.
+- Nobody outside OpenAI has reported compiling the proof. The pull request that added it says: "Lean and Comparator were not run as part of preparing this PR." cert-machine has no record. I did not compile it either.
+- Precedent for caution: on 2026-10-07 openai/math withdrew three Hodge manuscripts after a sign error. Those were manuscript-only results, and the Lean theorem here is a different kind of claim. The Hadwiger disproof, by contrast, had a replay 17 days after posting.
+- Reactions: as of 2026-12-05 I found only secondary press (blogs and news aggregators) and no named topologist, blog post or Mathstodon thread assessing the papers. That is two days of silence, not a verdict.
+
+</Level>
+
+<Level id="lean">
+
+## Status in Lean
+
+The negation of the smooth conjecture in dimension 4 is stated and, according to OpenAI, proved. The statement file is `lean/ComparatorChallenges/SmoothPoincare.lean` and imports only Mathlib. Its definition and theorem are:
+
+```lean
+def SmoothConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
+    [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
+
+theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4 := by
+  sorry
+```
+
+The `sorry` is by design: in Comparator's workflow the challenge file holds the statement and the solution module `OAI.Geometry.SmoothPoincare` holds the proof, which Comparator checks against the statement. The config `ComparatorChallenges/SmoothPoincare.json` permits the axioms `propext`, `Quot.sound` and `Classical.choice`.
+
+## The proof file
+
+`OAI/Geometry/SmoothPoincare.lean` is 81 lines and has no `sorry`. Its idea is short. It obtains an exotic four-sphere from `Yamabe.exotic_four_sphere_exists` (a smooth four-manifold homeomorphic but not diffeomorphic to the standard sphere), lifts it to the universe `u` with `ULift` (the private `liftDiffeomorph`), and shows that a hypothetical conjecture would give the missing diffeomorphism. The hard part sits in `OAI/Yamabe/ExoticSphere.lean`: a `filling` manifold built by surgery, shown homeomorphic to the sphere (simply connected, Euler characteristic two, then sphere recognition) and shown to have a calibrated monopole count of degree two, which no manifold diffeomorphic to the round sphere can have.
+
+The proof sits on a large library: `OAI/Yamabe` has 1,922 files and about 326,000 lines, and the import closure of the proof file has 2,545 files. I did not compile any of it. The sorry/axiom scan I made is textual and checks only that no file in the closure uses `sorry` or declares an `axiom`; it does not replace Lean's `#print axioms`. Some files use `opaque` definitions with proofs inside them, which add no axioms but are worth knowing about.
+
+## What is not formalized
+
+- The Khovanov homology and skein lasagna argument, the whole of the lead paper.
+- The exact Yamabe invariant, the infinitely many smoothings, the knotted 2-sphere with infinite cyclic knot group and the connected-sum monoid (the pull request says these fall outside the target).
+
+## What would settle the Lean part
+
+A replay of Comparator, ideally under two independent kernels (Lean's and nanoda), by someone other than OpenAI. cert-machine does this for other openai/math challenges (it replayed Hadwiger on 2026-10-10) but has no record for this one. A topologist reading the short statement would settle whether the theorem says what the title says.
+
+## The map
+
+Dark gray rectangles are in Mathlib, blue ones are definitions, light gray ellipses are lemmas, the green ellipse is the theorem on the exotic sphere, and the star is the main result. The pink octagons are gaps: the Khovanov route and the extra results are not in Lean, and the replay and review are missing. Edges inside the proof follow the route of the files, not extracted proof terms.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>
