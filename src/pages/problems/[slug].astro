@@ -9,6 +9,8 @@ import type { FeedItem } from '../../data/types';
 import { mathText } from '../../components/mathText';
 import Replay from '../../components/Replay.astro';
 import Variants from '../../components/Variants.astro';
+import ShareX from '../../components/ShareX.astro';
+import { xIntent, gaugeText, absolute } from '../../components/shareText';
 import { url } from '../../components/url';
 
 export async function getStaticPaths() {
@@ -26,6 +28,8 @@ const unrated = mine.filter((f) => f.signal === 'discussion').length;
 const fc = ((formalConjectures as any).problems[p.id] ?? []) as { theorem: string; status: string; proof: string | null; url: string }[];
 // What the year.solved field means depends on the status: a claim is not a solution.
 const YEAR_LABEL = { solved: 'solved', disproved: 'disproved', broken: 'broken', claimed: 'claimed', partial: 'partial result', open: 'last major result' } as const;
+const pageUrl = absolute(Astro.site, `/problems/${p.id}`);
+const shareHref = xIntent(gaugeText(d.title, d.breakRisk, d.riskNote), pageUrl);
 const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
 ---
 <Base title={d.title} description={d.short} ogImage={`/og/${p.id}.png`} ogDescription={`Break risk ${d.breakRisk}/100. ${d.riskNote}`}>
@@ -37,6 +41,7 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
       <div class="meta">
         <Badges status={d.status} verification={d.verification} />
         {d.solvers.length > 0 && <span class="muted">by {d.solvers.join(', ')}</span>}
+        <ShareX href={shareHref} />
       </div>
       <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} detail={d.riskDetail} /></div>
       <Variants variants={d.variants} />
