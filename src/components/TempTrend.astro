@@ -1,0 +1,76 @@
+---
+/** Home block: radar temperature by day, change over the last week and the pages that moved most. */
+import { temperatureTrend } from './trend';
+import { riskBand } from './labels';
+import { temperatureText, xIntent } from './shareText';
+import { absUrl } from './share';
+import { url } from './url';
+import ShareX from './ShareX.astro';
+const t = await temperatureTrend();
+const b = riskBand(t.value);
+const W = 600, H = 170, PX = 24, PY = 28;
+const vals = t.series.map((s) => s.value);
+const lo = Math.max(0, Math.min(...vals) - 6), hi = Math.min(100, Math.max(...vals) + 6);
+const top = Math.max(hi, lo + 20);
+const t0 = Date.parse(t.series[0].date), span = Math.max(Date.parse(t.series.at(-1)!.date) - t0, 1);
+const X = (d: string) => (t.series.length > 1 ? PX + ((Date.parse(d) - t0) / span) * (W - 2 * PX) : W / 2);
+const Y = (v: number) => H - PY - ((v - lo) / (top - lo)) * (H - 2 * PY);
+const pts = t.series.map((s) => ({ ...s, x: X(s.date), y: Y(s.value), color: riskBand(s.value).color }));
+const guides = [35, 70].filter((g) => g > lo && g < top).map((g) => ({ g, y: Y(g), word: riskBand(g).word }));
+const change = t.delta === 0 ? 'unchanged' : `${t.delta > 0 ? '+' : ''}${t.delta}°`;
+const span_ = t.days >= 7 ? 'this week' : `in ${t.days} day${t.days === 1 ? '' : 's'}`;
+const share = xIntent(temperatureText(t.value, t.delta, t.base.value, t.movers), absUrl('/share/temperature', Astro.site));
+---
+<section id="temperature" class="temp card">
+  <div class="top">
+    <div class="num">
+      <span class="mono big" style={`color:${b.color}`}>{t.value}°</span>
+      <span class="word" style={`color:${b.color}`}>{b.word}</span>
+    </div>
+    <div class="chg">
+      <b class="mono" style={`color:${t.delta > 0 ? 'var(--claimed)' : t.delta < 0 ? 'var(--partial)' : 'var(--muted)'}`}>{change}</b>
+      <span class="muted"> {span_}</span>
+      <div class="muted small">Radar temperature, weighted by what breaks if each problem falls (<a href={url('/#legend')}>how to read</a>)</div>
+    </div>
+    <ShareX href={share} />
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Radar temperature by day: ${vals.join(', ')}`} class="chart">
+    {guides.map((g) => (
+      <g>
+        <line x1="0" x2={W} y1={g.y} y2={g.y} class="guide" />
+        <text x={W - 4} y={g.y - 6} text-anchor="end" class="gl">{g.word} from {g.g}</text>
+      </g>
+    ))}
+    {pts.slice(1).map((p, i) => <line x1={pts[i].x} y1={pts[i].y} x2={p.x} y2={p.y} stroke={p.color} stroke-width="3" stroke-linecap="round" />)}
+    {pts.map((p, i) => (
+      <g>
+        <circle cx={p.x} cy={p.y} r={i === pts.length - 1 ? 5.5 : 3.5} fill={i === pts.length - 1 ? p.color : 'var(--bg)'} stroke={p.color} stroke-width="2"><title>{p.date}: {p.value}°</title></circle>
+        {(i === 0 || i === pts.length - 1) && <text x={Math.min(Math.max(p.x, 30), W - 30)} y={H - 4} text-anchor="middle" class="gl">{p.date.slice(5)}</text>}
+      </g>
+    ))}
+  </svg>
+  {t.movers.length > 0 && (
+    <div class="movers">
+      <span class="muted small">Biggest moves:</span>
+      {t.movers.map((m) => (
+        <a href={url(`/problems/${m.slug}`)} class="mv"><span>{m.name}</span> <b class="mono" style={`color:${riskBand(m.after).color}`}>{m.before} → {m.after}</b></a>
+      ))}
+    </div>
+  )}
+</section>
+<style>
+  .temp { margin: 1.2rem 0; }
+  .top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .num { display: flex; align-items: baseline; gap: .5rem; }
+  .big { font-size: 2.6rem; line-height: 1; }
+  .word { font-family: var(--mono); font-size: .95rem; }
+  .chg { flex: 1; min-width: 180px; }
+  .chg b { font-size: 1.1rem; }
+  .small { font-size: .78rem; }
+  .chart { width: 100%; height: auto; max-height: 170px; margin-top: .6rem; display: block; }
+  .guide { stroke: var(--line); stroke-dasharray: 4 4; }
+  .gl { fill: var(--muted); font-size: 17px; font-family: var(--mono); }
+  .movers { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin-top: .4rem; font-size: .88rem; }
+  .mv { color: var(--text); white-space: nowrap; }
+  .mv:hover { text-decoration: none; color: var(--accent); }
+</style>

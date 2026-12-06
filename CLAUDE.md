@@ -66,6 +66,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Independent replay: verdicts from cert-machine (C. Toledo, MIT; Comparator under Lean's kernel and nanoda) for the problems mapped by `replay` in watch.json, via `scripts/ingest-certmachine.mjs` into `src/data/repos/cert-machine.json`; an "Independent replay" section on pages, a replay marker in the tier list (replayed ✓, replayed (partly), replay not confirmed), and a legend block. The marker only reflects the headline claim (`headline` ids), never a side result.
 - Break risk on pages: a TL;DR `riskNote` (max 240 characters, also the tier-list tooltip) with the full reasoning folded under "Why this number" (`riskDetail`), and a `variants` table (curves, key sizes, parameter sets) with a risk per variant; filled for the crypto pages (ECDLP, RSA, pairings, lattices, AES, SHA-256, SHA-3, ChaCha20, code-based, isogenies, HAWK).
 - Sharing on X: "Share on X" intent links with prewritten text (page gauge and TL;DR, each variant, each rated feed signal; nothing is sent until the reader posts), Open Graph cards generated at build time with satori and resvg (Inter, OFL) for the home page, every page and every variant (`src/lib/og.ts`, `src/pages/og/`), and `/share/<page>/<variant>` pages that carry a variant's card and redirect to its row (`#v-<slug>`).
+- Temperature history: one point per UTC day in `src/data/temperature.json` (radar temperature and every gauge), recorded by `scripts/temperature.mjs` at the end of each tracking run (`--backfill` rebuilds it from git, from 2026-12-04, the first day every tier-list problem had a page); a home-page trend block with the weekly change and top movers, a thermometer card and `/share/temperature`. Share texts end with "🌡️ Keep an eye on the temperature:" (owner's choice) and use the `short` names in watch.json.
 - Four-level tabs and a Lean dependency graph on every page; pages also list the official Lean statements from google-deepmind/formal-conjectures.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
@@ -75,7 +76,6 @@ A static site that explains the big math problems, solved and open, at four leve
 
 ## Pending
 
-- Temperature history: store the radar temperature and every gauge per day, show the trend on the home page, and a share card for the thermometer ("40° → 47° this week").
 - Decide: Fermat's Last Theorem page, around anthropics/fermats-last-theorem (a complete Lean proof of FLT, per its README; to verify).
 - Decide: AlphaProof Nexus and AI-solved Erdős problems as a new page or section (google-deepmind/alphaproof-nexus-results, openai/ten-proofs Erdős 146/180/183).
 - Decide: More problems on the watch list beyond the 25 (Euler blow-up, sphere packing, non-sofic groups, Connes rigidity, cycle double cover).

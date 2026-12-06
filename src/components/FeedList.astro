@@ -4,7 +4,9 @@ import watch from '../data/watch.json';
 import { mathText } from './mathText';
 import { url } from './url';
 import ShareX from './ShareX.astro';
-import { xIntent, signalText, absolute } from './shareText';
+import { getCollection } from 'astro:content';
+import { xIntent, signalText, oneSentence, absolute } from './shareText';
+import { shortName } from './trend';
 interface Props { items: FeedItem[]; slugsWithPage: string[] }
 const { items, slugsWithPage } = Astro.props;
 const SRC: Record<string, string> = {
@@ -17,11 +19,14 @@ const SIG: Record<string, [string, string]> = {
   discussion: ['unrated', 'var(--muted)'], noise: ['noise', 'var(--v-none)'],
 };
 const W = watch as Record<string, { title: string }>;
-// Link the radar page the signal moved when there is one (the post names the source), else the source itself.
+// Current gauge of every radar page, for the "Radar:" line of the post.
+const gauge = new Map((await getCollection('problems')).map((p) => [p.id, p.data.breakRisk]));
+// Link the radar page when there is one so X shows its card (the post names the source), else the source itself.
 const share = (f: FeedItem) => {
-  const pages = f.problems.filter((s) => slugsWithPage.includes(s));
-  const text = signalText(f.title.replace(/\$/g, ''), pages.map((s) => W[s]?.title ?? s), f.riskDelta);
-  return xIntent(pages.length ? `${text}\nSource: ${f.url}` : text, pages.length ? absolute(Astro.site, `/problems/${pages[0]}`) : f.url);
+  const pages = f.problems.filter((s) => slugsWithPage.includes(s) && gauge.has(s));
+  const radar = pages.map((s) => ({ name: shortName(s), risk: gauge.get(s)! }));
+  const text = signalText(oneSentence(f.title, f.summary), radar, pages.length ? f.url : undefined);
+  return xIntent(text, pages.length ? absolute(Astro.site, `/problems/${pages[0]}`) : f.url);
 };
 ---
 <ul class="feed">
