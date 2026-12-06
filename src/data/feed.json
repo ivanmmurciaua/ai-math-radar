@@ -2,13 +2,17 @@
   {
     "id": "e60e38ec0b08",
     "date": "2026-12-06",
-    "problems": [],
+    "problems": [
+      "factoring-rsa",
+      "ecdlp"
+    ],
     "source": "industry",
     "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-    "title": "joint statement cryptography",
-    "summary": "Post on www.anthropic.com. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "summary": "Anthropic and OpenAI say their unreleased models separately found weaknesses \"in the underlying mathematics\" of some of the cryptography that protects the internet, reported them to the US government (the cause of the 2026-12-02 NSA/CISA alert) and are moving their own systems to post-quantum cryptography by the first half of 2027. No scheme is named and no method is published; they say NIST's post-quantum standards are not affected and there is no immediate threat. The first confirmation by the finders themselves, still not a public break.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 10
   },
   {
     "id": "ef8cc5743316",
@@ -34,9 +38,10 @@
     "source": "x",
     "url": "https://x.com/MartinShkreli/status/2128941103760220336",
     "title": "Post on X by @MartinShkreli",
-    "summary": "From Grok's X scan, post checked: the original P=BQP rumour (2026-12-04 19:54 UTC), quoting anonymous \"sources\" via a terminal headline: OpenAI disclosed a presently galactic P=BQP algorithm to the intelligence community. Denied by OpenAI's Dan Roberts and Mark Chen (lines above). Primary source of the rumour; noise for the gauges.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Martin Shkreli's post (2026-12-04) starting the rumour that OpenAI disclosed a P=BQP algorithm to the US intelligence community, citing anonymous sources. Denied by OpenAI's Dan Roberts and Mark Chen; no evidence. Noise for the gauges.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "291f03aa9b37",
@@ -48,9 +53,10 @@
     "source": "x",
     "url": "https://x.com/danintheory/status/2128996152158904401",
     "title": "Post on X by @danintheory",
-    "summary": "From Grok's X scan, post checked: OpenAI researcher Dan Roberts (2026-12-04 23:33 UTC), replying to the P=BQP rumour: \"Can confirm we do not have this result.\" Primary source for the denial of the rumour already in the feed; noise for the gauges.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "OpenAI researcher Dan Roberts (2026-12-04), replying to the P=BQP rumour: \"Can confirm we do not have this result.\" Primary source for the denial; text as quoted from the user's X scan, the post itself was not opened. Noise for the gauges.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "d987ef0250b8",
@@ -63,9 +69,10 @@
     "source": "x",
     "url": "https://x.com/markchen90/status/2129032404861907422",
     "title": "Post on X by @markchen90",
-    "summary": "From Grok's X scan, post checked: OpenAI's Mark Chen (2026-12-05 01:57 UTC): \"@OpenAI hasn't proved P=BQP\", urges following US government guidance to speed up the move to post-quantum cryptography, and says OpenAI is \"working with other labs and the USG to share findings responsibly\". Denies P=BQP; partly corroborates the reported private disclosures (FT story in the inbox). Strong signal, no break published.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "OpenAI's Mark Chen (2026-12-05): OpenAI has not proved P=BQP, urges following US guidance on post-quantum migration, and says OpenAI is working with other labs and the US government to share findings responsibly (text as quoted from the user's X scan). Denies the rumour and foreshadows the Anthropic–OpenAI joint statement of the same day, which carries the riskDelta.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "92a321906bfe",
@@ -78,9 +85,10 @@
     "source": "inbox",
     "url": "https://www.chaincatcher.com/en/article/2310457",
     "title": "OpenAI scientist debunks rumors: the company ...",
-    "summary": "RUMOUR, rate as noise unless a primary source appears: Martin Shkreli posted on 2026-12-04, citing unnamed sources, that OpenAI disclosed a P=BQP result to the US intelligence community. OpenAI researcher Dan Roberts replied \"Can confirm we do not have this result\" (per this article; find the original post if possible). Shkreli says he holds OpenAI shares. P = BQP would make Shor-type attacks classical; nothing supports it. No riskDelta.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Crypto-news article on the P=BQP rumour: Martin Shkreli, who says he holds OpenAI shares, claimed from unnamed sources that OpenAI had a P=BQP result; OpenAI's Dan Roberts denied it. Nothing supports the claim. Noise.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "c48c9a5d4260",
@@ -92,9 +100,10 @@
     "source": "inbox",
     "url": "https://tech.yahoo.com/cybersecurity/articles/report-reveals-secret-encryption-discovery-202739696.html",
     "title": "New Report Reveals Secret Encryption Discovery as Martin Shkreli Makes Explosive P=BQP Claim",
-    "summary": "Secondary report of a Financial Times story: OpenAI and Anthropic privately shared discoveries about widely used encryption with US officials, and the NSA reportedly asked them to pause cryptography research. Find the FT article itself; if confirmed it is a strong signal consistent with the 2026-12-02 joint statement and Chrome's P-256 distrust, still not a published break. Not tied to P=BQP by any source found on 2026-12-05.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Secondary report of a Financial Times story: private findings by OpenAI and Anthropic, not Anthropic's published lattice papers, prompted the 2026-12-02 NSA alert; other coverage cites the New York Times saying the NSA asked both labs to pause cryptography research. The labs' 2026-12-05 joint statement confirms they reported weaknesses to the US government but says nothing of a pause. Per coverage, the FT's sources say RSA-2048 was not compromised. The FT and NYT articles themselves were not read (paywalled).",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "276e5717eafe",
@@ -1852,9 +1861,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2024",
     "title": "New repository google-deepmind/formal-papers-2024",
-    "summary": "Created 2026-12-02, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "55e4b4b08e32",
@@ -1863,9 +1872,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2003",
     "title": "New repository google-deepmind/formal-papers-2003",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6c2000ecc12f",
@@ -1874,9 +1883,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2002",
     "title": "New repository google-deepmind/formal-papers-2002",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e58edf985743",
@@ -1885,9 +1894,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2001",
     "title": "New repository google-deepmind/formal-papers-2001",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3de2ab0ba6f6",
@@ -1896,9 +1905,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2000",
     "title": "New repository google-deepmind/formal-papers-2000",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "f8d7ba8672db",
@@ -1907,9 +1916,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-1990s",
     "title": "New repository google-deepmind/formal-papers-1990s",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bf7dec25a48a",
@@ -1918,9 +1927,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-1980s",
     "title": "New repository google-deepmind/formal-papers-1980s",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "31c4afe80f5b",
@@ -1929,9 +1938,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-1960s",
     "title": "New repository google-deepmind/formal-papers-1960s",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1f5c4ab12d80",
@@ -1940,9 +1949,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-1940s",
     "title": "New repository google-deepmind/formal-papers-1940s",
-    "summary": "Created 2026-12-02. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "de6a6b768afb",
