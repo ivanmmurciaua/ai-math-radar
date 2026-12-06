@@ -28,7 +28,7 @@ const fc = ((formalConjectures as any).problems[p.id] ?? []) as { theorem: strin
 const YEAR_LABEL = { solved: 'solved', disproved: 'disproved', broken: 'broken', claimed: 'claimed', partial: 'partial result', open: 'last major result' } as const;
 const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
 ---
-<Base title={d.title} description={d.short}>
+<Base title={d.title} description={d.short} ogImage={`/og/${p.id}.png`} ogDescription={`Break risk ${d.breakRisk}/100. ${d.riskNote}`}>
   <article>
     <header class="hero">
       <div class="eyebrow">{KIND[d.kind]} · {d.area} · posed in {d.year.posed}{d.year.solved && ` · ${YEAR_LABEL[d.status]} in ${d.year.solved}`}</div>
