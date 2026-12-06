@@ -1,5 +1,16 @@
 [
   {
+    "id": "e60e38ec0b08",
+    "date": "2026-12-06",
+    "problems": [],
+    "source": "industry",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "title": "joint statement cryptography",
+    "summary": "Post on www.anthropic.com. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "ef8cc5743316",
     "date": "2026-12-05",
     "problems": [
