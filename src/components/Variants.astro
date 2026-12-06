@@ -1,8 +1,13 @@
 ---
 /** Per-variant break risk: curves, key sizes or parameter sets of the same problem rarely share one number. */
 import { STATUS, riskBand } from './labels';
+import { variantId, variantSlug, absUrl } from './share';
+import ShareX from './ShareX.astro';
+import { xIntent, gaugeText } from './shareText';
 interface V { name: string; usedIn: string; security?: string; status: keyof typeof STATUS; risk: number; note: string; source?: string }
-const { variants } = Astro.props as { variants: V[] };
+const { variants, slug, pageTitle } = Astro.props as { variants: V[]; slug: string; pageTitle: string };
+// Each variant shares its own /share/ page, so X shows the variant's card and the link lands on its row.
+const share = (v: V) => xIntent(gaugeText(v.name, v.risk, v.note), absUrl(`/share/${slug}/${variantSlug(v.name)}`, Astro.site));
 ---
 {variants.length > 0 && (
   <div class="variants card">
@@ -14,12 +19,12 @@ const { variants } = Astro.props as { variants: V[] };
           const b = riskBand(v.risk);
           const s = STATUS[v.status];
           return (
-            <tr>
+            <tr id={variantId(v.name)}>
               <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}</td>
               <td>{v.usedIn}</td>
               <td class="mono sec">{v.security ?? '—'}</td>
               <td class="risk"><span class="mono" style={`color:${b.color}`}>{v.risk}</span><span class="bar"><span style={`width:${v.risk}%;background:${b.color}`}></span></span></td>
-              <td class="muted">{v.note}</td>
+              <td class="muted">{v.note} <ShareX href={share(v)} label="Share" /></td>
             </tr>
           );
         })}
@@ -32,6 +37,7 @@ const { variants } = Astro.props as { variants: V[] };
   table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: .5rem; }
   th { text-align: left; font-weight: 500; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .5rem; border-bottom: 1px solid var(--line); }
   td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:target td { background: var(--bg-3); }
   tr:last-child td { border-bottom: 0; }
   .name { white-space: nowrap; }
   .st { font-family: var(--sans); font-size: .75rem; }

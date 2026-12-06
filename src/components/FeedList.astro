@@ -3,6 +3,8 @@ import type { FeedItem } from '../data/types';
 import watch from '../data/watch.json';
 import { mathText } from './mathText';
 import { url } from './url';
+import ShareX from './ShareX.astro';
+import { xIntent, signalText, absolute } from './shareText';
 interface Props { items: FeedItem[]; slugsWithPage: string[] }
 const { items, slugsWithPage } = Astro.props;
 const SRC: Record<string, string> = {
@@ -15,6 +17,12 @@ const SIG: Record<string, [string, string]> = {
   discussion: ['unrated', 'var(--muted)'], noise: ['noise', 'var(--v-none)'],
 };
 const W = watch as Record<string, { title: string }>;
+// Link the radar page the signal moved when there is one (the post names the source), else the source itself.
+const share = (f: FeedItem) => {
+  const pages = f.problems.filter((s) => slugsWithPage.includes(s));
+  const text = signalText(f.title.replace(/\$/g, ''), pages.map((s) => W[s]?.title ?? s), f.riskDelta);
+  return xIntent(pages.length ? `${text}\nSource: ${f.url}` : text, pages.length ? absolute(Astro.site, `/problems/${pages[0]}`) : f.url);
+};
 ---
 <ul class="feed">
   {items.map((f) => (
@@ -24,6 +32,7 @@ const W = watch as Record<string, { title: string }>;
         <span class="muted">{SRC[f.source] ?? f.source}</span>
         <span class="pill" style={`color:${SIG[f.signal][1]}`}>{SIG[f.signal][0]}</span>
         {typeof f.riskDelta === 'number' && f.riskDelta !== 0 && <span style={`color:${f.riskDelta > 0 ? 'var(--claimed)' : 'var(--partial)'}`}>risk {f.riskDelta > 0 ? '+' : ''}{f.riskDelta}</span>}
+        {f.signal !== 'noise' && f.signal !== 'discussion' && <ShareX href={share(f)} label="Share" />}
       </div>
       <a href={f.url} class="t" set:html={mathText(f.title)} />
       <p class="muted" set:html={mathText(f.summary)} />

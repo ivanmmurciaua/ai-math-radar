@@ -1,0 +1,13 @@
+---
+/** Small "Share on X" link; see shareText.ts. */
+interface Props { href: string; label?: string }
+const { href, label = 'Share on X' } = Astro.props;
+---
+<a class="share-x" href={href} target="_blank" rel="noopener noreferrer" title="Opens X with a prewritten post; nothing is sent until you press Post">
+  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>
+  <span>{label}</span>
+</a>
+<style>
+  .share-x { display: inline-flex; align-items: center; gap: .35em; font-family: var(--mono); font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .15em .6em; white-space: nowrap; }
+  .share-x:hover { color: var(--text); border-color: var(--accent-2); text-decoration: none; }
+</style>

@@ -3,8 +3,10 @@ import '../styles/global.css';
 import { url } from '../components/url';
 import GlobalThermo from '../components/GlobalThermo.astro';
 const REPO = 'https://github.com/ivanmmurciaua/ai-math-radar';
-interface Props { title: string; description?: string }
-const { title, description = 'Solved and open math problems, explained visually and tracked daily.' } = Astro.props;
+import { absUrl } from '../components/share';
+interface Props { title: string; description?: string; ogImage?: string; ogTitle?: string; ogDescription?: string }
+const { title, description = 'Solved and open math problems, explained visually and tracked daily.', ogImage = '/og/home.png', ogTitle = `${title} · AI Math Radar`, ogDescription = description } = Astro.props;
+const ogUrl = absUrl(ogImage, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.slice(base.length) || '/';
 const nav = [
@@ -20,6 +22,17 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ai-math-radar" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogUrl} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <title>{title} · AI Math Radar</title>
   </head>
