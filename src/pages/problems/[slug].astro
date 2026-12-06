@@ -11,6 +11,7 @@ import Replay from '../../components/Replay.astro';
 import Variants from '../../components/Variants.astro';
 import ShareX from '../../components/ShareX.astro';
 import { xIntent, gaugeText, absolute } from '../../components/shareText';
+import { shortName } from '../../components/trend';
 import { url } from '../../components/url';
 
 export async function getStaticPaths() {
@@ -29,7 +30,7 @@ const fc = ((formalConjectures as any).problems[p.id] ?? []) as { theorem: strin
 // What the year.solved field means depends on the status: a claim is not a solution.
 const YEAR_LABEL = { solved: 'solved', disproved: 'disproved', broken: 'broken', claimed: 'claimed', partial: 'partial result', open: 'last major result' } as const;
 const pageUrl = absolute(Astro.site, `/problems/${p.id}`);
-const shareHref = xIntent(gaugeText(d.title, d.breakRisk, d.riskNote), pageUrl);
+const shareHref = xIntent(gaugeText(shortName(p.id), d.breakRisk, d.riskNote), pageUrl);
 const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjecture', algorithm: 'Algorithm', complexity: 'Complexity' };
 ---
 <Base title={d.title} description={d.short} ogImage={`/og/${p.id}.png`} ogDescription={`Break risk ${d.breakRisk}/100. ${d.riskNote}`}>

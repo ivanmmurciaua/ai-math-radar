@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProblemCard from '../components/ProblemCard.astro';
 import TierGrid from '../components/TierGrid.astro';
 import Legend from '../components/Legend.astro';
+import TempTrend from '../components/TempTrend.astro';
 import FeedList from '../components/FeedList.astro';
 import feedRaw from '../data/feed.json';
 import watch from '../data/watch.json';
@@ -40,6 +41,8 @@ const pending = Object.keys(W)
       <a class="card" href={url('/repos#anthropic')}><b class="mono">{anthropic.projects.length}</b><span>verified projects in anthropics/formal-math</span></a>
     </div>
   </section>
+
+  <TempTrend />
 
   <section>
     <h2>What breaks if it falls</h2>

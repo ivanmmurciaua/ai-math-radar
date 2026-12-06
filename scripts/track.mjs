@@ -245,3 +245,8 @@ for (const it of items) {
 }
 const added = await appendFeed([...byId.values()]);
 console.log(`New signals: ${added} (of ${items.length} candidates)`);
+
+// Radar temperature: record today's point (src/data/temperature.json, one per UTC day).
+const { recordTemperature } = await import('./temperature.mjs');
+const t = recordTemperature();
+if (t) console.log(`Radar temperature ${t.date}: ${t.value}`);

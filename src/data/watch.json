@@ -34,6 +34,7 @@
   },
   "p-vs-np": {
     "title": "P vs NP",
+    "short": "P vs NP",
     "match": [
       "p vs np",
       "p versus np",
@@ -54,6 +55,7 @@
   },
   "bsd": {
     "title": "Birch and Swinnerton-Dyer Conjecture",
+    "short": "BSD",
     "match": [
       "birch and swinnerton",
       "birch–swinnerton",
@@ -76,6 +78,7 @@
   },
   "hodge": {
     "title": "Hodge Conjecture",
+    "short": "Hodge",
     "match": [
       "hodge conjecture",
       "hodge class",
@@ -99,6 +102,7 @@
   },
   "navier-stokes": {
     "title": "Navier–Stokes",
+    "short": "Navier–Stokes",
     "match": [
       "navier–stokes",
       "navier-stokes"
@@ -131,6 +135,7 @@
   },
   "yang-mills": {
     "title": "Yang–Mills and the mass gap",
+    "short": "Yang–Mills",
     "match": [
       "mass gap",
       "yang-mills existence",
@@ -191,6 +196,7 @@
   },
   "twin-primes": {
     "title": "Twin primes",
+    "short": "Twin primes",
     "match": [
       "twin prime",
       "prime gaps",
@@ -208,6 +214,7 @@
   },
   "matrix-multiplication": {
     "title": "Matrix multiplication exponent (ω)",
+    "short": "Matrix multiplication ω",
     "match": [
       "matrix multiplication exponent",
       "exponent of matrix multiplication",
@@ -231,6 +238,7 @@
   },
   "linear-programming": {
     "title": "Strongly polynomial linear programming (Smale's 9th problem)",
+    "short": "Strongly polynomial LP",
     "match": [
       "strongly polynomial",
       "hirsch conjecture",
@@ -271,6 +279,7 @@
   },
   "factoring-rsa": {
     "title": "Integer factoring / RSA",
+    "short": "RSA",
     "match": [
       "integer factorization",
       "factoring integers",
@@ -298,6 +307,7 @@
   },
   "ecdlp": {
     "title": "Elliptic-curve discrete logarithm",
+    "short": "ECDLP",
     "match": [
       "ecdlp",
       "elliptic curve discrete log",
@@ -318,6 +328,7 @@
   },
   "sha-256": {
     "title": "SHA-256",
+    "short": "SHA-256",
     "match": [
       "sha-256 collision",
       "sha-256 preimage",
@@ -350,6 +361,7 @@
   },
   "lattices": {
     "title": "Lattice cryptography (LWE, ML-KEM, ML-DSA)",
+    "short": "Lattices",
     "match": [
       "learning with errors",
       "module-lwe",
@@ -373,6 +385,7 @@
   },
   "code-based": {
     "title": "Code-based cryptography (McEliece, HQC)",
+    "short": "Code-based crypto",
     "match": [
       "mceliece",
       "hqc",
@@ -389,6 +402,7 @@
   },
   "sha-3": {
     "title": "SHA-3 / Keccak",
+    "short": "SHA-3",
     "match": [
       "sha-3",
       "sha3",
@@ -403,6 +417,7 @@
   },
   "chacha20": {
     "title": "ChaCha20",
+    "short": "ChaCha20",
     "match": [
       "chacha",
       "salsa20"
@@ -416,6 +431,7 @@
   },
   "pairings": {
     "title": "Pairing-based cryptography (zk-SNARKs)",
+    "short": "Pairings",
     "match": [
       "bilinear pairing",
       "pairing-based",
@@ -432,6 +448,7 @@
   },
   "isogenies": {
     "title": "Isogeny-based cryptography",
+    "short": "Isogenies",
     "match": [
       "isogeny-based",
       "csidh",
@@ -464,6 +481,7 @@
   },
   "eth": {
     "title": "Exponential Time Hypothesis",
+    "short": "ETH",
     "match": [
       "exponential time hypothesis",
       "strong exponential time hypothesis"
@@ -497,6 +515,7 @@
   },
   "unique-games": {
     "title": "Unique Games Conjecture",
+    "short": "Unique Games",
     "match": [
       "unique games"
     ],
@@ -522,6 +541,7 @@
   },
   "vp-vnp": {
     "title": "VP vs VNP (permanent vs determinant)",
+    "short": "VP vs VNP",
     "match": [
       "vp ≠ vnp",
       "vp and vnp",
@@ -546,6 +566,7 @@
   },
   "invariant-subspace": {
     "title": "Invariant subspace problem (Hilbert space)",
+    "short": "Invariant subspace",
     "match": [
       "invariant subspace problem",
       "invariant subspace",
@@ -562,6 +583,7 @@
   },
   "smooth-poincare-4d": {
     "title": "Smooth 4D Poincaré conjecture",
+    "short": "Smooth 4D Poincaré",
     "match": [
       "smooth poincaré conjecture",
       "smooth poincare conjecture",

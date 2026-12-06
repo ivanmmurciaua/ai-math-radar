@@ -1,0 +1,36 @@
+---
+/** Landing page for a shared thermometer: carries the card meta tags, then sends the reader to the trend block. */
+import { url } from '../../components/url';
+import { absUrl } from '../../components/share';
+import { temperatureTrend } from '../../components/trend';
+import { riskBand } from '../../components/labels';
+const t = await temperatureTrend();
+const title = `Radar temperature ${t.value}° · AI Math Radar`;
+const desc = `${riskBand(t.value).word}, ${t.delta === 0 ? 'unchanged' : `${t.delta > 0 ? '+' : ''}${t.delta}°`} over ${t.days || 7} days. ${t.movers.map((m) => `${m.name} ${m.before} → ${m.after}`).join(', ')}`.trim();
+const image = absUrl('/og/temperature.png', Astro.site);
+const target = `${url('/')}#temperature`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={image} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={absUrl('/', Astro.site)} />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body style="font-family:system-ui;background:#0e1116;color:#e6e9ef;padding:2rem">
+    <p>Going to the <a href={target} style="color:#f5c451">radar temperature</a>…</p>
+  </body>
+</html>

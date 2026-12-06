@@ -83,3 +83,53 @@ export async function renderHome(value: number): Promise<Uint8Array> {
 }
 
 export const pngResponse = (data: Uint8Array) => new Response(data, { headers: { 'Content-Type': 'image/png' } });
+
+export interface TempCard { value: number; delta: number; days: number; series: { value: number }[]; movers: { name: string; before: number; after: number }[] }
+
+/** Thermometer card: big temperature, 7-day change, a small line chart and the biggest movers. */
+export async function renderTemperature(t: TempCard): Promise<Uint8Array> {
+  const b = riskBand(t.value), col = hex(b.color);
+  const W = 460, H = 200, pad = 14;
+  const vals = t.series.map((s) => s.value);
+  const lo = Math.max(0, Math.min(...vals) - 8), hi = Math.min(100, Math.max(...vals) + 8);
+  const top = Math.max(hi, lo + 20), bottom = lo;
+  const xy = vals.map((v, i) => [
+    pad + (vals.length > 1 ? (i / (vals.length - 1)) * (W - 2 * pad) : (W - 2 * pad) / 2),
+    H - pad - ((v - bottom) / (top - bottom)) * (H - 2 * pad),
+  ]);
+  const seg = xy.slice(1).map(([x, y], i) => ({ type: 'line', props: { x1: xy[i][0], y1: xy[i][1], x2: x, y2: y, stroke: hex(riskBand(vals[i + 1]).color), strokeWidth: 5, strokeLinecap: 'round' } }));
+  const dots = xy.map(([x, y], i) => ({ type: 'circle', props: { cx: x, cy: y, r: i === xy.length - 1 ? 9 : 5, fill: i === xy.length - 1 ? col : C['--bg'], stroke: hex(riskBand(vals[i]).color), strokeWidth: 3 } }));
+  const guides = [35, 70].filter((g) => g > bottom && g < top).map((g) => {
+    const y = H - pad - ((g - bottom) / (top - bottom)) * (H - 2 * pad);
+    return { type: 'line', props: { x1: 0, y1: y, x2: W, y2: y, stroke: C['--line'], strokeWidth: 2, strokeDasharray: '6 6' } };
+  });
+  const chart = { type: 'svg', props: { width: W, height: H, viewBox: `0 0 ${W} ${H}`, children: [...guides, ...seg, ...dots] } };
+  const change = t.delta === 0 ? 'unchanged' : `${t.delta > 0 ? '+' : ''}${t.delta}°`;
+  const changeCol = t.delta > 0 ? C['--claimed'] : t.delta < 0 ? C['--partial'] : C['--muted'];
+  return png(frame([
+    brand,
+    h('div', { fontSize: 30, color: C['--muted'], marginTop: 14 }, 'Radar temperature'),
+    h('div', { marginTop: 10, justifyContent: 'space-between', alignItems: 'center', width: 1072 }, [
+      h('div', { flexDirection: 'column' }, [
+        h('div', { alignItems: 'baseline' }, [
+          h('div', { fontSize: 160, fontWeight: 700, color: col, lineHeight: 1 }, `${t.value}°`),
+          h('div', { fontSize: 44, fontWeight: 700, color: col, marginLeft: 20 }, b.word),
+        ]),
+        h('div', { fontSize: 34, fontWeight: 700, color: changeCol, marginTop: 8 }, `${change} over ${t.days > 0 ? `${t.days} days` : 'the last 7 days'}`),
+      ]),
+      h('div', { width: W, height: H }, chart),
+    ]),
+    t.movers.length
+      ? h('div', { flexDirection: 'column', marginTop: 16 }, [
+          h('div', { fontSize: 21, color: C['--muted'], marginBottom: 2 }, 'Biggest moves'),
+          ...t.movers.map((m) => h('div', { fontSize: 28, fontWeight: 700, marginTop: 2 }, [
+            h('span', {}, m.name), h('span', { color: C['--muted'], marginLeft: 16, fontWeight: 400 }, `${m.before} to `),
+            h('span', { color: hex(riskBand(m.after).color), marginLeft: 8 }, String(m.after)),
+          ])),
+        ])
+      : h('div', {}, ''),
+    h('div', { position: 'absolute', left: 64, top: 560, fontSize: 22, color: C['--muted'], justifyContent: 'space-between', width: 1072 }, [
+      h('div', {}, 'Weighted by what breaks if each problem falls'), h('div', {}, 'CC0'),
+    ]),
+  ]));
+}
