@@ -1,5 +1,44 @@
 [
   {
+    "id": "b11ad724c992",
+    "date": "2026-12-05",
+    "problems": [],
+    "source": "x",
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/9295",
+    "title": "Erdős problem 1173 claimed disproved under GCH (Gomez and Motwani, Lean)",
+    "summary": "From the hand-run Grok X scan (post by @choblin29, checked): Alex Gomez and Divij Motwani claim a counterexample giving a negative answer to Erdős problem 1173 (Erdős and Hajnal, 1974, set mappings) under the generalized continuum hypothesis, with a Lean 4 formalization; submitted to google-deepmind/formal-conjectures as PR #9295, not yet merged. Not a watched problem; candidate for the Erdős decision.",
+    "signal": "progress",
+    "addedBy": "claude"
+  },
+  {
+    "id": "3f7ef9701894",
+    "date": "2026-12-05",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "x",
+    "url": "https://x.com/freedompreetham/status/2129357575502307799",
+    "title": "Rumour that AI proved P = NP, rejected",
+    "summary": "From the hand-run Grok X scan (post checked): Freedom Preetham reports and rejects circulating claims that AI proved P = NP; no lab or source behind the rumour. Noise for the gauge.",
+    "signal": "noise",
+    "addedBy": "claude"
+  },
+  {
+    "id": "29bb433032cb",
+    "date": "2026-12-06",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "industry",
+    "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+    "title": "Ethereum Foundation: A security warning about the BN254 curve",
+    "summary": "Justin Drake and Antonio Sanso: BN254 should now be treated as insecure, including against classical attackers. Ethereum L1 and ordinary wallets are not affected; Tornado Cash users should withdraw calmly; RAILGUN, Privacy Pools, rollups and bridges using BN254 proofs should re-examine their defences. No method published. Read on blog.ethereum.org (primary). Pairings gauge raised to 85 by hand.",
+    "signal": "breakthrough",
+    "addedBy": "claude",
+    "riskDelta": 45
+  },
+  {
     "id": "e60e38ec0b08",
     "date": "2026-12-06",
     "problems": [

@@ -5,29 +5,33 @@ kind: algorithm
 area: "Cryptography / elliptic curves"
 status: open
 verification: none
-breakRisk: 40
-riskNote: "No published 2026 break of BLS12-381 or BN254 was found, and BN254 has sat near 100 bits since 2016. The 40 reflects the same quantum (Shor) exposure as ECDLP, not a pairing-specific attack."
-riskDetail: "I found no published break of BLS12-381 or BN254 in 2026. I searched the web for 2026 attacks on either curve and read the current IETF pairing-friendly-curves draft, which still lists BLS12-381 as recommended and BN254 at about 100 bits, a figure that dates from the 2016 exTNFS attack, not from 2026. A 2026 ePrint (2026/1776) reports forgery attacks on hinted scalar multiplication inside SNARK circuits, which I saw only in a search snippet (abstract level, not opened): it concerns an implementation check, not the hardness of the curves. I also checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on pairings. The feed has one item tagged to this problem, arXiv 2612.04934 on binary quintic forms, which is unrelated and was mis-tagged. The number is kept below the ECDLP page's gauge (65 since 2026-12-06). Pairing groups are elliptic-curve groups, so a quantum computer running Shor's algorithm breaks them as it breaks ECDLP, and the ECDLP gauge went from 15 to 50 on 2026-12-03 after the eight-company post-quantum joint statement of 2026-12-02 (no algorithm named, no public break) and a Cloudflare CEO warning that RSA and elliptic-curve cryptography should be assumed affected. I did not find a resource estimate specific to BLS12-381, so I do not transfer the ECDLP numbers. I put 40 because the exposure is the same in kind as ECDLP's, the evidence is only the shared strong signal, and BN254 has an extra classical margin problem that is old and priced in."
+breakRisk: 85
+riskNote: "Raised to 85 on 2026-12-06: the Ethereum Foundation says BN254 must be treated as insecure, even against classical attackers. No paper or method is public, so not 100."
+riskDetail: "Updated 2026-12-06. On 2026-12-05 Anthropic and OpenAI said that researchers at both labs, testing unreleased models, separately found weaknesses in the underlying mathematics of some of the cryptography that protects the internet; the weaknesses have always existed, do not affect NIST's post-quantum standards, are not an immediate public threat, were reported to the US government (which referred to them in its December 2 announcement), and are unrelated to Anthropic's lattice papers. The statement names no algorithm and the labs are not publishing methods. On 2026-12-06 the Ethereum Foundation said BN254 should be treated as insecure against classical attackers; whether that is one of the labs' findings is not stated. Pairings gauge raised from 40 to 85 (the cap without a published proof) because BN254 is the most deployed pairing curve and the warning comes from the Ethereum Foundation's own researchers; BLS12-381 is not named in the warning. Earlier: I found no published break of BLS12-381 or BN254 in 2026. I searched the web for 2026 attacks on either curve and read the current IETF pairing-friendly-curves draft, which still lists BLS12-381 as recommended and BN254 at about 100 bits, a figure that dates from the 2016 exTNFS attack, not from 2026. A 2026 ePrint (2026/1776) reports forgery attacks on hinted scalar multiplication inside SNARK circuits, which I saw only in a search snippet (abstract level, not opened): it concerns an implementation check, not the hardness of the curves. I also checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on pairings. The feed has one item tagged to this problem, arXiv 2612.04934 on binary quintic forms, which is unrelated and was mis-tagged. The number is kept below the ECDLP page's gauge (60 since 2026-12-04). Pairing groups are elliptic-curve groups, so a quantum computer running Shor's algorithm breaks them as it breaks ECDLP, and the ECDLP gauge went from 15 to 50 on 2026-12-03 after the eight-company post-quantum joint statement of 2026-12-02 (no algorithm named, no public break) and a Cloudflare CEO warning that RSA and elliptic-curve cryptography should be assumed affected. I did not find a resource estimate specific to BLS12-381, so I do not transfer the ECDLP numbers. I put 40 because the exposure is the same in kind as ECDLP's, the evidence is only the shared strong signal, and BN254 has an extra classical margin problem that is old and priced in."
 variants:
   - name: "BN254 (alt_bn128)"
     usedIn: "Ethereum precompiles (EIP-197), Groth16 verification"
     security: "about 100 bits after exTNFS (IETF draft)"
     status: open
-    risk: 40
-    note: "Classical margin cut from 128 to about 100 bits in 2016; the 2026 paper expects Shor cost only moderately above 256-bit curves."
+    risk: 85
+    note: "Ethereum Foundation (2026-12-06): treat as insecure even against classical attackers; Tornado Cash users told to withdraw. No method published."
     source: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/"
   - name: "BLS12-381"
     usedIn: "Ethereum consensus signatures, KZG blobs (EIP-4844), Zcash"
     security: "about 126 bits (IETF draft)"
     status: open
-    risk: 35
-    note: "Higher classical margin; 381-bit field needs a somewhat larger quantum computer per the 2026 paper, yet still within reach of the first ones."
+    risk: 50
+    note: "Not named in the Ethereum Foundation warning, but same pairing family and the labs' weaknesses are unnamed; Ethereum L1 said not at risk."
     source: "https://arxiv.org/abs/2603.28846"
 year:
   posed: 1993
 solvers: []
 leanGraph: pairings
 sources:
+  - label: "Anthropic and OpenAI, Joint statement on recent advances in cryptography (2026-12-05)"
+    url: "https://www.anthropic.com/news/joint-statement-cryptography"
+  - label: "Ethereum Foundation (Justin Drake, Antonio Sanso), A security warning about the BN254 curve (2026-12-06)"
+    url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
   - label: "EIP-197: Precompiled contracts for optimal ate pairing check on the elliptic curve alt_bn128 (Buterin and Reitwiessner; Final)"
     url: "https://eips.ethereum.org/EIPS/eip-197"
   - label: "EIP-2537: Precompile for BLS12-381 curve operations (Final); EIP-7600 lists it among the Core EIPs of Pectra"
@@ -85,6 +89,10 @@ timeline:
     text: "EIP-4844 brings KZG-committed blobs and the point evaluation precompile; EIP-2537 adds BLS12-381 precompiles, listed among the Core EIPs of Pectra. I did not confirm the activation dates."
   - date: "2026-12-02"
     text: "Eight tech companies issue a joint statement urging migration to NIST post-quantum cryptography. It names no algorithm and claims no break, but it applies to every elliptic-curve group, pairing groups included."
+  - date: "2026-12-05"
+    text: "Anthropic and OpenAI state that they separately found weaknesses in the mathematics of some internet cryptography (unnamed; NIST post-quantum standards not affected) and reported them to the US government."
+  - date: "2026-12-06"
+    text: "The Ethereum Foundation warns that BN254 should be treated as insecure, including against classical attackers; Tornado Cash users are told to withdraw calmly. Ethereum L1 is not at risk."
 tags: ["pairings", "BLS12-381", "BN254", "BLS signatures", "Groth16", "KZG", "zk-SNARKs", "Weil pairing", "Shor", "post-quantum"]
 ---
 import PairingsViz from '../../components/viz/PairingsViz.tsx';

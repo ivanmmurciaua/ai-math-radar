@@ -304,7 +304,10 @@
       "elliptic-curve discrete log",
       "secp256k1",
       "ecdsa",
-      "curve25519"
+      "curve25519",
+      "bn254",
+      "alt_bn128",
+      "bls12-381"
     ],
     "arxiv": "ti:\"elliptic curve discrete logarithm\" OR ti:ECDLP OR ti:secp256k1",
     "tier": 1,
