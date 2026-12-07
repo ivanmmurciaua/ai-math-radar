@@ -29,6 +29,9 @@ If the sum of `riskDelta` over the last 7 days for a problem that has a page (`s
 is ≥ 10 or ≤ −10, adjust `breakRisk` in its frontmatter, rewrite `riskNote` as a TL;DR of at most two sentences and 240 characters
 (with the date), put the full reasoning in `riskDetail`, update the `risk` of any affected entry in `variants`
 (a signal about one curve or parameter set moves that variant, not necessarily the others),
+and read the page's `watchFor` list: when a primary source meets one of its conditions, apply its move, remove
+that entry and say so in the PR; when the owner or the evidence suggests a likely next step, add an entry
+(`when`, `then`, `variants`) instead of moving the gauge early,
 and add a `timeline` entry if warranted. Never go to 100 without an accepted proof or a Lean-verified one;
 a manuscript-only claim caps at 85.
 

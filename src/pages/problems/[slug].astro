@@ -9,6 +9,7 @@ import type { FeedItem } from '../../data/types';
 import { mathText } from '../../components/mathText';
 import Replay from '../../components/Replay.astro';
 import Variants from '../../components/Variants.astro';
+import WatchFor from '../../components/WatchFor.astro';
 import ShareX from '../../components/ShareX.astro';
 import { xIntent, gaugeText, absolute } from '../../components/shareText';
 import { shortName } from '../../components/trend';
@@ -45,7 +46,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
         <ShareX href={shareHref} />
       </div>
       <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} detail={d.riskDetail} /></div>
-      <Variants variants={d.variants} slug={p.id} pageTitle={d.title} />
+      <WatchFor items={d.watchFor} />
+      <Variants variants={d.variants} slug={p.id} pageTitle={d.title} pending={d.watchFor} />
     </header>
 
     <div class="body"><Content /></div>

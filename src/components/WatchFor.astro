@@ -1,0 +1,25 @@
+---
+/** "Watching for": pending gauge moves and the condition that would trigger each one. */
+interface W { when: string; then: string; variants: string[] }
+const { items } = Astro.props as { items: W[] };
+---
+{items.length > 0 && (
+  <div class="watch card" id="watching">
+    <div class="eyebrow">⏳ Watching for · pending moves, not applied</div>
+    <ul>
+      {items.map((w) => (
+        <li><span class="when">If {w.when}</span><span class="arrow">→</span><span class="then mono">{w.then}</span></li>
+      ))}
+    </ul>
+    <p class="muted foot">The gauge moves only when a primary source meets the condition.</p>
+  </div>
+)}
+<style>
+  .watch { margin-top: 1rem; border-style: dashed; }
+  ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .45rem; }
+  li { display: grid; grid-template-columns: 1fr auto minmax(9rem, auto); gap: .6rem; align-items: baseline; font-size: .88rem; }
+  .arrow { color: var(--claimed); }
+  .then { color: var(--claimed); font-size: .8rem; }
+  .foot { font-size: .75rem; margin: .6rem 0 0; }
+  @media (max-width: 640px) { li { grid-template-columns: 1fr; gap: .1rem; } .arrow { display: none; } }
+</style>
