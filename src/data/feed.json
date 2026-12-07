@@ -144,6 +144,44 @@
     "addedBy": "action"
   },
   {
+    "id": "31bcc895e009",
+    "date": "2026-12-07",
+    "problems": [],
+    "source": "x",
+    "url": "https://x.com/alggeom/status/2129714712820793356",
+    "title": "Post on X by @alggeom",
+    "summary": "From Grok's X scan, post checked (Max Lieblich, 2026-12-06): links https://www.math.ias.edu/~bhatt/resolutions/ , where Bhargav Bhatt and János Kollár (IAS) reportedly post an anonymous ~4.5 million-line Lean proof of resolution of singularities in positive and mixed characteristic (open since Hironaka, 1964), said to compile, with LLM-written PDFs not yet checked. The IAS page sits behind a JavaScript challenge and could not be read here: confirm its content before rating. Not a watched problem; candidate for the watch list. SERIOUS if confirmed.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "c23e5b105743",
+    "date": "2026-12-07",
+    "problems": [
+      "ecdlp",
+      "matrix-multiplication"
+    ],
+    "source": "inbox",
+    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+    "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+    "summary": "Vitalik Buterin (2026-12-07) explains OpenAI's sub-n-log-n integer multiplication (openai/math, preprints/Integer-multiplication-below-n-log-n-September-23-2026) as an example of AI math, and says the \"most-feared\" rumour is an O(n^(1/3)) attack on elliptic curves (n = group order, vs the generic n^(1/2)), which would make some deployments attackable at very high cost. The attack is a RUMOUR he reports, with no source; the multiplication result is a primary openai/math manuscript (check whether the feed has it and whether it is in Lean).",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "ac5e3a73523f",
+    "date": "2026-12-07",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "inbox",
+    "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE",
+    "title": "youtube.com",
+    "summary": "From Grok's X scan (post by @dmitry_grinko checked): Terence Tao recorded himself reading Anthropic's negative answer to the invariant subspace problem on l^2 live. Expert reaction; report what he concludes if the recording or his blog says.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "29bb433032cb",
     "date": "2026-12-06",
     "problems": [
@@ -2150,6 +2188,71 @@
     "summary": "One of the per-period repositories of Google DeepMind's formal-papers collection of Lean formalizations of published papers; its README only names the period. See the formal-papers entry. No watched problem is involved.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "61d5eb55821a",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3177",
+    "title": "A New Algebraic Attack on a Family of RSA-type Systems",
+    "summary": "The security of various cryptographic schemes often depends on the difficulty of solving certain polynomial equations. In this paper, we propose an efficient method for solving a family of equations of the type $t_1S_n(t_2) \\equiv t_3 \\pmod{e},$ where the unknowns $t_1$, $t_2$, and $t_3$ are sufficiently small, and $S_n(t_2)\\in\\mathbb{Z}[t_2]$ is a monic polynomial of degree $n\\geq 1$. Our…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "62f873318c49",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3172",
+    "title": "Group-based generalizations of the Learning with Errors problem",
+    "summary": "We investigate group-theoretic generalizations of the Learning With Errors (LWE) problem, focusing on Learning Homomorphisms with Noise (LHN) and normal-LHN. We propose an abstract algebraic cryptosystem that extends LWE-type constructions to group-theoretic settings and discuss its homomorphic properties and conditional security. Our approach is inspired by the role of LWE in post-quantum…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8ee91d76e145",
+    "date": "2026-12-02",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3168",
+    "title": "Practical Master-Key Recovery against Blink64 in the Weak-Key Setting",
+    "summary": "$\\texttt{Blink}$ is a family of tweakable block ciphers optimised for ultra-low latency. It was originally designed to be an instance of the Three-Hash Framework (THF), a beyond-birthday-bound mode of operation. Due to its similarities with Midori64, the designers studied how Midori64 weaknesses would apply to $\\texttt{Blink}$. They added countermeasures regarding invariant subspaces by using…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b0fad3244e6d",
+    "date": "2026-12-02",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3165",
+    "title": "MatRange: Scrutinizing the Succinctness of Range Proofs via Matrix Commitments",
+    "summary": "Recent pairing-based range proofs achieve constant proof size and verifier complexity for batched range proofs, but these asymptotic guarantees do not capture their concrete communication and verification costs. This distinction is particularly relevant when a proof is generated once but then communicated to and verified by multiple verifiers. We therefore revisit the concrete succinctness of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b2c7f4052471",
+    "date": "2026-12-02",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3163",
+    "title": "On Projective Module Lattices, Computable Pseudo-Bases, Order-MLWE, and Secure Rings",
+    "summary": "Worst-case to average-case reductions are a hallmark of lattice-based cryptography.In this work, we revisit the entire chain, from hardness reductions to parameter choices, for algebraically structured LWE. On the worst-case side, we identify projective module lattices as the maximal class of lattices for which existing reduction frameworks can be made to work over arbitrary rings and arbitrary…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "de6a6b768afb",
