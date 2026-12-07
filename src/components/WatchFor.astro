@@ -1,25 +1,39 @@
 ---
-/** "Watching for": pending gauge moves and the condition that would trigger each one. */
-interface W { when: string; then: string; variants: string[] }
+/**
+ * "What we infer, and what we are waiting for": from evidence X, Y, Z we infer something, so we wait
+ * for W; if W happens, the gauge moves as `then` says. Nothing has moved yet.
+ */
+interface W { inference: string; because: { text: string; url?: string }[]; awaiting: string; then: string; variants: string[] }
 const { items } = Astro.props as { items: W[] };
 ---
 {items.length > 0 && (
   <div class="watch card" id="watching">
-    <div class="eyebrow">⏳ Watching for · pending moves, not applied</div>
-    <ul>
+    <div class="eyebrow">⏳ What we infer, and what we are waiting for</div>
+    <ol>
       {items.map((w) => (
-        <li><span class="when">If {w.when}</span><span class="arrow">→</span><span class="then mono">{w.then}</span></li>
+        <li>
+          <p class="inf">{w.inference}</p>
+          <ul class="ev">
+            {w.because.map((b) => <li>{b.url ? <a href={b.url}>{b.text}</a> : b.text}</li>)}
+          </ul>
+          <p class="wait"><span class="k">Waiting for</span> {w.awaiting} <span class="arrow">→</span> <span class="then mono">{w.then}</span></p>
+        </li>
       ))}
-    </ul>
-    <p class="muted foot">The gauge moves only when a primary source meets the condition.</p>
+    </ol>
+    <p class="muted foot">Inferences, not results: a gauge moves only when what we are waiting for happens, in a primary source.</p>
   </div>
 )}
 <style>
   .watch { margin-top: 1rem; border-style: dashed; }
-  ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .45rem; }
-  li { display: grid; grid-template-columns: 1fr auto minmax(9rem, auto); gap: .6rem; align-items: baseline; font-size: .88rem; }
-  .arrow { color: var(--claimed); }
-  .then { color: var(--claimed); font-size: .8rem; }
-  .foot { font-size: .75rem; margin: .6rem 0 0; }
-  @media (max-width: 640px) { li { grid-template-columns: 1fr; gap: .1rem; } .arrow { display: none; } }
+  ol { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .9rem; }
+  ol > li { border-left: 2px solid var(--line); padding-left: .8rem; }
+  .inf { margin: 0; font-weight: 500; }
+  .ev { margin: .3rem 0 .35rem; padding-left: 1.1rem; font-size: .82rem; color: var(--muted); display: grid; gap: .15rem; }
+  .ev a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
+  .ev a:hover { color: var(--text); }
+  .wait { margin: 0; font-size: .86rem; }
+  .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-right: .3em; }
+  .arrow, .then { color: var(--claimed); }
+  .then { font-size: .8rem; }
+  .foot { font-size: .75rem; margin: .7rem 0 0; }
 </style>
