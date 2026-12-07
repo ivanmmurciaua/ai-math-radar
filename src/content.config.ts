@@ -20,6 +20,13 @@ const problems = defineCollection({
     // why that number: a TL;DR of one or two sentences, shown under the gauge and in tooltips
     riskNote: z.string().max(240),
     riskDetail: z.string().optional(),       // the full reasoning, shown folded under "Why this number"
+    // Pending moves: what would raise (or lower) the gauge, and to what, if a condition is met.
+    // The tracking agent applies one only when a primary source meets its condition.
+    watchFor: z.array(z.object({
+      when: z.string().max(200),             // the condition, e.g. "a primary source names P-256"
+      then: z.string().max(160),             // the move, e.g. "P-256 and secp256k1 to 85"
+      variants: z.array(z.string()).default([]), // variant names it would move (marked in the table)
+    })).default([]),
     // Concrete variants of the problem (curves, key sizes, parameter sets) whose risk differs
     variants: z.array(z.object({
       name: z.string(),                      // e.g. "P-256 (secp256r1)"
