@@ -5,7 +5,7 @@ import { variantId, variantSlug, absUrl } from './share';
 import ShareX from './ShareX.astro';
 import { xIntent, gaugeText } from './shareText';
 interface V { name: string; usedIn: string; security?: string; status: keyof typeof STATUS; risk: number; note: string; source?: string }
-const { variants, slug, pageTitle, pending = [] } = Astro.props as { variants: V[]; slug: string; pageTitle: string; pending?: { when: string; then: string; variants: string[] }[] };
+const { variants, slug, pageTitle, pending = [] } = Astro.props as { variants: V[]; slug: string; pageTitle: string; pending?: { inference: string; awaiting: string; then: string; variants: string[] }[] };
 // A variant named in a pending move gets a ⏳ marker; its tooltip says what would trigger it.
 const pendingFor = (name: string) => pending.filter((w) => w.variants.includes(name));
 // Each variant shares its own /share/ page, so X shows the variant's card and the link lands on its row.
@@ -22,7 +22,7 @@ const share = (v: V) => xIntent(gaugeText(v.name, v.risk, v.note), absUrl(`/shar
           const s = STATUS[v.status];
           return (
             <tr id={variantId(v.name)}>
-              <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}{pendingFor(v.name).length > 0 && <a class="pend" href="#watching" title={pendingFor(v.name).map((w) => `If ${w.when} → ${w.then}`).join('\n')}> ⏳</a>}</td>
+              <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}{pendingFor(v.name).length > 0 && <a class="pend" href="#watching" title={pendingFor(v.name).map((w) => `${w.inference} Waiting for ${w.awaiting} → ${w.then}`).join('\n')}> ⏳</a>}</td>
               <td>{v.usedIn}</td>
               <td class="mono sec">{v.security ?? '—'}</td>
               <td class="risk"><span class="mono" style={`color:${b.color}`}>{v.risk}</span><span class="bar"><span style={`width:${v.risk}%;background:${b.color}`}></span></span></td>
