@@ -8,9 +8,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07095",
     "title": "Exact non-Clifford gates from non-Abelian topological order",
-    "summary": "Non-Abelian topological phases give non-Clifford logical gates between stabiliser codes. We study which of them are exact. For the $D(S_3)$ gate set, a Galois symmetry forbids an exact $T$ gate, even with postselection, and a congruence modulo 3 forbids an exact CCZ from uncoupled qutrits with clean ancillas. The same congruence singles out the strange state $|S\\rangle$. With two coupled qutrits,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Quantum-computing physics: which non-Clifford gates can be built exactly from the D(S3) topological phase. About fault-tolerant gate sets, not factoring algorithms or qubit counts for RSA; a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6db5e1c45c48",
@@ -21,9 +21,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07259",
     "title": "Implosion for the three-dimensional full compressible Navier-Stokes equations",
-    "summary": "Whether smooth solutions to the three-dimensional compressible Navier-Stokes-Fourier equations with constant coefficients exist globally has long remained a well-known open problem. It was not until 2022 that Merle-Rapha\\\"el-Rodnianski-Szeftel[Ann. of Math. (2),196(2022), no. 2, 567-778] first proved that smooth solutions to the isentropic compressible Navier-Stokes equations blow up in finite…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Gu and Huang (93 pages) construct finite-time implosion (blow-up) for the 3D full compressible Navier–Stokes–Fourier equations with heat conduction, extending Merle–Raphaël–Rodnianski–Szeftel's 2022 isentropic result. A serious blow-up result, but for compressible flow: it says nothing directly about the incompressible Clay problem tracked on the page.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "aa44a928b99f",
@@ -34,9 +34,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07294",
     "title": "Every $K_{t+1}$-minor-free graph is $200t$-colourable",
-    "summary": "Norin and Steiner recently proved the Linear Hadwiger Conjecture, which states that every graph with no $K_{t+1}$ minor is $ct$-colourable, for some absolute constant $c$ estimated to be about $10^{100}$. Shortly afterwards OpenAI proved the Linear List Hadwiger Theorem, which states that every graph with no $K_{t+1}$ minor is $ct$-choosable, for some absolute constant $c$. No bound on $c$ was…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Postle and Wood make the Linear Hadwiger theorem explicit: every graph with no K_{t+1} minor is 200t-colourable and 219t-choosable, down from Norin–Steiner's unquantified constant (estimated near 10^100). Manuscript. It does not touch the page's headline, since Hadwiger's exact conjecture (t-colourable) is already disproved.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "bdb0fc8e3ef1",
@@ -47,23 +47,22 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07532",
     "title": "Large seven-connected graphs with no $K_7$ minor are two-apex",
-    "summary": "We prove that there exists an absolute constant $N_7$ such that every seven-connected graph on at least $N_7$ vertices with no $K_7$ minor becomes planar upon deleting at most two vertices. This establishes the seven-clique case of the large-graph structural theorem announced by Norin and Thomas, and Conjecture 8.12 of Kawarabayashi and Mohar, without well-quasi-ordering. Consequently, every such…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Erginsoy proves that every large seven-connected graph with no K_7 minor becomes planar after deleting two vertices (the K_7 case of the Norin–Thomas large-graph theorem), giving six-colourability of such graphs; the abstract says the main theorem is formalised in Lean 4 (not checked here). Structural progress on a small case of Hadwiger's question.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "484e7b73ae46",
     "date": "2026-12-07",
     "problems": [
-      "riemann",
       "goldbach"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07562",
     "title": "Goldbach-Linnik and binary Hua-Goldbach problems with almost equal primes under GRH",
-    "summary": "We study two sparse approximations to the binary Goldbach problem with almost equal primes: $2N = p_1 + p_2 + 2^{\\nu_1} + \\dots + 2^{\\nu_K}$ (Linnik's problem) and $2N = p_1 + p_2 + (2p_3)^k$ (a binary Hua-Goldbach problem), with $|p_i - N| \\le N^\\theta$ for $i = 1, 2$, where $1/2 < \\theta \\le 1$. We assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions, which is now a theorem by…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hao Yu proves lower bounds and an asymptotic for two sparse approximations to binary Goldbach with almost equal primes (Linnik's problem with powers of 2, and a binary Hua–Goldbach variant), assuming GRH for Dirichlet L-functions, which the abstract notes is now a theorem, so the results become unconditional. Manuscript; progress on approximations, not on Goldbach itself.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "944cc7784071",
@@ -74,9 +73,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.07099",
     "title": "Triangular lattice critical points from categorical data",
-    "summary": "We revisit the problem of competing anyon condensation at the boundary of a $(2+1)$-dimensional Levin-Wen path integral to predict phase transitions in two-dimensional lattice models. We generalize the equal-weight condition on the square lattice to an equal-distance criterion: the local boundary tensor has equal categorical overlaps with the normalized states of the competing condensates. On the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Condensed-matter physics: predicting critical points of 2D lattice models from anyon-condensation data in Levin–Wen models. Unrelated to the Riemann Hypothesis; a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "77a8b4195b09",
@@ -87,9 +86,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2503.08334",
     "title": "Exponential stability of strong solutions to the Navier-Stokes/Allen-Cahn system with moving contact lines",
-    "summary": "In this paper, we study a diffuse interface model for two-phase immiscible flows, which couples the Navier-Stokes equations with the mass-conserving Allen-Cahn equations. The system is equipped with the generalized Navier boundary conditions (GNBC) for the fluid velocity ${\\boldsymbol u}$, and a relaxation boundary condition for the phase-field variable $\\phi$. This model describes the motion of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Exponential stability for a two-phase Navier–Stokes/Allen–Cahn model with moving contact lines. Applied PDE for a coupled system; no bearing on regularity or blow-up of the 3D incompressible Navier–Stokes equations.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1c2ceb6ea5f8",
@@ -100,9 +99,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.02621",
     "title": "A Fibonacci theorem for Collatz trajectories via modular graph structure",
-    "summary": "Let $T(n)=n/2$ if $n$ is even and $T(n)=(3n+1)/2$ if $n$ is odd. We prove that for each $m\\ge1$, exactly $F(m+1)$ odd integers $n$ in $\\{1,\\ldots,2^m\\}$ have the property that none of the iterates $T(n),T^2(n),\\ldots,T^{m-1}(n)$ lies in the residue class $4\\pmod6$, where $F(m+1)$ is the $(m+1)$-th Fibonacci number; the proportion decays asymptotically like $(\\varphi/2)^m$,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A counting identity: exactly F(m+1) odd n up to 2^m avoid the class 4 mod 6 in their first m−1 Collatz steps, proved with a mod-6 transition graph (revised v4). A neat combinatorial fact about early trajectories, not progress toward the conjecture.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "892288330408",
@@ -113,9 +112,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.07453",
     "title": "Odd Cycle Transversal in $P_k$-Free Graphs",
-    "summary": "The Odd Cycle Transversal (OCT) problem asks for a minimum set of vertices whose removal makes a graph bipartite. It is NP-complete already on $P_6$-free graphs, and, assuming the Unique Games Conjecture (UGC), admits no constant-factor approximation on general graphs. It is therefore natural to ask whether $P_k$-free graphs admit approximation guarantees depending only on $k$. A simple argument…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Approximation algorithms for Odd Cycle Transversal on P_k-free graphs; the Unique Games Conjecture is only cited as the reason general graphs are hard. No bearing on UGC itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c584ac618b59",
@@ -126,9 +125,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2608.23674",
     "title": "Non-perturbative news from the conformal window",
-    "summary": "Dynamical symmetry breaking plays a crucial role in mass and scale generation. In QCD-like theories, its dependence on the number of fermion flavours determines the phase structure and the transition to the conformal regime. In this work, we compute non-perturbative corrections relevant to this phenomenon, including momentum dependencies and field invariants essential for an adequate realisation…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Functional-methods physics computation of non-perturbative corrections in the QCD conformal window. Not about a rigorous construction of Yang–Mills or its mass gap.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3be7412e6e1e",
@@ -726,6 +725,21 @@
     "summary": "Google DeepMind's formal-papers: an open collection of Lean 4 formalizations of published papers on a shared library (PaperLib), split into per-period repositories. The README says proofs are kernel-checked without sorry but that unproved 'megatheorem' declarations rest on a private axiom, and it warns of mistakes. No watched problem is involved.",
     "signal": "formalization",
     "addedBy": "claude"
+  },
+  {
+    "id": "0e1d969f379a",
+    "date": "2026-12-03",
+    "problems": [
+      "ecdlp",
+      "factoring-rsa"
+    ],
+    "source": "industry",
+    "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+    "title": "Mozilla: Accelerating our post-quantum transition",
+    "summary": "Dennis Jackson and John Schanck: Firefox will keep preferring hybrid X25519MLKEM768 but rank P-384 ahead of X25519 and P-256 when hybrid is unavailable, and Mozilla is evaluating moves away from P-256 in the Web PKI. Mozilla says it was not told the details but understands there was a substantial classical advance against at least one widely deployed public-key cryptosystem, and that P-384 and RSA-4096 are not believed to be at immediate risk. No break claimed. Read on blog.mozilla.org (primary); missed by the tracker. Corroborates signals already priced into the ECDLP and RSA gauges, so no change.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "9cef87e0fc90",
