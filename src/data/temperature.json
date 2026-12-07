@@ -102,5 +102,40 @@
       "vp-vnp": 100,
       "yang-mills": 10
     }
+  },
+  {
+    "date": "2026-12-07",
+    "value": 43,
+    "gauges": {
+      "aes": 3,
+      "bsd": 35,
+      "chacha20": 3,
+      "code-based": 40,
+      "collatz": 8,
+      "ecdlp": 70,
+      "eth": 100,
+      "factoring-rsa": 55,
+      "goldbach": 4,
+      "hadwiger": 100,
+      "hawk": 100,
+      "hodge": 18,
+      "invariant-subspace": 100,
+      "isogenies": 20,
+      "lattices": 30,
+      "linear-programming": 80,
+      "matrix-multiplication": 90,
+      "navier-stokes": 100,
+      "p-vs-np": 10,
+      "pairings": 85,
+      "poincare": 100,
+      "riemann": 100,
+      "sha-256": 5,
+      "sha-3": 3,
+      "smooth-poincare-4d": 85,
+      "twin-primes": 6,
+      "unique-games": 85,
+      "vp-vnp": 100,
+      "yang-mills": 10
+    }
   }
 ]

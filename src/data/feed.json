@@ -1,27 +1,148 @@
 [
   {
-    "id": "b11ad724c992",
-    "date": "2026-12-05",
-    "problems": [],
-    "source": "x",
-    "url": "https://github.com/google-deepmind/formal-conjectures/pull/9295",
-    "title": "Erdős problem 1173 claimed disproved under GCH (Gomez and Motwani, Lean)",
-    "summary": "From the hand-run Grok X scan (post by @choblin29, checked): Alex Gomez and Divij Motwani claim a counterexample giving a negative answer to Erdős problem 1173 (Erdős and Hajnal, 1974, set mappings) under the generalized continuum hypothesis, with a Lean 4 formalization; submitted to google-deepmind/formal-conjectures as PR #9295, not yet merged. Not a watched problem; candidate for the Erdős decision.",
-    "signal": "progress",
-    "addedBy": "claude"
+    "id": "a00fb3526675",
+    "date": "2026-12-07",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07095",
+    "title": "Exact non-Clifford gates from non-Abelian topological order",
+    "summary": "Non-Abelian topological phases give non-Clifford logical gates between stabiliser codes. We study which of them are exact. For the $D(S_3)$ gate set, a Galois symmetry forbids an exact $T$ gate, even with postselection, and a congruence modulo 3 forbids an exact CCZ from uncoupled qutrits with clean ancillas. The same congruence singles out the strange state $|S\\rangle$. With two coupled qutrits,…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
-    "id": "3f7ef9701894",
-    "date": "2026-12-05",
+    "id": "6db5e1c45c48",
+    "date": "2026-12-07",
     "problems": [
-      "p-vs-np"
+      "navier-stokes"
     ],
-    "source": "x",
-    "url": "https://x.com/freedompreetham/status/2129357575502307799",
-    "title": "Rumour that AI proved P = NP, rejected",
-    "summary": "From the hand-run Grok X scan (post checked): Freedom Preetham reports and rejects circulating claims that AI proved P = NP; no lab or source behind the rumour. Noise for the gauge.",
-    "signal": "noise",
-    "addedBy": "claude"
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07259",
+    "title": "Implosion for the three-dimensional full compressible Navier-Stokes equations",
+    "summary": "Whether smooth solutions to the three-dimensional compressible Navier-Stokes-Fourier equations with constant coefficients exist globally has long remained a well-known open problem. It was not until 2022 that Merle-Rapha\\\"el-Rodnianski-Szeftel[Ann. of Math. (2),196(2022), no. 2, 567-778] first proved that smooth solutions to the isentropic compressible Navier-Stokes equations blow up in finite…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "aa44a928b99f",
+    "date": "2026-12-07",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07294",
+    "title": "Every $K_{t+1}$-minor-free graph is $200t$-colourable",
+    "summary": "Norin and Steiner recently proved the Linear Hadwiger Conjecture, which states that every graph with no $K_{t+1}$ minor is $ct$-colourable, for some absolute constant $c$ estimated to be about $10^{100}$. Shortly afterwards OpenAI proved the Linear List Hadwiger Theorem, which states that every graph with no $K_{t+1}$ minor is $ct$-choosable, for some absolute constant $c$. No bound on $c$ was…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bdb0fc8e3ef1",
+    "date": "2026-12-07",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07532",
+    "title": "Large seven-connected graphs with no $K_7$ minor are two-apex",
+    "summary": "We prove that there exists an absolute constant $N_7$ such that every seven-connected graph on at least $N_7$ vertices with no $K_7$ minor becomes planar upon deleting at most two vertices. This establishes the seven-clique case of the large-graph structural theorem announced by Norin and Thomas, and Conjecture 8.12 of Kawarabayashi and Mohar, without well-quasi-ordering. Consequently, every such…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "484e7b73ae46",
+    "date": "2026-12-07",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07562",
+    "title": "Goldbach-Linnik and binary Hua-Goldbach problems with almost equal primes under GRH",
+    "summary": "We study two sparse approximations to the binary Goldbach problem with almost equal primes: $2N = p_1 + p_2 + 2^{\\nu_1} + \\dots + 2^{\\nu_K}$ (Linnik's problem) and $2N = p_1 + p_2 + (2p_3)^k$ (a binary Hua-Goldbach problem), with $|p_i - N| \\le N^\\theta$ for $i = 1, 2$, where $1/2 < \\theta \\le 1$. We assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions, which is now a theorem by…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "944cc7784071",
+    "date": "2026-12-07",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.07099",
+    "title": "Triangular lattice critical points from categorical data",
+    "summary": "We revisit the problem of competing anyon condensation at the boundary of a $(2+1)$-dimensional Levin-Wen path integral to predict phase transitions in two-dimensional lattice models. We generalize the equal-weight condition on the square lattice to an equal-distance criterion: the local boundary tensor has equal categorical overlaps with the normalized states of the competing condensates. On the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "77a8b4195b09",
+    "date": "2026-12-07",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2503.08334",
+    "title": "Exponential stability of strong solutions to the Navier-Stokes/Allen-Cahn system with moving contact lines",
+    "summary": "In this paper, we study a diffuse interface model for two-phase immiscible flows, which couples the Navier-Stokes equations with the mass-conserving Allen-Cahn equations. The system is equipped with the generalized Navier boundary conditions (GNBC) for the fluid velocity ${\\boldsymbol u}$, and a relaxation boundary condition for the phase-field variable $\\phi$. This model describes the motion of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1c2ceb6ea5f8",
+    "date": "2026-12-07",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.02621",
+    "title": "A Fibonacci theorem for Collatz trajectories via modular graph structure",
+    "summary": "Let $T(n)=n/2$ if $n$ is even and $T(n)=(3n+1)/2$ if $n$ is odd. We prove that for each $m\\ge1$, exactly $F(m+1)$ odd integers $n$ in $\\{1,\\ldots,2^m\\}$ have the property that none of the iterates $T(n),T^2(n),\\ldots,T^{m-1}(n)$ lies in the residue class $4\\pmod6$, where $F(m+1)$ is the $(m+1)$-th Fibonacci number; the proportion decays asymptotically like $(\\varphi/2)^m$,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "892288330408",
+    "date": "2026-12-07",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.07453",
+    "title": "Odd Cycle Transversal in $P_k$-Free Graphs",
+    "summary": "The Odd Cycle Transversal (OCT) problem asks for a minimum set of vertices whose removal makes a graph bipartite. It is NP-complete already on $P_6$-free graphs, and, assuming the Unique Games Conjecture (UGC), admits no constant-factor approximation on general graphs. It is therefore natural to ask whether $P_k$-free graphs admit approximation guarantees depending only on $k$. A simple argument…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c584ac618b59",
+    "date": "2026-12-07",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.23674",
+    "title": "Non-perturbative news from the conformal window",
+    "summary": "Dynamical symmetry breaking plays a crucial role in mass and scale generation. In QCD-like theories, its dependence on the number of fermion flavours determines the phase structure and the transition to the conformal regime. In this work, we compute non-perturbative corrections relevant to this phenomenon, including momentum dependencies and field invariants essential for an adequate realisation…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3be7412e6e1e",
+    "date": "2026-12-07",
+    "problems": [
+      "poincare",
+      "smooth-poincare-4d"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/Millennium/Poincare.lean#L119",
+    "title": "formal-conjectures marks poincare_conjecture.variants.smooth_dimension_four as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement poincare_conjecture.variants.smooth_dimension_four (Millennium/Poincare.lean) as solved and links a Lean proof: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean#L71",
+    "signal": "formalization",
+    "addedBy": "action"
   },
   {
     "id": "29bb433032cb",
@@ -52,6 +173,30 @@
     "signal": "progress",
     "addedBy": "claude",
     "riskDelta": 10
+  },
+  {
+    "id": "b11ad724c992",
+    "date": "2026-12-05",
+    "problems": [],
+    "source": "x",
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/9295",
+    "title": "Erdős problem 1173 claimed disproved under GCH (Gomez and Motwani, Lean)",
+    "summary": "From the hand-run Grok X scan (post by @choblin29, checked): Alex Gomez and Divij Motwani claim a counterexample giving a negative answer to Erdős problem 1173 (Erdős and Hajnal, 1974, set mappings) under the generalized continuum hypothesis, with a Lean 4 formalization; submitted to google-deepmind/formal-conjectures as PR #9295, not yet merged. Not a watched problem; candidate for the Erdős decision.",
+    "signal": "progress",
+    "addedBy": "claude"
+  },
+  {
+    "id": "3f7ef9701894",
+    "date": "2026-12-05",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "x",
+    "url": "https://x.com/freedompreetham/status/2129357575502307799",
+    "title": "Rumour that AI proved P = NP, rejected",
+    "summary": "From the hand-run Grok X scan (post checked): Freedom Preetham reports and rejects circulating claims that AI proved P = NP; no lab or source behind the rumour. Noise for the gauge.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ef8cc5743316",
