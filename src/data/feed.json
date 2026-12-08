@@ -3766,6 +3766,20 @@
     "riskDelta": 0
   },
   {
+    "id": "ed92fe678f2b",
+    "date": "2026-07-15",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.13816",
+    "title": "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition (835 logical qubits for 256-bit curves)",
+    "summary": "Luo, Yang, Luo, Wang, Su and Sun: Shor for ECDLP over an n-bit prime field with 3n + 6 floor(log2 n) + O(1) logical qubits and 1056 n^3/log2 n + O(n^2) Toffoli gates; 835 logical qubits for 256-bit curves (secp256k1, P-256), below 1,098 (Chevignard et al.) and Babbush et al., at about 2.2e9 Toffoli gates. Manuscript; a resource estimate, not a break. Reached us through a PostQuantum.com article shared by the owner on 2026-12-08 (abstract read on arXiv).",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
+  },
+  {
     "id": "25f9204a463b",
     "date": "2026-06-24",
     "problems": [],
