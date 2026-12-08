@@ -19,6 +19,8 @@ watchFor:
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
       - text: "Ethereum Foundation: the 254-bit curve BN254 is insecure against classical attackers (2026-12-06)"
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
+      - text: "NYT via The Block (2026-12-07, unnamed sources): a serious mathematical attack on elliptic-curve cryptography; one source says only a weaker version of the standard. No curve named"
+        url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
     awaiting: "a primary source naming P-256 or secp256k1, or a published method against 256-bit curves"
     then: "P-256 and secp256k1 to 85; page to 85"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)"]
@@ -28,6 +30,8 @@ watchFor:
         url: "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
       - text: "The labs' statement confirms unnamed weaknesses in the underlying mathematics"
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
+      - text: "New York Times via Decrypt (2026-12-07, unnamed sources): some call the attack practical and not needing a quantum computer"
+        url: "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
     awaiting: "the attack in a paper or an official statement"
     then: "curves of 256 bits or less to 85; P-384 to 60"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)", "P-384 (secp384r1)"]

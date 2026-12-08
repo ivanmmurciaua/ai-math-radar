@@ -8,9 +8,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.08532",
     "title": "On the inviscid limit for incompressible axisymmetric flow in the exterior of a cylinder",
-    "summary": "In this paper, we study the vanishing viscosity limit of the three-dimensional incompressible Navier-Stokes equations in the exterior of a cylinder with axisymmetric swirl data and Navier-slip boundary conditions of friction coefficient $\\alpha\\geq 0$. We prove that, as the viscosity tends to zero, the Navier-Stokes solutions with swirl converge to an axisymmetric weak solution of the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Vanishing-viscosity limit for axisymmetric 3D flow with swirl outside a cylinder with Navier-slip walls. A boundary-layer result for a symmetric class of flows; it says nothing about blow-up or regularity in the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ef2bd12b4932",
@@ -21,35 +21,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.08655",
     "title": "Homotopy four-spheres and connected sums of complex projective planes",
-    "summary": "Let $W$ be an oriented smoothing of $C_k=\\#^k\\CP$, $k\\ge1$. We prove that $W\\#(-\\Sigma)$ is an exotic smoothing of $C_k$ if the ordinary rational skein lasagna module of the homotopy four-sphere $\\Sigma$ has two independent classes in tridegree zero or an infinite-dimensional homogeneous summand. Applied to the announced calculation for the spheres $X_i$ of OpenAI, this gives, conditionally,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Akhmedov and Park (6 pages) show that a homotopy 4-sphere whose skein lasagna module has the property OpenAI announced would also give exotic smoothings of connected sums of CP². Applied to OpenAI's spheres, this gives conditional exotic projective planes. Topologists building on the claim, but everything is conditional on OpenAI's unchecked calculation.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "5df615289d40",
     "date": "2026-12-08",
-    "problems": [
-      "bsd"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.08987",
     "title": "The fundamental group of a complex bielliptic surface",
-    "summary": "In this article, we study the fundamental group of a complex bielliptic surface using its Albanese fibration. We revisit the classical computation programme outlined by Friedman-Morgan, filling in the necessary details. This program gave a nice description for the fundamental group of Jacobian bielliptic but not non-Jacobian ones. Using generators adapted to the Albanese fibration, we give an…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Fundamental groups of complex bielliptic surfaces via the Albanese fibration. Surface topology; unrelated to Birch and Swinnerton-Dyer (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9d9a9724b431",
     "date": "2026-12-08",
-    "problems": [
-      "invariant-subspace"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09023",
     "title": "On the Dynamical Information Contained in Finite Koopman Models",
-    "summary": "Finite-dimensional approximations of the Koopman operator are widely used to study dynamical systems from data. However, convergence of these approximations to the full Koopman operator does not establish which dynamical properties can be recovered from a fixed finite model. In this work, we formulate a notion of dynamical identification for measure-preserving transformations, asking whether…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Which dynamical properties a finite Koopman-operator model can identify. Data-driven dynamics; unrelated to the invariant subspace problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "fcd331b305f0",
@@ -61,9 +57,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09036",
     "title": "Quantum Pseudorandomness of Concatenation-Keyed Permutation-based Functions",
-    "summary": "Permutation-based design has become the dominant paradigm for modern symmetric primitives, including the NIST standard SHA-3, Ascon, and ChaCha20. We study the quantum pseudorandomness of permutation-based functions in the quantum ideal permutation model with fully quantum access to all oracles. In quantum ideal permutation model, we prove the quantum pseudorandomness of three permutation-based…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A security proof: permutation-based keyed functions stay pseudorandom against quantum adversaries in the ideal-permutation model. Positive theory that assumes an ideal permutation, so it does not touch attacks on Keccak-f or the ChaCha permutation.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bc384f95ff66",
@@ -74,9 +70,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09198",
     "title": "The Alp\\\"oge-Claude proof of the Riemann hypothesis",
-    "summary": "This paper is an expository account of the Alp\\\"oge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "William D. Banks (39 pages, MPIM Bonn report) writes an expository account of the Alpöge–Claude Lean proof of the Riemann hypothesis for Dirichlet L-functions. The first human-written exposition we have seen of the certified proof; it adds readability, not new verification.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "cfe9e09e12a5",
@@ -87,9 +83,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09214",
     "title": "The Navier-Stokes equations are chaotic",
-    "summary": "In this paper, we present a general computer-assisted method for constructing invariant objects in parabolic PDEs, with particular emphasis on transverse connecting orbits. Following Poincar\\'e's homoclinic scenario of chaos, the method allows us to validate an hyperbolic periodic orbit and its unstable Floquet eigenpair, construct a local parameterization of the unstable manifold, and validate a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Cadiot proves, by a computer-assisted Newton–Kantorovich method, a transverse homoclinic orbit (so chaos) for 2D Navier–Stokes with Kolmogorov forcing, and builds forced chaotic examples in d ≥ 3 on thin tori. Serious work on turbulence-like dynamics, but not about blow-up or global regularity.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cdedfde29777",
@@ -100,22 +96,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09645",
     "title": "Explicit Strongly Polynomial Bounds for Mean-Payoff and Parity Games",
-    "summary": "We give explicit strongly polynomial bounds for finite deterministic turn-based games on $n$ vertices and $m$ directed edges. For integer-reward mean-payoff games, $O(m+n^{183})$ arithmetic operations suffice to compute all values and optimal positional strategies for both players. For parity games with $d$ distinct priorities, $O(m+n^{159}(d+1)^4)$ operations suffice to compute both winning…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Comin gives explicit strongly polynomial bounds, O(m + n^183) operations, for mean-payoff and parity games by refining what the abstract calls OpenAI's recursive search. Strongly polynomial games, not linear programming; the abstract does not mention LP, so it is no evidence for or against the LP claim.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "dca9a17cc1c5",
     "date": "2026-12-08",
-    "problems": [
-      "code-based"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09780",
     "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
-    "summary": "This paper develops a new approach to Niederreiter-type post-quantum public-key cryptography by combining high-memory convolutional coding, structural obfuscation, and directed-graph decoding. At the core of the proposed architecture is a scalar parity-check representation of a high-memory masked convolutional code, whose underlying structure is concealed through dense stochastic perturbations…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A new Niederreiter-type scheme proposal based on masked convolutional codes. A design paper, not an attack on Classic McEliece or HQC.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0933cc19d5f4",
@@ -126,35 +120,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09805",
     "title": "Conditional consequences of the proposed exotic four-spheres for four-manifolds and solenoids",
-    "summary": "This expository paper asks what would follow if Theorem~1.1 of the December 4, 2026 OpenAI preprint \\emph{Exotic four-spheres detected by Khovanov homology} is correct. As of December 6, 2026, I am unaware of a published independent verification of that theorem. Every claim made here about the resulting exotic manifolds and solenoids is conditional on the correctness of that theorem. Removing a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Verjovsky surveys what would follow (exotic 4-tori, a large exotic R^4, exotic solenoids) if OpenAI's Khovanov exotic-sphere theorem is right, and states that as of 2026-12-06 he knows of no independent verification. Expository and conditional; no new evidence on the claim.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "61119da99fee",
     "date": "2026-12-08",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09915",
     "title": "A mean-square lower bound for the Ford-circle density",
-    "summary": "This note is motivated by the author's earlier work on boxes in the unit tangent bundle of the modular orbifold, where the exponent $1/2$ was shown to be optimal for indicator functions whose boundary is transverse to the closed horocycles. Here we treat the cusp region, whose boundary is tangent to them. Let $L(y)$ be the length of the part of a horizontal unit segment at height $y$ contained in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Mean-square lower bound for the Ford-circle density near the cusp of the modular surface. Equidistribution of horocycles; unrelated to the Riemann Hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6c4c40381d27",
     "date": "2026-12-08",
-    "problems": [
-      "ecdlp"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.10400",
     "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
-    "summary": "Post-quantum signatures make the TLS 1.3 handshake several times larger, and QUIC limits what a server may send to an unvalidated client to three times the bytes it has received. We measure how this limit interacts with the ClientHello and with the certificate. We implement in aioquic, on the final FIPS 203 and FIPS 204 algorithms, three ClientHello key-share strategies, the four certificate-size…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Measures how post-quantum TLS handshakes (ML-KEM, ML-DSA) interact with QUIC's anti-amplification limit. Deployment engineering, not cryptanalysis of elliptic curves.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "032b5e5c1333",
@@ -165,61 +155,53 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.10536",
     "title": "Non-uniqueness from the rest state for the compressible Navier-Stokes equations with classical viscosity",
-    "summary": "We prove non-uniqueness from the homogeneous rest state for the unforced barotropic compressible Navier--Stokes equations with classical viscosity on $\\mathbb{T}^d$, $d\\ge3$. The result holds for every constant shear viscosity $\\mu>0$, every constant second viscosity coefficient $\\lambda$ with nonnegative bulk viscosity $\\lambda+2\\mu/d\\ge0$, and every pressure law $P\\in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Huang and Zhou use convex integration to build infinitely many weak solutions of compressible Navier–Stokes on T^d (d ≥ 3) starting from rest. Non-uniqueness of rough solutions of the compressible system; not the incompressible smooth-solution question on the page.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "28c1a9176a6b",
     "date": "2026-12-08",
-    "problems": [
-      "factoring-rsa"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.11354",
     "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
-    "summary": "Harvest-Now, Decrypt-Later has an integrity counterpart, Harvest-Now, Forge-Later (HNFL): once a cryptographically relevant quantum computer (CRQC) exists, an adversary forges signatures under classical trust anchors that verifiers still accept. We argue that post-quantum signature migration should be measured by removal of classical anchors, not adoption of new ones, and that the classical…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A position paper: post-quantum signature migration should be measured by removing classical trust anchors, since a quantum computer could forge under them later. Policy, not a new attack on RSA.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "f84ec203a53d",
     "date": "2026-12-08",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09171",
     "title": "Quantum-inspired symbolic regression of flapping-foil thrust",
-    "summary": "We seek a universal formula for the mean thrust of a heaving and pitching foil that holds for data from many laboratories. Symbolic regression (SR) returns a different approximate formula on every run, cannot impose physical constraints and does not recognize exact constants. We present a framework in which SR only proposes the ingredients of a law, a quantum-inspired evolutionary algorithm…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Symbolic regression of the thrust of a flapping foil. Fluid engineering; unrelated to the Navier–Stokes regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "21e8e41d9f09",
     "date": "2026-12-08",
-    "problems": [
-      "yang-mills"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2505.02036",
     "title": "Bound states of nonlinear Dirac equations on periodic quantum graphs",
-    "summary": "We study bound states of stationary nonlinear Dirac equations on infinite periodic quantum graphs with Kirchhoff-type vertex conditions. The nonlinearity is periodic in space and asymptotically linear in the spinor, with constant slope $b$. For the free massive Dirac operator $\\mathcal D$ and a frequency $\\omega$ in the mass gap, we assume that $b>mc^{2}+\\omega$ and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Bound states of nonlinear Dirac equations on periodic quantum graphs, with a frequency in the spectral \"mass gap\". Unrelated to the Yang–Mills mass gap.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ed6611e803aa",
     "date": "2026-12-08",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2508.14888",
     "title": "Large sieves for $\\mathrm{GL}_n$ and applications",
-    "summary": "Let $\\mathfrak{F}_n$ be the set of unitary cuspidal automorphic representations of $\\mathrm{GL}_n$ over a number field $F$, and let $S\\subseteq\\mathfrak{F}_n$ be an arbitrary finite subset. Given $\\pi_0\\in\\mathfrak{F}_{n_0}$, we establish large sieve inequalities for the families $\\{L(s,\\pi)\\colon \\pi\\in S\\}$ and $\\{L(s,\\pi\\times\\pi_0)\\colon \\pi\\in S\\}$ that, unlike previous results, are…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Large sieve inequalities for families of GL_n automorphic L-functions. A useful analytic tool, unrelated to the status of the Riemann Hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "99c3e30b813e",
@@ -230,9 +212,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2512.22436",
     "title": "Regularity of solutions of the Navier-Stokes-{\\alpha}{\\beta} equations with wall-eddy boundary conditions",
-    "summary": "We establish global well-posedness and regularity for the Navier-Stokes-{\\alpha}{\\beta} system endowed with the wall-eddy boundary conditions proposed by Fried and Gurtin (2008). These conditions introduce a tangential vorticity traction proportional to wall vorticity and provide a continuum-mechanical model for near-wall turbulence. Our analysis begins with a variational formulation of the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global well-posedness for the regularised Navier–Stokes-αβ model with wall-eddy boundary conditions. A turbulence model, not the Navier–Stokes equations of the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "31f39b9cebad",
@@ -243,22 +225,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.29559",
     "title": "On the level of distribution of Goldbach primes and its applications",
-    "summary": "We prove that, for almost all positive even integers $N$, the set of Goldbach primes $\\mathbb{P}\\cap(N-\\mathbb{P})$ has level of distribution $1/6$. Let $f\\in\\mathbb{Z}[x,y]$ be a polynomial satisfying certain natural hypotheses. As an application, we show that almost all positive integers $N$ satisfying the local congruence conditions for $f$ can be written as the sum of two primes $p_1,p_2$…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves that for almost all even N the Goldbach primes (p with N − p prime) have level of distribution 1/6, and applies it to representations of almost all suitable N as a sum of two primes tied to polynomial conditions. Real analytic progress on Goldbach representations, but almost-all results do not reach every even number.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "7fb4f3504267",
     "date": "2026-12-08",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2608.26777",
     "title": "A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection",
-    "summary": "Small and medium-sized enterprises (SMEs) keep long-lived data with public cloud providers under classical public-key protection, and few employ anyone able to migrate it before harvested ciphertext becomes readable. Quantum Cloud Guard (QCG) is a software-only architecture that separates key custody from data custody. Files are encrypted on the client with AES-256-GCM in authenticated 1 MiB…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An architecture for hybrid post-quantum encryption of SME cloud data. Engineering; no bearing on SHA-3.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9c06d310ce6f",
@@ -269,22 +249,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.29859",
     "title": "Time-asymptotic stability of generic Riemann solutions for viscous-dispersive heat-conducting compressible fluids",
-    "summary": "We establish the time-asymptotic stability of generic Riemann solutions for the one-dimensional Navier-Stokes-Fourier-Korteweg (NSFK) system, which describes the dynamics of viscous, heat-conducting, compressible fluids with internal capillarity. We prove that the solution to the NSFK system converges uniformly in space to a composite wave consisting of a rarefaction wave, a viscous contact wave,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Time-asymptotic stability of Riemann-problem wave patterns for a 1D compressible Navier–Stokes–Fourier–Korteweg system. 1D compressible gas dynamics; unrelated to the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7dacb5931330",
     "date": "2026-12-08",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.16550",
     "title": "Central limit theorems for Frobenius angles of elliptic curves and related families",
-    "summary": "We prove an unconditional central limit theorem for smooth statistics of the Frobenius angles of elliptic curves $y^2=x^3+ax+b$, as $(a,b)$ ranges over a large box. Previous results of this kind were conditional on the Riemann hypothesis for the $L$-functions of Hecke eigenforms of full level, and required exponential-type decay of the Fourier transform of the test function; our result is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An unconditional central limit theorem for Frobenius angles of elliptic curves, previously known only assuming RH for Hecke L-functions. A nice equidistribution result; no bearing on the Riemann Hypothesis page.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "17dfab9beb36",
@@ -295,9 +273,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.24750",
     "title": "Counting $6$-Cliques in $O(n^{5.97})$ Time and $O(\\log n)$ Space",
-    "summary": "We present an algorithm that, given read-only access to the adjacency matrix of an $n$-vertex graph $G$, computes the number of $6$-cliques in $G$ using $O(n^{5.97})$ time and $O(\\log n)$ space. We achieve this by exploiting a decomposition of an equality indicator function underlying, among others, the refutations of the Exponential Time Hypothesis by OpenAI and Anthropic, and of the $k$-Clique…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Jabal Ameli, Mohrin and Nederlof count 6-cliques in O(n^5.97) time and O(log n) space, reusing the equality-indicator decomposition behind the OpenAI and Anthropic refutations of ETH; they also get Max Cut in O(1.994^n) time with polynomial space. Independent researchers extending the refutation technique; the arXiv comments mention a Lean 4 formalization (not checked here).",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "2a93bbb65077",
@@ -308,9 +286,22 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.29329",
     "title": "Stability of Viscous Shock Waves of the Compressible Navier-Stokes System with Large Initial Perturbations",
-    "summary": "We show in this paper that viscous shock waves of the one-dimensional compressible Navier-Stokes equations are time-asymptotically nonlinear stable with large initial perturbations. While results for small initial data are well-established, the case of large initial perturbations remains less satisfactory. As far as we know, only under a class of large initial perturbations, the asymptotical…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Stability of viscous shock waves for 1D compressible Navier–Stokes under large perturbations. 1D gas dynamics; unrelated to the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
+  },
+  {
+    "id": "0e3d0b15df40",
+    "date": "2026-12-08",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185",
+    "title": "NYT report: the labs' cryptography weakness is a \"serious mathematical attack\" on elliptic-curve cryptography (The Block)",
+    "summary": "The Block and Decrypt (2026-12-08) relay a New York Times report of 2026-12-07, citing unnamed people: Anthropic found a weakness in elliptic-curve cryptography in October and OpenAI largely replicated it in November; some sources call it practical without a quantum computer, one says it hits only a \"weaker version\" of the standard. No curve is named and no method is public; secondary and anonymous, so recorded as evidence in the ECDLP \"Watching for\" list, not a gauge move.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "a00fb3526675",
@@ -471,15 +462,14 @@
     "id": "c23e5b105743",
     "date": "2026-12-07",
     "problems": [
-      "ecdlp",
-      "matrix-multiplication"
+      "ecdlp"
     ],
     "source": "inbox",
     "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
     "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
-    "summary": "Vitalik Buterin (2026-12-07) explains OpenAI's sub-n-log-n integer multiplication (openai/math, preprints/Integer-multiplication-below-n-log-n-September-23-2026) as an example of AI math, and says the \"most-feared\" rumour is an O(n^(1/3)) attack on elliptic curves (n = group order, vs the generic n^(1/2)), which would make some deployments attackable at very high cost. The attack is a RUMOUR he reports, with no source; the multiplication result is a primary openai/math manuscript (check whether the feed has it and whether it is in Lean).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Vitalik Buterin (2026-12-07) walks through OpenAI's sub-n-log-n integer multiplication (an openai/math manuscript he calls galactic) and writes that \"the most-feared is a rumored O(n1/3) attack on elliptic curves\", which would make some deployments attackable at very high cost. A rumour with no source or author; recorded as evidence in the ECDLP \"Watching for\" list, gauge unchanged.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "ac5e3a73523f",
@@ -2505,54 +2495,46 @@
   {
     "id": "61d5eb55821a",
     "date": "2026-12-02",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3177",
     "title": "A New Algebraic Attack on a Family of RSA-type Systems",
-    "summary": "The security of various cryptographic schemes often depends on the difficulty of solving certain polynomial equations. In this paper, we propose an efficient method for solving a family of equations of the type $t_1S_n(t_2) \\equiv t_3 \\pmod{e},$ where the unknowns $t_1$, $t_2$, and $t_3$ are sufficiently small, and $S_n(t_2)\\in\\mathbb{Z}[t_2]$ is a monic polynomial of degree $n\\geq 1$. Our…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A Coppersmith-style lattice method for small roots of t1·S_n(t2) ≡ t3 mod e, breaking some RSA-type variants with small unknowns. Affects exotic RSA variants, not standard RSA or lattice-based schemes.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "62f873318c49",
     "date": "2026-12-02",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3172",
     "title": "Group-based generalizations of the Learning with Errors problem",
-    "summary": "We investigate group-theoretic generalizations of the Learning With Errors (LWE) problem, focusing on Learning Homomorphisms with Noise (LHN) and normal-LHN. We propose an abstract algebraic cryptosystem that extends LWE-type constructions to group-theoretic settings and discuss its homomorphic properties and conditional security. Our approach is inspired by the role of LWE in post-quantum…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Group-theoretic generalisations of LWE (learning homomorphisms with noise) and an abstract cryptosystem. A new-assumption proposal, not an attack on ML-KEM or ML-DSA.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "8ee91d76e145",
     "date": "2026-12-02",
-    "problems": [
-      "invariant-subspace"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3168",
     "title": "Practical Master-Key Recovery against Blink64 in the Weak-Key Setting",
-    "summary": "$\\texttt{Blink}$ is a family of tweakable block ciphers optimised for ultra-low latency. It was originally designed to be an instance of the Three-Hash Framework (THF), a beyond-birthday-bound mode of operation. Due to its similarities with Midori64, the designers studied how Midori64 weaknesses would apply to $\\texttt{Blink}$. They added countermeasures regarding invariant subspaces by using…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Practical master-key recovery on the Blink64 block cipher for weak keys. Symmetric cryptanalysis of a niche cipher; the \"invariant subspace\" match is a keyword false positive.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b0fad3244e6d",
     "date": "2026-12-02",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3165",
     "title": "MatRange: Scrutinizing the Succinctness of Range Proofs via Matrix Commitments",
-    "summary": "Recent pairing-based range proofs achieve constant proof size and verifier complexity for batched range proofs, but these asymptotic guarantees do not capture their concrete communication and verification costs. This distinction is particularly relevant when a proof is generated once but then communicated to and verified by multiple verifiers. We therefore revisit the concrete succinctness of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Concrete-cost study of pairing-based range proofs with matrix commitments. Protocol efficiency, not the hardness of pairings.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b2c7f4052471",
@@ -2563,9 +2545,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3163",
     "title": "On Projective Module Lattices, Computable Pseudo-Bases, Order-MLWE, and Secure Rings",
-    "summary": "Worst-case to average-case reductions are a hallmark of lattice-based cryptography.In this work, we revisit the entire chain, from hardness reductions to parameter choices, for algebraically structured LWE. On the worst-case side, we identify projective module lattices as the maximal class of lattices for which existing reduction frameworks can be made to work over arbitrary rings and arbitrary…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Revisits worst-case to average-case reductions for structured LWE, extending them to projective module lattices and orders (Order-MLWE). Foundations, with no attack on ML-KEM or ML-DSA parameters.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "de6a6b768afb",
