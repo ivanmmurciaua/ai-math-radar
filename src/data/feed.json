@@ -1,5 +1,318 @@
 [
   {
+    "id": "aa602a23ed08",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.08532",
+    "title": "On the inviscid limit for incompressible axisymmetric flow in the exterior of a cylinder",
+    "summary": "In this paper, we study the vanishing viscosity limit of the three-dimensional incompressible Navier-Stokes equations in the exterior of a cylinder with axisymmetric swirl data and Navier-slip boundary conditions of friction coefficient $\\alpha\\geq 0$. We prove that, as the viscosity tends to zero, the Navier-Stokes solutions with swirl converge to an axisymmetric weak solution of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ef2bd12b4932",
+    "date": "2026-12-08",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.08655",
+    "title": "Homotopy four-spheres and connected sums of complex projective planes",
+    "summary": "Let $W$ be an oriented smoothing of $C_k=\\#^k\\CP$, $k\\ge1$. We prove that $W\\#(-\\Sigma)$ is an exotic smoothing of $C_k$ if the ordinary rational skein lasagna module of the homotopy four-sphere $\\Sigma$ has two independent classes in tridegree zero or an infinite-dimensional homogeneous summand. Applied to the announced calculation for the spheres $X_i$ of OpenAI, this gives, conditionally,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5df615289d40",
+    "date": "2026-12-08",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.08987",
+    "title": "The fundamental group of a complex bielliptic surface",
+    "summary": "In this article, we study the fundamental group of a complex bielliptic surface using its Albanese fibration. We revisit the classical computation programme outlined by Friedman-Morgan, filling in the necessary details. This program gave a nice description for the fundamental group of Jacobian bielliptic but not non-Jacobian ones. Using generators adapted to the Albanese fibration, we give an…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9d9a9724b431",
+    "date": "2026-12-08",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09023",
+    "title": "On the Dynamical Information Contained in Finite Koopman Models",
+    "summary": "Finite-dimensional approximations of the Koopman operator are widely used to study dynamical systems from data. However, convergence of these approximations to the full Koopman operator does not establish which dynamical properties can be recovered from a fixed finite model. In this work, we formulate a notion of dynamical identification for measure-preserving transformations, asking whether…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fcd331b305f0",
+    "date": "2026-12-08",
+    "problems": [
+      "sha-3",
+      "chacha20"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09036",
+    "title": "Quantum Pseudorandomness of Concatenation-Keyed Permutation-based Functions",
+    "summary": "Permutation-based design has become the dominant paradigm for modern symmetric primitives, including the NIST standard SHA-3, Ascon, and ChaCha20. We study the quantum pseudorandomness of permutation-based functions in the quantum ideal permutation model with fully quantum access to all oracles. In quantum ideal permutation model, we prove the quantum pseudorandomness of three permutation-based…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bc384f95ff66",
+    "date": "2026-12-08",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09198",
+    "title": "The Alp\\\"oge-Claude proof of the Riemann hypothesis",
+    "summary": "This paper is an expository account of the Alp\\\"oge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cfe9e09e12a5",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09214",
+    "title": "The Navier-Stokes equations are chaotic",
+    "summary": "In this paper, we present a general computer-assisted method for constructing invariant objects in parabolic PDEs, with particular emphasis on transverse connecting orbits. Following Poincar\\'e's homoclinic scenario of chaos, the method allows us to validate an hyperbolic periodic orbit and its unstable Floquet eigenpair, construct a local parameterization of the unstable manifold, and validate a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cdedfde29777",
+    "date": "2026-12-08",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09645",
+    "title": "Explicit Strongly Polynomial Bounds for Mean-Payoff and Parity Games",
+    "summary": "We give explicit strongly polynomial bounds for finite deterministic turn-based games on $n$ vertices and $m$ directed edges. For integer-reward mean-payoff games, $O(m+n^{183})$ arithmetic operations suffice to compute all values and optimal positional strategies for both players. For parity games with $d$ distinct priorities, $O(m+n^{159}(d+1)^4)$ operations suffice to compute both winning…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dca9a17cc1c5",
+    "date": "2026-12-08",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09780",
+    "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
+    "summary": "This paper develops a new approach to Niederreiter-type post-quantum public-key cryptography by combining high-memory convolutional coding, structural obfuscation, and directed-graph decoding. At the core of the proposed architecture is a scalar parity-check representation of a high-memory masked convolutional code, whose underlying structure is concealed through dense stochastic perturbations…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0933cc19d5f4",
+    "date": "2026-12-08",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09805",
+    "title": "Conditional consequences of the proposed exotic four-spheres for four-manifolds and solenoids",
+    "summary": "This expository paper asks what would follow if Theorem~1.1 of the December 4, 2026 OpenAI preprint \\emph{Exotic four-spheres detected by Khovanov homology} is correct. As of December 6, 2026, I am unaware of a published independent verification of that theorem. Every claim made here about the resulting exotic manifolds and solenoids is conditional on the correctness of that theorem. Removing a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "61119da99fee",
+    "date": "2026-12-08",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09915",
+    "title": "A mean-square lower bound for the Ford-circle density",
+    "summary": "This note is motivated by the author's earlier work on boxes in the unit tangent bundle of the modular orbifold, where the exponent $1/2$ was shown to be optimal for indicator functions whose boundary is transverse to the closed horocycles. Here we treat the cusp region, whose boundary is tangent to them. Let $L(y)$ be the length of the part of a horizontal unit segment at height $y$ contained in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6c4c40381d27",
+    "date": "2026-12-08",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.10400",
+    "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
+    "summary": "Post-quantum signatures make the TLS 1.3 handshake several times larger, and QUIC limits what a server may send to an unvalidated client to three times the bytes it has received. We measure how this limit interacts with the ClientHello and with the certificate. We implement in aioquic, on the final FIPS 203 and FIPS 204 algorithms, three ClientHello key-share strategies, the four certificate-size…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "032b5e5c1333",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.10536",
+    "title": "Non-uniqueness from the rest state for the compressible Navier-Stokes equations with classical viscosity",
+    "summary": "We prove non-uniqueness from the homogeneous rest state for the unforced barotropic compressible Navier--Stokes equations with classical viscosity on $\\mathbb{T}^d$, $d\\ge3$. The result holds for every constant shear viscosity $\\mu>0$, every constant second viscosity coefficient $\\lambda$ with nonnegative bulk viscosity $\\lambda+2\\mu/d\\ge0$, and every pressure law $P\\in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "28c1a9176a6b",
+    "date": "2026-12-08",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.11354",
+    "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
+    "summary": "Harvest-Now, Decrypt-Later has an integrity counterpart, Harvest-Now, Forge-Later (HNFL): once a cryptographically relevant quantum computer (CRQC) exists, an adversary forges signatures under classical trust anchors that verifiers still accept. We argue that post-quantum signature migration should be measured by removal of classical anchors, not adoption of new ones, and that the classical…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f84ec203a53d",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09171",
+    "title": "Quantum-inspired symbolic regression of flapping-foil thrust",
+    "summary": "We seek a universal formula for the mean thrust of a heaving and pitching foil that holds for data from many laboratories. Symbolic regression (SR) returns a different approximate formula on every run, cannot impose physical constraints and does not recognize exact constants. We present a framework in which SR only proposes the ingredients of a law, a quantum-inspired evolutionary algorithm…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "21e8e41d9f09",
+    "date": "2026-12-08",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2505.02036",
+    "title": "Bound states of nonlinear Dirac equations on periodic quantum graphs",
+    "summary": "We study bound states of stationary nonlinear Dirac equations on infinite periodic quantum graphs with Kirchhoff-type vertex conditions. The nonlinearity is periodic in space and asymptotically linear in the spinor, with constant slope $b$. For the free massive Dirac operator $\\mathcal D$ and a frequency $\\omega$ in the mass gap, we assume that $b>mc^{2}+\\omega$ and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ed6611e803aa",
+    "date": "2026-12-08",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2508.14888",
+    "title": "Large sieves for $\\mathrm{GL}_n$ and applications",
+    "summary": "Let $\\mathfrak{F}_n$ be the set of unitary cuspidal automorphic representations of $\\mathrm{GL}_n$ over a number field $F$, and let $S\\subseteq\\mathfrak{F}_n$ be an arbitrary finite subset. Given $\\pi_0\\in\\mathfrak{F}_{n_0}$, we establish large sieve inequalities for the families $\\{L(s,\\pi)\\colon \\pi\\in S\\}$ and $\\{L(s,\\pi\\times\\pi_0)\\colon \\pi\\in S\\}$ that, unlike previous results, are…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "99c3e30b813e",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2512.22436",
+    "title": "Regularity of solutions of the Navier-Stokes-{\\alpha}{\\beta} equations with wall-eddy boundary conditions",
+    "summary": "We establish global well-posedness and regularity for the Navier-Stokes-{\\alpha}{\\beta} system endowed with the wall-eddy boundary conditions proposed by Fried and Gurtin (2008). These conditions introduce a tangential vorticity traction proportional to wall vorticity and provide a continuum-mechanical model for near-wall turbulence. Our analysis begins with a variational formulation of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "31f39b9cebad",
+    "date": "2026-12-08",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.29559",
+    "title": "On the level of distribution of Goldbach primes and its applications",
+    "summary": "We prove that, for almost all positive even integers $N$, the set of Goldbach primes $\\mathbb{P}\\cap(N-\\mathbb{P})$ has level of distribution $1/6$. Let $f\\in\\mathbb{Z}[x,y]$ be a polynomial satisfying certain natural hypotheses. As an application, we show that almost all positive integers $N$ satisfying the local congruence conditions for $f$ can be written as the sum of two primes $p_1,p_2$…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7fb4f3504267",
+    "date": "2026-12-08",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.26777",
+    "title": "A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection",
+    "summary": "Small and medium-sized enterprises (SMEs) keep long-lived data with public cloud providers under classical public-key protection, and few employ anyone able to migrate it before harvested ciphertext becomes readable. Quantum Cloud Guard (QCG) is a software-only architecture that separates key custody from data custody. Files are encrypted on the client with AES-256-GCM in authenticated 1 MiB…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9c06d310ce6f",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.29859",
+    "title": "Time-asymptotic stability of generic Riemann solutions for viscous-dispersive heat-conducting compressible fluids",
+    "summary": "We establish the time-asymptotic stability of generic Riemann solutions for the one-dimensional Navier-Stokes-Fourier-Korteweg (NSFK) system, which describes the dynamics of viscous, heat-conducting, compressible fluids with internal capillarity. We prove that the solution to the NSFK system converges uniformly in space to a composite wave consisting of a rarefaction wave, a viscous contact wave,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7dacb5931330",
+    "date": "2026-12-08",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.16550",
+    "title": "Central limit theorems for Frobenius angles of elliptic curves and related families",
+    "summary": "We prove an unconditional central limit theorem for smooth statistics of the Frobenius angles of elliptic curves $y^2=x^3+ax+b$, as $(a,b)$ ranges over a large box. Previous results of this kind were conditional on the Riemann hypothesis for the $L$-functions of Hecke eigenforms of full level, and required exponential-type decay of the Fourier transform of the test function; our result is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "17dfab9beb36",
+    "date": "2026-12-08",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.24750",
+    "title": "Counting $6$-Cliques in $O(n^{5.97})$ Time and $O(\\log n)$ Space",
+    "summary": "We present an algorithm that, given read-only access to the adjacency matrix of an $n$-vertex graph $G$, computes the number of $6$-cliques in $G$ using $O(n^{5.97})$ time and $O(\\log n)$ space. We achieve this by exploiting a decomposition of an equality indicator function underlying, among others, the refutations of the Exponential Time Hypothesis by OpenAI and Anthropic, and of the $k$-Clique…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2a93bbb65077",
+    "date": "2026-12-08",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.29329",
+    "title": "Stability of Viscous Shock Waves of the Compressible Navier-Stokes System with Large Initial Perturbations",
+    "summary": "We show in this paper that viscous shock waves of the one-dimensional compressible Navier-Stokes equations are time-asymptotically nonlinear stable with large initial perturbations. While results for small initial data are well-established, the case of large initial perturbations remains less satisfactory. As far as we know, only under a class of large initial perturbations, the asymptotical…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "a00fb3526675",
     "date": "2026-12-07",
     "problems": [
