@@ -112,6 +112,8 @@ sources:
     url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
   - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
     url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  - label: "Luo, Yang, Luo, Wang, Su and Sun, Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition, arXiv:2607.13816 (2026-07-15; abstract read)"
+    url: "https://arxiv.org/abs/2607.13816"
   - label: "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, arXiv:2603.28846 (v1 30 March 2026, v2 15 April 2026)"
     url: "https://arxiv.org/abs/2603.28846"
   - label: "Wikipedia: Elliptic-curve cryptography (Koblitz and Miller 1985, MOV, anomalous curves, the 112-bit record, quantum resource estimates)"
@@ -159,6 +161,8 @@ timeline:
     text: "Bernstein, Engels, Lange, Niederhagen, Paar, Schwabe and Zimmermann announce a generic 117.35-bit ECDLP solved on a binary curve with 64 to 576 FPGAs in about six months (per Wikipedia). It is the largest record I could confirm."
   - date: "2026-03-30"
     text: "Babbush, Gidney, Boneh and co-authors post arXiv:2603.28846 with resource estimates for Shor's algorithm against 256-bit ECDLP; revised on 2026-04-15."
+  - date: "2026-07-15"
+    text: "Luo, Yang, Luo, Wang, Su and Sun (arXiv:2607.13816) cut the logical qubits for Shor on a 256-bit prime-field curve to 835, at the price of about 2.2 billion Toffoli gates instead of under 90 million."
   - date: "2026-12-02"
     text: "Joint statement by eight tech companies (including Anthropic, Google, Microsoft, OpenAI and Cloudflare) urging migration to NIST post-quantum cryptography as soon as possible; no break published."
   - date: "2026-12-03"
@@ -234,7 +238,7 @@ Shor (1994, SIAM J. Comput. 1997) computes discrete logarithms in any group in q
 
 The 2026 estimate (Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh, arXiv:2603.28846, v2 of 15 April 2026) improves on that. Quoting the abstract: Shor's algorithm for 256-bit ECDLP "can execute with either &lt;1200 logical qubits and &lt;90 million Toffoli gates or &lt;1450 logical qubits and &lt;70 million Toffoli gates"; on superconducting architectures with $10^{-3}$ physical error rates and planar connectivity, "those circuits can execute in minutes using fewer than half a million physical qubits". The authors say they use a zero-knowledge proof to validate the numbers without publishing the circuits, as responsible disclosure. They also distinguish fast-clock machines (superconducting, photonic) from slow-clock ones (neutral atom, ion trap) and say the first fast-clock machines would allow on-spend attacks on transactions that sit in a public mempool for some cryptocurrencies. The paper is a whitepaper preprint, not a peer-reviewed proof, and the numbers are estimates under their error model.
 
-I did not use press claims about other companies or about other qubit counts: I could not confirm them in a primary source.
+A July 2026 preprint goes lower on qubits. Luo, Yang, Luo, Wang, Su and Sun (arXiv:2607.13816, 15 July 2026) build a space-efficient reversible modular inversion and reach $3n + 6\lfloor \log_2 n \rfloor + O(1)$ logical qubits and $1056\,n^3/\log_2 n + O(n^2)$ Toffoli gates for an $n$-bit prime field: 835 logical qubits for a 256-bit curve such as secp256k1 or P-256, below the 1,098 of Chevignard et al. (EUROCRYPT 2026) and the figure above. The trade-off is gates: by the formula, about $1056 \cdot 256^3/8 \approx 2.2 \times 10^9$ Toffoli gates, some 25 times more than the Google team's version, so the machine is narrower but has to run much longer. It is a manuscript, and it changes how small the first attacking computer could be, not whether one exists. I did not use other press claims about qubit counts: I could not confirm them in a primary source.
 
 ## What breaking it would take
 
