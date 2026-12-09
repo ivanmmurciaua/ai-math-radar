@@ -6,6 +6,7 @@
 import { ingest } from './ingest-repos.mjs';
 import { ingestCertMachine } from './ingest-certmachine.mjs';
 import { sideRepoItems } from './side-repos.mjs';
+import { ecdlpLiveItems } from './ecdlp-live.mjs';
 import { appendFeed, clip, getText, idOf, today, loadWatch, matchProblems, plain, readJSON, writeJSON, p } from './lib.mjs';
 
 const DAYS_BACK = Number(process.env.TRACK_DAYS ?? 7);
@@ -213,6 +214,9 @@ try {
     if (it) items.push(it);
   }
 } catch (e) { console.warn(`anthropic news failed: ${e.message}`); }
+
+// ecdlp.live: only canary breaches, first breaks and frontier moves (see scripts/ecdlp-live.mjs).
+try { items.push(...await ecdlpLiveItems()); } catch (e) { console.warn(`ecdlp.live failed: ${e.message}`); }
 
 // ── 3. IACR ePrint ───────────────────────────────────────────────────────────
 // Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest
