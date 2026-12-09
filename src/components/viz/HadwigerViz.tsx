@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'contract' | 'alpha2' | 'asym';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type ShowPreset = { n: number; tab: Mode; name?: string } | null;
 
 const AMBER = '#f59e0b';
 const BLUE = '#7cc4ff';
@@ -227,7 +231,7 @@ const PRESETS: Preset[] = [petersen(), grid(), k33()];
 
 /* ───────────── Tab 1: contract edges ───────────── */
 
-function ContractView(): ReactElement {
+function ContractView({ preset: show }: { preset: ShowPreset }): ReactElement {
   const [pid, setPid] = useState('petersen');
   const preset = PRESETS.find((p) => p.id === pid) ?? PRESETS[0];
   const [group, setGroup] = useState<number[]>(() => PRESETS[0].pos.map((_, i) => i));
@@ -261,6 +265,12 @@ function ContractView(): ReactElement {
   const omega = cliqueNumber(q);
   const complete = k > 1 && q.every((m, i) => popcount(m) === k - 1 && ((m >> i) & 1) === 0);
 
+  // preset from a "see it" link: a fresh example graph (petersen, grid or k33), ready to contract
+  useEffect(() => {
+    if (!show || show.tab !== 'contract') return;
+    choose(PRESETS.some((p) => p.id === show.name) ? (show.name as string) : 'petersen');
+  }, [show]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const onVertex = (v: number) => {
     if (sel === null) {
       setSel(v);
@@ -291,6 +301,10 @@ function ContractView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A network of dots and lines. Click a dot, then a neighbour, to glue them into one bigger dot. The aim is a network where every dot touches every other."
+        tryThis="Glue a few neighbouring pairs and watch the dot count drop. Can you reach a fully connected network? Undo and try a different order."
+      />
       <div style={S.row}>
         {PRESETS.map((p) => (
           <button key={p.id} style={{ ...S.btn, ...(pid === p.id ? S.btnOn : null) }} aria-pressed={pid === p.id} onClick={() => choose(p.id)}>
@@ -359,10 +373,15 @@ function ContractView(): ReactElement {
 
 /* ───────────── Tab 2: independence number at most 2 ───────────── */
 
-function AlphaView(): ReactElement {
+function AlphaView({ preset }: { preset: ShowPreset }): ReactElement {
   const [n, setN] = useState(9);
   const [dens, setDens] = useState(0.8);
   const [seed, setSeed] = useState(7);
+  // preset from a "see it" link: a small network (7 dots), or the default one (9 dots)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'alpha2') return;
+    setN(preset.name === 'small' ? 7 : 9); setDens(0.8); setSeed(7);
+  }, [preset]);
 
   const res = useMemo(() => {
     const tf = triangleFree(n, dens, seed);
@@ -384,6 +403,10 @@ function AlphaView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A random network where no three dots are all unconnected, with the number of colours it needs next to the biggest knot you can squeeze out of it."
+        tryThis="Change the number of dots or pick a new random network. The colours needed never beat the knot size here: the guess holds for these little ones."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           vertices n = <span style={S.num}>{n}</span>
@@ -429,8 +452,13 @@ function AlphaView(): ReactElement {
 
 /* ───────────── Tab 3: the asymptotic gap ───────────── */
 
-function AsymView(): ReactElement {
+function AsymView({ preset }: { preset: ShowPreset }): ReactElement {
   const [m, setM] = useState(300);
+  // preset from a "see it" link: a huge network (1000 dots), where the two lines are far apart
+  useEffect(() => {
+    if (!preset || preset.tab !== 'asym') return;
+    setM(preset.name === 'small' ? 50 : 1000);
+  }, [preset]);
   const hBound = (26 * m) / 75 + 2 / 3;
   const chi = m / 2;
   const maxM = 1000;
@@ -444,6 +472,10 @@ function AsymView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Two lines as the network gets bigger: the colours it needs, and the biggest knot you can squeeze out. The 2026 claim says the first line wins."
+        tryThis="Slide the number of dots up to the maximum and read the gap between the lines. The guess breaks only for huge networks, not the small ones above."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           number of vertices m = <span style={S.num}>{m}</span>
@@ -491,24 +523,30 @@ function AsymView(): ReactElement {
 
 export default function HadwigerViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('contract');
+  const [preset, setPreset] = useState<ShowPreset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['contract', 'alpha2', 'asym'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [
     ['contract', 'Minors by contraction'],
     ['alpha2', 'Colouring vs clique minor'],
     ['asym', 'The 2026 gap'],
   ];
   return (
-    <section style={S.box} aria-label="Interactive visualization of Hadwiger’s conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of Hadwiger’s conjecture">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'contract' && <ContractView />}
-        {mode === 'alpha2' && <AlphaView />}
-        {mode === 'asym' && <AsymView />}
+        {mode === 'contract' && <ContractView preset={preset} />}
+        {mode === 'alpha2' && <AlphaView preset={preset} />}
+        {mode === 'asym' && <AsymView preset={preset} />}
       </div>
     </section>
   );

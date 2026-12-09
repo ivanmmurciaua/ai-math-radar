@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'avalanche' | 'birthday' | 'rounds';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -79,10 +83,16 @@ function bitOf(h: Uint8Array, i: number): number {
 }
 
 /* ───────────── Tab 1: avalanche ───────────── */
-function AvalancheView(): ReactElement {
+function AvalancheView({ preset }: { preset: Preset }): ReactElement {
   const [text, setText] = useState('hello world');
   const [flip, setFlip] = useState(0);
   const [res, setRes] = useState<{ a: Uint8Array; b: Uint8Array } | null>(null);
+  // preset from a "see it" link: the example text with its first bit, or a later bit, flipped
+  useEffect(() => {
+    if (!preset || preset.tab !== 'avalanche') return;
+    setText('hello world');
+    setFlip(preset.name === 'late' ? 60 : 0);
+  }, [preset]);
   const bytes = new TextEncoder().encode(text);
   const nbits = Math.max(bytes.length * 8, 1);
   const bit = Math.min(flip, nbits - 1);
@@ -118,6 +128,10 @@ function AvalancheView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Two fingerprints of the same sentence, one with a single tiny change. Orange squares are the places where the two fingerprints now differ."
+        tryThis="Slide the flipped bit along the message, or edit a letter. Notice that about half the squares turn orange every time, never just a few."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Message
@@ -186,10 +200,15 @@ function fmtBig(x: number): string {
   return `${(x / 10 ** e).toFixed(1)} × 10^${e}`;
 }
 
-function BirthdayView(): ReactElement {
+function BirthdayView({ preset }: { preset: Preset }): ReactElement {
   const [t, setT] = useState(24);
   const [trials, setTrials] = useState<Trial[]>([]);
   const [running, setRunning] = useState(false);
+  // preset from a "see it" link: a short 24-bit fingerprint, so collisions turn up fast
+  useEffect(() => {
+    if (!preset || preset.tab !== 'birthday' || running) return;
+    setT(24); setTrials([]);
+  }, [preset]);
   const [rate, setRate] = useState(0); // hashes per second measured in this browser
   const stop = useRef(false);
   const timer = useRef<number | undefined>(undefined);
@@ -256,6 +275,10 @@ function BirthdayView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A search for two different messages that get the same short fingerprint. Each bar is how many tries one search needed before it hit a match."
+        tryThis="Press Find 20 collisions on a short fingerprint and see how few tries it takes. Then read the box below: the full-size fingerprint is hopeless."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Truncated hash length t = <span style={S.num}>{t}</span> bits
@@ -330,11 +353,20 @@ const ROWS: Row[] = [
   },
 ];
 
-function RoundsView(): ReactElement {
+function RoundsView({ preset }: { preset: Preset }): ReactElement {
   const [sel, setSel] = useState('sfs');
+  // preset from a "see it" link: select the row named by the preset (sfs, pre, full or sha1)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'rounds') return;
+    setSel(ROWS.some((r) => r.id === preset.name) ? (preset.name as string) : 'sfs');
+  }, [preset]);
   const row = ROWS.find((r) => r.id === sel) ?? ROWS[0];
   return (
     <div>
+      <Says
+        see="Bars showing how many of the 64 mixing steps experts have managed to beat in toy versions. The full version has no bar at all."
+        tryThis="Click each bar, then the old SHA-1 bar. SHA-1 fell completely, SHA-256 has not. The question is whether the green gap will ever close."
+      />
       <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'grid', gap: 8 }} aria-label="Reduced-round attacks">
         {ROWS.map((r) => (
           <li key={r.id}>
@@ -371,20 +403,26 @@ function RoundsView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function Sha256Viz(): ReactElement {
   const [mode, setMode] = useState<Mode>('avalanche');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['avalanche', 'birthday', 'rounds'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['avalanche', 'Avalanche'], ['birthday', 'Birthday collisions'], ['rounds', 'Rounds broken so far']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of SHA-256">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of SHA-256">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'avalanche' && <AvalancheView />}
-        {mode === 'birthday' && <BirthdayView />}
-        {mode === 'rounds' && <RoundsView />}
+        {mode === 'avalanche' && <AvalancheView preset={preset} />}
+        {mode === 'birthday' && <BirthdayView preset={preset} />}
+        {mode === 'rounds' && <RoundsView preset={preset} />}
       </div>
     </section>
   );

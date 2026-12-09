@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'round' | 'sponge' | 'rounds';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type ShowPreset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -125,10 +129,16 @@ const STAGE_INFO = [
 ];
 
 /* ───────────── Tab 1: one round ───────────── */
-function RoundView(): ReactElement {
+function RoundView({ preset }: { preset: ShowPreset }): ReactElement {
   const [text, setText] = useState('abc');
   const [round, setRound] = useState(0);
   const [stage, setStage] = useState(1);
+  // preset from a "see it" link: the example message at round 0, at the first step (theta) or the only nonlinear step (chi)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'round') return;
+    setText('abc'); setRound(0);
+    setStage(preset.name === 'chi' ? 4 : 1);
+  }, [preset]);
   const model = useMemo(() => {
     let S = firstBlockState(new TextEncoder().encode(text));
     const stages: State[][] = [];
@@ -162,6 +172,10 @@ function RoundView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A 5 by 5 board of boxes, each box a row of 64 bits. One round stirs the board with five small moves, and lit boxes are the ones that just changed."
+        tryThis="Step through the moves one at a time and watch the lit boxes. Most moves only shuffle. One move, chi, mixes bits together for real."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Message (one block, up to 135 bytes)
@@ -231,12 +245,18 @@ const PRESETS: Preset[] = [
   { id: 'k256', label: 'SHAKE256 (d = 512)', c: 512, d: 512, suffix: 0x1f },
 ];
 
-function SpongeView(): ReactElement {
+function SpongeView({ preset }: { preset: ShowPreset }): ReactElement {
   const [c, setC] = useState(512);
   const [d, setD] = useState(256);
   const [suffix, setSuffix] = useState(0x06);
   const [len, setLen] = useState(1000);
   const [text, setText] = useState('abc');
+  // preset from a "see it" link: SHA3-256, or a wide hidden part (capacity 1024)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sponge') return;
+    const p = PRESETS.find((x) => x.id === (preset.name === 'hidden' ? 's512' : 's256')) as Preset;
+    setC(p.c); setD(p.d); setSuffix(p.suffix);
+  }, [preset]);
   const r = 1600 - c;
   const calls = Math.floor(len / (r / 8)) + 1;
   const collision = Math.min(d / 2, c / 2);
@@ -246,6 +266,10 @@ function SpongeView(): ReactElement {
   const W = 640;
   return (
     <div>
+      <Says
+        see="The sponge: a bar split into an open part, where words go in and drops come out, and a hidden part nobody touches."
+        tryThis="Slide the hidden part bigger. Cheating gets harder, but each stir carries fewer message bits. Click SHA3-512 to see a big hidden part."
+      />
       <div style={{ ...S.row, gap: 6 }} role="group" aria-label="Standard parameter sets">
         {PRESETS.map((p) => (
           <button key={p.id} style={{ ...S.tab, ...(standard?.id === p.id ? S.tabOn : null) }} aria-pressed={standard?.id === p.id}
@@ -330,10 +354,16 @@ const ATTACKS: Atk[] = [
   },
 ];
 
-function RoundsView(): ReactElement {
+function RoundsView({ preset }: { preset: ShowPreset }): ReactElement {
   const [bit, setBit] = useState(0);
   const [msg, setMsg] = useState('abc');
   const [sel, setSel] = useState('c5');
+  // preset from a "see it" link: flip the first bit, and select the attack row named by the preset (c5, c6, t5, pre or full)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'rounds') return;
+    setMsg('abc'); setBit(0);
+    setSel(ATTACKS.some((a) => a.id === preset.name) ? (preset.name as string) : 'c5');
+  }, [preset]);
   const row = ATTACKS.find((a) => a.id === sel) ?? ATTACKS[0];
   const dist = useMemo(() => {
     const m1 = new TextEncoder().encode(msg).slice(0, 135);
@@ -356,6 +386,10 @@ function RoundsView(): ReactElement {
   const W = 640, H = 170, bw = W / 25;
   return (
     <div>
+      <Says
+        see="A chart of how many bits differ after each of the 24 stirs when you change one bit at the start, and a list of the toy versions experts beat."
+        tryThis="Watch the chart jump to about half the bits within a few stirs. Then click the attack rows: experts stop at 5 or 6 stirs, never 24."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Message
@@ -418,20 +452,26 @@ function RoundsView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function Sha3Viz(): ReactElement {
   const [mode, setMode] = useState<Mode>('round');
+  const [preset, setPreset] = useState<ShowPreset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['round', 'sponge', 'rounds'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['round', 'One round of Keccak-f'], ['sponge', 'Sponge: rate and capacity'], ['rounds', 'Rounds broken so far']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of SHA-3 and Keccak">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of SHA-3 and Keccak">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'round' && <RoundView />}
-        {mode === 'sponge' && <SpongeView />}
-        {mode === 'rounds' && <RoundsView />}
+        {mode === 'round' && <RoundView preset={preset} />}
+        {mode === 'sponge' && <SpongeView preset={preset} />}
+        {mode === 'rounds' && <RoundsView preset={preset} />}
       </div>
     </section>
   );

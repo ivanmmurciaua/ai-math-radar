@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, prefersReducedMotion, useVizShow } from './explain';
 
 type Mode = 'simplex' | 'km' | 'bits';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type ShowPreset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -72,10 +76,17 @@ const OY = H1 - 36;
 const sx = (x: number) => OX + x * SC;
 const sy = (y: number) => OY - y * SC;
 
-function SimplexView(): ReactElement {
+function SimplexView({ preset: show }: { preset: ShowPreset }): ReactElement {
   const [presetId, setPresetId] = useState('classic');
   const [angle, setAngle] = useState(35);
   const [step, setStep] = useState(0);
+  // preset from a "see it" link: the five-corner polygon one pivot in, or the rounded one (ten corners) from the start
+  useEffect(() => {
+    if (!show || show.tab !== 'simplex') return;
+    setAngle(35);
+    if (show.name === 'many') { setPresetId('many'); setStep(0); }
+    else { setPresetId('classic'); setStep(1); }
+  }, [show]);
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
   const poly = useMemo(() => polygon(preset.rows), [preset]);
   const c: Pt = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
@@ -96,6 +107,10 @@ function SimplexView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A gemstone with flat sides, drawn flat. The dot starts at one corner and slides along edges to a neighbouring corner that earns more profit."
+        tryThis="Press Pivot a few times and watch the dot hop corner to corner until no neighbour is better. Then try the rounded gemstone with more corners."
+      />
       <div style={S.row}>
         <span style={S.lbl}>Problem:</span>
         {PRESETS.map((p) => (
@@ -193,8 +208,13 @@ const KM_PATH = [0b000, 0b001, 0b011, 0b010, 0b110, 0b111, 0b101, 0b100];
 const KM_EDGES: [number, number][] = [];
 for (let a = 0; a < 8; a++) for (let bit = 0; bit < 3; bit++) if (!((a >> bit) & 1)) KM_EDGES.push([a, a | (1 << bit)]);
 
-function KleeMintyView(): ReactElement {
+function KleeMintyView({ preset }: { preset: ShowPreset }): ReactElement {
   const [step, setStep] = useState(0);
+  // preset from a "see it" link: restart at the first corner and walk the twisted cube by itself
+  useEffect(() => {
+    if (!preset || preset.tab !== 'km') return;
+    setStep(0); setPlay(!prefersReducedMotion());
+  }, [preset]);
   const [yaw, setYaw] = useState(35);
   const [pitch, setPitch] = useState(25);
   const [play, setPlay] = useState(false);
@@ -233,6 +253,10 @@ function KleeMintyView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A cube squashed out of shape on purpose. The walker is forced to visit every one of its corners before it reaches the best one."
+        tryThis="Press Play and count the corners it visits. Then drag the number of dimensions up: the corners to visit double each time. Walking edges can be very slow."
+      />
       <div style={S.row}>
         <button style={S.btn} onClick={() => setStep((s) => Math.min(s + 1, last))} disabled={step >= last}>Pivot (one step)</button>
         <button style={S.btn} onClick={() => setPlay((p) => !p)} aria-pressed={play} disabled={step >= last && !play}>{play ? 'Pause' : 'Play'}</button>
@@ -305,9 +329,14 @@ const CH = 360;
 const PAD = { l: 62, r: 20, t: 16, b: 44 };
 const B_MAX = 1024;
 
-function BitsView(): ReactElement {
+function BitsView({ preset }: { preset: ShowPreset }): ReactElement {
   const [n, setN] = useState(20);
   const [bits, setBits] = useState(64);
+  // preset from a "see it" link: very long numbers (1024 bits each) at the same size of problem
+  useEffect(() => {
+    if (!preset || preset.tab !== 'bits') return;
+    setN(20); setBits(1024);
+  }, [preset]);
   const ipm = (b: number) => n ** 3.5 * b; // illustrative: ~ n^3.5 · L
   const flat = n ** 5; // illustrative strongly polynomial bound, independent of the bits
   const lo = 0;
@@ -322,6 +351,10 @@ function BitsView(): ReactElement {
   const fmt = (v: number) => (v >= 1e6 ? v.toExponential(2).replace('e+', ' × 10^') : Math.round(v).toLocaleString('en-US'));
   return (
     <div>
+      <Says
+        see="Two lines for how many steps a recipe takes as the prices get longer. One climbs with the number of digits. The other stays flat."
+        tryThis="Slide the digits per price up to the maximum. The climbing line goes past the flat one. The flat line is the kind of recipe Smale asked for."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Variables and constraints n = <span style={S.num}>{n}</span>
@@ -370,20 +403,26 @@ function BitsView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function LinearProgrammingViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('simplex');
+  const [preset, setPreset] = useState<ShowPreset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['simplex', 'km', 'bits'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['simplex', 'Simplex walks the polygon'], ['km', 'Klee–Minty cube'], ['bits', 'Polynomial vs strongly polynomial']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of linear programming and the simplex method">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of linear programming and the simplex method">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'simplex' && <SimplexView />}
-        {mode === 'km' && <KleeMintyView />}
-        {mode === 'bits' && <BitsView />}
+        {mode === 'simplex' && <SimplexView preset={preset} />}
+        {mode === 'km' && <KleeMintyView preset={preset} />}
+        {mode === 'bits' && <BitsView preset={preset} />}
       </div>
     </section>
   );
