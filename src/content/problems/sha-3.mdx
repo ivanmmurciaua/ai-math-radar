@@ -62,6 +62,10 @@ sources:
     url: "https://doi.org/10.6028/NIST.FIPS.204"
   - label: "NIST, FIPS 205: Stateless Hash-Based Digital Signature Standard (August 2024; SHAKE parameter sets seen in the PDF)"
     url: "https://doi.org/10.6028/NIST.FIPS.205"
+  - label: "NIST, SP 800-185 Rev. 1 initial public draft, SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash, and ParallelHash (8 October 2026, page read)"
+    url: "https://csrc.nist.gov/pubs/sp/800/185/r1/ipd"
+  - label: "Lv, Liu, Li and Sun, Differential Collision Resistance of Feed-Forward Sponge Variants (ePrint 2026/2998, TOSC 2026, abstract read)"
+    url: "https://eprint.iacr.org/2026/2998"
   - label: "NIST, decision to update FIPS 202 and revise SP 800-185 (12 March 2025)"
     url: "https://csrc.nist.gov/news/2025/decision-to-update-fips-202-and-revise-sp-800-185"
   - label: "Brassard, Hoyer and Tapp, Quantum Algorithm for the Collision Problem (arXiv quant-ph/9705002, abstract read)"
@@ -97,6 +101,10 @@ timeline:
     text: "Lin, Yu, Dong, Wu and Shen are listed as holders of the 5-round preimage record in the Keccak crunchy contest (an 80-bit truncated target)."
   - date: "2026-09"
     text: "Tu, Song, Wu, Guo, Weng and Xing post a practical collision on 6-round SHAKE128 with a 160-bit digest at about 2^47.82, and 6-round near-collisions on SHA3-224 and SHA3-256 (ePrint 2026/2107)."
+  - date: "2026-10-08"
+    text: "NIST publishes the initial public draft of SP 800-185 Rev. 1 (cSHAKE, KMAC, TupleHash, ParallelHash), adding a streaming mode with INIT, ABSORB and SQUEEZE. The single-call interfaces are described as equivalent to the previous version; the page announces comments through 2026-12-07."
+  - date: "2026"
+    text: "Lv, Liu, Li and Sun (ePrint 2026/2998, TOSC 2026) show that feed-forward sponge variants do not necessarily resist collisions better than the standard sponge, with reduced-round Keccak-p attacks that in several cases reach more rounds or lower complexity than the best known on the matching SHA-3 instances. Those variants are not SHA-3 itself."
 tags: ["hash function", "cryptography", "sponge", "SHAKE", "post-quantum", "FIPS 202", "collision", "Keccak"]
 ---
 import Sha3Viz from '../../components/viz/Sha3Viz.tsx';
@@ -186,6 +194,8 @@ Attacks on round-reduced Keccak are measured in rounds of the 24. I only list nu
 
 Round counts are an imperfect yardstick, and the attacks above use different instances and shortened digests, so they are not comparable with each other. They show that the margin is large (the best practical collisions cover about a quarter of the rounds) and also that the number keeps creeping up, 5 in 2019 and 6 in 2026 for SHAKE128 with a short digest.
 
+Lv, Liu, Li and Sun (ePrint 2026/2998, TOSC 2026, abstract read) study feed-forward sponge variants (Sponge-DM and relatives) proposed to beat the capacity bound, and conclude they do not necessarily offer stronger collision resistance than the standard sponge. They test reduced-round Keccak-p instantiations matched to the generic collision security of SHA3-224, SHA3-256, SHA3-384 and SHA3-512 and say their classical and quantum collision attacks reach more rounds or lower complexity than the best known on the corresponding SHA-3 instances in several cases. The abstract gives no round counts or complexities, so I quote none, and these are attacks on the variants, not on SHA-3 as standardised.
+
 A related 2026 paper, Gligoroski's ePrint 2026/2671, studies zero-capacity paths and reports a full-round Keccak-f[1600] "bridge" with capacity set to 80 bits and about $2^{42.6}$ calls. That is a non-standard small capacity, outside the standardised parameters, so I do not count it as an attack on SHA-3. Its abstract says some algebraic results are checked in Lean 4, which I did not read.
 
 ## Quantum computers
@@ -194,7 +204,7 @@ The generic bounds are the same as for any hash. Grover's algorithm finds a prei
 
 ## 2026 status
 
-The feed had only two SHA-3 items in 2026, both engineering. ePrint 2026/3086 (El-Hadedy) is a splittable Keccak hardware core for roots of trust, and ePrint 2026/3089 (O'Brien) runs Keccak-f, AES and ChaCha20 as threshold networks on edge AI accelerators to test their exactness. Neither is cryptanalysis. In my searches the 2026 cryptanalysis items are the round-reduced papers above (2026/2107 and 2026/3041), which move the practical record from 5 to 6 rounds for SHAKE128 with a short digest and do not touch the full function. I found no 2026 attack on 24-round SHA-3 or SHAKE. In March 2025 NIST decided to update FIPS 202 editorially, and to add streaming specifications for SHAKE in SP 800-185. This is a statement about what I could find, not a proof that nothing exists.
+The feed had only two SHA-3 items in 2026, both engineering. ePrint 2026/3086 (El-Hadedy) is a splittable Keccak hardware core for roots of trust, and ePrint 2026/3089 (O'Brien) runs Keccak-f, AES and ChaCha20 as threshold networks on edge AI accelerators to test their exactness. Neither is cryptanalysis. In my searches the 2026 cryptanalysis items are the round-reduced papers above (2026/2107 and 2026/3041), which move the practical record from 5 to 6 rounds for SHAKE128 with a short digest and do not touch the full function. I found no 2026 attack on 24-round SHA-3 or SHAKE. In March 2025 NIST decided to update FIPS 202 editorially, and to add streaming specifications for SHAKE in SP 800-185; the initial public draft of SP 800-185 Rev. 1 followed on 8 October 2026 and adds a streaming mode (INIT, ABSORB, SQUEEZE) for XOF use, with the single-call functions described as equivalent. That is a specification change, not a security finding. This is a statement about what I could find, not a proof that nothing exists.
 </Level>
 
 <Level id="lean">

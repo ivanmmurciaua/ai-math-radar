@@ -43,6 +43,12 @@ sources:
     url: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
   - label: "Straznickas and Weis, HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1 (PDF on anthropic.com; abstract, Table 1, Section 6.1 and Appendix F read)"
     url: "https://www.anthropic.com/document/hawk_key_recovery.pdf"
+  - label: "Straznickas and Weis, HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1, ePrint 2026/1593 (listed as a preprint; abstract read; primary source for the attack)"
+    url: "https://eprint.iacr.org/2026/1593"
+  - label: "Mureau and Pellet-Mary, Dimension Reduction for SVP in Hawk: A Trace-Zero Approach, ePrint 2026/1560 (preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1560"
+  - label: "Luo, Jiang and Pan, Lifting Symmetries for Dimension Reduction in Module-LIP: rank 2 and rank 4, ePrint 2026/2198 (preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/2198"
   - label: "NIST pqc-forum thread, HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1 (2026-07-28 and 29; the announcement and replies read, the designers' message not visible in the page I read)"
     url: "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4"
   - label: "Ducas, Postlethwaite, Pulles and van Woerden, Hawk: Module LIP makes Lattice Signatures Fast, Compact and Simple (ePrint 2022/1155, abstract read)"
@@ -66,6 +72,8 @@ timeline:
     text: "Straznickas and Weis publish the key-recovery reduction and announce it on the NIST pqc-forum: HAWK-512 from 2^150 to 2^108 gates, HAWK-1024 from 2^288 to 2^182, and a real key recovery for the HAWK-256 challenge set."
   - date: "2026-07-29"
     text: "The designers withdraw Hawk and write on their site that it is insecure and should not be used."
+  - date: "2026-07-30"
+    text: "Mureau and Pellet-Mary post a different route to the same break (ePrint 2026/1560): HAWK key recovery with polynomially many exact-SVP calls in dimension at most 3m/8+1 (received 2026-07-30; preprint)."
   - date: "2026-11-30"
     text: "ePrint 2026/3129 claims a quasi-polynomial quantum algorithm for search Z^n-LIP (manuscript, abstract read)."
 tags: ["post-quantum", "signatures", "lattice isomorphism problem", "LIP", "HAWK", "NIST additional signatures", "key recovery", "Anthropic"]
@@ -129,7 +137,7 @@ An important distinction for non-experts: $2^{108}$ gates is not something anyon
 
 ## Status and review
 
-The designers' site says the scheme is withdrawn and "Hawk is insecure and should not be used", crediting Anthropic's attack. The announcement on the NIST pqc-forum thanks the HAWK team for verifying the result, and another poster in the thread said it "checks out independently" (the HAWK team's own message was not visible in the page I read). The attack paper is a PDF on Anthropic's site; I did not find a peer-reviewed publication or an ePrint number, so I label it manuscript.
+The designers' site says the scheme is withdrawn and "Hawk is insecure and should not be used", crediting Anthropic's attack. The announcement on the NIST pqc-forum thanks the HAWK team for verifying the result, and another poster in the thread said it "checks out independently" (the HAWK team's own message was not visible in the page I read). The attack paper is a PDF on Anthropic's site and is also on ePrint as 2026/1593, listed as a preprint; I did not find a peer-reviewed publication, so I keep the label manuscript. Two further ePrint preprints reach the same conclusion by other routes (abstracts read). Mureau and Pellet-Mary (2026/1560) reduce rank-2 module-LIP over $\mathcal{O}_E$ to rank-3 module-LIP over the maximal totally real subfield and break HAWK key recovery with polynomially many exact-SVP calls in dimension at most $3m/8+1$, which they say improves on Ducas (ePrint 2023). Luo, Jiang and Pan (2026/2198) say three recent algorithms reduce the $2n$-dimensional $\mathcal{O}_{\mathbb{L}}^2$-LIP problem to polynomially many exact-SVP calls: the "Claude-derived" one in dimension at most $n/2+1$, and the "ChatGPT-derived" one and Mureau and Pellet-Mary's in $3n/4+1$; they also give a rank-four reduction in dimension at most $3n/2+1$. All three are preprints and none is a peer-reviewed publication that I could confirm, so the verification level does not change.
 
 ## What is not affected
 

@@ -79,6 +79,8 @@ sources:
     url: "https://eprint.iacr.org/2026/1486"
   - label: "Udovenko, Solving the supersingular isogeny problem in time p^(2/5+o(1)) using bivariate multipoint evaluation (ePrint 2026/1575, abstract read)"
     url: "https://eprint.iacr.org/2026/1575"
+  - label: "Bonnetain et al., Quantum security analysis of unrestricted isogeny-based group actions (ePrint 2026/2215, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/2215"
   - label: "Mamah, Complexity analysis and security implications of the new isogeny-path algorithm (ePrint 2026/1821, abstract read)"
     url: "https://eprint.iacr.org/2026/1821"
   - label: "Panny, Rueger, Sferlazza and Udovenko, HyperSolver: accelerating the Delfs-Galbraith attack (ePrint 2026/1823, abstract read)"
@@ -112,6 +114,8 @@ timeline:
     text: "SQIsign specification v3.0, NIST round 3 version: revised parameters and sizes (83-byte public key, 200-byte signature at level I); it says the new attack leaves the parameters' exact security uncertain."
   - date: "2026-11-30"
     text: "ePrint 2026/3122 (Qian) refines the cost accounting of the van Oorschot-Wiener variant of Wesolowski's algorithm. A cost refinement, not a break."
+  - date: "2026"
+    text: "Bonnetain and eight co-authors estimate the quantum cost of Kuperberg's attack on unrestricted isogeny group actions via a simulated qt-Pegasis circuit: a 2048-bit base field gives reasonable quantum security, and 4096 bits are needed for NIST level 1 (ePrint 2026/2215, preprint)."
 tags: ["post-quantum", "isogenies", "SIKE", "SIDH", "CSIDH", "SQIsign", "supersingular", "expander graphs"]
 ---
 import IsogeniesViz from '../../components/viz/IsogeniesViz.tsx';
@@ -188,6 +192,7 @@ The lesson, as the abstracts frame it: the attack uses the torsion images, the e
 - SQIsign v3.0 (2026-09-01) says the new attack does not compromise the viability but leaves the exact security of parameters uncertain, that memory makes a time-memory tradeoff $t^2 w = \tilde O(p)$ the credible way to run it, versus $t^2 = \tilde O(p)$ before, and that the team chose revised, "middle-of-the-road" parameters.
 - Mamah (2026/1821): the algorithm likely beats the state of the art only at NIST level I once memory is counted; at higher levels the memory demand cancels the gain.
 - Panny, Rueger, Sferlazza and Udovenko (2026/1823, ASIACRYPT 2026): HyperSolver, a faster memoryless Delfs-Galbraith variant, with a 100-bit-characteristic instance solved in under 100 GPU hours.
+- Bonnetain, Duparc, Lazzarini, Maino, Martindale, Petit, Schaeffler, Schrottenloher and Sferlazza (ePrint 2026/2215, preprint, abstract read): a quantum analysis of unrestricted isogeny-based group actions. They implement the qt-Pegasis group action framework as a simulated quantum circuit to estimate its efficiency and the cost of Kuperberg's subexponential quantum attack, and report that a 2048-bit base field offers "reasonable quantum security" while a 4096-bit base field is needed to reach NIST security level 1. This is a quantum-cost estimate for a group-action family, not a break, and I did not read the circuit details.
 - Qian (2026/3122): a bound for batching modular decoding across trails in the vOW variant of Wesolowski's algorithm, estimated modular work of about $\tilde O(bL^{5/2})$ per budgeted call; it also compares numbers at SQIsign v3.0 parameters. A cost-accounting refinement, not a break.
 
 I searched for a 2026 attack that breaks CSIDH or SQIsign parameters and found none. Side-channel work exists (a 2026 power-analysis paper on the round 3 source code, ePrint 2026/2508, and a kleptographic scenario for CSIDH, 2026/2283), which concern implementations or subverted devices, not the hard problem; I only saw those two as search-result snippets and did not open them.
