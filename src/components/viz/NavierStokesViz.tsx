@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactElement, type RefObject } from 'react';
 
+import { Says, prefersReducedMotion, useVizShow } from './explain';
+
 type Mode = 'fluid' | 'stretch' | 'computer' | 'proved';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const PINK = '#f472b6';
@@ -31,14 +35,6 @@ function useActive(ref: RefObject<HTMLElement | null>): boolean {
     };
   }, [ref]);
   return inView && visible;
-}
-
-function prefersReducedMotion(): boolean {
-  try {
-    return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch {
-    return false;
-  }
 }
 
 /* ───────────── 2D pseudo-spectral vorticity solver (periodic box [0, 2π)²) ───────────── */
@@ -254,7 +250,7 @@ class Fluid2D {
 }
 
 /* ───────────── Mode 1: 2D fluid ───────────── */
-function FluidView({ active }: { active: boolean }) {
+function FluidView({ active, preset }: { active: boolean; preset: Preset }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fluidRef = useRef<Fluid2D | null>(null);
   const scaleRef = useRef(4);
@@ -300,6 +296,20 @@ function FluidView({ active }: { active: boolean }) {
     setMaxW(draw());
     return () => { fluidRef.current = null; };
   }, [draw]);
+
+  // preset from a "see it" link: low viscosity, fresh whirls, one stir
+  useEffect(() => {
+    if (!preset || preset.tab !== 'fluid' || preset.name !== 'low-viscosity') return;
+    const f = fluidRef.current;
+    if (!f) return;
+    setLogNu(-3.5); nuRef.current = Math.pow(10, -3.5);
+    f.randomize();
+    scaleRef.current = 4;
+    const x = Math.random() * TWO_PI, y = Math.random() * TWO_PI, a = Math.random() * TWO_PI;
+    f.push(x, y, 0.45 * Math.cos(a), 0.45 * Math.sin(a));
+    setMaxW(draw());
+    setRunning(true);
+  }, [preset, draw]);
 
   // animation loop: only while visible, on screen and running
   useEffect(() => {
@@ -367,6 +377,10 @@ function FluidView({ active }: { active: boolean }) {
   const nu = Math.pow(10, logNu);
   return (
     <div>
+      <Says
+        see="Water in a box, seen from above. Each colour patch is water spinning: pink one way, blue the other."
+        tryThis="Lower the viscosity: the whirls get thinner and sharper. The big question is whether, in 3D, they can sharpen without limit."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Viscosity ν = <span style={S.num}>{nu < 0.001 ? nu.toExponential(1) : nu.toFixed(4)}</span>
@@ -415,13 +429,20 @@ function coreAt(t: number, sigma: number, nu: number, self: boolean): number {
   return Math.max(1 / W_CAP, eq + (S0 - eq) * Math.exp(-sigma * t));
 }
 
-function StretchView({ active }: { active: boolean }) {
+function StretchView({ active, preset }: { active: boolean; preset: Preset }) {
   const [sigma, setSigma] = useState(0.6);
   const [nu, setNu] = useState(0.05);
   const [self, setSelf] = useState(true);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const tRef = useRef(0);
+
+  // preset from a "see it" link: strong stretching, self-stretching on, replay from the start
+  useEffect(() => {
+    if (!preset || preset.tab !== 'stretch' || preset.name !== 'fast') return;
+    setSigma(1.8); setNu(0.05); setSelf(true);
+    tRef.current = 0; setT(0); setPlaying(true);
+  }, [preset]);
 
   useEffect(() => {
     if (!active || !playing) return;
@@ -489,6 +510,10 @@ function StretchView({ active }: { active: boolean }) {
 
   return (
     <div>
+      <Says
+        see="One tube of spinning water being pulled longer. As it gets thinner it spins faster, like a skater pulling in their arms."
+        tryThis="Turn self-stretching on and raise the strain. If stretching beats viscosity, the spin keeps growing. The question is whether real fluids can lose that race."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Strain σ = <span style={S.num}>{sigma.toFixed(2)}</span>
@@ -578,7 +603,7 @@ function nextCell(c: Cell, n: number, halts: boolean): Cell {
 
 const easeIO = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
 
-function ComputerView({ active }: { active: boolean }) {
+function ComputerView({ active, preset }: { active: boolean; preset: Preset }) {
   const [n, setN] = useState(2);
   const [halts, setHalts] = useState(true);
   const [speed, setSpeed] = useState(1);
@@ -598,6 +623,15 @@ function ComputerView({ active }: { active: boolean }) {
     setMode('idle'); progRef.current = 0; setProg(0);
     setCell({ col: 0, row: nn }); setSteps(0); setTrail([]);
   }, []);
+
+  // preset from a "see it" link: restart the machine and let it run
+  useEffect(() => {
+    if (!preset || preset.tab !== 'computer' || preset.name !== 'run') return;
+    setHalts(true); setN(2);
+    progRef.current = 0; setProg(0);
+    setCell({ col: 0, row: 2 }); setSteps(0); setTrail([]);
+    setMode('run');
+  }, [preset]);
 
   useEffect(() => {
     if (!active || mode === 'idle' || halted) return;
@@ -656,6 +690,10 @@ function ComputerView({ active }: { active: boolean }) {
 
   return (
     <div>
+      <Says
+        see="A tiny computer's steps drawn as one drop of water hopping between boxes. Reaching the green box means the program stopped."
+        tryThis="Press Play and watch the drop follow the program. Then pick the machine that never halts: the drop never reaches green. A flow can compute."
+      />
       <div style={S.row} role="group" aria-label="Machine settings">
         <label style={S.lbl}>
           <input type="radio" name="ns-machine" checked={halts} onChange={() => { setHalts(true); reset(n); }} /> Counts down, then halts
@@ -729,8 +767,10 @@ function ComputerView({ active }: { active: boolean }) {
 }
 
 /* ───────────── Mode 4: what was proved ───────────── */
-function ProvedView(): ReactElement {
-  const cell = (tone: 'open' | 'done' | 'claimed'): CSSProperties => ({
+function ProvedView({ preset }: { preset: Preset }): ReactElement {
+  const hl = preset && preset.tab === 'proved' ? preset.name : undefined;
+  const cell = (tone: 'open' | 'done' | 'claimed', row: 'forced' | 'unforced'): CSSProperties => ({
+    outline: hl === row ? '2px solid var(--accent)' : undefined, outlineOffset: 2,
     border: '1px solid var(--line)', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.45,
     background: tone === 'done' ? 'rgba(80,200,120,0.14)' : tone === 'claimed' ? 'rgba(245,158,11,0.14)' : 'var(--bg-3)',
     borderColor: tone === 'claimed' ? 'var(--claimed)' : undefined,
@@ -738,16 +778,20 @@ function ProvedView(): ReactElement {
   const head: CSSProperties = { fontSize: 13, color: 'var(--muted)', padding: '6px 4px', alignSelf: 'end' };
   return (
     <div>
+      <Says
+        see="A scoreboard of four ways to answer the prize question. Green cells are proved, amber cells are claimed but not yet confirmed."
+        tryThis="Compare the rows: with an outside push (bottom) breakdown is proved. Without any push (top) it is only claimed. Only the top row is the famous question."
+      />
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(90px,0.7fr) 1fr 1fr', gap: 8 }}>
         <div />
         <div style={head}>Whole space R³</div>
         <div style={head}>Torus R³/Z³</div>
         <div style={head}>No force (f = 0)</div>
-        <div style={cell('claimed')}>(A) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
-        <div style={cell('claimed')}>(B) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
+        <div style={cell('claimed', 'unforced')}>(A) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
+        <div style={cell('claimed', 'unforced')}>(B) Smooth solutions always exist. Claimed disproved (Alpöge–Buckmaster, Nov 2026): Lean proves the implication; numerical certificate not yet released.</div>
         <div style={head}>Smooth force allowed</div>
-        <div style={cell('done')}>(C) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
-        <div style={cell('done')}>(D) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
+        <div style={cell('done', 'forced')}>(C) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
+        <div style={cell('done', 'forced')}>(D) Breakdown exists. Proved by OpenAI, Lean-formalized (Sept 2026).</div>
       </div>
       <p style={S.cap}>
         The four alternatives of the official Clay statement. Proving any one of them answers the Clay problem. OpenAI’s manuscript and Lean files establish (C) and (D) for every positive viscosity: smooth data and a smooth force for which no global smooth solution exists. DeepMind’s formal-conjectures project marks (C) and (D) as solved and still lists (A) and (B), the unforced versions most people have in mind, as open. In the amber cells, a November 2026 manuscript by Alpöge and Buckmaster claims to disprove (A) and (B) by blow-up without force. Its Lean package proves that a certificate gives a profile and a profile gives blow-up, but the check that the actual certificate qualifies is a numerical interval-arithmetic computation outside Lean, and the certificate is not yet released. A preprint (arXiv:2610.08144) argues that the Lean proof does not correspond to the natural-language proof, and no Clay decision is known.
@@ -761,21 +805,27 @@ export default function NavierStokesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('fluid');
   const boxRef = useRef<HTMLElement>(null);
   const active = useActive(boxRef);
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['fluid', 'stretch', 'computer', 'proved'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['fluid', '2D fluid'], ['stretch', 'Vortex stretching'], ['computer', 'Fluid computer'], ['proved', 'What was proved']];
   return (
-    <section ref={boxRef} style={S.box} aria-label="Interactive visualization of the Navier–Stokes problem">
+    <section ref={boxRef} style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Navier–Stokes problem">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'fluid' && <FluidView active={active} />}
-        {mode === 'stretch' && <StretchView active={active} />}
-        {mode === 'computer' && <ComputerView active={active} />}
-        {mode === 'proved' && <ProvedView />}
+        {mode === 'fluid' && <FluidView active={active} preset={preset} />}
+        {mode === 'stretch' && <StretchView active={active} preset={preset} />}
+        {mode === 'computer' && <ComputerView active={active} preset={preset} />}
+        {mode === 'proved' && <ProvedView preset={preset} />}
       </div>
     </section>
   );
