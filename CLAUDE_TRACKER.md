@@ -32,8 +32,9 @@ is ≥ 10 or ≤ −10, adjust `breakRisk` in its frontmatter, rewrite `riskNote
 and read the page's `watchFor` list (evidence → inference → what we are waiting for → move): when a primary
 source delivers what an entry is waiting for, apply its move, remove the entry and say so in the PR; when new
 evidence supports or weakens an inference, add it to `because` or rewrite the inference; when the evidence
-points to a likely next step, add an entry (`inference`, `because` with sources, `awaiting`, `then`,
-`variants`) instead of moving the gauge early; before adding one, check that no existing entry already makes
+points to a likely next step, add an entry (`inference`, `because` with sources and a `stance` of `for` or `against` on each item, `awaiting`, `then`,
+`variants`, plus `to` (the page gauge if it happens), `label` (at most 40 characters), `waitShort` (at most 32)
+and `variantTo` (variant name to its new risk) when variants move) instead of moving the gauge early; before adding one, check that no existing entry already makes
 the same inference (also the downward ones, which wait for evidence that would lower a gauge): if one does,
 only add the new evidence to its `because` (never the same source twice),
 and add a `timeline` entry if warranted. Never go to 100 without an accepted proof or a Lean-verified one;

@@ -5,9 +5,14 @@ import { variantId, variantSlug, absUrl } from './share';
 import ShareX from './ShareX.astro';
 import { xIntent, gaugeText } from './shareText';
 interface V { name: string; usedIn: string; security?: string; status: keyof typeof STATUS; risk: number; note: string; source?: string }
-const { variants, slug, pageTitle, pending = [] } = Astro.props as { variants: V[]; slug: string; pageTitle: string; pending?: { inference: string; awaiting: string; then: string; variants: string[] }[] };
-// A variant named in a pending move gets a ⏳ marker; its tooltip says what would trigger it.
-const pendingFor = (name: string) => pending.filter((w) => w.variants.includes(name));
+const { variants, slug, pageTitle, pending = [] } = Astro.props as { variants: V[]; slug: string; pageTitle: string; pending?: { label: string; to: number; variantTo?: Record<string, number> }[] };
+// A variant a watchFor scenario would move shows its possible targets next to the risk; the tooltip names the scenarios.
+const targetsFor = (v: V) => {
+  const hits = pending.filter((w) => w.variantTo?.[v.name] !== undefined && w.variantTo[v.name] !== v.risk);
+  const by = new Map<number, string[]>();
+  for (const w of hits) by.set(w.variantTo![v.name], [...(by.get(w.variantTo![v.name]) ?? []), w.label]);
+  return [...by.entries()].sort((a, b) => b[0] - a[0]).map(([to, labels]) => ({ to, up: to > v.risk, labels }));
+};
 // Each variant shares its own /share/ page, so X shows the variant's card and the link lands on its row.
 const share = (v: V) => xIntent(gaugeText(v.name, v.risk, v.note), absUrl(`/share/${slug}/${variantSlug(v.name)}`, Astro.site));
 ---
@@ -22,10 +27,10 @@ const share = (v: V) => xIntent(gaugeText(v.name, v.risk, v.note), absUrl(`/shar
           const s = STATUS[v.status];
           return (
             <tr id={variantId(v.name)}>
-              <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}{pendingFor(v.name).length > 0 && <a class="pend" href="#watching" title={pendingFor(v.name).map((w) => `${w.inference} Waiting for ${w.awaiting} → ${w.then}`).join('\n')}> ⏳</a>}</td>
+              <td class="mono name">{v.source ? <a href={v.source}>{v.name}</a> : v.name}{v.status !== 'open' && <span class="st" style={`color:${s.color}`}> · {s.label}</span>}</td>
               <td>{v.usedIn}</td>
               <td class="mono sec">{v.security ?? '—'}</td>
-              <td class="risk"><span class="mono" style={`color:${b.color}`}>{v.risk}</span><span class="bar"><span style={`width:${v.risk}%;background:${b.color}`}></span></span></td>
+              <td class="risk"><span class="mono" style={`color:${b.color}`}>{v.risk}</span><span class="bar"><span style={`width:${v.risk}%;background:${b.color}`}></span></span>{targetsFor(v).length > 0 && <a class="tg" href="#watching" title={targetsFor(v).map((t) => `${t.up ? '▲' : '▼'} ${t.to} if ${t.labels.join(' / ')}`).join('\n')}>{targetsFor(v).map((t) => <span class={t.up ? 'u' : 'd'} style={`color:${riskBand(t.to).color}`}>{t.up ? '▲' : '▼'}{t.to}</span>)}</a>}</td>
               <td class="muted">{v.note} <ShareX href={share(v)} label="Share" /></td>
             </tr>
           );
@@ -42,7 +47,7 @@ const share = (v: V) => xIntent(gaugeText(v.name, v.risk, v.note), absUrl(`/shar
   tr:target td { background: var(--bg-3); }
   tr:last-child td { border-bottom: 0; }
   .name { white-space: nowrap; }
-  .pend { text-decoration: none; }
+  .tg { text-decoration: none; margin-left: .5rem; font-family: var(--mono); font-size: .72rem; display: inline-flex; gap: .4rem; }
   .st { font-family: var(--sans); font-size: .75rem; }
   .sec { font-size: .78rem; min-width: 8rem; max-width: 11rem; }
   td:nth-child(2) { min-width: 9rem; max-width: 14rem; }

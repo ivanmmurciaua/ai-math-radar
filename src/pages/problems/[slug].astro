@@ -45,8 +45,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
         {d.solvers.length > 0 && <span class="muted">by {d.solvers.join(', ')}</span>}
         <ShareX href={shareHref} />
       </div>
-      <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} detail={d.riskDetail} /></div>
-      <WatchFor items={d.watchFor} />
+      <div class="risk card"><RiskMeter value={d.breakRisk} note={d.riskNote} detail={d.riskDetail} scenarios={d.watchFor.map((w) => ({ to: w.to, label: w.label }))} /></div>
+      <WatchFor items={d.watchFor} value={d.breakRisk} />
       <Variants variants={d.variants} slug={p.id} pageTitle={d.title} pending={d.watchFor} />
     </header>
 

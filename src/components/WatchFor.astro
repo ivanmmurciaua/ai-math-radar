@@ -1,39 +1,85 @@
 ---
 /**
- * "What we infer, and what we are waiting for": from evidence X, Y, Z we infer something, so we wait
- * for W; if W happens, the gauge moves as `then` says. Nothing has moved yet.
+ * "Watching for": scenarios that would move the gauge. One compact row per scenario (target, name, evidence dots,
+ * what we wait for); the full inference, evidence and moves are folded under "details".
+ * Inferences, not results: a gauge moves only when what we are waiting for happens, in a primary source.
  */
-interface W { inference: string; because: { text: string; url?: string }[]; awaiting: string; then: string; variants: string[] }
-const { items } = Astro.props as { items: W[] };
+import { riskBand } from './labels';
+interface W { inference: string; label: string; waitShort: string; to: number; because: { text: string; url?: string; stance: 'for' | 'against' }[]; awaiting: string; then: string; variants: string[] }
+const { items, value } = Astro.props as { items: W[]; value: number };
+const dir = (to: number) => (to > value ? 'up' : to < value ? 'down' : 'flat');
+const ARROW = { up: '▲', down: '▼', flat: '=' };
 ---
 {items.length > 0 && (
   <div class="watch card" id="watching">
-    <div class="eyebrow">⏳ What we infer, and what we are waiting for</div>
-    <ol>
-      {items.map((w) => (
-        <li>
-          <p class="inf">{w.inference}</p>
-          <ul class="ev">
-            {w.because.map((b) => <li>{b.url ? <a href={b.url}>{b.text}</a> : b.text}</li>)}
-          </ul>
-          <p class="wait"><span class="k">Waiting for</span> {w.awaiting} <span class="arrow">→</span> <span class="then mono">{w.then}</span></p>
-        </li>
-      ))}
-    </ol>
-    <p class="muted foot">Inferences, not results: a gauge moves only when what we are waiting for happens, in a primary source.</p>
+    <div class="eyebrow">⏳ {items.length} scenario{items.length > 1 ? 's' : ''} that would move the gauge</div>
+    <ul class="rows">
+      {items.map((w) => {
+        const d = dir(w.to);
+        return (
+          <li class="row">
+            <span class={`tgt ${d}`} style={`color:${riskBand(w.to).color}`} title={d === 'flat' ? 'The page gauge would not move (variants might)' : `Page gauge to ${w.to}`}>{ARROW[d]} {w.to}</span>
+            <span class="lbl" title={w.inference}>{w.label}</span>
+            <span class="ev" aria-label="Evidence: filled dots for, hollow dots against">
+              <span class="mono evl">evidence</span>
+              {w.because.map((b) => {
+                const dot = b.stance === 'against' ? '○' : '●';
+                const tip = `${b.stance === 'against' ? 'Against' : 'For'}: ${b.text}`;
+                return b.url ? <a class={`dot ${b.stance}`} href={b.url} title={tip}>{dot}</a> : <span class={`dot ${b.stance}`} title={tip}>{dot}</span>;
+              })}
+            </span>
+            <span class="wait" title={w.awaiting}><span class="k">waiting:</span> {w.waitShort}</span>
+          </li>
+        );
+      })}
+    </ul>
+    <details class="more">
+      <summary>details</summary>
+      <ol>
+        {items.map((w) => (
+          <li>
+            <p class="inf">{w.inference}</p>
+            <ul class="evl2">
+              {w.because.map((b) => <li class={b.stance}><span class="st">{b.stance === 'against' ? 'Against' : 'For'}</span> {b.url ? <a href={b.url}>{b.text}</a> : b.text}</li>)}
+            </ul>
+            <p class="w"><span class="k">Waiting for</span> {w.awaiting} <span class="arrow">→</span> <span class="then mono">{w.then}</span></p>
+          </li>
+        ))}
+      </ol>
+      <p class="muted foot">Inferences, not results: a gauge moves only when what we are waiting for happens, in a primary source.</p>
+    </details>
   </div>
 )}
 <style>
-  .watch { margin-top: 1rem; border-style: dashed; }
-  ol { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .9rem; }
-  ol > li { border-left: 2px solid var(--line); padding-left: .8rem; }
-  .inf { margin: 0; font-weight: 500; }
-  .ev { margin: .3rem 0 .35rem; padding-left: 1.1rem; font-size: .82rem; color: var(--muted); display: grid; gap: .15rem; }
-  .ev a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
-  .ev a:hover { color: var(--text); }
-  .wait { margin: 0; font-size: .86rem; }
-  .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-right: .3em; }
+  .watch { max-width: 760px; margin-top: .75rem; border-style: dashed; padding-top: .7rem; padding-bottom: .7rem; }
+  .rows { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; }
+  .row { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto minmax(0, 11rem); gap: .2rem .8rem; align-items: baseline; font-size: .82rem; padding: .3rem 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .tgt { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+  .lbl { cursor: help; }
+  .ev { white-space: nowrap; display: inline-flex; align-items: baseline; gap: .05rem; }
+  .evl { font-size: .66rem; color: var(--muted); margin-right: .35rem; text-transform: uppercase; letter-spacing: .05em; }
+  .dot { text-decoration: none; color: var(--accent-2); font-size: .8rem; cursor: help; padding: 0 .06rem; }
+  .dot.against { color: var(--muted); }
+  a.dot:hover { color: var(--text); }
+  .wait { color: var(--muted); font-size: .78rem; }
+  .k { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+  .more { margin-top: .35rem; }
+  .more summary { cursor: pointer; font-size: .78rem; color: var(--accent-2); text-align: right; }
+  .more ol { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .9rem; }
+  .more ol > li { border-left: 2px solid var(--line); padding-left: .8rem; }
+  .inf { margin: 0; font-weight: 500; font-size: .88rem; }
+  .evl2 { margin: .3rem 0 .35rem; padding-left: 1.1rem; font-size: .8rem; color: var(--muted); display: grid; gap: .15rem; }
+  .evl2 a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
+  .evl2 a:hover { color: var(--text); }
+  .st { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; color: var(--accent-2); }
+  .against .st { color: var(--muted); }
+  .w { margin: 0; font-size: .84rem; }
   .arrow, .then { color: var(--claimed); }
-  .then { font-size: .8rem; }
+  .then { font-size: .78rem; }
   .foot { font-size: .75rem; margin: .7rem 0 0; }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 3.6rem minmax(0, 1fr); }
+    .ev, .wait { grid-column: 2; }
+  }
 </style>
