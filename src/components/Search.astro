@@ -1,0 +1,139 @@
+---
+import { url } from './url';
+---
+<button type="button" class="search-btn" data-search-open aria-label="Search the site" aria-haspopup="dialog">
+  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5A5.5 5.5 0 107 1.5a5.5 5.5 0 000 11zM11 11l3.5 3.5"/></svg>
+  <span class="lbl">Search</span><kbd>Ctrl K</kbd>
+</button>
+<div class="so" data-search-overlay hidden data-index={url('/search-index.json')} data-base={url('').replace(/\/$/, '')} data-page={url('/search')}>
+  <div class="so-back" data-search-close></div>
+  <div class="so-box" role="dialog" aria-modal="true" aria-label="Search">
+    <form class="so-form" role="search" data-search-form>
+      <input type="search" data-search-input placeholder='Search pages, variants, feed, sources…  try "bn254", type:feed openai' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search query" aria-controls="so-results" />
+      <button type="button" class="so-x" data-search-close aria-label="Close search">Esc</button>
+    </form>
+    <div class="so-results" id="so-results" role="listbox" aria-label="Results" data-search-results></div>
+    <div class="so-foot"><span data-search-status class="muted">Type to search.</span><a data-search-all href={url('/search')}>See all results</a></div>
+  </div>
+</div>
+
+<style is:global>
+  .search-btn { display: inline-flex; align-items: center; gap: .45rem; background: var(--bg-2); color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .55rem; font: inherit; font-size: .82rem; cursor: pointer; flex: none; }
+  .search-btn:hover { color: var(--text); border-color: var(--muted); }
+  .search-btn kbd { font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; color: var(--muted); }
+  @media (max-width: 700px) { .search-btn .lbl, .search-btn kbd { display: none; } .search-btn { padding: .4rem .5rem; } }
+  .so { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-start; padding: 8vh .75rem 1rem; }
+  .so-back { position: absolute; inset: 0; background: rgba(5, 8, 12, .72); backdrop-filter: blur(3px); }
+  .so-box { position: relative; width: min(720px, 100%); max-height: 84vh; display: flex; flex-direction: column; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5); overflow: hidden; }
+  .so-form { display: flex; gap: .5rem; padding: .7rem; border-bottom: 1px solid var(--line); }
+  .so-form input, .sp-input { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .75rem; font: inherit; font-size: 1rem; }
+  .so-form input:focus, .sp-input:focus { outline: 2px solid var(--accent-2); outline-offset: -1px; }
+  .so-x { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; font: inherit; font-size: .75rem; padding: 0 .6rem; cursor: pointer; }
+  .so-results { overflow-y: auto; overscroll-behavior: contain; flex: 1; }
+  .so-foot { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .8rem; border-top: 1px solid var(--line); font-size: .8rem; }
+  .sr-h { position: sticky; top: 0; background: var(--bg-2); font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); padding: .55rem .8rem .25rem; }
+  .sr-row { display: flex; flex-direction: column; gap: .1rem; padding: .5rem .8rem; color: var(--text); border-left: 2px solid transparent; }
+  .sr-row:hover { background: var(--bg-3); text-decoration: none; }
+  .sr-row.sel { background: var(--bg-3); border-left-color: var(--accent); }
+  .sr-top { display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+  .sr-title { font-weight: 500; overflow-wrap: anywhere; }
+  .sr-badge { flex: none; font-family: var(--mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; color: var(--muted); }
+  .sr-page { color: var(--accent); border-color: var(--accent); }
+  .sr-variant { color: var(--accent-2); border-color: var(--accent-2); }
+  .sr-watch { color: var(--claimed); border-color: var(--claimed); }
+  .sr-feed { color: var(--solved); border-color: var(--solved); }
+  .sr-meta { font-size: .76rem; color: var(--muted); }
+  .sr-snip { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+  .sr-row mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--text); border-radius: 2px; }
+  .sr-empty { padding: 1.2rem .8rem; color: var(--muted); }
+</style>
+
+<script>
+  import { loadIndex, renderResults } from '../lib/search-ui';
+
+  const overlay = document.querySelector<HTMLElement>('[data-search-overlay]')!;
+  const input = overlay.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const results = overlay.querySelector<HTMLElement>('[data-search-results]')!;
+  const status = overlay.querySelector<HTMLElement>('[data-search-status]')!;
+  const all = overlay.querySelector<HTMLAnchorElement>('[data-search-all]')!;
+  const { index: indexUrl, base, page } = overlay.dataset as { index: string; base: string; page: string };
+  let opener: HTMLElement | null = null;
+  let sel = -1;
+  let seq = 0;
+
+  const rows = () => [...results.querySelectorAll<HTMLAnchorElement>('.sr-row')];
+  const select = (i: number) => {
+    const r = rows();
+    if (!r.length) { sel = -1; return; }
+    sel = (i + r.length) % r.length;
+    r.forEach((el, k) => { el.classList.toggle('sel', k === sel); el.setAttribute('aria-selected', String(k === sel)); });
+    r[sel].scrollIntoView({ block: 'nearest' });
+  };
+
+  const run = async () => {
+    const q = input.value.trim();
+    all.href = q ? `${page}?q=${encodeURIComponent(q)}` : page;
+    if (!q) { results.innerHTML = ''; status.textContent = 'Type to search.'; sel = -1; return; }
+    const mine = ++seq;
+    try {
+      const idx = await loadIndex(indexUrl);
+      if (mine !== seq) return;
+      const { shown, total } = renderResults(results, idx, q, base, 40);
+      status.textContent = shown ? (total > shown ? `${shown} of ${total} results` : `${shown} results`) : '';
+      if (!shown) results.innerHTML = '<div class="sr-empty">No results. Try fewer words, or a prefix.</div>';
+      select(shown ? 0 : -1);
+    } catch {
+      status.textContent = 'Could not load the search index.';
+    }
+  };
+
+  const open = () => {
+    if (!overlay.hidden) return;
+    opener = document.activeElement as HTMLElement | null;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.focus();
+    input.select();
+    loadIndex(indexUrl).catch(() => {}); // warm the index on first open
+    if (input.value) run();
+  };
+  const close = () => {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    opener?.focus?.();
+  };
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  overlay.querySelectorAll('[data-search-close]').forEach((b) => b.addEventListener('click', close));
+  input.addEventListener('input', run);
+  overlay.querySelector('[data-search-form]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = rows();
+    if (sel >= 0 && r[sel]) r[sel].click();
+    else if (input.value.trim()) location.href = `${page}?q=${encodeURIComponent(input.value.trim())}`;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement | null;
+    const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); overlay.hidden ? open() : close(); return; }
+    if (e.key === '/' && !typing && overlay.hidden && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); return; }
+    if (overlay.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+    else if (e.key === 'Tab') { // keep focus inside the dialog
+      const f = [input, ...overlay.querySelectorAll<HTMLElement>('button, a')].filter((x) => x.offsetParent !== null);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  results.addEventListener('mousemove', (e) => {
+    const row = (e.target as HTMLElement).closest('.sr-row');
+    const i = row ? rows().indexOf(row as HTMLAnchorElement) : -1;
+    if (i >= 0 && i !== sel) select(i);
+  });
+  // close when following an in-page link (hash on the current page)
+  results.addEventListener('click', () => { setTimeout(() => { if (!overlay.hidden && location.hash) close(); }, 50); });
+</script>
