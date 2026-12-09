@@ -15,12 +15,17 @@ watchFor:
     to: 100
     because:
       - text: "Ethereum Foundation: treat BN254 as insecure, even against classical attackers (2026-12-06)"
+        level: B
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
       - text: "Anthropic and OpenAI: unnamed classical weaknesses (2026-12-05)"
+        level: B
+        indirect: true
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "Vitalik Buterin on X: even without new attacks BN254 is down to about 78 bits, and no one with direct knowledge will yet say more (2026-12-06; his figure, below the IETF draft's ~100)"
+        level: C
         url: "https://x.com/VitalikButerin/status/2129619575419617493"
       - text: "Botrel, ePrint 2026/2831: a fully costed STNFS puts BN254 at about 2^95.4 scalar instructions, 39 bits below rho; extrapolated, no full run, and no practical break today per the paper"
+        level: A
         url: "https://eprint.iacr.org/2026/2831"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken; page to 100"
@@ -32,8 +37,10 @@ watchFor:
     to: 85
     because:
       - text: "The Ethereum Foundation warning names only BN254 and says Ethereum L1, which uses BLS12-381, is not at risk (2026-12-06)"
+        level: B
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
       - text: "Botrel, ePrint 2026/2831: same costing gives BLS12-381 about 2^120.4 scalar instructions, 16.8 bits below rho; a thinner margin than 126 bits, not a break (extrapolated)"
+        level: A
         url: "https://eprint.iacr.org/2026/2831"
     awaiting: "a warning naming BLS12-381"
     then: "BLS12-381 to 85"

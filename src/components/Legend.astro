@@ -1,6 +1,6 @@
 ---
 /** How to read the site: the break-risk gauge, the status labels and the verification levels. */
-import { STATUS, VERIFICATION, RISK_BANDS, REPLAY } from './labels';
+import { STATUS, VERIFICATION, RISK_BANDS, REPLAY, EVIDENCE_LEVELS, INDIRECT_HELP } from './labels';
 import { TIER_WEIGHT, globalThermometer } from './thermometer';
 const thermo = await globalThermometer();
 const bands = [...RISK_BANDS].reverse();
@@ -49,6 +49,16 @@ const bands = [...RISK_BANDS].reverse();
         <li><span class="pill" style={`color:${REPLAY[k].color}`}>{k}</span><span>{REPLAY[k].help}</span></li>
       ))}
     </ul>
+  </div>
+  <div class="block">
+    <h3>Evidence levels</h3>
+    <p class="muted">In "Watching for", each piece of evidence is weighed by its source. The balance adds the weights for and against; under 1 apart reads as balanced.</p>
+    <ul>
+      {Object.entries(EVIDENCE_LEVELS).map(([k, v]) => (
+        <li><span class="mono">{k} · weight {v.weight} · {v.name}</span><span>{v.help}</span></li>
+      ))}
+    </ul>
+    <p class="muted" style="margin:.8rem 0 0">{INDIRECT_HELP}</p>
   </div>
 </div>
 <style>

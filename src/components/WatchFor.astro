@@ -4,11 +4,13 @@
  * what we wait for); the full inference, evidence and moves are folded under "details".
  * Inferences, not results: a gauge moves only when what we are waiting for happens, in a primary source.
  */
-import { riskBand } from './labels';
-interface W { inference: string; label: string; waitShort: string; to: number; because: { text: string; url?: string; stance: 'for' | 'against' }[]; awaiting: string; then: string; variants: string[] }
+import { riskBand, EVIDENCE_LEVELS, evidenceBalance, type EvidenceLevel } from './labels';
+interface W { inference: string; label: string; waitShort: string; to: number; because: { text: string; url?: string; stance: 'for' | 'against'; level: EvidenceLevel; indirect: boolean }[]; awaiting: string; then: string; variants: string[] }
 const { items, value } = Astro.props as { items: W[]; value: number };
 const dir = (to: number) => (to > value ? 'up' : to < value ? 'down' : 'flat');
 const ARROW = { up: '▲', down: '▼', flat: '=' };
+const lvTip = (b: W['because'][number]) => `Level ${b.level} · ${EVIDENCE_LEVELS[b.level].name}${b.indirect ? ' (indirect, half weight)' : ''}`;
+const num = (n: number) => String(Math.round(n * 10) / 10);
 ---
 {items.length > 0 && (
   <div class="watch card" id="watching">
@@ -20,14 +22,28 @@ const ARROW = { up: '▲', down: '▼', flat: '=' };
           <li class="row">
             <span class={`tgt ${d}`} style={`color:${riskBand(w.to).color}`} title={d === 'flat' ? 'The page gauge would not move (variants might)' : `Page gauge to ${w.to}`}>{ARROW[d]} {w.to}</span>
             <span class="lbl" title={w.inference}>{w.label}</span>
-            <span class="ev" aria-label="Evidence: filled dots for, hollow dots against">
-              <span class="mono evl">evidence</span>
-              {w.because.map((b) => {
-                const dot = b.stance === 'against' ? '○' : '●';
-                const tip = `${b.stance === 'against' ? 'Against' : 'For'}: ${b.text}`;
-                return b.url ? <a class={`dot ${b.stance}`} href={b.url} title={tip}>{dot}</a> : <span class={`dot ${b.stance}`} title={tip}>{dot}</span>;
-              })}
-            </span>
+            {(() => {
+              const bal = evidenceBalance(w.because);
+              const tot = bal.for + bal.against || 1;
+              return (
+                <span class="ev">
+                  <span class="dots" aria-label="Evidence by level: filled for, outlined against">
+                    {w.because.map((b) => {
+                      const sz = EVIDENCE_LEVELS[b.level].size;
+                      const tip = `${lvTip(b)}\n${b.stance === 'against' ? 'Against' : 'For'}: ${b.text}`;
+                      const cls = `dot ${b.stance} lv${b.level}${b.indirect ? ' ind' : ''}`;
+                      const st = `width:${sz}px;height:${sz}px`;
+                      return b.url ? <a class={cls} style={st} href={b.url} title={tip} aria-label={tip}></a> : <span class={cls} style={st} title={tip}></span>;
+                    })}
+                  </span>
+                  <span class="bal" title={`Weighted evidence: ${num(bal.for)} for, ${num(bal.against)} against (indirect counts half)`}>
+                    <span class="bar"><i class="f" style={`width:${(bal.for / tot) * 100}%`}></i><i class="a" style={`width:${(bal.against / tot) * 100}%`}></i></span>
+                    <span class="word">{bal.word}</span>
+                    <span class="mono nums">{num(bal.for)}/{num(bal.against)}</span>
+                  </span>
+                </span>
+              );
+            })()}
             <span class="wait" title={w.awaiting}><span class="k">waiting:</span> {w.waitShort}</span>
           </li>
         );
@@ -40,7 +56,7 @@ const ARROW = { up: '▲', down: '▼', flat: '=' };
           <li>
             <p class="inf">{w.inference}</p>
             <ul class="evl2">
-              {w.because.map((b) => <li class={b.stance}><span class="st">{b.stance === 'against' ? 'Against' : 'For'}</span> {b.url ? <a href={b.url}>{b.text}</a> : b.text}</li>)}
+              {w.because.map((b) => <li class={b.stance}><span class="st">{b.stance === 'against' ? 'Against' : 'For'}</span> <span class="lvb mono" title={lvTip(b)}>{b.level}{b.indirect ? '½' : ''}</span> {b.url ? <a href={b.url}>{b.text}</a> : b.text}</li>)}
             </ul>
             <p class="w"><span class="k">Waiting for</span> {w.awaiting} <span class="arrow">→</span> <span class="then mono">{w.then}</span></p>
           </li>
@@ -57,11 +73,21 @@ const ARROW = { up: '▲', down: '▼', flat: '=' };
   .row:first-child { border-top: 0; }
   .tgt { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
   .lbl { cursor: help; }
-  .ev { white-space: nowrap; display: inline-flex; align-items: baseline; gap: .05rem; }
-  .evl { font-size: .66rem; color: var(--muted); margin-right: .35rem; text-transform: uppercase; letter-spacing: .05em; }
-  .dot { text-decoration: none; color: var(--accent-2); font-size: .8rem; cursor: help; padding: 0 .06rem; }
-  .dot.against { color: var(--muted); }
-  a.dot:hover { color: var(--text); }
+  .ev { display: inline-flex; flex-direction: column; gap: .25rem; align-items: flex-start; min-width: 9.5rem; }
+  .dots { display: inline-flex; align-items: center; gap: .22rem; min-height: 12px; flex-wrap: wrap; }
+  .dot { display: inline-block; border-radius: 50%; box-sizing: border-box; background: var(--accent-2); border: 1.5px solid var(--accent-2); cursor: help; }
+  .dot.against { background: transparent; border-color: var(--muted); }
+  .dot.lvE { background: transparent; border: 1px dotted var(--muted); }
+  .dot.ind { opacity: .5; }
+  a.dot:hover { outline: 1px solid var(--text); }
+  .bal { display: inline-flex; align-items: center; gap: .4rem; cursor: help; font-size: .72rem; }
+  .bar { display: inline-flex; width: 3.2rem; height: .38rem; border-radius: 3px; overflow: hidden; background: var(--bg-3); }
+  .bar i { display: block; height: 100%; }
+  .bar .f { background: var(--accent-2); }
+  .bar .a { background: var(--muted); }
+  .word { color: var(--text); white-space: nowrap; }
+  .nums { color: var(--muted); font-size: .66rem; }
+  .lvb { font-size: .62rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .25rem; color: var(--accent-2); cursor: help; }
   .wait { color: var(--muted); font-size: .78rem; }
   .k { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
   .more { margin-top: .35rem; }

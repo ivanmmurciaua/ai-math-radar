@@ -31,6 +31,8 @@ const problems = defineCollection({
         text: z.string().max(200),
         url: z.string().url().optional(),
         stance: z.enum(['for', 'against']).default('for'), // argues for or against the inference
+        level: z.enum(['A', 'B', 'C', 'D', 'E']),          // source quality: A primary result (3), B official statement (2), C expert opinion (1), D press/anonymous (0.5), E rumour (0)
+        indirect: z.boolean().default(false),              // solid source that does not directly support this inference: weight halved
       })).min(1),
       awaiting: z.string().max(200),         // W: what would confirm it
       then: z.string().max(160),             // the move if W happens, e.g. "P-256 and secp256k1 to 85"
