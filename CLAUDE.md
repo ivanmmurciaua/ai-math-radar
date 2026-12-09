@@ -69,6 +69,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Sharing on X: "Share on X" intent links with prewritten text (page gauge and TL;DR, each variant, each rated feed signal; nothing is sent until the reader posts), Open Graph cards generated at build time with satori and resvg (Inter, OFL) for the home page, every page and every variant (`src/lib/og.ts`, `src/pages/og/`), and `/share/<page>/<variant>` pages that carry a variant's card and redirect to its row (`#v-<slug>`).
 - Temperature history: one point per UTC day in `src/data/temperature.json` (radar temperature and every gauge), recorded by `scripts/temperature.mjs` at the end of each tracking run (`--backfill` rebuilds it from git, from 2026-12-04, the first day every tier-list problem had a page); a home-page trend block with the weekly change and top movers, a thermometer card and `/share/temperature`. Share texts end with "🌡️ Keep an eye on the temperature:" (owner's choice) and use the `short` names in watch.json.
 - Contribute (owner's request): a /contribute page and nav link, GitHub issue forms for news and corrections (`.github/ISSUE_TEMPLATE/`, dropdowns prefilled from each page's "Report a correction / send us news" links), a pull-request template with the project's checklist, and CONTRIBUTING.md.
+- Global search (owner's request): a build-time index (`src/pages/search-index.json.ts`, about 100 KB gzipped) of every page (with the start of its four levels), variant, watchFor inference, timeline entry, source and non-noise feed item; a dependency-free engine (`src/lib/search.ts`: accent-insensitive prefix matching, quoted phrases, `type:` and `page:` filters); a header button with Ctrl+K or "/" opening an overlay with grouped results and keyboard navigation, and a shareable `/search?q=` page.
 - Four-level tabs and a Lean dependency graph on every page; pages also list the official Lean statements from google-deepmind/formal-conjectures.
 - Daily feed page with source filters and a noise toggle.
 - AI repos page: the 375 openai/math families with search and a Lean-only filter, and the theorems from anthropics/formal-math.
@@ -88,7 +89,6 @@ A static site that explains the big math problems, solved and open, at four leve
 - Decide: Global 2026 timeline page merging every page's timeline into one view.
 - Decide: Cases tables on math pages, the equivalent of crypto variants (Navier–Stokes alternatives A–D, BSD by rank, Hodge by variety type) with a status per case.
 - Decide: Related-problem links between pages (ECDLP ↔ pairings ↔ isogenies, ETH ↔ P vs NP, Goldbach ↔ twin primes).
-- Decide: Search across pages and the feed.
 - Decide: CI checks, dead-link checker for sources and a nested-link check for cards.
 - Decide: Our own local Lean replay (Comparator) for claims cert-machine has not replayed, run by the local agent.
 

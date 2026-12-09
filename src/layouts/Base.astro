@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { url } from '../components/url';
 import GlobalThermo from '../components/GlobalThermo.astro';
+import Search from '../components/Search.astro';
 const REPO = 'https://github.com/ivanmmurciaua/ai-math-radar';
 import { absUrl } from '../components/share';
 interface Props { title: string; description?: string; ogImage?: string; ogTitle?: string; ogDescription?: string }
@@ -42,6 +43,7 @@ const nav = [
       <div class="wrap row">
         <a href={url('/')} class="brand"><span class="sigma">∎</span> ai-math-<b>radar</b></a>
         <GlobalThermo />
+        <Search />
         <nav>
           {nav.map((n) => (
             <a href={url(n.href)} class:list={[{ on: n.href === '/' ? path === '/' : path.startsWith(n.href) }]}>{n.label}</a>

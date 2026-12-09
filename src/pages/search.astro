@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../components/url';
+---
+<Base title="Search" description="Search every page, variant, feed item, timeline entry and source of ai-math-radar.">
+  <h1>Search</h1>
+  <p class="muted">Everything on the site, searched in your browser. Words match prefixes ("poinc"), accents are ignored, use "quotes" for a phrase, <code>type:feed</code> or <code>type:variant</code> to filter by kind, <code>page:ecdlp</code> to stay inside one page. The link of this page, with its <code>?q=</code>, is shareable.</p>
+  <form class="sp-form" role="search" data-sp-form>
+    <input class="sp-input" type="search" name="q" data-sp-input placeholder="Search…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search query" />
+  </form>
+  <div class="sp-filters" data-sp-filters aria-label="Filter by type"></div>
+  <p class="muted" data-sp-status aria-live="polite"></p>
+  <div class="sp-results" data-sp-results data-index={url('/search-index.json')} data-base={url('').replace(/\/$/, '')}></div>
+</Base>
+
+<style is:global>
+  .sp-form { display: flex; margin: 1rem 0 .6rem; }
+  .sp-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  .sp-filters button { background: var(--bg-2); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; font: inherit; font-size: .82rem; cursor: pointer; }
+  .sp-filters button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .sp-results { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); }
+  .sp-results:empty { display: none; }
+  .sp-results .sr-h { background: var(--bg-2); }
+</style>
+
+<script>
+  import { loadIndex, renderResults } from '../lib/search-ui';
+  import { GROUPS } from '../lib/search';
+
+  const box = document.querySelector<HTMLElement>('[data-sp-results]')!;
+  const input = document.querySelector<HTMLInputElement>('[data-sp-input]')!;
+  const status = document.querySelector<HTMLElement>('[data-sp-status]')!;
+  const chips = document.querySelector<HTMLElement>('[data-sp-filters]')!;
+  const { index, base } = box.dataset as { index: string; base: string };
+  const TYPES = ['page', 'variant', 'watch', 'feed', 'timeline', 'source'];
+  const LABEL = Object.fromEntries(GROUPS.flatMap((g) => g.types.map((t) => [t, g.label])));
+
+  // The type filter lives in the query itself (type:x), so the URL stays the single source of truth.
+  const curType = (q: string) => /\btype:(\S+)/i.exec(q)?.[1]?.toLowerCase();
+  const withType = (q: string, t: string | null) => {
+    const bare = q.replace(/\btype:\S+/gi, ' ').replace(/\s+/g, ' ').trim();
+    return t ? `${bare} type:${t}`.trim() : bare;
+  };
+
+  let seq = 0;
+  const run = async (push: boolean) => {
+    const q = input.value.trim();
+    if (push) {
+      const u = new URL(location.href);
+      q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
+      history.replaceState(null, '', u);
+    }
+    document.title = q ? `${q} · Search · AI Math Radar` : 'Search · AI Math Radar';
+    const ct = curType(q);
+    chips.innerHTML = '';
+    for (const [label, t] of [['All', null], ...TYPES.map((t) => [LABEL[t] ?? t, t])] as [string, string | null][]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String((t ?? undefined) === ct));
+      b.addEventListener('click', () => { input.value = withType(input.value, t); run(true); input.focus(); });
+      chips.appendChild(b);
+    }
+    if (!q) { box.innerHTML = ''; status.textContent = ''; return; }
+    const mine = ++seq;
+    status.textContent = 'Searching…';
+    try {
+      const idx = await loadIndex(index);
+      if (mine !== seq) return;
+      const { shown, total } = renderResults(box, idx, q, base, 300);
+      status.textContent = shown ? `${total} result${total === 1 ? '' : 's'}${total > shown ? `, showing ${shown}` : ''}` : 'No results. Try fewer words, or a prefix.';
+    } catch { status.textContent = 'Could not load the search index.'; }
+  };
+
+  input.value = new URL(location.href).searchParams.get('q') ?? '';
+  input.addEventListener('input', () => run(true));
+  document.querySelector('[data-sp-form]')!.addEventListener('submit', (e) => e.preventDefault());
+  run(false);
+  if (!input.value) input.focus();
+</script>
