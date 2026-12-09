@@ -9,4 +9,5 @@ const v = VERIFICATION[verification];
   <span class="pill" style={`color:${s.color}`} title={s.help}>{s.label}</span>
   <span class="pill" style={`color:${v.color}`} title={v.help}>{v.label}</span>
 </span>
-<style>.badges { display: inline-flex; gap: .4rem; flex-wrap: wrap; }</style>
+<style>.badges { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; align-self: start; }
+  .badges .pill { line-height: 1.5; }</style>
