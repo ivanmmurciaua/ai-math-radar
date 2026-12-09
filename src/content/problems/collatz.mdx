@@ -45,9 +45,12 @@ import CollatzViz from '../../components/viz/CollatzViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/collatz.json';
 
+<div id="viz">
 <CollatzViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
@@ -55,13 +58,13 @@ Think of a game with a positive whole number. If it is even, cut it in half. If 
 
 Start with 6: 6, 3, 10, 5, 16, 8, 4, 2, 1. You reached 1. If you keep going, you enter the loop 1, 4, 2, 1, 4, 2… and never leave.
 
-With 7 it takes 16 steps. With 27 it takes 111 steps, and along the way it climbs as high as 9232 before crashing down. It looks like chaos, but it always ends at 1.
+With 7 it takes 16 steps. With 27 it takes 111 steps, and along the way it climbs as high as 9232 before crashing down. <SeeIt tab="orbita" preset="n27" /> It looks like chaos, but it always ends at 1. <SeeIt tab="parada" />
 
-The question is: does this happen for every number? It has been tested on a gigantic number of cases and nobody has found one that fails. But nobody knows how to prove that no rebel number exists, and nobody has found a reason for one to exist either. A game that fits on a napkin, and mathematicians still haven't been able to solve it since 1937.
+The question is: does this happen for every number? <SeeIt tab="arbol" preset="deep" /> It has been tested on a gigantic number of cases and nobody has found one that fails. But nobody knows how to prove that no rebel number exists, and nobody has found a reason for one to exist either. A game that fits on a napkin, and mathematicians still haven't been able to solve it since 1937.
   </Level>
 
   <Level id="eli18">
-The orbit of $n$ is the list of numbers you visit by applying the rule over and over. The conjecture says that, for every $n \ge 1$, the orbit contains 1. The number of steps to get there is called the total stopping time. Sometimes people look at the plain stopping time instead: the steps until the orbit first drops below $n$.
+The orbit of $n$ is the list of numbers you visit by applying the rule over and over. The conjecture says that, for every $n \ge 1$, the orbit contains 1. The number of steps to get there is called the total stopping time. <SeeIt tab="parada" /> Sometimes people look at the plain stopping time instead: the steps until the orbit first drops below $n$.
 
 What computer verification is good for: the conjecture has been checked for every number below $2^{71}$, about $2.4 \cdot 10^{21}$. It is a huge result, but it is not a proof. A counterexample could be sitting at $10^{30}$, and in mathematics there are conjectures whose first counterexample is astronomically large. Checking cases can only refute, never prove.
 
@@ -70,7 +73,7 @@ There are only two ways for the conjecture to fail:
 - A divergent orbit: it starts at some $n$ and grows forever toward infinity.
 - Another cycle: an orbit that returns to itself without passing through 1. We know that, if one exists, it would be extremely long.
 
-Why people believe it is true: it is a probability argument. Every time you multiply by 3 and add 1, the result is even, so you then divide by 2 at least once. If you treat parity as a coin flip, after each odd step the number gets multiplied, on average, by a factor close to $3/4$. That is less than 1: the trend is downward. Peaks like the 9232 in the orbit of 27 are streaks of bad luck that eventually run out.
+Why people believe it is true: it is a probability argument. Every time you multiply by 3 and add 1, the result is even, so you then divide by 2 at least once. If you treat parity as a coin flip, after each odd step the number gets multiplied, on average, by a factor close to $3/4$. That is less than 1: the trend is downward. Peaks like the 9232 in the orbit of 27 are streaks of bad luck that eventually run out. <SeeIt tab="orbita" preset="n27" />
 
 But this is a heuristic, not a proof: the parity of the numbers is not a coin, it is a completely deterministic sequence, and nobody knows how to rule out that some starting value conspires to keep going up.
   </Level>

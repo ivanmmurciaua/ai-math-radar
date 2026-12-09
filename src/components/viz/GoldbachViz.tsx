@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'pairs' | 'comet' | 'alpha';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 /* Core number theory (checked in a Node test: r(100) = 6 unordered pairs,
    r(10^6) = 5402, and the Hardy-Littlewood prediction within a few percent). */
@@ -122,8 +126,15 @@ function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) =
 }
 
 /* ───────────── Mode 1: partitions of one even number ───────────── */
-function PairsView() {
+function PairsView({ preset }: { preset: Preset }) {
   const [txt, setTxt] = useState('100');
+
+  // preset from a "see it" link: n = 100 (six pairs) or n = 1,000,000 (thousands of pairs)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'pairs') return;
+    if (preset.name === 'n100') setTxt('100');
+    else if (preset.name === 'million') setTxt('1000000');
+  }, [preset]);
   const v = parseInt(txt, 10);
   const valid = /^\d{1,7}$/.test(txt.trim()) && v >= 4 && v <= SIEVE_MAX && v % 2 === 0;
   const pairs = useMemo(() => (valid ? goldbachPairs(v) : []), [valid, v]);
@@ -134,6 +145,10 @@ function PairsView() {
 
   return (
     <div>
+      <Says
+        see="Each arc joins two prime numbers that add up to the even number you picked. More arcs mean more ways to build that number."
+        tryThis="Press 100 and count six arcs. Then press 1,000,000: there are thousands of ways, so a number with no way at all looks very unlikely."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           even n (4 to 1,000,000)
@@ -180,9 +195,14 @@ function PairsView() {
 }
 
 /* ───────────── Mode 2: the Goldbach comet ───────────── */
-function CometView() {
+function CometView({ preset }: { preset: Preset }) {
   const [N, setN] = useState(20000);
   const [curves, setCurves] = useState(true);
+
+  // preset from a "see it" link: look at many more even numbers, with the prediction curves on
+  useEffect(() => {
+    if (preset && preset.tab === 'comet' && preset.name === 'wide') { setN(100000); setCurves(true); }
+  }, [preset]);
   const r = useMemo(() => goldbachCounts(N), [N]);
   const maxR = useMemo(() => { let m = 0; for (let n = 4; n <= N; n += 2) if (r[n] > m) m = r[n]; return m; }, [r, N]);
   const pred = useMemo(() => {
@@ -239,6 +259,10 @@ function CometView() {
 
   return (
     <div>
+      <Says
+        see="One dot for each even number, placed higher when it has more ways to be a sum of two primes. The dots rise in bands, like a comet tail."
+        tryThis="Slide the limit to the right and watch the dots keep rising. The lowest dot never touches zero, which is why people believe the guess."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           even n up to
@@ -271,9 +295,17 @@ const MARKS = [
   { a: 2, label: 'Chen (1 + 2)', note: 'large N, 1973' },
 ];
 
-function AlphaView() {
+function AlphaView({ preset }: { preset: Preset }) {
   const [txt, setTxt] = useState('100000');
   const [alpha, setAlpha] = useState(1.7);
+
+  // preset from a "see it" link: alpha = 1 (Goldbach itself), 1.7 (the 2026 exponent) or 2 (Chen)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'alpha') return;
+    if (preset.name === 'goldbach') setAlpha(1);
+    else if (preset.name === '2026') setAlpha(1.7);
+    else if (preset.name === 'chen') setAlpha(2);
+  }, [preset]);
   const v = parseInt(txt, 10);
   const valid = /^\d{1,7}$/.test(txt.trim()) && v >= 4 && v <= SIEVE_MAX && v % 2 === 0;
   const res = useMemo(() => (valid ? alphaCount(v, alpha) : null), [valid, v, alpha]);
@@ -282,6 +314,10 @@ function AlphaView() {
   const X = (a: number) => pl + (a - 1) * (W - pl - pr);
   return (
     <div>
+      <Says
+        see="A ruler from 1 to 2. At 1 sits the real guess, a sum of exactly two primes. Further right, the allowed second piece gets looser. Dots mark proven results."
+        tryThis="Slide the marker to 2, the old proven case. Then slide it left toward 1 and see how few of the extra forms are allowed. The 2026 results reach 1.7."
+      />
       <p style={{ ...S.cap, marginTop: 0, marginBottom: 10 }}>
         A 1+α representation of an even N is N = p + r·q with p and q prime, r equal to 1 or prime, and r ≤ q^(α−1). With α = 1 only r = 1 is allowed, which is exactly Goldbach. With α = 2 you may take r = any prime up to q: that is Chen&apos;s "a prime plus a product of two primes". Smaller α is stronger.
       </p>
@@ -341,17 +377,23 @@ function AlphaView() {
 
 export default function GoldbachViz() {
   const [mode, setMode] = useState<Mode>('pairs');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['pairs', 'comet', 'alpha'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['pairs', 'Pairs for one n'], ['comet', 'Goldbach comet'], ['alpha', '1+α and the ladder']];
   return (
-    <section style={S.box} aria-label="Goldbach conjecture interactive">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Goldbach conjecture interactive">
       <div style={S.tabs} role="tablist">
         {tabs.map(([m, label]) => (
-          <button key={m} role="tab" aria-selected={mode === m} style={{ ...S.tab, ...(mode === m ? S.tabOn : {}) }} onClick={() => setMode(m)}>{label}</button>
+          <button key={m} role="tab" aria-selected={mode === m} style={{ ...S.tab, ...(mode === m ? S.tabOn : {}) }} onClick={() => { setMode(m); setPreset(null); }}>{label}</button>
         ))}
       </div>
-      {mode === 'pairs' && <PairsView />}
-      {mode === 'comet' && <CometView />}
-      {mode === 'alpha' && <AlphaView />}
+      {mode === 'pairs' && <PairsView preset={preset} />}
+      {mode === 'comet' && <CometView preset={preset} />}
+      {mode === 'alpha' && <AlphaView preset={preset} />}
     </section>
   );
 }

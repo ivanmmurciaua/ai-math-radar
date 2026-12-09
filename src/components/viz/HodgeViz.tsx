@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'holes' | 'diamond' | 'cases';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 
@@ -12,10 +16,17 @@ function binom(n: number, k: number): number {
 }
 
 /* ───────────── Mode 1: holes in a surface ───────────── */
-function HolesView() {
+function HolesView({ preset }: { preset: Preset }) {
   const [g, setG] = useState(2);
   const [showLoops, setShowLoops] = useState(true);
   const [sel, setSel] = useState<number | null>(null);
+
+  // preset from a "see it" link: a donut (one hole) or a pretzel (three holes), loops shown
+  useEffect(() => {
+    if (!preset || preset.tab !== 'holes') return;
+    if (preset.name === 'donut') { setG(1); setShowLoops(true); setSel(null); }
+    else if (preset.name === 'pretzel') { setG(3); setShowLoops(true); setSel(null); }
+  }, [preset]);
 
   const W = 720, H = 300;
   const cell = 150;
@@ -51,6 +62,10 @@ function HolesView() {
 
   return (
     <div>
+      <Says
+        see="A thick shape with holes, like a doughnut or a pretzel. The coloured rings are the different ways to walk on it that you cannot shrink away."
+        tryThis="Slide the number of holes up and down and count the rings. Each hole adds two: one around it and one through it."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Number of holes g
@@ -139,11 +154,18 @@ function hodgeNumbers(ex: Ex, n: number): { dim: number; h: (p: number, q: numbe
   }
 }
 
-function DiamondView() {
+function DiamondView({ preset }: { preset: Preset }) {
   const [ex, setEx] = useState<Ex>('torus');
   const [g, setGv] = useState(2);
   const [n, setN] = useState(2);
   const [pick, setPick] = useState<number | null>(null);
+
+  // preset from a "see it" link: the complex torus of dimension 2, or the K3 surface
+  useEffect(() => {
+    if (!preset || preset.tab !== 'diamond') return;
+    if (preset.name === 'torus') { setEx('torus'); setN(2); setPick(null); }
+    else if (preset.name === 'k3') { setEx('k3'); setPick(null); }
+  }, [preset]);
   const param = ex === 'curve' ? g : n;
   const model = useMemo(() => hodgeNumbers(ex, param), [ex, param]);
   const dim = model.dim;
@@ -166,6 +188,10 @@ function DiamondView() {
 
   return (
     <div>
+      <Says
+        see="A diamond of numbers that sorts the holes of a shape into kinds. The yellow middle column holds the special regular pattern the question is about."
+        tryThis="Pick a different shape with the buttons and watch the numbers change. Click a yellow box to see how many special patterns that shape has room for."
+      />
       <div style={S.row} role="group" aria-label="Choose an example">
         {exs.map(([e, l]) => (
           <button key={e} onClick={() => { setEx(e); setPick(null); }} aria-pressed={ex === e} style={{ ...S.tab, ...(ex === e ? S.tabOn : null) }}>{l}</button>
@@ -239,9 +265,16 @@ function DiamondView() {
 }
 
 /* ───────────── Mode 3: Lefschetz vs open cases ───────────── */
-function CasesView() {
+function CasesView({ preset }: { preset: Preset }) {
   const [n, setN] = useState(5);
   const [cm, setCm] = useState(false);
+
+  // preset from a "see it" link: 'open' shows dimension 4, where the first hard case appears; 'cm' switches on the 2026 claim
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cases') return;
+    if (preset.name === 'open') { setN(4); setCm(false); }
+    else if (preset.name === 'cm') setCm(true);
+  }, [preset]);
   const rows = Array.from({ length: n + 1 }, (_, p) => {
     let st: 'known' | 'open';
     let why: string;
@@ -258,6 +291,10 @@ function CasesView() {
 
   return (
     <div>
+      <Says
+        see="A list of rows, one for each size of building block. Green rows are known to work. Pink dashed rows are still open, for shapes in general."
+        tryThis="Slide the dimension up and see the pink rows appear in the middle. Then tick the 2026 box: the claim covers one special family, not every shape."
+      />
       <div style={S.row}>
         <label style={S.lbl}>Dimension n of X
           <input type="range" min={1} max={8} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label="Dimension of X" />
@@ -306,20 +343,26 @@ function CasesView() {
 /* ───────────── shell ───────────── */
 export default function HodgeViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('holes');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['holes', 'diamond', 'cases'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['holes', 'Holes in a surface'], ['diamond', 'The Hodge diamond'], ['cases', 'Known vs open cases']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Hodge conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Hodge conjecture">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'holes' && <HolesView />}
-        {mode === 'diamond' && <DiamondView />}
-        {mode === 'cases' && <CasesView />}
+        {mode === 'holes' && <HolesView preset={preset} />}
+        {mode === 'diamond' && <DiamondView preset={preset} />}
+        {mode === 'cases' && <CasesView preset={preset} />}
       </div>
     </section>
   );

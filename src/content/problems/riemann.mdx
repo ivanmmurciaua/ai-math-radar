@@ -79,19 +79,22 @@ import RiemannViz from '../../components/viz/RiemannViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/riemann.json';
 
+<div id="viz">
 <RiemannViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Prime numbers (2, 3, 5, 7, 11, 13…) look random. There is no formula that tells you where the next one is. Zoom out, though, and they follow a clear trend: about one number in three near 20 is prime, one in thirteen near 400,000, and so on.
 
-In 1859 Bernhard Riemann noticed something strange. The way the primes deviate from that smooth trend can be written as a sum of waves, like a chord played by an orchestra. The "notes" of that chord are a list of special numbers, called the zeros of the zeta function. Each zero is a point on a flat map, and each one adds one wave to the sound of the primes.
+In 1859 Bernhard Riemann noticed something strange. The way the primes deviate from that smooth trend can be written as a sum of waves, like a chord played by an orchestra. The "notes" of that chord are a list of special numbers, called the zeros of the zeta function. <SeeIt tab="primes" preset="all" /> Each zero is a point on a flat map, and each one adds one wave to the sound of the primes. <SeeIt tab="strip" preset="zeros" />
 
-Riemann guessed that every one of those notes sits on a single vertical line of the map, perfectly tuned. If that is true, the primes are as well behaved as they can possibly be, and the waves stay small. If a single note were off the line, it would play too loudly and the primes would be lumpier than anyone expects.
+Riemann guessed that every one of those notes sits on a single vertical line of the map, perfectly tuned. <SeeIt tab="strip" preset="rh" /> If that is true, the primes are as well behaved as they can possibly be, and the waves stay small. If a single note were off the line, it would play too loudly and the primes would be lumpier than anyone expects.
 
-For more than 160 years nobody could show it, even though computers checked trillions of notes and every one was on the line. In November 2026 that changed. Levent Alpöge, a number theorist at Anthropic, released a proof, written with the help of an internal version of Claude. It is not a paper you can read in an evening. It is a computer program, 17 million lines long, written in a language called Lean.
+For more than 160 years nobody could show it, even though computers checked trillions of notes and every one was on the line. <SeeIt tab="hardy" preset="first-zero" /> In November 2026 that changed. Levent Alpöge, a number theorist at Anthropic, released a proof, written with the help of an internal version of Claude. It is not a paper you can read in an evening. It is a computer program, 17 million lines long, written in a language called Lean.
 
 Why believe a program? Lean is a proof checker: it accepts a step only if it follows from the rules of logic, with no room for "it looks right". The Lean developers and the Mathlib community checked two things. First, that the statement the program proves is exactly the standard statement of Riemann's guess, not a cousin of it. Second, that the proof is valid, using several different checkers, some written by other people in other languages. They all agreed.
 
@@ -101,7 +104,7 @@ What is still missing is understanding. Nobody has yet written an account that a
   <Level id="eli18">
 For a complex number $s$ with real part greater than 1, the zeta function is $\zeta(s) = \sum_{n \ge 1} n^{-s}$. Euler noticed that it also equals a product over the primes, $\prod_p (1 - p^{-s})^{-1}$. This is the bridge: unique factorization turns a sum over integers into a product over primes.
 
-Riemann showed that $\zeta$ extends (analytic continuation) to every complex $s$ except a pole at $s = 1$. The extended function has zeros at the negative even integers $-2, -4, -6, \dots$, called the trivial zeros. All other zeros, the nontrivial ones, lie in the critical strip $0 < \operatorname{Re} s < 1$. The Riemann Hypothesis (RH) says that every nontrivial zero has real part exactly $1/2$, that is, lies on the critical line. The first one is at $s = 1/2 + 14.1347\ldots i$.
+Riemann showed that $\zeta$ extends (analytic continuation) to every complex $s$ except a pole at $s = 1$. The extended function has zeros at the negative even integers $-2, -4, -6, \dots$, called the trivial zeros. All other zeros, the nontrivial ones, lie in the critical strip $0 < \operatorname{Re} s < 1$. The Riemann Hypothesis (RH) says that every nontrivial zero has real part exactly $1/2$, that is, lies on the critical line. The first one is at $s = 1/2 + 14.1347\ldots i$. <SeeIt tab="hardy" preset="first-zero" />
 
 What it buys you: the prime counting function $\pi(x)$ is close to the smooth curve $\operatorname{li}(x) \approx x/\log x$. RH is equivalent to saying the error is as small as it could be,
 

@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'lasso' | 'ricci';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 type TorusLoop = 'small' | 'longitude' | 'meridian';
 type V3 = [number, number, number];
 interface Pt { x: number; y: number; vis: boolean }
@@ -92,11 +96,18 @@ function profile(x: number, t: number): number {
   return Math.max(bulb, tube);
 }
 
-function RicciPanel() {
+function RicciPanel({ preset }: { preset: Preset }) {
   const [t, setT] = useState(0);
   const [play, setPlay] = useState(false);
   const [cut, setCut] = useState(false);
   const raf = useRef(0);
+
+  // preset from a "see it" link: 'flow' restarts the flow, 'surgery' jumps to the thin neck and cuts it
+  useEffect(() => {
+    if (!preset || preset.tab !== 'ricci') return;
+    if (preset.name === 'flow') { setCut(false); setT(0); setPlay(true); }
+    else if (preset.name === 'surgery') { setPlay(false); setT(0.93); setCut(true); }
+  }, [preset]);
 
   useEffect(() => {
     if (!play) return;
@@ -173,6 +184,10 @@ function RicciPanel() {
 
   return (
     <div>
+      <Says
+        see="A dumbbell shape seen from the side: two balls joined by a thin neck. The picture shows the shape smoothing itself out as time passes."
+        tryThis="Press Flow and watch the neck get thinner until it is nearly a point. Then press Surgery to cut it and cap both ends. That is how Perelman handled the trouble."
+      />
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Profile of a dumbbell pinching off at its neck under Ricci flow, with optional surgery"
         style={{ width: '100%', height: 'auto', display: 'block' }}>
         <path d={d} fill="rgba(124,196,255,.12)" stroke="var(--accent-2)" strokeWidth="2.2" strokeLinejoin="round" />
@@ -203,9 +218,16 @@ function RicciPanel() {
 }
 
 /* ---------- The loop test ---------- */
-function LassoPanel() {
+function LassoPanel({ preset }: { preset: Preset }) {
   const [s, setS] = useState(0);
   const [tl, setTl] = useState<TorusLoop>('longitude');
+
+  // preset from a "see it" link: 'sphere' tightens the loops until the sphere's loop is a point, 'donut' tightens a loop through the hole
+  useEffect(() => {
+    if (!preset || preset.tab !== 'lasso') return;
+    if (preset.name === 'sphere') { setTl('small'); setS(1); }
+    else if (preset.name === 'donut') { setTl('longitude'); setS(1); }
+  }, [preset]);
   const [view, setView] = useState({ sy: 0.5, sp: 1.0, ty: 0.3, tp: 1.0 });
   const drag = useRef<{ which: 's' | 't'; x: number; y: number } | null>(null);
   const spinning = useRef(true);
@@ -297,6 +319,10 @@ function LassoPanel() {
   const lbl: CSSProperties = { fontFamily: 'var(--mono)', fontSize: 14 };
   return (
     <div>
+      <Says
+        see="A ball on the left and a donut on the right, each with a loop of string drawn on it. The slider pulls the string tighter."
+        tryThis="Drag the slider all the way: the string on the ball shrinks to a point. Then choose the loop through the donut's hole and watch it get stuck."
+      />
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Two panels: a sphere where a loop shrinks to a point, and a torus where a loop around the hole gets stuck"
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'pan-y' }}
         onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
@@ -360,8 +386,14 @@ function LassoPanel() {
 
 export default function PoincareViz() {
   const [mode, setMode] = useState<Mode>('lasso');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['lasso', 'ricci'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   return (
-    <section className="pv" aria-label="Interactive visualization of the Poincaré conjecture">
+    <section className="pv" style={frameStyle} aria-label="Interactive visualization of the Poincaré conjecture">
       <style>{`
         .pv{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-width:1000px;margin:24px auto;color:var(--text)}
         .pv-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
@@ -379,10 +411,10 @@ export default function PoincareViz() {
         .pv svg{user-select:none}
       `}</style>
       <div className="pv-tabs" role="tablist">
-        <button className="pv-tab" role="tab" aria-selected={mode === 'lasso'} onClick={() => setMode('lasso')}>The loop test</button>
-        <button className="pv-tab" role="tab" aria-selected={mode === 'ricci'} onClick={() => setMode('ricci')}>Ricci flow and surgery</button>
+        <button className="pv-tab" role="tab" aria-selected={mode === 'lasso'} onClick={() => { setMode('lasso'); setPreset(null); }}>The loop test</button>
+        <button className="pv-tab" role="tab" aria-selected={mode === 'ricci'} onClick={() => { setMode('ricci'); setPreset(null); }}>Ricci flow and surgery</button>
       </div>
-      {mode === 'lasso' ? <LassoPanel /> : <RicciPanel />}
+      {mode === 'lasso' ? <LassoPanel preset={preset} /> : <RicciPanel preset={preset} />}
     </section>
   );
 }

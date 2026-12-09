@@ -56,35 +56,38 @@ import HodgeViz from '../../components/viz/HodgeViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/hodge.json';
 
+<div id="viz">
 <HodgeViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
-Take a doughnut. It has one hole through the middle, and you can walk around it in two different ways: around the hole, or through it. A pretzel has more holes and more ways to walk. Mathematicians count these "ways to walk that you cannot shrink away" and call them the holes of a shape.
+Take a doughnut. It has one hole through the middle, and you can walk around it in two different ways: around the hole, or through it. <SeeIt tab="holes" preset="donut" /> A pretzel has more holes and more ways to walk. <SeeIt tab="holes" preset="pretzel" /> Mathematicians count these "ways to walk that you cannot shrink away" and call them the holes of a shape.
 
 Now suppose your shape is not drawn with a pencil but defined by equations, like the circle $x^2 + y^2 = 1$. Shapes cut out by polynomial equations are called algebraic. Inside such a shape you can draw smaller algebraic shapes, for example the curve where one more equation holds. These smaller shapes are the only ones you are allowed to use as "building blocks".
 
-Here is the puzzle. Every hole of a big shape can be described by a kind of number-pattern. Some patterns have a special, very regular look. The Hodge conjecture says: if a pattern has that special look, then it is not an accident. It must be the pattern of a combination of small shapes cut out by equations.
+Here is the puzzle. Every hole of a big shape can be described by a kind of number-pattern. Some patterns have a special, very regular look. <SeeIt tab="diamond" preset="torus" /> The Hodge conjecture says: if a pattern has that special look, then it is not an accident. It must be the pattern of a combination of small shapes cut out by equations.
 
 In plain words: the holes that look like they come from equations really do come from equations.
 
-Nobody knows if this is always true. It is one of seven Millennium Prize problems. In October 2026 OpenAI posted a paper that proves it for one special family of very symmetric shapes, with a computer-checked version in Lean. That is exciting, but it is still raw research that nobody outside has fully checked, and the general question is wide open.
+Nobody knows if this is always true. It is one of seven Millennium Prize problems. In October 2026 OpenAI posted a paper that proves it for one special family of very symmetric shapes, with a computer-checked version in Lean. <SeeIt tab="cases" preset="cm" /> That is exciting, but it is still raw research that nobody outside has fully checked, and the general question is wide open.
   </Level>
 
   <Level id="eli18">
 Start with topology. A closed surface like a torus has a first cohomology group that you can think of as "its independent loops": the torus has two (around and through), a surface with $g$ holes has $2g$. The numbers $b_k$ that count independent $k$-dimensional holes are the Betti numbers. For a smooth complex variety $X$ (the solution set of polynomial equations over $\mathbb{C}$) the cohomology groups $H^k(X, \mathbb{Q})$ are the same objects, with rational numbers as coefficients.
 
-Complex geometry adds a second structure. Over $\mathbb{C}$, each cohomology space splits into pieces $H^{p,q}$ that remember how many "holomorphic" and "anti-holomorphic" directions a class uses, with $p + q = k$. This is the Hodge decomposition. The diamond in the visualization above lists the dimensions of these pieces.
+Complex geometry adds a second structure. Over $\mathbb{C}$, each cohomology space splits into pieces $H^{p,q}$ that remember how many "holomorphic" and "anti-holomorphic" directions a class uses, with $p + q = k$. This is the Hodge decomposition. The diamond in the visualization above lists the dimensions of these pieces. <SeeIt tab="diamond" preset="torus" />
 
 Now the other side. If $Z$ is a subvariety of $X$ cut out by equations, with codimension $p$, it has a cohomology class in degree $2p$, and that class is always of type $(p,p)$ and rational. Such classes are called algebraic. So we get a one-way street: algebraic classes are rational classes of type $(p,p)$.
 
 The Hodge conjecture says the street goes both ways. Take a rational class that is of type $(p,p)$ (a Hodge class). Then it is a rational combination of classes of codimension-$p$ subvarieties. In short: Hodge type $(p,p)$ plus rational is enough to be algebraic.
 
-What is known? For $p = 1$ it is a theorem of Lefschetz (1924): the classes of divisors, i.e. subvarieties cut out by one equation, are exactly the rational $(1,1)$ classes. The ends of the range ($p = 0$, the whole variety, and $p = \dim X$, a point) are trivial. Beyond that, the conjecture is open in general, and the first hard case is a variety of dimension 4 with $p = 2$. It is also known that the same statement with integers in place of rationals is false.
+What is known? For $p = 1$ it is a theorem of Lefschetz (1924): the classes of divisors, i.e. subvarieties cut out by one equation, are exactly the rational $(1,1)$ classes. The ends of the range ($p = 0$, the whole variety, and $p = \dim X$, a point) are trivial. Beyond that, the conjecture is open in general, and the first hard case is a variety of dimension 4 with $p = 2$. <SeeIt tab="cases" preset="open" /> It is also known that the same statement with integers in place of rationals is false.
 
-The 2026 claim is about a very symmetric family, abelian varieties with complex multiplication, which are tori with extra arithmetic structure.
+The 2026 claim is about a very symmetric family, abelian varieties with complex multiplication, which are tori with extra arithmetic structure. <SeeIt tab="cases" preset="cm" />
   </Level>
 
   <Level id="tech">

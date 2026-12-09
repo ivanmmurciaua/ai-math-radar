@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'orbita' | 'arbol' | 'parada';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MAX_STEPS = 200000;
 
@@ -63,9 +67,16 @@ function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) =
 }
 
 /* ───────────── Mode 1: orbit ───────────── */
-function OrbitView() {
+function OrbitView({ preset }: { preset: Preset }) {
   const [txt, setTxt] = useState('27');
   const [log, setLog] = useState(true);
+
+  // preset from a "see it" link: the orbit of 6's cousin 27, or of the huge number 2^100 + 1
+  useEffect(() => {
+    if (!preset || preset.tab !== 'orbita') return;
+    if (preset.name === 'n27') setTxt('27');
+    else if (preset.name === 'huge') setTxt(String(2n ** 100n + 1n));
+  }, [preset]);
   const [hover, setHover] = useState<number | null>(null);
   const n = parseN(txt);
   const res = useMemo(() => (n ? orbitOf(n) : null), [n]);
@@ -136,6 +147,10 @@ function OrbitView() {
 
   return (
     <div>
+      <Says
+        see="A line chart of one number's journey. Each step halves it if even, or triples it and adds one if odd. The line jumps up and down, then lands on 1."
+        tryThis="Press 27 and hover along the line to see it climb to 9232 before it falls. Then press 2^100+1: even a gigantic start still ends at 1."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           n =
@@ -167,9 +182,14 @@ function OrbitView() {
 }
 
 /* ───────────── Mode 2: inverse tree ───────────── */
-function TreeView() {
+function TreeView({ preset }: { preset: Preset }) {
   const [depth, setDepth] = useState(24);
   const [turn, setTurn] = useState(0.12);
+
+  // preset from a "see it" link: grow the tree to many levels
+  useEffect(() => {
+    if (preset && preset.tab === 'arbol' && preset.name === 'deep') { setDepth(32); setTurn(0.12); }
+  }, [preset]);
 
   const nodes = useMemo(() => {
     // Backward BFS from 1. Each node: value, parent (index), depth, edge type (even/odd).
@@ -222,6 +242,10 @@ function TreeView() {
 
   return (
     <div>
+      <Says
+        see="A tree growing upward from 1. Every number that eventually falls to 1 sits on a branch, so walking down any branch is the game played in reverse."
+        tryThis="Slide levels back to the right and watch the tree fill up with more and more numbers. The question is whether every whole number ends up on it."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           levels back: <b style={S.num}>{depth}</b>
@@ -284,6 +308,10 @@ function StopView() {
 
   return (
     <div>
+      <Says
+        see="One dot for every number from 1 to 10,000. How high a dot sits tells how many steps that number needs to reach 1."
+        tryThis="Look at the cloud: it is messy, with no pattern you could write as a formula. Find the highest dot, the number that takes the longest."
+      />
       <div style={S.stats}>
         <span>n from 1 to {NMAX.toLocaleString('en-US')}</span>
         <span>maximum: n = <b style={S.num}>{best}</b> with <b style={S.num}>{maxS}</b> steps</span>
@@ -304,16 +332,22 @@ function StopView() {
 /* ───────────── Container ───────────── */
 export default function CollatzViz() {
   const [mode, setMode] = useState<Mode>('orbita');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['orbita', 'arbol', 'parada'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['orbita', 'Orbit'], ['arbol', 'Inverse tree'], ['parada', 'Stopping times']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Collatz conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Collatz conjecture">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
           <button
             key={m}
             role="tab"
             aria-selected={mode === m}
-            onClick={() => setMode(m)}
+            onClick={() => { setMode(m); setPreset(null); }}
             style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}
           >
             {l}
@@ -321,8 +355,8 @@ export default function CollatzViz() {
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'orbita' && <OrbitView />}
-        {mode === 'arbol' && <TreeView />}
+        {mode === 'orbita' && <OrbitView preset={preset} />}
+        {mode === 'arbol' && <TreeView preset={preset} />}
         {mode === 'parada' && <StopView />}
       </div>
     </section>

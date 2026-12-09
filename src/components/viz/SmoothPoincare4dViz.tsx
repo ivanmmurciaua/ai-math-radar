@@ -1,6 +1,10 @@
-import { useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'smooth' | 'handles' | 'ladder';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const PINK = '#f472b6';
 const BLUE = '#7cc4ff';
@@ -14,8 +18,13 @@ const AMBER = '#fbbf24';
 // (cbrt(h) - cbrt(-h)) / (2h) = h^(1/3) / h = h^(-2/3)), so f is not a diffeomorphism.
 const cbrt = (x: number) => Math.sign(x) * Math.pow(Math.abs(x), 1 / 3);
 
-function LineToy() {
+function LineToy({ preset }: { preset: Preset }) {
   const [logh, setLogh] = useState(-1); // h = 10^logh
+
+  // preset from a "see it" link: shrink the window around 0 until the slope is huge
+  useEffect(() => {
+    if (preset && preset.tab === 'smooth' && preset.name === 'cube-root') setLogh(-7);
+  }, [preset]);
   const h = Math.pow(10, logh);
   const slope = (cbrt(h) - cbrt(-h)) / (2 * h);
 
@@ -92,8 +101,15 @@ function noteFor(n: number): string {
   return `Dimension ${n}: ${t} smooth structures up to oriented diffeomorphism, so exotic ${n}-spheres exist.`;
 }
 
-function ThetaTable() {
+function ThetaTable({ preset }: { preset: Preset }) {
   const [sel, setSel] = useState(4);
+
+  // preset from a "see it" link: select dimension 7 (Milnor's exotic spheres) or dimension 4 (the open case)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'smooth') return;
+    if (preset.name === 'exotic7') setSel(7);
+    else if (preset.name === 'dim4') setSel(4);
+  }, [preset]);
   return (
     <div>
       <p style={S.cap}>
@@ -123,20 +139,31 @@ function ThetaTable() {
   );
 }
 
-function SmoothView() {
+function SmoothView({ preset }: { preset: Preset }) {
   return (
     <div>
-      <LineToy />
+      <Says
+        see="Top: two ways of matching a line with itself, one smooth and one with a sharp spot. Bottom: a row of boxes, one per dimension, counting the smooth versions of a sphere."
+        tryThis="Shrink the window around zero and watch the slope of the pink curve explode. Then click dimension 7, and dimension 4, the one box nobody knew."
+      />
+      <LineToy preset={preset} />
       <hr style={S.hr} />
-      <ThetaTable />
+      <ThetaTable preset={preset} />
     </div>
   );
 }
 
 /* ───────────── Tab 2: handle counts (schematic) ───────────── */
 
-function HandlesView() {
+function HandlesView({ preset }: { preset: Preset }) {
   const [h, setH] = useState({ h1: 0, h2: 0, h3: 0 });
+
+  // preset from a "see it" link: the standard sphere, or the smallest counts compatible with the claim
+  useEffect(() => {
+    if (!preset || preset.tab !== 'handles') return;
+    if (preset.name === 'standard') setH({ h1: 0, h2: 0, h3: 0 });
+    else if (preset.name === 'claim') setH({ h1: 1, h2: 2, h3: 1 });
+  }, [preset]);
   const chi = 1 - h.h1 + h.h2 - h.h3 + 1; // one 0-handle and one 4-handle
   const balanced = chi === 2; // equivalent to h2 = h1 + h3
   const gsc = h.h1 === 0; // no 1-handles: "geometrically simply connected"
@@ -150,6 +177,10 @@ function HandlesView() {
 
   return (
     <div>
+      <Says
+        see="A shape built like a toy from numbered pieces, shown only as counts of each kind of piece. The ordinary sphere needs just two big pieces."
+        tryThis="Press the standard sphere, then the claim preset. The claimed strange spheres need extra pieces of two kinds that the ordinary one never needs."
+      />
       <p style={S.cap}>
         A handle decomposition builds a closed 4-manifold from pieces called k-handles, k = 0 to 4. The standard S⁴ is one 0-handle
         and one 4-handle (a ball and a ball). A homotopy sphere needs the alternating count 1 − h₁ + h₂ − h₃ + 1 to equal 2
@@ -246,14 +277,25 @@ const STEPS: Step[] = [
   },
 ];
 
-function LadderView() {
+function LadderView({ preset }: { preset: Preset }) {
   const [sel, setSel] = useState(2);
+
+  // preset from a "see it" link: the Lean proof step, or the expert review step
+  useEffect(() => {
+    if (!preset || preset.tab !== 'ladder') return;
+    if (preset.name === 'lean') setSel(2);
+    else if (preset.name === 'review') setSel(4);
+  }, [preset]);
   const s = STEPS[sel];
   const col = (st: Step['state']) => (st === 'yes' ? GREEN : st === 'partly' ? AMBER : PINK);
   const label = (st: Step['state']) => (st === 'yes' ? 'done' : st === 'partly' ? 'partly' : 'none yet');
   const done = STEPS.filter((x) => x.state === 'yes').length;
   return (
     <div>
+      <Says
+        see="A staircase of six checks, from reading the papers to formal peer review. Green is done, amber is half done, pink is not done yet."
+        tryThis="Click the Lean proof step, then the expert review step. A computer check is partly there, but no specialist has read the papers yet."
+      />
       <p style={S.cap}>
         What stands behind the claim today, step by step. Click a step. Green is done, amber is partial, pink is missing.
       </p>
@@ -281,20 +323,26 @@ function LadderView() {
 /* ───────────── Container ───────────── */
 export default function SmoothPoincare4dViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('smooth');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['smooth', 'handles', 'ladder'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['smooth', 'Same shape, different smoothness'], ['handles', 'Handles (schematic)'], ['ladder', 'How checked is the claim?']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the smooth four-dimensional Poincaré conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the smooth four-dimensional Poincaré conjecture">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'smooth' && <SmoothView />}
-        {mode === 'handles' && <HandlesView />}
-        {mode === 'ladder' && <LadderView />}
+        {mode === 'smooth' && <SmoothView preset={preset} />}
+        {mode === 'handles' && <HandlesView preset={preset} />}
+        {mode === 'ladder' && <LadderView preset={preset} />}
       </div>
     </section>
   );
