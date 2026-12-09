@@ -32,11 +32,13 @@ is ≥ 10 or ≤ −10, adjust `breakRisk` in its frontmatter, rewrite `riskNote
 and read the page's `watchFor` list (evidence → inference → what we are waiting for → move): when a primary
 source delivers what an entry is waiting for, apply its move, remove the entry and say so in the PR; when new
 evidence supports or weakens an inference, add it to `because` or rewrite the inference; when the evidence
-points to a likely next step, add an entry (`inference`, `because` with sources and a `stance` of `for` or `against` on each item, `awaiting`, `then`,
+points to a likely next step, add an entry (`inference`, `because` with sources, a `stance` of `for` or `against` and a `level` on each item, `awaiting`, `then`,
 `variants`, plus `to` (the page gauge if it happens), `label` (at most 40 characters), `waitShort` (at most 32)
 and `variantTo` (variant name to its new risk) when variants move) instead of moving the gauge early; before adding one, check that no existing entry already makes
 the same inference (also the downward ones, which wait for evidence that would lower a gauge): if one does,
 only add the new evidence to its `because` (never the same source twice),
+weigh every evidence item by source quality with a required `level`: A (weight 3) a primary technical result (paper, ePrint, repository, Lean proof, verified break); B (2) a named official statement (lab, vendor, agency, foundation, standards body); C (1) a named expert's opinion on a known result; D (0.5) press relaying others or anonymous sources; E (0) a rumour without a source, or a denied one; set `indirect: true` (weight halved) when the source is solid but does not directly support that specific inference;
+a gauge moves only when what the entry awaits arrives at level A or B, never on C, D or E alone,
 and add a `timeline` entry if warranted. Never go to 100 without an accepted proof or a Lean-verified one;
 a manuscript-only claim caps at 85.
 

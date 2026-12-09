@@ -59,3 +59,25 @@ export const REPLAY_HEADLINE = {
   'not-confirmed': { text: 'replay not confirmed', color: 'var(--muted)', help: 'An independent replay was attempted but could not confirm the headline result (job failed or stopped).' },
   refuted: { text: 'replay refuted', color: 'var(--disproved)', help: 'An independent replay found the headline claim false.' },
 } as const;
+
+/** Evidence levels for the "Watching for" scenarios: how much a source weighs. `indirect` halves the weight. */
+export const EVIDENCE_LEVELS = {
+  A: { weight: 3, name: 'primary result', help: 'A primary technical result: paper, ePrint, repository, Lean proof or verified break.', size: 12 },
+  B: { weight: 2, name: 'official statement', help: 'A named official statement: lab, vendor, agency, foundation or standards body.', size: 9 },
+  C: { weight: 1, name: 'expert opinion', help: 'A named expert giving an opinion on a known result.', size: 7 },
+  D: { weight: 0.5, name: 'press or anonymous', help: 'Press relaying others, or anonymous sources.', size: 5 },
+  E: { weight: 0, name: 'rumour', help: 'A rumour without a source, or one that was denied.', size: 4 },
+} as const;
+export type EvidenceLevel = keyof typeof EVIDENCE_LEVELS;
+export const INDIRECT_HELP = 'Marked indirect when the source is solid but does not directly support this specific inference; its weight is halved and its dot is faded.';
+
+export const evidenceWeight = (b: { level: EvidenceLevel; indirect?: boolean }) =>
+  EVIDENCE_LEVELS[b.level].weight * (b.indirect ? 0.5 : 1);
+
+/** Sum of weights for and against, and a word: balanced when they differ by less than 1. */
+export const evidenceBalance = (items: { level: EvidenceLevel; indirect?: boolean; stance: 'for' | 'against' }[]) => {
+  let f = 0, a = 0;
+  for (const b of items) (b.stance === 'against' ? (a += evidenceWeight(b)) : (f += evidenceWeight(b)));
+  const word = Math.abs(f - a) < 1 ? 'balanced' : f > a ? 'leaning for' : 'leaning against';
+  return { for: f, against: a, word };
+};

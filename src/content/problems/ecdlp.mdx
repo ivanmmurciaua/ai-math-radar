@@ -15,14 +15,20 @@ watchFor:
     to: 85
     because:
       - text: "Anthropic and OpenAI: weaknesses in the mathematics of some internet cryptography, unnamed (2026-12-05)"
+        level: B
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "Chrome will distrust P-256 CA keys and points CAs to CNSA 1.0, i.e. P-384 (2026-12-03)"
+        level: B
         url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
       - text: "Mozilla: a substantial classical advance against at least one widely deployed public-key system; P-384 and RSA-4096 not at immediate risk (2026-12-03)"
+        level: B
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
       - text: "Ethereum Foundation: the 254-bit curve BN254 is insecure against classical attackers (2026-12-06)"
+        level: B
+        indirect: true
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
       - text: "NYT via The Block (2026-12-07, unnamed sources): a serious mathematical attack on elliptic-curve cryptography; one source says only a weaker version of the standard. No curve named"
+        level: D
         url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
     awaiting: "a primary source naming P-256 or secp256k1, or a published method against 256-bit curves"
     then: "P-256 and secp256k1 to 85; page to 85"
@@ -34,16 +40,26 @@ watchFor:
     to: 85
     because:
       - text: "Vitalik Buterin reports a rumoured O(n^(1/3)) attack on elliptic curves, without a source (2026-12-07)"
+        level: E
         url: "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
       - text: "The labs' statement confirms unnamed weaknesses in the underlying mathematics"
+        level: B
+        indirect: true
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "New York Times via Decrypt (2026-12-07, unnamed sources): some call the attack practical and not needing a quantum computer"
+        level: D
         url: "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
       - text: "Anthropic's Usage Policy, effective 2026-12-08, bars using Claude to develop new or improved methods to break widely deployed cryptography or the math problems it relies on; no scheme named"
+        level: B
+        indirect: true
         url: "https://www.anthropic.com/legal/aup"
       - text: "ePrint 2026/3020 (Liu, Zhang, Ren, 2026-11-24): claimed deterministic subexponential discrete log on curves, conditional on an OpenAI construction; unverified, Lean claim unchecked"
+        level: A
+        indirect: true
         url: "https://eprint.iacr.org/2026/3020"
       - text: "ePrint 2026/3145 (Saroha): as specified, that algorithm is slower than exhaustive search at every practical size; proposes a parameter fix; says no curve in practice is affected"
+        level: A
+        stance: against
         url: "https://eprint.iacr.org/2026/3145"
     awaiting: "the attack in a paper or an official statement"
     then: "curves of 256 bits or less to 85; P-384 to 60"
@@ -55,8 +71,10 @@ watchFor:
     to: 70
     because:
       - text: "Mozilla: P-384 not believed to be at immediate risk (2026-12-03)"
+        level: B
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
       - text: "Chrome recommends CNSA 1.0 (P-384) for replacement CAs (2026-12-03)"
+        level: B
         url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
     awaiting: "a warning that extends to P-384"
     then: "P-384 and P-521 to 75"
@@ -68,8 +86,10 @@ watchFor:
     to: 70
     because:
       - text: "Ethereum Foundation warning, signed by Justin Drake and Antonio Sanso (2026-12-06)"
+        level: B
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
       - text: "Vitalik Buterin on X: even without new attacks BN254 is down to about 78 bits, and no one with direct knowledge will yet say more (2026-12-06; his figure, below the IETF draft's ~100)"
+        level: C
         url: "https://x.com/VitalikButerin/status/2129619575419617493"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken"
@@ -81,16 +101,22 @@ watchFor:
     to: 60
     because:
       - text: "the labs' joint statement names no algorithm and does not say whether the weakness is classical or quantum (2026-12-05)"
+        level: B
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "Google publishes large quantum gains, e.g. secp256k1 key recovery in ~21 s on networked primed machines (2026-12-08)"
+        level: A
+        indirect: true
         url: "https://arxiv.org/abs/2612.13694"
       - text: "Mozilla speaks of an advance in classical cryptanalysis (2026-12-03)"
+        level: B
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
         stance: against
       - text: "the EF calls BN254 insecure against classical, non-quantum attackers (2026-12-06)"
+        level: B
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
         stance: against
       - text: "NYT sources (via The Block) call the labs' attack practical without quantum computers (2026-12-07)"
+        level: D
         url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
         stance: against
     awaiting: "a primary source saying the findings are quantum-only, or Mozilla or the EF clarifying that no classical attack is involved"

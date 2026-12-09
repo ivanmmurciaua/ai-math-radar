@@ -15,11 +15,15 @@ watchFor:
     to: 75
     because:
       - text: "Mozilla: a classical advance against at least one widely deployed system, unnamed; RSA-4096 not at immediate risk (2026-12-03)"
+        level: B
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
       - text: "Anthropic and OpenAI: unnamed weaknesses in some internet cryptography (2026-12-05)"
+        level: B
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "Secondary coverage of the FT: its sources say RSA-2048 was not compromised"
+        level: D
       - text: "Anthropic's Usage Policy, effective 2026-12-08, bars using Claude to develop new methods to break widely deployed cryptography; it names no scheme, so RSA is still not singled out"
+        level: B
         url: "https://www.anthropic.com/legal/aup"
     awaiting: "a primary source naming RSA-2048 or RSA-3072, or a published method"
     then: "RSA-2048 and RSA-3072 to 75 (85 with a published method)"
@@ -31,16 +35,22 @@ watchFor:
     to: 50
     because:
       - text: "the labs' joint statement names no algorithm and does not say whether the weakness is classical or quantum (2026-12-05)"
+        level: B
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "Google publishes large quantum gains, e.g. secp256k1 key recovery in ~21 s on networked primed machines (2026-12-08)"
+        level: A
+        indirect: true
         url: "https://arxiv.org/abs/2612.13694"
       - text: "Mozilla speaks of an advance in classical cryptanalysis (2026-12-03)"
+        level: B
         url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
         stance: against
       - text: "the EF calls BN254 insecure against classical, non-quantum attackers (2026-12-06)"
+        level: B
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
         stance: against
       - text: "NYT sources (via The Block) call the labs' attack practical without quantum computers (2026-12-07)"
+        level: D
         url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
         stance: against
     awaiting: "a primary source saying the findings are quantum-only, or Mozilla or the EF clarifying that no classical attack is involved"
