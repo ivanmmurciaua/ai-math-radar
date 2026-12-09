@@ -71,6 +71,14 @@ sources:
     url: "https://github.com/cognition-research/cado-nfs-public"
   - label: "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917, May 2025)"
     url: "https://arxiv.org/abs/2505.15917"
+  - label: "Webster et al., The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes, arXiv:2602.11457 (abstract read)"
+    url: "https://arxiv.org/abs/2602.11457"
+  - label: "Cain et al., Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits, arXiv:2603.28627 (abstract read)"
+    url: "https://arxiv.org/abs/2603.28627"
+  - label: "Pappalardo et al., Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days, ePrint 2026/2665 (abstract read)"
+    url: "https://eprint.iacr.org/2026/2665"
+  - label: "Sharma and Lau, Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048, arXiv:2611.08907 (2026-11-06; abstract read)"
+    url: "https://arxiv.org/abs/2611.08907"
   - label: "Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (arXiv:quant-ph/9508027)"
     url: "https://arxiv.org/abs/quant-ph/9508027"
   - label: "google-deepmind/formal-conjectures, IntegerFactorization.lean: isPolyTime_primeFactorsList (open)"
@@ -104,12 +112,20 @@ timeline:
     text: "RSA-250 (829 bits) is factored by Boudot, Gaudry, Guillevic, Heninger, Thomé and Zimmermann, about 2,700 core-years. It stays the public record for six years."
   - date: "2025-05-21"
     text: "Gidney's paper lowers the quantum resource estimate for 2048-bit RSA to under a million noisy qubits and under a week."
+  - date: "2026-02"
+    text: "Webster et al. (Pinnacle Architecture, arXiv:2602.11457): with quantum LDPC codes, 2048-bit RSA with fewer than 100,000 physical qubits, at a 10^-3 error rate, 1 microsecond cycle and 10 microsecond reaction time; a resource estimate."
+  - date: "2026-03"
+    text: "Cain, Preskill and co-authors (arXiv:2603.28627): Shor's algorithm with as few as 10,000 reconfigurable neutral atoms; RSA-2048 would take one to two orders of magnitude longer than P-256 discrete logs (which they put at a few days on 26,000 qubits); a resource estimate."
   - date: "2026-09-03"
     text: "Eric Lu at Cognition factors RSA-260 (862 bits) with Devin agents and a GPU lattice siever."
   - date: "2026-09-19"
     text: "Stephen Weis factors RSA-896 (896 bits), with Claude porting CADO-NFS to GPUs."
   - date: "2026-09-25"
     text: "OpenAI posts a manuscript on exact quantum factoring over a finite gate set (family 279), with a Lean scope."
+  - date: "2026-10-28"
+    text: "Pappalardo et al. (ePrint 2026/2665) compile Shor on cat qubits: RSA-2048 in about 3.14 days on about 22,593 cat qubits (45,000 if bit-flips must be corrected), or 1.25 hours on about 611,000; stated noise assumptions, no machine."
+  - date: "2026-11-06"
+    text: "Sharma and Lau (arXiv:2611.08907): fewer Toffoli gates for RSA-2048, 2.99 billion at 1,450 logical qubits, and about 2.7 days on under a million physical qubits on Gidney's surface-code model; a manuscript with sampled estimates."
   - date: "2026-11-12"
     text: "Eric Lu factors RSA-270 (895 bits). Wikipedia lists it as filling in the gap below RSA-896."
   - date: "2026-11-28"
@@ -191,7 +207,18 @@ Cognition's own estimate: by "standard GNFS scaling" RSA-1024 is about 78 times 
 
 ## Shor and quantum resource estimates
 
-Shor's algorithm (1994) finds the order of a random element mod $N$ with a quantum Fourier transform, then recovers a factor with a gcd. Gate count is polynomial in $b$ (roughly cubic for the textbook version). Gidney's 2025 estimate for a 2048-bit RSA integer is under a week on a quantum computer with under a million noisy qubits, assuming a square grid with nearest-neighbor connections, a $0.1\%$ gate error rate, a 1 microsecond surface code cycle and a 10 microsecond reaction time. The 2019 estimate by Gidney and Ekerå was 20 million qubits and 8 hours. The estimates came down a lot, and they are still estimates for a machine that is not publicly known to exist. The post-quantum migration is about this threat, which is why other pages of this site follow lattice and code-based schemes.
+Shor's algorithm (1994) finds the order of a random element mod $N$ with a quantum Fourier transform, then recovers a factor with a gcd. Gate count is polynomial in $b$ (roughly cubic for the textbook version). Gidney's 2025 estimate for a 2048-bit RSA integer is under a week on a quantum computer with under a million noisy qubits, assuming a square grid with nearest-neighbor connections, a $0.1\%$ gate error rate, a 1 microsecond surface code cycle and a 10 microsecond reaction time. The 2019 estimate by Gidney and Ekerå was 20 million qubits and 8 hours. The estimates came down a lot, and they are still estimates for a machine that is not publicly known to exist.
+
+Four 2026 papers (abstracts read) push the numbers further, each under its own architecture and noise assumptions:
+
+| Paper | RSA-2048 estimate |
+| --- | --- |
+| Webster et al., arXiv:2602.11457 (Pinnacle, quantum LDPC codes) | fewer than 100,000 physical qubits, at a $10^{-3}$ error rate |
+| Cain, Preskill et al., arXiv:2603.28627 (neutral atoms) | as few as 10,000 atomic qubits for Shor at relevant scales; RSA-2048 one to two orders of magnitude slower than P-256 (a few days on 26,000 qubits) |
+| Pappalardo et al., ePrint 2026/2665 (cat qubits) | about 3.14 days on about 22,593 cat qubits, or 1.25 hours on about 611,000; about 45,000 if bit-flips are corrected |
+| Sharma and Lau, arXiv:2611.08907 (circuit level) | 2.99 billion Toffoli gates at 1,450 logical qubits; about 2.7 days on under a million physical qubits (Gidney's model) |
+
+None of these is peer reviewed as far as I read, and none changes the classical picture. The post-quantum migration is about this threat, which is why other pages of this site follow lattice and code-based schemes.
 
 ## What it would take to break RSA-2048
 
