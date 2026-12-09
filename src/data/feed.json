@@ -1,5 +1,177 @@
 [
   {
+    "id": "e68f63e59705",
+    "date": "2026-12-09",
+    "problems": [],
+    "source": "x",
+    "url": "https://x.com/__alpoge__/status/2130080183470411888",
+    "title": "Post on X by @__alpoge__",
+    "summary": "From Grok's X scan, post checked (Levent Alpöge, Anthropic, 2026-12-07): he and an anonymous colleague, \"heavily heavily using Claude\", obtained abc (over number fields, uniform, optimal to first order, Szpiro), effective Roth (subspace), effective Mordell (Shafarevich), Vojta and more, a couple of days after GRH. Per Grok only Lean statements are posted so far, proofs promised; find the Lean archive and say exactly what is public. Not a watched problem: the abc conjecture is a candidate for the watch list. SERIOUS (primary claim), not verified.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "b8185482e3f6",
+    "date": "2026-12-09",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "x",
+    "url": "https://x.com/Sam_McCandlish/status/2130348692603597277",
+    "title": "Post on X by @Sam_McCandlish",
+    "summary": "From Grok's X scan, post checked (Sam McCandlish, Anthropic, 2026-12-08): expanded cybersecurity safeguards for Fable 5.2, Opus 5.5 and Mythos 5.2, and a usage-policy update to stop Claude being used to advance methods to break the cryptography the world's infrastructure depends on. Find the policy text on anthropic.com. Evidence for the existing ECDLP/RSA inferences (labs treat the capability as real), not a break; no riskDelta.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "1df7b4f62354",
+    "date": "2026-12-09",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/VitalikButerin/status/2129619575419617493",
+    "title": "Post on X by @VitalikButerin",
+    "summary": "From Grok's X scan, post checked (Vitalik Buterin, 2026-12-06), on the BN254 warning: \"Even without any new attacks, bn254 already is down to only ~78 bits of security\", and \"no one with direct knowledge is yet willing to come out and say useful things directly\". Grok adds that he mentions whisper-network talk of further elliptic-curve weakenings (possibly ~60 bits for BN254): not visible in the part of the post I could read, check before using. Add as evidence to the pairings/ECDLP watchFor entries; the pairings page cites ~100 bits from the IETF draft, so note the 78-bit figure as Vitalik's.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "73f78ca04604",
+    "date": "2026-12-09",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.11775",
+    "title": "The integral Hodge conjecture for one-cycles on rationally connected varieties",
+    "summary": "We prove the integral Hodge conjecture for one-cycles on smooth projective rationally connected complex varieties in every dimension,including torsion classes.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b1a2180b2297",
+    "date": "2026-12-09",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.12869",
+    "title": "Resolving the Hardness of Approximation Factor for the Euclidean Shortest Vector Problem and More",
+    "summary": "For each fixed $0<\\varepsilon<1/2$, we show that approximating the Euclidean Shortest Vector Problem within a factor of $n^{1/2-\\varepsilon}$ is $\\mathsf{NP}$-hard under deterministic polynomial-time many-one reductions, where $n$ is the dimension of the square integer basis. More generally, for every fixed $1\\le p\\le\\infty$, we obtain a factor of $n^{\\max\\{1/p, 1/2\\}-\\varepsilon}$ for each fixed…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bdfafea8a897",
+    "date": "2026-12-09",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.13007",
+    "title": "On the sharp $L^2$ threshold and non-uniqueness in subcritical Besov spaces for the 1-D compressible Navier-Stokes equations",
+    "summary": "We prove the non-uniqueness of weak solutions $ (\\rho,m)\\in C\\bigl([0,T];C^\\alpha(\\mathbb T)\\bigr) \\times C\\bigl([0,T];B^{-\\theta}_{\\infty,1}(\\mathbb T)\\bigr) \\cap C\\bigl([0,T];L^{2-\\zeta}_x(\\mathbb T)\\bigr) $ to the one-dimensional compressible Navier--Stokes equations in subcritical Besov spaces with $0<\\alpha,\\theta, \\zeta<1$ . By employing Littlewood--Paley theory and a singular convex…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d33107757c1d",
+    "date": "2026-12-09",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.13246",
+    "title": "Convergence to Euler flow for a compressible fluid coupled to a rigid body with Navier-slip condition",
+    "summary": "The aim of this work is to study the low Mach number and vanishing viscosity limits of the three-dimensional compressible Navier-Stokes equations coupled to the motion of a rigid body. The fluid satisfies the Navier-slip boundary condition on the body surface, while the rigid body evolves according to Newton's laws driven by the fluid stresses. Using the unique local strong solution of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "913cfd5be2e6",
+    "date": "2026-12-09",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.13563",
+    "title": "Fast and efficient algorithm for scalable atomic rearrangement using lightweight convolutional neural networks",
+    "summary": "Atomic rearrangement is crucial for scaling up neutral-atom arrays for quantum computing and simulation. Notably, recently proposed implementations of Shor's algorithm require tens of thousands of reconfigurable qubits. However, path optimization and its computational cost remain challenging in scaling up atom arrays. Here, we develop an atomic rearrangement algorithm based on a convolutional…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dc20b4ae2d33",
+    "date": "2026-12-09",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.13694",
+    "title": "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies",
+    "summary": "Shor's algorithm for the discrete logarithm problem splits into a pre-key phase, in which the quantum computer is primed given a description and a generator of the group, and a post-key phase that depends on the target public key. In this work, we show how to distribute the recovery of an $m$-bit private key across a sufficiently large network of primed quantum computers to reduce the post-key…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ce9b8c89f4ec",
+    "date": "2026-12-09",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.12033",
+    "title": "Bounded Linear Operators Without Non-Trivial Closed Invariant Subspaces on $L^{p}(\\mathbb{N}\\times[0,1),\\mathbb{C})$ for $1<p<\\infty$",
+    "summary": "We construct, for every $1 < p < \\infty$, a bounded linear operator $T$ of norm at most $1$ on the complex Lebesgue space $L^{p}(\\mathbb{N}\\times[0,1),\\mathbb{C})$ whose only closed invariant subspaces are $\\{0\\}$ and the whole space. This generalizes the recent Hilbert-space ($\\ell^{2}$) counterexample of Anthropic (2026) to all reflexive Lebesgue spaces $1 < p < \\infty$, recovering the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6fce6b156f34",
+    "date": "2026-12-09",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2603.10241",
+    "title": "On the discrete convolution of the Liouville and M\\\"obius functions",
+    "summary": "In this article we study some properties of the discrete convolution of the Liouville function $S(n):=\\sum_{m_{1}+m_{2}=n}\\lambda\\left(m_{1}\\right)\\lambda\\left(m_{2}\\right)$, which is a Goldbach-type counting function of representations. In particular, using the general approach introduced in a recent paper \\cite{CGZ}, we will give an explicit formula for weighted averages of $S(n)$ with general…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "92a41a0c8107",
+    "date": "2026-12-09",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.31585",
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "summary": "Most resource estimates for Shor's algorithm on 256-bit elliptic curves describe one long run per attempt, and the spacetime volume of that run, its peak number of logical qubits times its Toffoli count, sets its logical-error budget. Eker{\\aa}'s tradeoff shrinks each run by using more runs, but how far it can shrink the largest run, and at what circuit cost, has not been determined. Taking…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a4039386cd5d",
+    "date": "2026-12-09",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2603.20396",
+    "title": "Compression is all you need: Modeling Mathematics",
+    "summary": "Human mathematics (HM), the mathematics humans discover and value, is a vanishingly small subset of formal mathematics (FM), the totality of all valid deductions. We argue that HM is distinguished by its compressibility through hierarchically nested definitions and theorems. We model this compression with monoids. A deduction is a string of primitive symbols. A definition or theorem is a named…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "aa602a23ed08",
     "date": "2026-12-08",
     "problems": [

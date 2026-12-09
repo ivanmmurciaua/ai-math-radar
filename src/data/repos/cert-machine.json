@@ -1,7 +1,7 @@
 {
   "repo": "carlostoledo1891/cert-machine",
-  "sha": "f4662d6e786f4d7dc667e2e46be7a1c585ee47fd",
-  "fetchedAt": "2026-12-08T18:44:54.756Z",
+  "sha": "39aae2a78b65db2c18f1006f6cf76662aa35020f",
+  "fetchedAt": "2026-12-09T08:23:46.175Z",
   "license": "MIT",
   "problems": {
     "riemann": {
@@ -13,7 +13,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "SiegelZeros",
@@ -21,7 +21,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "DirichletSevenEighths",
@@ -29,7 +29,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "HeckeSevenEighths",
@@ -37,7 +37,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "alpoge-grh",
@@ -45,7 +45,7 @@
           "verdict": "PARTIAL",
           "why": "12 CERTIFIED, 1 COMPUTED, 4 REFUSED. REFUSED checks there were stopped on cost or memory, not failed; see the record.",
           "date": "2026-11-20",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/alpoge-grh-lean.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/alpoge-grh-lean.json"
         }
       ]
     },
@@ -58,7 +58,7 @@
           "verdict": "REFUSED",
           "why": "the job ended (failure) in the step \"comparator, Lean's kernel and nanoda\" without uploading a result: the runner terminated it (GitHub: Process completed with exit code 143.)",
           "date": "2026-10-27",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel-7ef5c0cc.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel-7ef5c0cc.json"
         }
       ]
     },
@@ -71,7 +71,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "NavierStokesVelocity",
@@ -79,7 +79,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "NavierStokesAlternating",
@@ -87,7 +87,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "SolenoidalSheetPrograms",
@@ -95,7 +95,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "BalancedBoxRouting",
@@ -103,7 +103,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "BalancedThreeStack",
@@ -111,7 +111,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "navier-stokes-openai-2026",
@@ -132,7 +132,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "MatrixFields",
@@ -140,7 +140,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         }
       ]
     },
@@ -153,7 +153,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "ListHadwiger",
@@ -161,7 +161,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         }
       ]
     },
@@ -174,7 +174,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         }
       ]
     },
@@ -187,7 +187,7 @@
           "verdict": "REFUSED",
           "why": "the job ended (failure) in the step \"comparator, Lean's kernel and nanoda\" without uploading a result: the runner terminated it (GitHub: Process completed with exit code 143.)",
           "date": "2026-10-27",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel-7ef5c0cc.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel-7ef5c0cc.json"
         },
         {
           "id": "eth-openai-378",
@@ -264,7 +264,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
           "date": "2026-11-09",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "OptimalMaxCut",
@@ -272,7 +272,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
           "date": "2026-11-09",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "VertexCover",
@@ -280,7 +280,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
           "date": "2026-11-09",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "MinUncut",
@@ -288,7 +288,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
           "date": "2026-11-09",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         },
         {
           "id": "DirectedFeedback",
@@ -296,7 +296,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; Lean's kernel and nanoda d0a02cc5 + 1 GiB (amendment 18) both accept",
           "date": "2026-11-09",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         }
       ]
     },
@@ -309,7 +309,7 @@
           "verdict": "CERTIFIED",
           "why": "Comparator exit 0; nanoda and Lean's kernel both accept",
           "date": "2026-10-10",
-          "url": "https://github.com/carlostoledo1891/cert-machine/blob/f4662d6e786f4d7dc667e2e46be7a1c585ee47fd/certs/openai-math-kernel.json"
+          "url": "https://github.com/carlostoledo1891/cert-machine/blob/39aae2a78b65db2c18f1006f6cf76662aa35020f/certs/openai-math-kernel.json"
         }
       ]
     }
