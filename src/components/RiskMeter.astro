@@ -2,8 +2,18 @@
 import { riskBand } from './labels';
 import { url } from './url';
 /** Gauge for "how likely is this to break soon" (0–100). */
-interface Props { value: number; note?: string; detail?: string; compact?: boolean }
-const { value, note, detail, compact = false } = Astro.props;
+interface Props { value: number; note?: string; detail?: string; compact?: boolean; scenarios?: { to: number; label: string }[] }
+const { value, note, detail, compact = false, scenarios = [] } = Astro.props;
+// Page gauges with watchFor show where each scenario would put the gauge: one marker per distinct target.
+const groups = new Map<number, string[]>();
+if (!compact) for (const s of scenarios) if (s.to !== value) groups.set(s.to, [...(groups.get(s.to) ?? []), s.label]);
+const marks = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([to, labels]) => ({
+  to, up: to > value, color: riskBand(to).color,
+  caption: labels[0] + (labels.length > 1 ? ` +${labels.length - 1}` : ''),
+  title: labels.join('\n'),
+}));
+const nowAbove = marks.some((m) => Math.abs(m.to - value) < 9);
+const edge = (to: number) => (to >= 92 ? 'r' : to <= 8 ? 'l' : 'c');
 const { word, color } = riskBand(value);
 // Compact gauges live inside card links (ProblemCard): a nested <a> would make the browser split the card,
 // so only the full gauge links to the legend.
@@ -12,7 +22,18 @@ const { word, color } = riskBand(value);
   <div class="head">{compact
     ? <span class="eyebrow">Break risk</span>
     : <a class="eyebrow" href={url('/#legend')} title="How to read the gauge and the labels">Break risk ⓘ</a>}<span class="mono" style={`color:${color}`}>{value} · {word}</span></div>
-  <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
+  {marks.length > 0
+    ? <div class:list={['track', { above: nowAbove }]}>
+        <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>
+        {marks.map((m) => <span class="tick" style={`left:${m.to}%;background:${m.color}`} title={m.title}></span>)}
+        <span class="dot" style={`left:${value}%;background:${color}`}></span>
+        <div class="nums" aria-hidden="true">
+          {marks.map((m) => <span class={`num e-${edge(m.to)}`} style={`left:${m.to}%;color:${m.color}`}>{m.up ? '▲' : '▼'}{m.to}</span>)}
+          <span class={`num now e-${edge(value)}`} data-above={nowAbove} style={`left:${value}%`}>now</span>
+        </div>
+      </div>
+    : <div class="bar"><span style={`width:${value}%;background:${color}`}></span></div>}
+  {marks.length > 0 && <ul class="caps">{marks.map((m) => <li title={m.title}><b style={`color:${m.color}`}>{m.up ? '▲' : '▼'} {m.to}</b> if {m.caption}</li>)}</ul>}
   {!compact && note && <p class="muted note">{note}</p>}
   {!compact && detail && <details class="detail"><summary>Why this number</summary><p class="muted">{detail}</p></details>}
 </div>
@@ -21,6 +42,20 @@ const { word, color } = riskBand(value);
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .bar { height: 6px; background: var(--bg-3); border-radius: 99px; overflow: hidden; }
   .bar span { display: block; height: 100%; border-radius: 99px; }
+  .track { position: relative; height: 6px; margin-bottom: 1.15rem; }
+  .track .bar { position: absolute; inset: 0; }
+  .tick { position: absolute; top: -4px; width: 2px; height: 14px; border-radius: 1px; transform: translateX(-1px); opacity: .9; }
+  .dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid var(--bg, #0b0d12); box-sizing: border-box; }
+  .nums { position: absolute; left: 0; right: 0; top: 12px; font-family: var(--mono); font-size: .68rem; line-height: 1; }
+  .num { position: absolute; white-space: nowrap; }
+  .num.e-c { transform: translateX(-50%); }
+  .num.e-r { transform: translateX(-100%); }
+  .num.now { color: var(--muted); }
+  /* a marker close to "now" would collide with its number: the "now" label moves up above the bar */
+  .track.above { margin-top: 1rem; }
+  .num.now[data-above="true"] { top: -34px; }
+  .caps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .15rem 1rem; font-size: .72rem; color: var(--muted); }
+  .caps b { font-family: var(--mono); font-weight: 600; }
   .note { margin: .2rem 0 0; font-size: .85rem; }
   .detail summary { cursor: pointer; font-size: .8rem; color: var(--accent-2); }
   .detail p { font-size: .85rem; margin: .4rem 0 0; }

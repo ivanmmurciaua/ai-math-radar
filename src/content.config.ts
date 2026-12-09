@@ -24,10 +24,18 @@ const problems = defineCollection({
     // so we wait for W; if W happens, the gauge moves as `then` says. Nothing moves before W.
     watchFor: z.array(z.object({
       inference: z.string().max(200),        // what we infer today, e.g. "the weakness hits curves of 256 bits or less"
-      because: z.array(z.object({ text: z.string().max(200), url: z.string().url().optional() })).min(1),
+      label: z.string().max(40),             // short scenario name, e.g. "P-256 / secp256k1 named"
+      waitShort: z.string().max(32),         // what we wait for, a few words, e.g. "a named curve"
+      to: z.number().min(0).max(100),        // the page gauge if the scenario happens (the current value if it does not move)
+      because: z.array(z.object({
+        text: z.string().max(200),
+        url: z.string().url().optional(),
+        stance: z.enum(['for', 'against']).default('for'), // argues for or against the inference
+      })).min(1),
       awaiting: z.string().max(200),         // W: what would confirm it
       then: z.string().max(160),             // the move if W happens, e.g. "P-256 and secp256k1 to 85"
       variants: z.array(z.string()).default([]), // variant names it would move (marked in the table)
+      variantTo: z.record(z.string(), z.number()).optional(), // variant name -> its risk if the scenario happens
     })).default([]),
     // Concrete variants of the problem (curves, key sizes, parameter sets) whose risk differs
     variants: z.array(z.object({
