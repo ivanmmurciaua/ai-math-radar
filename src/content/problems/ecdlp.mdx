@@ -32,6 +32,8 @@ watchFor:
         url: "https://www.anthropic.com/news/joint-statement-cryptography"
       - text: "New York Times via Decrypt (2026-12-07, unnamed sources): some call the attack practical and not needing a quantum computer"
         url: "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
+      - text: "Anthropic's Usage Policy, effective 2026-12-08, bars using Claude to develop new or improved methods to break widely deployed cryptography or the math problems it relies on; no scheme named"
+        url: "https://www.anthropic.com/legal/aup"
     awaiting: "the attack in a paper or an official statement"
     then: "curves of 256 bits or less to 85; P-384 to 60"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)", "P-384 (secp384r1)"]
@@ -48,6 +50,8 @@ watchFor:
     because:
       - text: "Ethereum Foundation warning, signed by Justin Drake and Antonio Sanso (2026-12-06)"
         url: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
+      - text: "Vitalik Buterin on X: even without new attacks BN254 is down to about 78 bits, and no one with direct knowledge will yet say more (2026-12-06; his figure, below the IETF draft's ~100)"
+        url: "https://x.com/VitalikButerin/status/2129619575419617493"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken"
     variants: ["BN254 (alt_bn128)"]
