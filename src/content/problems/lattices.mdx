@@ -126,23 +126,26 @@ import LatticesViz from '../../components/viz/LatticesViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/lattices.json';
 
+<div id="viz">
 <LatticesViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
-Imagine an endless grid of dots, and a hidden secret that you can only read if you find the dot closest to a given spot. With a good ruler, the grid is easy to read. With a bad, tilted ruler, the very same grid looks like a mess and the answer is hard to find.
+Imagine an endless grid of dots, and a hidden secret that you can only read if you find the dot closest to a given spot. With a good ruler, the grid is easy to read. <SeeIt tab="cvp" preset="good" /> With a bad, tilted ruler, the very same grid looks like a mess and the answer is hard to find. <SeeIt tab="cvp" preset="bad" />
 
-The new locks that protect messages from future quantum computers work like this, in hundreds of dimensions and with a little random noise on top. Nobody knows a fast way to undo them.
+The new locks that protect messages from future quantum computers work like this, in hundreds of dimensions and with a little random noise on top. <SeeIt tab="lwe" preset="noisy" /> Nobody knows a fast way to undo them.
 
-In 2026, a Claude research model found a quantum recipe that, on paper, is much faster than anyone had shown for one version of this problem. But the recipe is so huge that no real machine could run it at today's sizes. It is like a map that proves a road exists, when the road is longer than the universe. Nothing is broken. A safety argument people relied on just got weaker.
+In 2026, a Claude research model found a quantum recipe that, on paper, is much faster than anyone had shown for one version of this problem. But the recipe is so huge that no real machine could run it at today's sizes. It is like a map that proves a road exists, when the road is longer than the universe. <SeeIt tab="galactic" preset="galactic" /> Nothing is broken. A safety argument people relied on just got weaker.
   </Level>
 
   <Level id="eli18">
-A lattice is the set of all integer combinations of a few vectors. In 2D, picture graph paper that has been stretched and slanted: the corners of the cells form a lattice. You can describe the same lattice with many different sets of vectors (bases). A good basis is short and nearly perpendicular, and with it a question like "which lattice point is closest to this spot?" is easy. A bad basis is long and nearly parallel, and with it the same question seems hopeless. In hundreds of dimensions, nobody knows how to turn a bad basis into a good one quickly.
+A lattice is the set of all integer combinations of a few vectors. In 2D, picture graph paper that has been stretched and slanted: the corners of the cells form a lattice. You can describe the same lattice with many different sets of vectors (bases). A good basis is short and nearly perpendicular, and with it a question like "which lattice point is closest to this spot?" is easy. <SeeIt tab="cvp" preset="good" /> A bad basis is long and nearly parallel, and with it the same question seems hopeless. <SeeIt tab="cvp" preset="bad" /> In hundreds of dimensions, nobody knows how to turn a bad basis into a good one quickly.
 
-Learning with errors (LWE), introduced by Oded Regev in 2005, wraps this in algebra. A secret vector $s$ is hidden. You are given many equations $\langle a_i, s\rangle + e_i = b_i \pmod q$, where each $e_i$ is a small random error. Without the errors, Gaussian elimination recovers $s$ at once. With them, every step of the elimination blows the errors up, and recovering $s$ amounts to finding the closest lattice point to a noisy one. Regev also proved that being able to do this on average would solve hard lattice problems in the worst case, which is rare in cryptography: usually you only hope that random instances are hard. Ajtai had proved the first connection of this kind in 1996.
+Learning with errors (LWE), introduced by Oded Regev in 2005, wraps this in algebra. A secret vector $s$ is hidden. You are given many equations $\langle a_i, s\rangle + e_i = b_i \pmod q$, where each $e_i$ is a small random error. Without the errors, Gaussian elimination recovers $s$ at once. <SeeIt tab="lwe" preset="noiseless" /> With them, every step of the elimination blows the errors up, <SeeIt tab="lwe" preset="noisy" /> and recovering $s$ amounts to finding the closest lattice point to a noisy one. Regev also proved that being able to do this on average would solve hard lattice problems in the worst case, which is rare in cryptography: usually you only hope that random instances are hard. Ajtai had proved the first connection of this kind in 1996.
 
 Why is it believed to be quantum-safe? Shor's algorithm breaks factoring and discrete logarithms because they have a hidden periodic structure. No such structure is known for lattices, and the best known attacks, classical or quantum, take exponential time. The standards ML-KEM (FIPS 203, key exchange) and ML-DSA (FIPS 204, signatures) use the module version of LWE, which is faster and smaller. NIST standardized them in 2024.
 
@@ -152,7 +155,7 @@ What changed in 2026: a set of four papers in anthropics/formal-math, whose resu
 
 A different 2026 result points the other way. In August 2026 OpenAI showed that the closest vector problem (CVP) is NP-hard to approximate even within a factor $n^{1/400}$, where $n$ is the dimension. That is evidence that lattice problems are hard, not an attack. It is not about the problem the standards use, though: ML-KEM and ML-DSA rely on average-case problems with small noise, not on worst-case NP-hardness of CVP.
 
-What did not change: the algorithm is galactic. The bound has the rank in the exponent to the eighth power and an unspecified constant, and it only holds asymptotically. The authors say it is not practical for the ML-KEM and ML-DSA parameters. The standards are not broken, but the neat argument that they rest on a problem that is hard for large sizes is now in doubt.
+What did not change: the algorithm is galactic. The bound has the rank in the exponent to the eighth power and an unspecified constant, and it only holds asymptotically. <SeeIt tab="galactic" preset="tiny-constant" /> The authors say it is not practical for the ML-KEM and ML-DSA parameters. The standards are not broken, but the neat argument that they rest on a problem that is hard for large sizes is now in doubt.
   </Level>
 
   <Level id="tech">

@@ -82,16 +82,19 @@ import HawkViz from '../../components/viz/HawkViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/hawk.json';
 
+<div id="viz">
 <HawkViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
-Imagine a huge sheet of graph paper with a dot at every crossing. You hold a secret: a pair of short, perfectly square rulers that measure the paper easily. To show everyone you own them, you publish a long list of numbers that describes your rulers' shape, but only through the ugly tilted rulers they could be rewritten as. Anyone who could turn the ugly description back into the neat square rulers would own your secret.
+Imagine a huge sheet of graph paper with a dot at every crossing. You hold a secret: a pair of short, perfectly square rulers that measure the paper easily. <SeeIt tab="lip" preset="solved" /> To show everyone you own them, you publish a long list of numbers that describes your rulers' shape, but only through the ugly tilted rulers they could be rewritten as. <SeeIt tab="lip" preset="scrambled" /> Anyone who could turn the ugly description back into the neat square rulers would own your secret.
 
-HAWK is a way of signing messages with this trick. It was quick, and its signatures were small. In 2026 an AI found that the ugly description leaks a hidden symmetry. Using it, the job of finding the square rulers is about as hard as a problem half the size. The designers had counted on the bigger problem, so on their own scale the lock was much weaker than promised, and they took the scheme off the table the next day.
+HAWK is a way of signing messages with this trick. It was quick, and its signatures were small. In 2026 an AI found that the ugly description leaks a hidden symmetry. Using it, the job of finding the square rulers is about as hard as a problem half the size. <SeeIt tab="cost" preset="attack" /> The designers had counted on the bigger problem, so on their own scale the lock was much weaker than promised, and they took the scheme off the table the next day. <SeeIt tab="timeline" preset="withdrawn" />
 
 Weaker does not mean open. Picking this lock still takes a number of steps that no real computer can do. It simply takes far fewer steps than the lock was meant to need.
 </Level>
@@ -99,11 +102,11 @@ Weaker does not mean open. Picking this lock still takes a number of steps that 
 <Level id="eli18">
 A lattice is every integer combination of some basis vectors. The simplest lattice is $\mathbb{Z}^n$, the integer grid. Take a basis written as the columns of a matrix $U$ with integer entries and determinant $\pm 1$ (a unimodular matrix). Its columns generate exactly the same grid, just described in a slanted way. The Gram matrix $Q = U^{\top}U$ records the lengths and angles of those columns. This is the public key of HAWK, and $U$ is the secret key. Recovering any $U'$ with $U'^{\top}U' = Q$ is the Lattice Isomorphism Problem (LIP) for $\mathbb{Z}^n$: find a way to see the slanted description as the plain grid.
 
-In two dimensions this is easy. The first tab above lets you scramble a basis of $\mathbb{Z}^2$ and then undo it with Lagrange-Gauss reduction, which repeatedly subtracts the best integer multiple of the shorter vector from the longer one, like the Euclidean algorithm. In hundreds of dimensions no such shortcut is known, and the best attacks use lattice reduction (BKZ), whose cost grows exponentially with a block size $\beta$.
+In two dimensions this is easy. The first tab above lets you scramble a basis of $\mathbb{Z}^2$ and then undo it with Lagrange-Gauss reduction <SeeIt tab="lip" preset="solved" />, which repeatedly subtracts the best integer multiple of the shorter vector from the longer one, like the Euclidean algorithm. In hundreds of dimensions no such shortcut is known, and the best attacks use lattice reduction (BKZ), whose cost grows exponentially with a block size $\beta$.
 
 Signing is where $\mathbb{Z}^n$ pays off. To sign, you hash the message to a target point and use your good basis to sample a lattice point close to it. Sampling Gaussian points of $\mathbb{Z}^n$ is easy, so signing needs no floating-point arithmetic and no rejection sampling. The designers reported signing about four times faster than Falcon and signatures about 15% smaller (abstract of ePrint 2022/1155). HAWK was one of 9 schemes in round 3 of NIST's additional signature process.
 
-What happened in 2026: on 2026-07-28 Anthropic published a key-recovery attack that was found with Claude. It uses a hidden symmetry of the key lattice, the Galois map $\zeta \mapsto -\zeta$ on the cyclotomic ring, to turn key recovery for a scheme of degree $n$ into shortest-vector problems in dimension about $n/2$, instead of about $n$. The second tab shows the effect on cost: a halving of the block size is a large drop in the exponent. For HAWK-512 the estimated cost goes from about $2^{150}$ to about $2^{108}$ gates, and for HAWK-1024 from about $2^{288}$ to $2^{182}$. The designers withdrew HAWK the next day.
+What happened in 2026: on 2026-07-28 Anthropic published a key-recovery attack that was found with Claude. It uses a hidden symmetry of the key lattice, the Galois map $\zeta \mapsto -\zeta$ on the cyclotomic ring, to turn key recovery for a scheme of degree $n$ into shortest-vector problems in dimension about $n/2$, instead of about $n$. The second tab shows the effect on cost: a halving of the block size is a large drop in the exponent. <SeeIt tab="cost" preset="attack" /> For HAWK-512 the estimated cost goes from about $2^{150}$ to about $2^{108}$ gates, and for HAWK-1024 from about $2^{288}$ to $2^{182}$. The designers withdrew HAWK the next day. <SeeIt tab="timeline" preset="withdrawn" />
 
 Falcon and ML-DSA are not affected, according to the announcement on the NIST mailing list and the paper's appendix on Falcon. The attack needs HAWK's public Gram matrix and a determinant-1 secret basis; Falcon publishes neither.
 </Level>

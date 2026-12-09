@@ -122,19 +122,22 @@ import IsogeniesViz from '../../components/viz/IsogeniesViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/isogenies.json';
 
+<div id="viz">
 <IsogeniesViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
 
-Imagine a huge city of identical-looking rooms. Every room has exactly three doors, and the doors lead to other rooms in a tangled way. I walk a secret route of a few hundred steps and tell you only the room where I ended up and the room where I started. To work out my route you would have to find a path between the two rooms in a city with more rooms than atoms in the universe, and the tangle is built so that nothing guides you.
+Imagine a huge city of identical-looking rooms. Every room has exactly three doors, and the doors lead to other rooms in a tangled way. <SeeIt tab="graph" preset="walk" /> I walk a secret route of a few hundred steps and tell you only the room where I ended up and the room where I started. To work out my route you would have to find a path between the two rooms <SeeIt tab="graph" preset="game" /> in a city with more rooms than atoms in the universe, and the tangle is built so that nothing guides you.
 
 That is isogeny-based cryptography. The rooms are special curves, the doors are maps between them, and the secret is a walk.
 
-In 2022 one of these locks, SIKE, was opened in an hour on a laptop. It was not because walking got easier. The lock handed out a few extra hints about how the secret walk behaved, and mathematicians found a clever way to read the route from those hints. The locks that do not give hints, such as CSIDH and SQIsign, were not touched by that trick. In 2026 someone found a faster way to wander the city in general, but it needs an enormous amount of memory and nothing is broken yet.
+In 2022 one of these locks, SIKE, was opened in an hour on a laptop. It was not because walking got easier. The lock handed out a few extra hints about how the secret walk behaved, and mathematicians found a clever way to read the route from those hints. <SeeIt tab="sidh" preset="sidh" /> The locks that do not give hints, such as CSIDH and SQIsign, were not touched by that trick. <SeeIt tab="sidh" preset="sqisign" /> In 2026 someone found a faster way to wander the city in general, but it needs an enormous amount of memory and nothing is broken yet.
 
 </Level>
 
@@ -142,15 +145,15 @@ In 2022 one of these locks, SIKE, was opened in an hour on a laptop. It was not 
 
 An elliptic curve is a curve like $y^2 = x^3 + ax + b$ whose points can be added (see the elliptic-curve discrete logarithm page of this site, which explains the addition and the finite-field version). An isogeny is a map $\varphi: E \to E'$ between two elliptic curves, given by rational functions, that sends the zero to the zero and so respects addition: $\varphi(P + Q) = \varphi(P) + \varphi(Q)$. Its kernel is a finite subgroup, and the size of that kernel is the degree of the isogeny. For each subgroup there is one isogeny (up to isomorphism), so a curve has exactly $\ell + 1$ isogenies of prime degree $\ell$: with $\ell = 2$, three of them.
 
-Now take the supersingular curves over a prime field's extension $\mathbb{F}_{p^2}$. There are about $p/12$ of them. Make a graph whose nodes are those curves (identified by their $j$-invariant, a number in $\mathbb{F}_{p^2}$ that names the curve) and with an edge for each $\ell$-isogeny. Every node has $\ell + 1$ neighbours. This graph is an expander: a random walk spreads out over it in about $\log p$ steps, so a walk of a few hundred steps lands on an essentially random curve. The first tab above builds this graph for real for small $p$, using the modular polynomial $\Phi_2$ to find the three neighbours of each node.
+Now take the supersingular curves over a prime field's extension $\mathbb{F}_{p^2}$. There are about $p/12$ of them. Make a graph whose nodes are those curves (identified by their $j$-invariant, a number in $\mathbb{F}_{p^2}$ that names the curve) and with an edge for each $\ell$-isogeny. Every node has $\ell + 1$ neighbours. This graph is an expander: a random walk spreads out over it in about $\log p$ steps, so a walk of a few hundred steps lands on an essentially random curve. The first tab above builds this graph for real for small $p$, using the modular polynomial $\Phi_2$ to find the three neighbours of each node. <SeeIt tab="graph" preset="walk" />
 
-The hard problem: given two curves in this graph, find a path between them. For $p$ of hundreds of bits the graph has far too many nodes to explore. The idea first appeared as a hash function (Charles, Goren and Lauter, 2006): the message bits choose which door to take, and a collision would be two paths between the same curves.
+The hard problem: given two curves in this graph, find a path between them. <SeeIt tab="graph" preset="game" /> For $p$ of hundreds of bits the graph has far too many nodes to explore. The idea first appeared as a hash function (Charles, Goren and Lauter, 2006): the message bits choose which door to take, and a collision would be two paths between the same curves.
 
 The key exchange SIDH (De Feo, Jao and Plût, 2011) went further: Alice walks a secret path and publishes the end curve, plus where her isogeny sends a few fixed points of a torsion subgroup. Those extra points are what lets Bob, who walked a different path of a different degree, complete the shared secret. They are also what killed it. In July 2022 Castryck and Decru used them, via Kani's criterion on isogenies out of products of curves, to recover the secret classically. SIKE, the NIST candidate built on SIDH and then in round 4 as an alternate, was out of the race within weeks.
 
-What survived is the schemes that do not publish those points. CSIDH publishes only a curve, SQIsign only a curve and signatures, and the 2022 papers say their attack does not apply to either. Page 2 of the visualization shows the difference.
+What survived is the schemes that do not publish those points. CSIDH publishes only a curve, SQIsign only a curve and signatures, and the 2022 papers say their attack does not apply to either. Page 2 of the visualization shows the difference. <SeeIt tab="sidh" preset="csidh" />
 
-2026 changed the picture again. Wesolowski gave a heuristic algorithm that finds paths in about $p^{1/3}$ time and memory, where the best known cost had been about $p^{1/2}$. The memory is the catch: it needs as much memory as time, which in practice means a time-memory tradeoff, and the SQIsign team writes that, with memory accounted for, a full factor-3/2 increase of its parameters would be an overreaction, so it chose a middle path. SQIsign's v3.0 specification revised its parameters, and its public key and signature grew from 65 and 148 bytes to 83 and 200 bytes at level I (third tab).
+2026 changed the picture again. Wesolowski gave a heuristic algorithm that finds paths in about $p^{1/3}$ time and memory, where the best known cost had been about $p^{1/2}$. The memory is the catch: it needs as much memory as time, which in practice means a time-memory tradeoff, and the SQIsign team writes that, with memory accounted for, a full factor-3/2 increase of its parameters would be an overreaction, so it chose a middle path. SQIsign's v3.0 specification revised its parameters, and its public key and signature grew from 65 and 148 bytes to 83 and 200 bytes at level I (third tab). <SeeIt tab="sizes" preset="log" />
 
 </Level>
 

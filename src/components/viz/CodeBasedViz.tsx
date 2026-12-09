@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'hamming' | 'mceliece' | 'sizes';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -120,9 +124,15 @@ function BitButton({ value, on, onClick, color, title }: { value: number; on?: b
 }
 
 /* ───────────── Tab 1: Hamming code, syndrome decoding ───────────── */
-function HammingView(): ReactElement {
+function HammingView({ preset }: { preset: Preset }): ReactElement {
   const [msg, setMsg] = useState<Vec>([1, 0, 1, 1]);
   const [err, setErr] = useState<Vec>([0, 0, 0, 0, 0, 0, 0]);
+  // presets from a "see it" link: one flipped bit that gets repaired, or two flips that are too many
+  useEffect(() => {
+    if (!preset || preset.tab !== 'hamming') return;
+    setMsg([1, 0, 1, 1]);
+    setErr(preset.name === 'two-flips' ? [0, 0, 1, 0, 0, 1, 0] : [0, 0, 1, 0, 0, 0, 0]);
+  }, [preset]);
   const code = useMemo(() => vecMat(msg, G), [msg]);
   const received = useMemo(() => xor(code, err), [code, err]);
   const dec = useMemo(() => hammingDecode(received), [received]);
@@ -131,6 +141,10 @@ function HammingView(): ReactElement {
   const ok = bits(recovered) === bits(msg);
   return (
     <div>
+      <Says
+        see="A short message of four bits, padded with three extra check bits. A flipped bit (the red one) sneaks in on the way, and a repair step tries to fix it."
+        tryThis="Click one error bit and watch the repair put it right. Then click a second error bit and notice the repair now gets it wrong."
+      />
       <div style={S.row}>
         <span style={S.tag}>message m</span>
         {msg.map((b, i) => (
@@ -211,10 +225,16 @@ function makeKey(seed: number): { S: Mat; Sinv: Mat; perm: number[]; Pm: Mat; pu
   return { S, Sinv: Sinv!, perm, Pm, pub };
 }
 
-function McElieceView(): ReactElement {
+function McElieceView({ preset }: { preset: Preset }): ReactElement {
   const [seed, setSeed] = useState(7);
   const [msg, setMsg] = useState<Vec>([1, 0, 1, 1]);
   const [errPos, setErrPos] = useState(2);
+  // presets from a "see it" link: the starting key, or a freshly shaken one with the error somewhere else
+  useEffect(() => {
+    if (!preset || preset.tab !== 'mceliece') return;
+    setMsg([1, 0, 1, 1]);
+    if (preset.name === 'new-key') { setSeed(12); setErrPos(5); } else { setSeed(7); setErrPos(2); }
+  }, [preset]);
   const key = useMemo(() => makeKey(seed), [seed]);
   const e: Vec = Array.from({ length: 7 }, (_, i) => (i === errPos ? 1 : 0));
   const ct = xor(vecMat(msg, key.pub), e);
@@ -227,6 +247,10 @@ function McElieceView(): ReactElement {
   const ok = bits(back) === bits(msg);
   return (
     <div>
+      <Says
+        see="The secret pattern (left) is shaken by two secret scramblers into a public matrix (right) that looks random. Below, a message is locked with it and then unlocked."
+        tryThis="Press 'new random key' a few times and watch the public matrix change while the message still unlocks. Notice only the owner, who knows the scramblers, can do it."
+      />
       <div style={S.row}>
         <button style={S.btn} onClick={() => setSeed((s) => s + 1)}>new random key (S, P)</button>
         <span style={S.small}>key #{seed}</span>
@@ -280,8 +304,13 @@ const SIZES: Record<'I' | 'V', { name: string; pk: number; ct: number; note: str
   ],
 };
 
-function SizesView(): ReactElement {
+function SizesView({ preset }: { preset: Preset }): ReactElement {
   const [lvl, setLvl] = useState<'I' | 'V'>('I');
+  // presets from a "see it" link: the lighter security level, or the heavier one
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sizes') return;
+    setLvl(preset.name === 'level5' ? 'V' : 'I');
+  }, [preset]);
   const rows = SIZES[lvl];
   const W = 700;
   const left = 150;
@@ -291,6 +320,10 @@ function SizesView(): ReactElement {
   const H2 = rows.length * rowH + 40;
   return (
     <div>
+      <Says
+        see="Bars for how big each lock's public key (blue) and locked message (orange) are. The bars use a stretched scale, so a bar twice as long is many times bigger."
+        tryThis="Look at the blue bar for Classic McEliece next to the others. Then switch the security level and notice the key stays huge while its locked message stays tiny."
+      />
       <div style={S.row}>
         {(['I', 'V'] as const).map((l) => (
           <button key={l} style={{ ...S.btn, ...(lvl === l ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : null) }} onClick={() => setLvl(l)}>
@@ -337,20 +370,26 @@ function SizesView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function CodeBasedViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('hamming');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['hamming', 'mceliece', 'sizes'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['hamming', 'Fix errors with a syndrome'], ['mceliece', 'Toy McEliece'], ['sizes', 'Key and ciphertext sizes']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of code-based cryptography">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of code-based cryptography">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'hamming' && <HammingView />}
-        {mode === 'mceliece' && <McElieceView />}
-        {mode === 'sizes' && <SizesView />}
+        {mode === 'hamming' && <HammingView preset={preset} />}
+        {mode === 'mceliece' && <McElieceView preset={preset} />}
+        {mode === 'sizes' && <SizesView preset={preset} />}
       </div>
     </section>
   );

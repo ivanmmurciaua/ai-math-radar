@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'toy' | 'bls' | 'sec';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -127,7 +131,7 @@ const mulPt = (k: bigint, P: Pt): Pt => ecMul(k, P, P_FIELD);
 
 /* ───────────── Tab 1: bilinearity live ───────────── */
 
-function ToyView(): ReactElement {
+function ToyView({ preset }: { preset: Preset }): ReactElement {
   const [a, setA] = useState(37);
   const [b, setB] = useState(412);
   const [bi, setBi] = useState(0);
@@ -135,6 +139,12 @@ function ToyView(): ReactElement {
   const Q0 = BASE_POINTS[(bi + 1) % NUM_BASE];
   const A = BigInt(a);
   const B = BigInt(b);
+
+  // presets from a "see it" link: the starting numbers, or very different ones on other base points
+  useEffect(() => {
+    if (!preset || preset.tab !== 'toy') return;
+    if (preset.name === 'other-numbers') { setA(999); setB(3); setBi(2); } else { setA(37); setB(412); setBi(0); }
+  }, [preset]);
 
   const res = useMemo(() => {
     const aP = mulPt(A, P0);
@@ -149,6 +159,10 @@ function ToyView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Two secret numbers, a and b, hidden inside two points. A magic box compares the hidden points and gives one answer. Two lines of numbers below must match."
+        tryThis="Move the a and b sliders to anything you like, then press 'Next base points'. Notice the two answers always match, even though the box never sees a or b."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           a = <span style={S.num}>{a}</span>
@@ -201,11 +215,18 @@ function fmtBytes(n: number): string {
   return `${n} bytes`;
 }
 
-function BlsView(): ReactElement {
+function BlsView({ preset }: { preset: Preset }): ReactElement {
   const [n, setN] = useState(4);
   const [seed, setSeed] = useState(1);
   const [tamper, setTamper] = useState(false);
   const [big, setBig] = useState(1000);
+
+  // presets from a "see it" link: many signatures folded into one, or a folded signature that was tampered with
+  useEffect(() => {
+    if (!preset || preset.tab !== 'bls') return;
+    setSeed(1);
+    if (preset.name === 'tamper') { setN(4); setTamper(true); } else { setN(6); setTamper(false); setBig(1000); }
+  }, [preset]);
 
   const sim = useMemo(() => {
     const rows = [];
@@ -230,6 +251,10 @@ function BlsView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A table of signers, each with their own signature, and below it one single combined signature. A check line says whether the combined one is accepted."
+        tryThis="Add signers with the slider and see that the combined signature stays one point. Then press 'Tamper with the aggregate' and watch the check turn into a rejection."
+      />
       <h3 style={S.h3}>Live toy: n signers, one aggregate signature, one equation</h3>
       <div style={S.row}>
         <label style={S.lbl}>
@@ -301,8 +326,13 @@ const BARS: Bar[] = [
   { label: 'BN462', bits: 134, col: GREEN, src: '134 bits (IETF draft)' },
 ];
 
-function SecView(): ReactElement {
+function SecView({ preset }: { preset: Preset }): ReactElement {
   const [quantum, setQuantum] = useState(false);
+  // presets from a "see it" link: the classical bars, or the quantum attacker
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sec') return;
+    setQuantum(preset.name === 'quantum');
+  }, [preset]);
   const W = 640;
   const barH = 30;
   const gap = 14;
@@ -314,6 +344,10 @@ function SecView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Bars showing how many 'bits of safety' each pairing curve is believed to have. Longer is safer. The green dashed line is the usual target of 128."
+        tryThis="Compare the pink BN254 bar with the blue BLS12-381 bar. Then press 'Quantum attacker' and notice that all the bars fade, because none of them holds up."
+      />
       <div style={S.row}>
         <button style={{ ...S.btn, ...(quantum ? null : S.btnOn) }} onClick={() => setQuantum(false)}>Classical attacker</button>
         <button style={{ ...S.btn, ...(quantum ? S.btnOn : null) }} onClick={() => setQuantum(true)}>Quantum attacker (Shor)</button>
@@ -361,20 +395,26 @@ function SecView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function PairingsViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('toy');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['toy', 'bls', 'sec'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['toy', 'Bilinearity, live'], ['bls', 'BLS aggregation'], ['sec', 'Security levels']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of bilinear pairings">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of bilinear pairings">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'toy' && <ToyView />}
-        {mode === 'bls' && <BlsView />}
-        {mode === 'sec' && <SecView />}
+        {mode === 'toy' && <ToyView preset={preset} />}
+        {mode === 'bls' && <BlsView preset={preset} />}
+        {mode === 'sec' && <SecView preset={preset} />}
       </div>
     </section>
   );

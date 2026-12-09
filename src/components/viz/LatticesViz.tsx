@@ -1,6 +1,10 @@
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'cvp' | 'lwe' | 'galactic';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const PINK = '#f472b6';
 const AMBER = '#f59e0b';
@@ -71,12 +75,20 @@ function Arrow({ from, to, color, dashed, label }: { from: V2; to: V2; color: st
   );
 }
 
-function CvpView() {
+function CvpView({ preset }: { preset: Preset }) {
   const [shape, setShape] = useState<Shape>({ theta: 0.3, l1: 1.0, l2: 0.9, ang: 1.5 });
   const [skew, setSkew] = useState(3);
   const [t, setT] = useState<V2>([1.35, 0.7]);
   const svgRef = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
+
+  // presets from a "see it" link: the good ruler (no skew), or a badly tilted one, on the starting lattice
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cvp') return;
+    setShape({ theta: 0.3, l1: 1.0, l2: 0.9, ang: 1.5 });
+    setT([1.35, 0.7]);
+    setSkew(preset.name === 'good' ? 0 : 5);
+  }, [preset]);
 
   const [g1, g2] = useMemo(() => goodBasis(shape), [shape]);
   const v1: V2 = [g1[0] + skew * g2[0], g1[1] + skew * g2[1]];
@@ -142,6 +154,10 @@ function CvpView() {
 
   return (
     <div>
+      <Says
+        see="A grid of dots with a target spot between them. The good ruler (short, straight arrows) and the bad ruler (long, tilted arrows) both try to find the dot nearest the target."
+        tryThis="Drag the skew slider from 0 up to 5 and watch whether the bad ruler still picks the right dot. Notice the good ruler never misses."
+      />
       <div style={S.row} role="group" aria-label="Lattice settings">
         <label style={S.lbl}>
           Bad basis skew m = <span style={S.num}>{skew}</span>
@@ -269,9 +285,15 @@ function makeInstance(seed: number): Inst {
   return { A: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [1, 1, 0, 0], [0, 1, 1, 0]], s: [1, 2, 3, 4], z: [0, 0, 0, 0, 0, 0] };
 }
 
-function LweView() {
+function LweView({ preset }: { preset: Preset }) {
   const [seed, setSeed] = useState(2005);
   const [sigma, setSigma] = useState(1.2);
+  // presets from a "see it" link: no noise at all, or the starting amount of noise
+  useEffect(() => {
+    if (!preset || preset.tab !== 'lwe') return;
+    setSeed(2005);
+    setSigma(preset.name === 'noiseless' ? 0 : 1.2);
+  }, [preset]);
   const inst = useMemo(() => makeInstance(seed), [seed]);
 
   const e = inst.z.map((z) => Math.round(sigma * z));
@@ -284,6 +306,10 @@ function LweView() {
 
   return (
     <div>
+      <Says
+        see="A table of equations whose answers were nudged by tiny random errors. A solver tries to work out the hidden secret numbers from them."
+        tryThis="Set the noise to 0 and see the secret recovered at once. Then raise it a little and notice the solver no longer finds the secret."
+      />
       <div style={S.row} role="group" aria-label="LWE settings">
         <label style={S.lbl}>
           Noise level σ = <span style={S.num}>{sigma.toFixed(1)}</span>
@@ -346,8 +372,13 @@ function fmtBits(x: number): string {
   return `2^(${m.toFixed(1)}·10^${e})`;
 }
 
-function GalacticView() {
+function GalacticView({ preset }: { preset: Preset }) {
   const [logc, setLogc] = useState(0); // c = 10^logc
+  // presets from a "see it" link: the plain constant, or a very generous tiny one
+  useEffect(() => {
+    if (!preset || preset.tab !== 'galactic') return;
+    setLogc(preset.name === 'tiny-constant' ? -4 : 0);
+  }, [preset]);
   const c = Math.pow(10, logc);
   const rows = RANKS.map((k) => {
     const bits = c * Math.pow(k, 8) * LOG_N * LOG_N;
@@ -358,6 +389,10 @@ function GalacticView() {
 
   return (
     <div>
+      <Says
+        see="Bars showing how many steps the 2026 quantum recipe would need for different sizes of lock. The numbers are written in bits, so each extra bit doubles the count."
+        tryThis="Slide the constant down to its smallest value and read the bars again. Notice that even then the recipe stays far too big to run on any real machine."
+      />
       <div style={S.row} role="group" aria-label="Constant c">
         <label style={S.lbl}>
           Illustrative constant c = <span style={S.num}>{c < 0.01 ? c.toExponential(1) : c.toFixed(c < 1 ? 3 : 1)}</span>
@@ -415,20 +450,26 @@ function GalacticView() {
 /* ───────────── Container ───────────── */
 export default function LatticesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('cvp');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['cvp', 'lwe', 'galactic'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['cvp', 'Lattice and the closest vector'], ['lwe', 'Learning with errors'], ['galactic', 'How galactic is galactic?']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of lattice cryptography">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of lattice cryptography">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'cvp' && <CvpView />}
-        {mode === 'lwe' && <LweView />}
-        {mode === 'galactic' && <GalacticView />}
+        {mode === 'cvp' && <CvpView preset={preset} />}
+        {mode === 'lwe' && <LweView preset={preset} />}
+        {mode === 'galactic' && <GalacticView preset={preset} />}
       </div>
     </section>
   );

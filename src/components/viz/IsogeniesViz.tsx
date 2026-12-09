@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'graph' | 'sidh' | 'sizes';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -256,7 +260,7 @@ function layout(g: IsoGraph, W: number, H: number): [number, number][] {
 }
 
 /* ───────────── Tab 1: the isogeny graph ───────────── */
-function GraphView(): ReactElement {
+function GraphView({ preset }: { preset: Preset }): ReactElement {
   const [p, setP] = useState(179);
   const [g, setG] = useState<IsoGraph | null>(null);
   const [cur, setCur] = useState(0);
@@ -265,6 +269,15 @@ function GraphView(): ReactElement {
   const [mode, setMode] = useState<'walk' | 'game'>('walk');
   const [mc, setMc] = useState<number | null>(null);
   const W = 560, H = 380;
+
+  // presets from a "see it" link: wander the map from the start room, or play the find-the-path game
+  useEffect(() => {
+    if (!preset || preset.tab !== 'graph') return;
+    setMode(preset.name === 'game' ? 'game' : 'walk');
+    setCur(0);
+    setPath([0]);
+    setMc(null);
+  }, [preset]);
 
   useEffect(() => {
     let alive = true;
@@ -332,6 +345,10 @@ function GraphView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A map of rooms (dots) joined by doors (lines). Every room has exactly three doors. The orange dot is where you stand, and the blue dots are the rooms next door."
+        tryThis="In 'Random walk', press '10 random steps' a few times and see how fast you end up somewhere unrelated. Then switch to 'Find the path' and try to reach the pink target."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Prime p
@@ -419,8 +436,13 @@ function GraphView(): ReactElement {
 /* ───────────── Tab 2: what SIDH leaked ───────────── */
 type Scheme = 'sidh' | 'csidh' | 'sqisign';
 
-function SidhView(): ReactElement {
+function SidhView({ preset }: { preset: Preset }): ReactElement {
   const [s, setS] = useState<Scheme>('sidh');
+  // presets from a "see it" link: pick the scheme a sentence talks about
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sidh') return;
+    setS(preset.name === 'csidh' || preset.name === 'sqisign' ? preset.name : 'sidh');
+  }, [preset]);
   const info: Record<Scheme, { name: string; pub: string; extra: string; verdict: string; color: string }> = {
     sidh: {
       name: 'SIDH / SIKE',
@@ -448,6 +470,10 @@ function SidhView(): ReactElement {
   const leak = s === 'sidh';
   return (
     <div>
+      <Says
+        see="Three locks, and what each one hands out to the public. The lock called SIDH hands out extra hints about its secret walk. The other two keep those hints to themselves."
+        tryThis="Click SIDH, then CSIDH, then SQIsign. Compare what is published each time, and notice which one gives away the extra hints that got it broken."
+      />
       <div style={S.row}>
         {(Object.keys(info) as Scheme[]).map((k) => (
           <button key={k} style={{ ...S.btn, ...(s === k ? S.btnOn : null) }} onClick={() => setS(k)}>{info[k].name}</button>
@@ -497,13 +523,22 @@ const SIZES: Sz[] = [
   { name: 'SLH-DSA-SHA2-128f', pk: 32, sig: 17088, src: 'FIPS 205 Table 2 (category 1)' },
 ];
 
-function SizesView(): ReactElement {
+function SizesView({ preset }: { preset: Preset }): ReactElement {
   const [log, setLog] = useState(false);
+  // presets from a "see it" link: true proportions, or a log scale that keeps the small ones visible
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sizes') return;
+    setLog(preset.name === 'log');
+  }, [preset]);
   const total = (x: Sz) => x.pk + x.sig;
   const max = Math.max(...SIZES.map(total));
   const scale = (v: number) => (log ? (Math.log10(Math.max(v, 1)) / Math.log10(max)) * 100 : (v / max) * 100);
   return (
     <div>
+      <Says
+        see="One bar per signature scheme, showing how many bytes its public key (orange) and its signature need. Shorter bars are lighter to send around."
+        tryThis="Compare the green SQIsign bars with the blue ones, then press 'Log scale' to see the small ones better. Notice SQIsign is tiny but still grew in 2026."
+      />
       <div style={S.row}>
         <button style={{ ...S.btn, ...(log ? null : S.btnOn) }} onClick={() => setLog(false)}>Linear</button>
         <button style={{ ...S.btn, ...(log ? S.btnOn : null) }} onClick={() => setLog(true)}>Log scale</button>
@@ -529,20 +564,26 @@ function SizesView(): ReactElement {
 
 export default function IsogeniesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('graph');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['graph', 'sidh', 'sizes'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['graph', 'The isogeny graph'], ['sidh', 'What SIDH leaked'], ['sizes', 'Signature sizes']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of isogeny-based cryptography">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of isogeny-based cryptography">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'graph' && <GraphView />}
-        {mode === 'sidh' && <SidhView />}
-        {mode === 'sizes' && <SizesView />}
+        {mode === 'graph' && <GraphView preset={preset} />}
+        {mode === 'sidh' && <SidhView preset={preset} />}
+        {mode === 'sizes' && <SizesView preset={preset} />}
       </div>
     </section>
   );

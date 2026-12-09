@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'multiply' | 'records' | 'hard';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -113,7 +117,7 @@ function runFactoring(bitsEach: number, seed: number): Run {
   return { bitsEach, p, q, trial: { ...trial, ms: t1 - t0 }, rho: { ...rho, ms: t2 - t1 } };
 }
 
-function MultiplyView(): ReactElement {
+function MultiplyView({ preset }: { preset: Preset }): ReactElement {
   const [bits, setBits] = useState(14);
   const [seed, setSeed] = useState(1);
   const [run, setRun] = useState<Run | null>(null);
@@ -138,10 +142,28 @@ function MultiplyView(): ReactElement {
     return { p, q, n: BigInt(p) * BigInt(q) };
   }, [bits, seed]);
 
-  // A new choice makes any earlier factoring result stale.
+  // A new choice makes any earlier factoring result stale (unless a preset just produced it).
+  const keep = useRef<string | null>(null);
   useEffect(() => {
+    if (keep.current === `${bits}:${seed}`) return;
     setRun(null);
   }, [bits, seed]);
+
+  // presets from a "see it" link: a quick product, factoring a 40-bit product, or the size sweep
+  useEffect(() => {
+    if (!preset || preset.tab !== 'multiply') return;
+    if (preset.name === 'sweep') {
+      timers.current.forEach((t) => clearTimeout(t));
+      doSweep();
+    } else if (preset.name === 'factor') {
+      keep.current = '20:1';
+      setBits(20); setSeed(1);
+      setRun(runFactoring(20, 1));
+    } else {
+      keep.current = null;
+      setBits(14); setSeed(1);
+    }
+  }, [preset]);
 
   const doFactor = () => {
     setBusy(true);
@@ -179,6 +201,10 @@ function MultiplyView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Two secret prime numbers and the big number you get by multiplying them. Multiplying shows up instantly. Pulling the two primes back out is the slow part."
+        tryThis="Drag the slider to bigger primes, press 'Now factor the product', then run the size sweep. Notice the work explodes while multiplying stays instant."
+      />
       <div style={S.row} role="group" aria-label="Choose the size of the two primes">
         <label style={S.lbl}>
           Each prime has <span style={S.num}>{bits}</span> bits
@@ -274,8 +300,13 @@ const RECS: Rec[] = [
   { id: 'RSA-270', bits: 895, year: 2026.86, date: '2026-11-12', who: 'Eric Lu (Cognition)', cost: 'not stated in the sources I read', record: false },
 ];
 
-function RecordView(): ReactElement {
+function RecordView({ preset }: { preset: Preset }): ReactElement {
   const [sel, setSel] = useState('RSA-896');
+  // presets from a "see it" link: the 1994 start, or the 2026 records
+  useEffect(() => {
+    if (!preset || preset.tab !== 'records') return;
+    setSel(preset.name === 'first' ? 'RSA-129' : preset.name === 'ai-2026' ? 'RSA-260' : 'RSA-896');
+  }, [preset]);
   const item = RECS.find((r) => r.id === sel) ?? RECS[0];
   const x0 = 1990;
   const x1 = 2030;
@@ -286,6 +317,10 @@ function RecordView(): ReactElement {
   const pathD = RECS.filter((r) => r.record).map((r, i) => `${i ? 'L' : 'M'}${x(r.year).toFixed(1)},${y(r.bits).toFixed(1)}`).join(' ');
   return (
     <div>
+      <Says
+        see="A timeline of the biggest locks people have ever picked open, one dot per record. The pink line at the top is the size real websites use today."
+        tryThis="Click the dots one by one, from the oldest to the newest. Notice how the 2026 dots jumped up fast, yet all of them still sit far below the pink line."
+      />
       <svg
         viewBox={`0 0 ${CW} ${CH}`} role="img"
         aria-label="Chart of public RSA Factoring Challenge records, in bits, against year from 1990 to 2030. The record rises from 426 bits in 1994 to 512 in 1999, 768 in 2009, 795 in 2019, 829 in 2020 and 896 in 2026. The line for 2048 bits sits far above all of them."
@@ -356,8 +391,13 @@ function log10Rel(bits: number): number {
   return (lnCost(bits) - lnCost(ANCHOR_BITS)) / Math.LN10;
 }
 
-function HardView(): ReactElement {
+function HardView({ preset }: { preset: Preset }): ReactElement {
   const [bits, setBits] = useState(1024);
+  // presets from a "see it" link: an old 1024-bit lock, or today's 2048-bit lock
+  useEffect(() => {
+    if (!preset || preset.tab !== 'hard') return;
+    setBits(preset.name === 'rsa2048' ? 2048 : 1024);
+  }, [preset]);
   const bMin = 512;
   const bMax = 3072;
   const yTop = 18; // log10 of the multiplier, top of the chart
@@ -381,6 +421,10 @@ function HardView(): ReactElement {
   const marks: [number, string][] = [[862, 'RSA-260'], [1024, '1024'], [2048, '2048']];
   return (
     <div>
+      <Says
+        see="A chart of how much more work a bigger lock needs, compared with the biggest lock opened in 2026. The blue curve is the real best method. The dashed orange line is a common myth."
+        tryThis="Slide the size from 1024 up to 2048 and watch the work figure. Notice it grows by about a billion times, far more than the 2026 records gained."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Modulus size = <span style={S.num}>{bits}</span> bits
@@ -442,20 +486,26 @@ function HardView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function FactoringViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('multiply');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['multiply', 'records', 'hard'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['multiply', 'Multiply vs factor'], ['records', 'Record ladder'], ['hard', 'How hard is 2048?']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of integer factoring and RSA">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of integer factoring and RSA">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'multiply' && <MultiplyView />}
-        {mode === 'records' && <RecordView />}
-        {mode === 'hard' && <HardView />}
+        {mode === 'multiply' && <MultiplyView preset={preset} />}
+        {mode === 'records' && <RecordView preset={preset} />}
+        {mode === 'hard' && <HardView preset={preset} />}
       </div>
     </section>
   );
