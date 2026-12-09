@@ -34,6 +34,10 @@ watchFor:
         url: "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
       - text: "Anthropic's Usage Policy, effective 2026-12-08, bars using Claude to develop new or improved methods to break widely deployed cryptography or the math problems it relies on; no scheme named"
         url: "https://www.anthropic.com/legal/aup"
+      - text: "ePrint 2026/3020 (Liu, Zhang, Ren, 2026-11-24): claimed deterministic subexponential discrete log on curves, conditional on an OpenAI construction; unverified, Lean claim unchecked"
+        url: "https://eprint.iacr.org/2026/3020"
+      - text: "ePrint 2026/3145 (Saroha): as specified, that algorithm is slower than exhaustive search at every practical size; proposes a parameter fix; says no curve in practice is affected"
+        url: "https://eprint.iacr.org/2026/3145"
     awaiting: "the attack in a paper or an official statement"
     then: "curves of 256 bits or less to 85; P-384 to 60"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)", "P-384 (secp384r1)"]
@@ -120,6 +124,22 @@ sources:
     url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
   - label: "Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle; 2026-12-02)"
     url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  - label: "Liu, Zhang and Ren, A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem, ePrint 2026/3020 (2026-11-24, revised 2026-12-03; abstract read; conditional on an OpenAI construction, not verified)"
+    url: "https://eprint.iacr.org/2026/3020"
+  - label: "Saroha, The Deterministic Discrete-Logarithm Algorithm of Liu, Zhang and Ren Is Slower than Exhaustive Search below 2^(2^(2^524279)), ePrint 2026/3145 (abstract read)"
+    url: "https://eprint.iacr.org/2026/3145"
+  - label: "Luo, Han, Yang, Wang, Su and Li, Space-Efficient Quantum Algorithm for Elliptic Curve Discrete Logarithms with Resource Estimation, arXiv:2604.02311 (April 2026; abstract read)"
+    url: "https://arxiv.org/abs/2604.02311"
+  - label: "Jo and Lee, Quantum Discrete Logarithms on Elliptic Curves with 5n/2+o(n) Logical Qubits and O~(n^2) Toffoli Gates, ePrint 2026/2014 (2026-09-14; abstract read)"
+    url: "https://eprint.iacr.org/2026/2014"
+  - label: "Schrottenloher, Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms, arXiv:2606.02235 (2026-06-01; abstract read)"
+    url: "https://arxiv.org/abs/2606.02235"
+  - label: "Haener, Tripier, Young, Naehrig and Maksymov, Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits, arXiv:2609.05625 (September 2026; abstract read)"
+    url: "https://arxiv.org/abs/2609.05625"
+  - label: "Cain, Xu, King, Picard, Levine et al., Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits, arXiv:2603.28627 (March 2026; abstract read)"
+    url: "https://arxiv.org/abs/2603.28627"
+  - label: "Pappalardo, Goudarzi, Hertz, Jacinto, Kroell and Schrottenloher, Shor's algorithm compiled on cat qubits, ePrint 2026/2665 (2026-10-28; abstract read)"
+    url: "https://eprint.iacr.org/2026/2665"
   - label: "Luo, Yang, Luo, Wang, Su and Sun, Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition, arXiv:2607.13816 (2026-07-15; abstract read)"
     url: "https://arxiv.org/abs/2607.13816"
   - label: "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, arXiv:2603.28846 (v1 30 March 2026, v2 15 April 2026)"
@@ -171,6 +191,12 @@ timeline:
     text: "Babbush, Gidney, Boneh and co-authors post arXiv:2603.28846 with resource estimates for Shor's algorithm against 256-bit ECDLP; revised on 2026-04-15."
   - date: "2026-07-15"
     text: "Luo, Yang, Luo, Wang, Su and Sun (arXiv:2607.13816) cut the logical qubits for Shor on a 256-bit prime-field curve to 835, at the price of about 2.2 billion Toffoli gates instead of under 90 million."
+  - date: "2026-09"
+    text: "Haener et al. (arXiv:2609.05625): secp256k1 in about 25.7 days on a trapped-ion machine with 19,397 physical qubits (a slow-clock architecture), from a logical circuit of about 1,450 qubits and 40 million Toffoli gates."
+  - date: "2026-10-28"
+    text: "Cat-qubit compilation (ePrint 2026/2665): secp256k1 in at most about 1 hour on at most 30,000 cat qubits, under stated noise assumptions (no bit-flips); resource estimate, no machine."
+  - date: "2026-11-24"
+    text: "Liu, Zhang and Ren post ePrint 2026/3020, a claimed deterministic subexponential algorithm for the discrete log on prime-order elliptic curves, conditional on an OpenAI tensor-contraction construction; unverified. A critique, ePrint 2026/3145 (Saroha), says it is slower than exhaustive search at every practical size."
   - date: "2026-12-02"
     text: "Joint statement by eight tech companies (including Anthropic, Google, Microsoft, OpenAI and Cloudflare) urging migration to NIST post-quantum cryptography as soon as possible; no break published."
   - date: "2026-12-03"
@@ -246,7 +272,20 @@ Shor (1994, SIAM J. Comput. 1997) computes discrete logarithms in any group in q
 
 The 2026 estimate (Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh, arXiv:2603.28846, v2 of 15 April 2026) improves on that. Quoting the abstract: Shor's algorithm for 256-bit ECDLP "can execute with either &lt;1200 logical qubits and &lt;90 million Toffoli gates or &lt;1450 logical qubits and &lt;70 million Toffoli gates"; on superconducting architectures with $10^{-3}$ physical error rates and planar connectivity, "those circuits can execute in minutes using fewer than half a million physical qubits". The authors say they use a zero-knowledge proof to validate the numbers without publishing the circuits, as responsible disclosure. They also distinguish fast-clock machines (superconducting, photonic) from slow-clock ones (neutral atom, ion trap) and say the first fast-clock machines would allow on-spend attacks on transactions that sit in a public mempool for some cryptocurrencies. The paper is a whitepaper preprint, not a peer-reviewed proof, and the numbers are estimates under their error model.
 
-A July 2026 preprint goes lower on qubits. Luo, Yang, Luo, Wang, Su and Sun (arXiv:2607.13816, 15 July 2026) build a space-efficient reversible modular inversion and reach $3n + 6\lfloor \log_2 n \rfloor + O(1)$ logical qubits and $1056\,n^3/\log_2 n + O(n^2)$ Toffoli gates for an $n$-bit prime field: 835 logical qubits for a 256-bit curve such as secp256k1 or P-256, below the 1,098 of Chevignard et al. (EUROCRYPT 2026) and the figure above. The trade-off is gates: by the formula, about $1056 \cdot 256^3/8 \approx 2.2 \times 10^9$ Toffoli gates, some 25 times more than the Google team's version, so the machine is narrower but has to run much longer. It is a manuscript, and it changes how small the first attacking computer could be, not whether one exists. I did not use other press claims about qubit counts: I could not confirm them in a primary source.
+A July 2026 preprint goes lower on qubits. Luo, Yang, Luo, Wang, Su and Sun (arXiv:2607.13816, 15 July 2026) build a space-efficient reversible modular inversion and reach $3n + 6\lfloor \log_2 n \rfloor + O(1)$ logical qubits and $1056\,n^3/\log_2 n + O(n^2)$ Toffoli gates for an $n$-bit prime field: 835 logical qubits for a 256-bit curve such as secp256k1 or P-256, below the 1,098 of Chevignard et al. (EUROCRYPT 2026) and the figure above. The trade-off is gates: by the formula, about $1056 \cdot 256^3/8 \approx 2.2 \times 10^9$ Toffoli gates, some 25 times more than the Google team's version, so the machine is narrower but has to run much longer. It is a manuscript, and it changes how small the first attacking computer could be, not whether one exists.
+
+Several other 2026 papers (all abstracts read, all resource estimates, no machine exists) move the same trade-offs:
+
+| Paper | Result for 256-bit curves |
+| --- | --- |
+| Luo et al., arXiv:2604.02311 (April) | 1,333 logical qubits and $O(n^3)$ Toffoli gates, against 2,124 for the earlier low-width circuit of Häner et al.; cited by the 835-qubit paper |
+| Jo and Lee, ePrint 2026/2014 | $\tfrac{5}{2}n + o(n)$ logical qubits and $\widetilde O(n^2)$ Toffoli gates, asymptotic with no concrete count in the abstract; it undercuts the $3n$ of Luo et al., so 835 is the lowest concrete figure I read, not necessarily the lowest overall |
+| Schrottenloher, arXiv:2606.02235 | Public circuits that come close to Babbush et al. (about 1.5% more qubits, 6.5% to 10% fewer Toffoli gates on secp256k1), without relying on a zero-knowledge proof |
+| Häner et al., arXiv:2609.05625 | Trapped ions (slow clock): secp256k1 in about 25.7 days on 19,397 physical qubits (success probability 63%) |
+| Cain, Preskill et al., arXiv:2603.28627 | Neutral atoms: P-256 discrete logs in a few days on 26,000 physical qubits, under plausible assumptions |
+| Pappalardo et al., ePrint 2026/2665 | Cat qubits: secp256k1 in at most about 1 hour on at most 30,000 cat qubits, assuming no bit-flips |
+
+Read together, the estimated machine keeps shrinking in qubits and in time, but each figure rests on error-rate and architecture assumptions that no hardware has demonstrated at this scale. I did not use other press claims about qubit counts: I could not confirm them in a primary source.
 
 ## What breaking it would take
 

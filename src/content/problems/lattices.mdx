@@ -7,7 +7,7 @@ status: partial
 verification: lean-verified
 breakRisk: 30
 riskNote: "The 2026 quantum Module-LWE algorithm is galactic and asymptotic: its authors say it is not practical for ML-KEM and ML-DSA parameters and the standards are not broken, but the asymptotic safety argument is weakened."
-riskDetail: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone. A separate August 2026 OpenAI result (ten-proofs, Lean) goes the other way: deterministic NP-hardness of Euclidean CVP within n^(1/400), which is evidence that lattice problems are hard but does not reach the approximation factors, or the average-case problems, that LWE-based cryptography uses, so it does not move this number."
+riskDetail: "The 2026 result is an asymptotic, galactic quantum algorithm: for every fixed rank it solves search Module-LWE in time 2^(c·rank^8·(log n)^2) for large degrees, moduli above a polynomial bound and almost all matrices. The authors state that it is not practical for the ML-KEM and ML-DSA parameter sets, and the standards are not broken. But the theoretical assumption behind them now has a quasi-polynomial quantum attack for fixed rank, so the margin that the asymptotics used to provide is gone. A separate August 2026 OpenAI result (ten-proofs, Lean) goes the other way: deterministic NP-hardness of Euclidean CVP within n^(1/400), which is evidence that lattice problems are hard but does not reach the approximation factors, or the average-case problems, that LWE-based cryptography uses, so it does not move this number. Audit 2026-12-09 (gauge unchanged): other 2026 preprints are also asymptotic. ePrint 2026/2386 and 2026/2420 give provable classical subexponential algorithms for NIST lattice families and Module-LWE, and their abstracts claim no concrete impact. ePrint 2026/366 (CRYPTO 2026) improves hybrid decoding on sparse FHE parameters, not on ML-KEM or ML-DSA. A single-author arXiv series by Ming-Xing Luo (2604.15858, 2604.22900, 2605.17404, 2605.17412) claims a polynomial-time quantum attack on ML-KEM; it is unvetted and I could not confirm any independent check, so it does not move the number."
 variants:
   - name: "ML-KEM-512"
     usedIn: "Key encapsulation (FIPS 203), module rank 2"
@@ -57,6 +57,16 @@ solvers:
   - "Anthropic internal research Claude model (2026); formalization written by AI models"
 leanGraph: lattices
 sources:
+  - label: "Gao, Han and Hu, Provable Subexponential Algorithms for NIST Third-Round Lattice Families, ePrint 2026/2386 (abstract read)"
+    url: "https://eprint.iacr.org/2026/2386"
+  - label: "Youmans, Provable Subexponential Algorithms for Module-SIS and Module-LWE, ePrint 2026/2420 (abstract read)"
+    url: "https://eprint.iacr.org/2026/2420"
+  - label: "Hou and Jiang, Careful with the Ring: Enhanced Hybrid Decoding Attacks against Module/Ring-LWE, ePrint 2026/366 (CRYPTO 2026; abstract read)"
+    url: "https://eprint.iacr.org/2026/366"
+  - label: "Luo, Module Lattice Security (Part IV): Probabilistic Polynomial Quantum Attack on Module-LWE over 2-Power Cyclotomics, arXiv:2605.17412 (single author, unvetted; Parts I to III are 2604.15858, 2604.22900, 2605.17404; abstracts read)"
+    url: "https://arxiv.org/abs/2605.17412"
+  - label: "Kwiatkowski, Kampanakis, Westerbaan and Stebila, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024 (August 2026)"
+    url: "https://www.rfc-editor.org/rfc/rfc10024"
   - label: "PQCVisualizer (Valens Research): interactive comparison of post-quantum signature and ML-KEM sizes (external tool)"
     url: "https://pqcvisualizer.com/"
   - label: "anthropics/formal-math, lattices/README.md (four papers and their Lean 4 formalization)"
@@ -98,10 +108,16 @@ timeline:
     text: "NIST selects Kyber for key encapsulation and Dilithium for signatures."
   - date: "2024"
     text: "NIST publishes FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), standards based on Kyber and Dilithium."
+  - date: "2026-04"
+    text: "Ming-Xing Luo posts the arXiv series Module Lattice Security (Parts I to IV, April and May); Part IV claims a polynomial-time quantum attack on ML-KEM. Single author, unvetted, no independent confirmation found."
   - date: "2026-06"
     text: "Bernstein publishes Understanding lattice risks, a post on the gap between the marketing and the reality of lattice security claims."
   - date: "2026-08"
     text: "OpenAI publishes Ten advances in mathematics and theoretical computer science and the Lean repository openai/ten-proofs (repository created 2026-08-05, paper updated 2026-08-06). Result 7 is a deterministic reduction from 3SAT showing that the Euclidean closest vector problem is NP-hard to approximate within a factor n^(1/400). It is a hardness result, not an attack. The Lean file has no sorry."
+  - date: "2026-08"
+    text: "RFC 10024 standardises hybrid TLS 1.3 key agreement with ML-KEM (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024)."
+  - date: "2026-10"
+    text: "ePrint 2026/2386 (Gao, Han, Hu) and 2026/2420 (Youmans) give provable classical subexponential algorithms for NIST lattice families and Module-LWE; asymptotic, no concrete impact claimed."
   - date: "2026-11"
     text: "Four papers on lattices appear in anthropics/formal-math with a Lean 4 formalization. Paper 1 gives galactic quasi-polynomial quantum algorithms, including one for search Module-LWE. The README says the algorithms are not practical for ML-KEM and ML-DSA parameters."
 tags: ["post-quantum", "LWE", "Module-LWE", "ML-KEM", "ML-DSA", "lattices", "quantum algorithms", "Lean 4"]
@@ -175,6 +191,17 @@ Lean status: `openai/ten-proofs/GapCVP.lean` (about 130,000 lines) contains no `
 ## Reading it correctly
 
 The result does not say that ML-KEM or ML-DSA can be attacked, and the authors say it cannot be used that way. It says that the hope that Module-LWE needs exponential time for fixed rank and growing degree is false in the stated regime, against quantum algorithms. Bernstein's post of 2026-06-30 (tagged asymptotics and worst-case) predates the papers and discusses differences between marketing and reality in lattice security claims. Whether the techniques (Gaussian sampling on duals, canonical filtrations of module lattices) can be pushed to practical sizes is open.
+
+## Other 2026 results, asymptotic or context (abstracts read)
+
+Anthropic's quantum result is not the only asymptotic lattice paper of 2026, and the others are classical:
+
+- ePrint 2026/2386 (Gao, Han and Hu, 2026-10-06): provable classical subexponential algorithms for secret recovery in growing parameter families tied to the NIST third-round lattice candidates (Kyber/ML-KEM, ML-DSA, FrodoKEM, SABER, NTRU LPRime, and Falcon and NTRU variants), in expected time and space $2^{(1/2+o(1))n/\ln\ln n}$. The abstract says it does not reduce the concrete security of the specified parameter sets.
+- ePrint 2026/2420 (Youmans): extends the Wagner-style Gaussian sampling framework of Ducas, Engelberts and Loyer (CRYPTO 2025) to Module-SIS and Module-LWE over power-of-two cyclotomic rings, with provable subexponential time. Asymptotic; I read nothing in the abstract about concrete parameters.
+- ePrint 2026/366 (Hou and Jiang, CRYPTO 2026): an enhanced hybrid decoding attack on Module/Ring-LWE that uses the ring structure, up to 13 bits cheaper than the best known attack on the sparse-secret Ring-LWE parameter sets used in FHE schemes (12 of 16 sets fall below 128 bits under their estimate). It targets sparse FHE parameters, not ML-KEM or ML-DSA; I include it as context for how structure can be exploited in practice.
+- Ming-Xing Luo, arXiv 2604.15858, 2604.22900, 2605.17404 and 2605.17412 (April and May 2026, "Module Lattice Security", Parts I to IV): the abstract of Part IV claims a probabilistic polynomial-time quantum attack on ML-KEM and related 2-power cyclotomic schemes, built on the CDPR approach. This is a single-author series, unvetted and not peer reviewed as far as I read, and it contradicts the picture above; I could not confirm any independent check and treat it as disputed and unverified, not as a result.
+
+On the deployment side, RFC 10024 (IETF, August 2026) standardises three hybrid TLS 1.3 key agreements that combine ML-KEM with an elliptic-curve exchange: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024.
   </Level>
 
   <Level id="lean">
