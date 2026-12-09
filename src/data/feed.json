@@ -160,6 +160,20 @@
     "addedBy": "claude"
   },
   {
+    "id": "fc37793a9f0c",
+    "date": "2026-12-09",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "inbox",
+    "url": "https://ecdlp.live/feed.xml",
+    "title": "ecdlp.live | Verified Breaks, Records &amp; Canary Alerts",
+    "summary": "From Grok's X scan, checked: Raullen (X, 2026-12-09) claims classical attacks on BN254 cut to about 68 bits with a one-time table, \"validated on NVIDIA B200s\" by solving the live MNT4-126 challenge on ecdlp.live; the site's feed lists proof  \"MNT4-126 broken by Raullen in 1h 42m 56s\" (solved the same day by forwardsecrecy and by DrWhax with an \"SexTNFS CUDA + M5 Pro Metal\" solver). MNT4-126 is a 126-bit-r, k=4 curve the site rates at about 2^52 NFS, not BN254 (the site rates BN254 at about 2^100 NFS). RUMOUR for the BN254 number: only the tweet's opening and ecdlp.live were readable; the ~52-bit / ~48k USD Groth16 forgery figure, the paper and the GitHub artifacts could not be read or found. The MNT4-126 break itself is listed as verified on the site (not re-checked by us).",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "aa602a23ed08",
     "date": "2026-12-08",
     "problems": [
@@ -790,6 +804,32 @@
     "riskDelta": 0
   },
   {
+    "id": "7a6308ffa0a8",
+    "date": "2026-12-05",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3215",
+    "title": "SRD-HIBE: Hierarchical Identity-Based Encryption from Single NTRU Relations",
+    "summary": "Trapdoor delegation is a fundamental technique for constructing lattice-based hierarchical identity-based encryption (HIBE). Existing lattice basis delegation techniques require the storage and manipulation of a short lattice basis at each level of the hierarchy, incurring substantial storage and computational costs. Gadget trapdoor delegation avoids lattice basis manipulation but still requires…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "46232ec5fd57",
+    "date": "2026-12-05",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3220",
+    "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
+    "summary": "We extended to Keccak and Ascon our observation that one old sponge hash design, GAGE, can be expressed with one binary state vector and one AND layer per transform (and, for Keccak and Ascon, per round). That representation is the foundation of our OneVec design for non-interactive zero-knowledge proofs of knowledge of a secret preimage of a public SHA3-256 or Ascon-Hash256 digest from hash…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "276e5717eafe",
     "date": "2026-12-04",
     "problems": [
@@ -1228,6 +1268,46 @@
     "addedBy": "claude"
   },
   {
+    "id": "71aec3f92660",
+    "date": "2026-12-04",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3208",
+    "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
+    "summary": "We extend Anthropic's quasi-polynomial-time quantum algorithm for search Ring-LWE from power-of-two cyclotomic rings to the rings of integers of every subfield of $\\mathbb{Q}(\\zeta_M)$ when the degree $\\varphi(M)$ is smooth. Here smooth means that every prime factor is bounded by a fixed power of $\\log(2M)$. This covers both smooth cyclotomic indices $M$ and prime indices $M=p$ with smooth $p-1$.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a302edc22a35",
+    "date": "2026-12-04",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3204",
+    "title": "Exploiting Multiple Residue Relations in CICO Attacks on Polocolo",
+    "summary": "Polocolo uses a power-residue S-box to reduce zero-knowledge circuit cost. Ha et al. studied the CICO-2 problem for its underlying permutation, which asks for an input and its corresponding output both having last coordinate zero. After bypassing the first S-box layer, their attack guesses a power-residue index separately for each remaining S-box input and solves a univariate equation for each…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e1de912b3e30",
+    "date": "2026-12-04",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3203",
+    "title": "NACRE: Non-transferable Anonymous Credentials with optional anonymity Revocation from supersingular Elliptic-curve isogenies",
+    "summary": "We present NACRE, an anonymous credential system in the line of Camenisch and Lysyanskaya whose security rests on isogeny-based assumptions, those of SQIsign and of the MIKE key exchange, and on the random oracle model; to our knowledge, it is the first such system on isogenies. An issuer signs a user's attributes with a SQIsign-like signature; the user then shows the credential any number of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "0e1d969f379a",
     "date": "2026-12-03",
     "problems": [
@@ -1618,6 +1698,85 @@
     "summary": "Cloudflare moves its deadline to be fully post-quantum, including authentication, from 2029 to 2027, citing AI-accelerated cryptanalysis rather than quantum computers. It quotes the U.S. statement that recent advances 'do not present an immediate and widespread threat' and claims no break of RSA or elliptic curves. Consistent with the gauges already raised on 2026-12-03.",
     "signal": "progress",
     "addedBy": "claude"
+  },
+  {
+    "id": "ea9c5d57d637",
+    "date": "2026-12-03",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3201",
+    "title": "A Generalized Lattice Attack Against Some RSA Variants",
+    "summary": "The RSA cryptosystem, introduced by Rivest, Shamir, and Adleman in 1978, has become one of the most widely used public-key cryptosystems in the world. The security of RSA relies on the difficulty of factoring large composite integers $N$ that are products of two large prime numbers. One of the most sophisticated attacks against RSA exploits the relationship between the public exponent $e$ and the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f2c199c08f7c",
+    "date": "2026-12-03",
+    "problems": [
+      "factoring-rsa",
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3200",
+    "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
+    "summary": "Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task. One such problem is the square-free decomposition of integers, which has received much attention in computational number theory and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6cb3242f5546",
+    "date": "2026-12-03",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3198",
+    "title": "Just Hit the Bound: Tight b/3 Bits of Indifferentiability Security for the JH Mode",
+    "summary": "The sponge construction is a standard approach for permutation-based hashing. Operating on a permutation size of $b=r+c$ bits, it absorbs and squeezes at a rate of $r$ bits, and enjoys $c/2$ bits of indifferentiability security. The mode of the hash function JH (SHA-3 finalist, Wu) departs from the sponge in three ways: it fixes the absorption rate to $b/2$ bits, it absorbs the same message block…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bb36ac46eb77",
+    "date": "2026-12-03",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3197",
+    "title": "Hint-Free Aggregate Signatures via Proof Composition in the Plain Model",
+    "summary": "An aggregate signature scheme allows individual signatures from distinct users (on potentially different messages) to be aggregated into a single, succinct signature. Ideally, a signature should be verifiable using minimal information of the corresponding set of users and messages A multi-hop aggregate signature enables further aggregation, where already-aggregated signatures can be combined…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a203c4a50063",
+    "date": "2026-12-03",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3195",
+    "title": "Enriching Standardized Lattice Signatures, Generically",
+    "summary": "Rich authentication primitives, such as ring signatures and anonymous credentials, offer more privacy and functionality than ordinary digital signatures. A very attractive property for such primitives is legacy compatibility: the ability to \"post-process\" ordinary signatures into rich ones, without knowing any secret keys. There has been exciting recent progress in using zero-knowledge proofs…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7aebad48a47c",
+    "date": "2026-12-03",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3194",
+    "title": "Cryptanalysis for Adaptive Learning with Errors Problem",
+    "summary": "In adaptive Learning with Errors (ALWE), an adversary chooses a $k$-bit selector after seeing the public matrices. We study how many selector bits suffice to distinguish ALWE from uniform in polynomial time. For secret dimension $n$ and power-of-two modulus $q$, a baseline distinguisher uses $n\\log_2 q$ bits to cancel the secret in a single scalar test. Our anchor construction reduces the modulus…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "4debd8bd0134",
