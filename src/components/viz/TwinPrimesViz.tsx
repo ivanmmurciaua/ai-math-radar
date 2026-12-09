@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'sieve' | 'ladder' | 'brun';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 // CORE-START
 /* Core number theory. Checked in a Node test: pi2(10^3) = 35, pi2(10^6) = 8169,
@@ -82,9 +86,16 @@ function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) =
 }
 
 /* ───────────── Tab 1: the sieve, the count and the prediction ───────────── */
-function SieveView() {
+function SieveView({ preset }: { preset: Preset }) {
   const [e, setE] = useState(4); // N = 10^e
   const [start, setStart] = useState(0);
+
+  // preset from a "see it" link: 'window' shows the first numbers, 'far' counts up to ten million and looks at a far window
+  useEffect(() => {
+    if (!preset || preset.tab !== 'sieve') return;
+    if (preset.name === 'window') { setE(4); setStart(0); }
+    else if (preset.name === 'far') { setE(7); setStart(1000000); }
+  }, [preset]);
   const N = Math.round(Math.pow(10, e));
   const data = useMemo(() => build(), []);
   const count = useMemo(() => pi2(N), [N]);
@@ -146,6 +157,10 @@ function SieveView() {
 
   return (
     <div>
+      <Says
+        see="Top: a line showing how closely the real count of twin primes follows a famous prediction. Bottom: a block of numbers, with twin primes in gold."
+        tryThis="Push the count slider to the far right and see the gold line settle near the dashed one. Then press 1,000,000 under the block and spot the gold twins."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           count up to x = 10^
@@ -203,8 +218,16 @@ const RUNGS: Rung[] = [
   { id: 'twin', v: 2, who: 'Twin prime conjecture', when: '1849 (de Polignac)', level: 'open', note: 'H1 = 2: infinitely many pairs of primes at distance exactly 2. Open.' },
 ];
 
-function LadderView() {
+function LadderView({ preset }: { preset: Preset }) {
   const [sel, setSel] = useState('oai');
+
+  // preset from a "see it" link: Zhang's first bound, the best 2026 claim, or the goal itself
+  useEffect(() => {
+    if (!preset || preset.tab !== 'ladder') return;
+    if (preset.name === 'zhang') setSel('zhang');
+    else if (preset.name === '2026') setSel('sy');
+    else if (preset.name === 'goal') setSel('twin');
+  }, [preset]);
   const cur = RUNGS.find((r) => r.id === sel) ?? RUNGS[0];
   const W = 900, rowH = 30, top = 14, left = 250, right = 90;
   const H = top + RUNGS.length * rowH + 34;
@@ -212,6 +235,10 @@ function LadderView() {
   const X = (v: number) => left + (Math.log10(v) / maxLog) * (W - left - right);
   return (
     <div>
+      <Says
+        see="A ladder of bars. Each bar is how far apart two neighbouring primes are proved to stay, infinitely often. Shorter bars are better, and the goal is 2."
+        tryThis="Click the top bar, Zhang's 70 million, then the 2026 claims, then the last bar. You see a huge drop, and a gap still left to reach 2."
+      />
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ladder of upper bounds for the smallest gap between consecutive primes that occurs infinitely often, on a log scale" style={{ width: '100%', height: 'auto', display: 'block', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--line)' }}>
         {[1, 10, 100, 1000, 1e4, 1e5, 1e6, 1e7, 1e8].map((t) => (
           <g key={t}>
@@ -254,9 +281,16 @@ function LadderView() {
 /* ───────────── Tab 3: Brun's sum ───────────── */
 const B2 = 1.902160583104; // Brun's constant, Sebah and Demichel extrapolation (Wikipedia, Brun's theorem)
 
-function BrunView() {
+function BrunView({ preset }: { preset: Preset }) {
   const data = useMemo(() => build(), []);
   const [k, setK] = useState(100); // grid index: x = 10^(k/20)
+
+  // preset from a "see it" link: add up a lot of twins, or only a few
+  useEffect(() => {
+    if (!preset || preset.tab !== 'brun') return;
+    if (preset.name === 'far') setK(140);
+    else if (preset.name === 'few') setK(30);
+  }, [preset]);
   const idx = Math.min(k, data.grid.length - 1);
   const x = data.grid[idx];
   const ts = data.twinSum[idx], ps = data.primeSum[idx], tc = data.twinCount[idx];
@@ -300,6 +334,10 @@ function BrunView() {
 
   return (
     <div>
+      <Says
+        see="A running total. Gold adds up one over each twin prime. Blue adds up one over every prime. The green dashed line is the limit the gold total approaches."
+        tryThis="Drag the slider to the right. The gold total creeps toward the green line and stops, while the blue total keeps growing without any limit."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           add up to x = 10^
@@ -326,17 +364,23 @@ function BrunView() {
 
 export default function TwinPrimesViz() {
   const [mode, setMode] = useState<Mode>('sieve');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['sieve', 'ladder', 'brun'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['sieve', 'Count and window'], ['ladder', 'Ladder of gap bounds'], ['brun', 'Brun’s sum']];
   return (
-    <section style={S.box} aria-label="Twin primes interactive">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Twin primes interactive">
       <div style={S.tabs} role="tablist">
         {tabs.map(([m, label]) => (
-          <button key={m} role="tab" aria-selected={mode === m} style={{ ...S.tab, ...(mode === m ? S.tabOn : {}) }} onClick={() => setMode(m)}>{label}</button>
+          <button key={m} role="tab" aria-selected={mode === m} style={{ ...S.tab, ...(mode === m ? S.tabOn : {}) }} onClick={() => { setMode(m); setPreset(null); }}>{label}</button>
         ))}
       </div>
-      {mode === 'sieve' && <SieveView />}
-      {mode === 'ladder' && <LadderView />}
-      {mode === 'brun' && <BrunView />}
+      {mode === 'sieve' && <SieveView preset={preset} />}
+      {mode === 'ladder' && <LadderView preset={preset} />}
+      {mode === 'brun' && <BrunView preset={preset} />}
     </section>
   );
 }

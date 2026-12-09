@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'strip' | 'hardy' | 'primes';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 /** Imaginary parts of the first ten nontrivial zeros (rho = 1/2 + i*gamma). */
 const ZEROS = [14.134725, 21.02204, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151, 49.773832];
@@ -8,11 +12,18 @@ const ZEROS = [14.134725, 21.02204, 25.010858, 30.424876, 32.935062, 37.586178, 
 const MONO = 'var(--mono)';
 
 /* ───────────── Mode 1: critical strip ───────────── */
-function StripView() {
+function StripView({ preset }: { preset: Preset }) {
   const [showClassic, setShowClassic] = useState(true);
   const [show78, setShow78] = useState(true);
   const [showRH, setShowRH] = useState(true);
   const [hover, setHover] = useState<number | null>(null);
+
+  // preset from a "see it" link: 'zeros' shows only the line and the zeros, 'rh' adds the pink half-plane with no zeros in it
+  useEffect(() => {
+    if (!preset || preset.tab !== 'strip') return;
+    if (preset.name === 'zeros') { setShowRH(false); setShow78(false); setShowClassic(false); setHover(0); }
+    else if (preset.name === 'rh') { setShowRH(true); setShow78(false); setShowClassic(false); setHover(null); }
+  }, [preset]);
 
   const W = 720, H = 560, pl = 52, pr = 24, pt = 20, pb = 36;
   const TMAX = 52;
@@ -32,6 +43,10 @@ function StripView() {
   const tick = [0, 10, 20, 30, 40, 50];
   return (
     <div>
+      <Says
+        see="A map of numbers. The dotted vertical line is the line where the special zeros of the zeta function all sit. The ten dots are the first zeros."
+        tryThis="Hover a dot to read its value. Then switch on the pink region: the claim is that no zero sits there, only on the dotted line."
+      />
       <div style={S.row} role="group" aria-label="Regions to show">
         <label style={S.lbl}><input type="checkbox" checked={showRH} onChange={(e) => setShowRH(e.target.checked)} /> <span style={{ color: '#f472b6' }}>What RH says (proved 2026)</span> (every zero on the line, none to its right)</label>
         <label style={S.lbl}><input type="checkbox" checked={show78} onChange={(e) => setShow78(e.target.checked)} /> <span style={{ color: '#f59e0b' }}>Re s &gt; 7/8</span> (OpenAI 2026, earlier partial result, now superseded)</label>
@@ -116,7 +131,7 @@ function hardyZ(t: number): number {
   return 2 * s + (N % 2 === 0 ? -1 : 1) * Math.pow((2 * Math.PI) / t, 0.25) * c0;
 }
 
-function HardyView() {
+function HardyView({ preset }: { preset: Preset }) {
   const T0 = 10, T1 = 60, STEP = 0.02;
   const { pts, roots, ymax } = useMemo(() => {
     const pts: [number, number][] = [];
@@ -137,6 +152,11 @@ function HardyView() {
   }, []);
   const [hover, setHover] = useState<number | null>(null);
 
+  // preset from a "see it" link: point the cursor at the first sign change (first zero, t about 14.13)
+  useEffect(() => {
+    if (preset && preset.tab === 'hardy' && preset.name === 'first-zero') setHover(Math.round((14.134725 - T0) / STEP));
+  }, [preset]);
+
   const W = 900, H = 340, pl = 44, pr = 14, pt = 14, pb = 30;
   const x = (t: number) => pl + ((t - T0) / (T1 - T0)) * (W - pl - pr);
   const y = (v: number) => pt + (1 - (v + ymax) / (2 * ymax)) * (H - pt - pb);
@@ -145,6 +165,10 @@ function HardyView() {
 
   return (
     <div>
+      <Says
+        see="A wavy line that crosses the flat middle line again and again. Each dot where it crosses marks one of the special zeros."
+        tryThis="Slide your pointer along the wave and count the crossings. Every crossing is a zero that sits exactly on the dotted line of the previous tab."
+      />
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -237,8 +261,15 @@ function psiApprox(x: number, K: number) {
   return x - s - Math.log(2 * Math.PI) - 0.5 * Math.log(1 - 1 / (x * x));
 }
 
-function PrimesView() {
+function PrimesView({ preset }: { preset: Preset }) {
   const [K, setK] = useState(4);
+
+  // preset from a "see it" link: no zeros, or all ten zeros
+  useEffect(() => {
+    if (!preset || preset.tab !== 'primes') return;
+    if (preset.name === 'none') setK(0);
+    else if (preset.name === 'all') setK(10);
+  }, [preset]);
   const W = 900, pl = 44, pr = 14, pt = 12, pb = 26;
   const x = (v: number) => pl + ((v - 2) / (XMAX - 2)) * (W - pl - pr);
 
@@ -281,6 +312,10 @@ function PrimesView() {
 
   return (
     <div>
+      <Says
+        see="A staircase that jumps at every prime, and a smooth wavy line trying to copy it. Each zero adds one wave to the smooth line."
+        tryThis="Move the slider from no zeros to ten. The wavy line gets closer to the staircase corners, as if the primes were music made of the zeros."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           zeros used K = <b style={S.num}>{K}</b> (pairs ρ, ρ̄)
@@ -333,20 +368,26 @@ function PrimesView() {
 /* ───────────── Container ───────────── */
 export default function RiemannViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('strip');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['strip', 'hardy', 'primes'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['strip', 'Critical strip'], ['hardy', 'Hardy Z on the line'], ['primes', 'Primes from zeros']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Riemann Hypothesis">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Riemann Hypothesis">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'strip' && <StripView />}
-        {mode === 'hardy' && <HardyView />}
-        {mode === 'primes' && <PrimesView />}
+        {mode === 'strip' && <StripView preset={preset} />}
+        {mode === 'hardy' && <HardyView preset={preset} />}
+        {mode === 'primes' && <PrimesView preset={preset} />}
       </div>
     </section>
   );

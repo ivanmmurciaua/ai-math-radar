@@ -50,27 +50,30 @@ import PoincareViz from '../../components/viz/PoincareViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/poincare.json';
 import { url as siteUrl } from '../../components/url';
 
+<div id="viz">
 <PoincareViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 
-Imagine wrapping a rubber band around a ball. If the band is loose, you can keep tightening it, and it ends up shrunk to a single point without leaving the ball or breaking. On a sphere, *any* rubber band shrinks this way.
+Imagine wrapping a rubber band around a ball. If the band is loose, you can keep tightening it, and it ends up shrunk to a single point without leaving the ball or breaking. On a sphere, *any* rubber band shrinks this way. <SeeIt tab="lasso" preset="sphere" />
 
-Now do the same with a donut. If you pass the band through the hole, it gets stuck as you tighten it: it can't close up completely without cutting through the donut. That is the difference between a sphere and a donut, and you can detect it using loops alone.
+Now do the same with a donut. If you pass the band through the hole, it gets stuck as you tighten it: it can't close up completely without cutting through the donut. <SeeIt tab="lasso" preset="donut" /> That is the difference between a sphere and a donut, and you can detect it using loops alone.
 
 Poincaré asked something more ambitious. Consider three-dimensional spaces, like possible shapes of the universe, that have no edge and don't go on forever. If every rubber band in such a space shrinks to a point, does the space have to be a (three-dimensional) sphere? No other space passes the loop test.
 
-It took almost a hundred years to answer. Grigori Perelman did it, using an idea from the physics of heat: let the shape "smooth itself out" over time, like a lump of dough spreading evenly.
+It took almost a hundred years to answer. Grigori Perelman did it, using an idea from the physics of heat: let the shape "smooth itself out" over time, like a lump of dough spreading evenly. <SeeIt tab="ricci" preset="flow" />
 
   </Level>
 
   <Level id="eli18">
 
-A manifold is a space that, up close, looks like Euclidean space: the surface of the Earth is a 2-dimensional manifold. We say it is closed if it is compact and has no boundary, and simply connected if it is connected and every loop can be continuously deformed to a point. The sphere $S^2$ is simply connected; the torus (the donut) is not.
+A manifold is a space that, up close, looks like Euclidean space: the surface of the Earth is a 2-dimensional manifold. We say it is closed if it is compact and has no boundary, and simply connected if it is connected and every loop can be continuously deformed to a point. The sphere $S^2$ is simply connected; the torus (the donut) is not. <SeeIt tab="lasso" preset="donut" />
 
 In dimension 2, the classification of closed surfaces already tells us that the sphere is the only simply connected one. Poincaré wondered whether the same holds in dimension 3:
 
@@ -82,7 +85,7 @@ The curious thing is that the 3D case turned out to be the hardest, not the easi
 - Dimension 4: Freedman (1982) solved the topological case. The smooth case (is every homotopy 4-sphere diffeomorphic to the standard one?) was long open. On 4 December 2026 OpenAI published six manuscripts in openai/math (family 381) claiming it is false: there are exotic 4-spheres. That claim is not peer reviewed and has not been checked by independent topologists; OpenAI lists a Lean formalization whose proof, by its own scope note, differs from the papers' arguments. See the <a href={siteUrl('/problems/smooth-poincare-4d')}>smooth 4D Poincaré conjecture</a> page for what the Lean proof covers and what has not been checked.
 - Dimension 3: there is little room to maneuver, and the high-dimensional surgery techniques don't work. A completely different method was needed, one from analysis.
 
-That method is Richard Hamilton's Ricci flow: you start from any shape equipped with a metric and let it deform according to an equation similar to the heat equation, which spreads curvature out. The catch is that singularities sometimes form, and Perelman learned to tame them by cutting and capping.
+That method is Richard Hamilton's Ricci flow: you start from any shape equipped with a metric and let it deform according to an equation similar to the heat equation, which spreads curvature out. The catch is that singularities sometimes form, and Perelman learned to tame them by cutting and capping. <SeeIt tab="ricci" preset="surgery" />
 
 The proof closes a bigger circle: Thurston's geometrization conjecture says that every closed 3-manifold decomposes into pieces with homogeneous geometries, and Poincaré is a special case. Perelman declined the Fields Medal (2006) and the Clay prize (2010).
 
