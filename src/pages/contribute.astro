@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../components/url';
+const REPO = 'https://github.com/ivanmmurciaua/ai-math-radar';
+const ways = [
+  { icon: '📡', title: 'Report a news item', text: 'A new result, attack, claim, warning or expert reaction. A primary source (paper, repo, official post) helps most; rumours are welcome, labelled as such.', href: `${REPO}/issues/new?template=news.yml`, cta: 'Open a news issue' },
+  { icon: '✏️', title: 'Report a correction', text: 'Something on a page is wrong, outdated or missing a source. Quote it and tell us where the right answer is.', href: `${REPO}/issues/new?template=correction.yml`, cta: 'Open a correction issue' },
+  { icon: '🔧', title: 'Change it yourself', text: 'Add a source, fix a page, improve a visualization or propose a new problem with a pull request. The guide explains where everything lives.', href: `${REPO}/blob/main/CONTRIBUTING.md`, cta: 'Read the contributing guide' },
+];
+---
+<Base title="Contribute" description="Report news or corrections, or change the radar yourself on GitHub.">
+  <h1>Contribute</h1>
+  <p class="muted">The radar tracks a fast-moving field. If you see something it missed or got wrong, tell us on GitHub. Every claim needs a source we can open, and repeats of what is already in the <a href={url('/feed')}>daily feed</a> are dropped.</p>
+  <div class="ways">
+    {ways.map((w) => (
+      <a class="way card" href={w.href} target="_blank" rel="noopener noreferrer">
+        <span class="icon">{w.icon}</span>
+        <h2>{w.title}</h2>
+        <p class="muted">{w.text}</p>
+        <span class="cta">{w.cta} →</span>
+      </a>
+    ))}
+  </div>
+  <p class="muted note">You need a GitHub account. Issues are public; do not paste private data.</p>
+</Base>
+<style>
+  .ways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.5rem 0; }
+  .way { display: grid; gap: .4rem; align-content: start; color: var(--text); }
+  .way:hover { border-color: var(--accent); text-decoration: none; }
+  .icon { font-size: 1.6rem; }
+  .way h2 { font-size: 1.15rem; margin: 0; }
+  .way p { margin: 0; font-size: .9rem; }
+  .cta { font-family: var(--mono); font-size: .8rem; color: var(--accent-2); margin-top: .3rem; }
+  .note { font-size: .8rem; }
+</style>

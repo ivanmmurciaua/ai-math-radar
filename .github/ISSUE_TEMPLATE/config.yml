@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Propose a change yourself (pull request)
+    url: https://github.com/ivanmmurciaua/ai-math-radar/blob/main/CONTRIBUTING.md
+    about: How to add or edit a page, a source or a visualization.

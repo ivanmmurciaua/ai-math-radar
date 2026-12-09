@@ -87,6 +87,8 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
           ))}</ul>}
     </section>
 
+    <p class="fix muted">Spot something wrong or missing on this page? <a href={`https://github.com/ivanmmurciaua/ai-math-radar/issues/new?template=correction.yml&page=${p.id}&title=${encodeURIComponent(`[correction] ${d.title}`)}`} target="_blank" rel="noopener noreferrer">Report a correction</a> or <a href={`https://github.com/ivanmmurciaua/ai-math-radar/issues/new?template=news.yml&problem=${p.id}&title=${encodeURIComponent(`[news] ${d.title}: `)}`} target="_blank" rel="noopener noreferrer">send us news</a> on GitHub.</p>
+
     {d.sources.length > 0 && (
       <section>
         <h2>Sources</h2>
@@ -109,4 +111,5 @@ const KIND = { millennium: 'Millennium Prize Problem', famous: 'Famous conjectur
   .news { list-style: none; padding: 0; }
   .news li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
   .news p { margin: .2rem 0 0; font-size: .9rem; }
+  .fix { font-size: .85rem; margin: 2rem 0 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 </style>
