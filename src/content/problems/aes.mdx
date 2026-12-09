@@ -95,17 +95,20 @@ import AesViz from '../../components/viz/AesViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/aes.json';
 
+<div id="viz">
 <AesViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Imagine a machine that scrambles a message using a secret number, and only someone with the same secret number can unscramble it. AES is the most widely used scrambler in the world. Your phone, your bank's website and your laptop's disk all use it.
 
-It works on a block of 16 letters at a time. It mixes the letters, swaps their places, replaces them using a fixed table, and stirs in the secret number. It does this ten times over for the shortest key, so a tiny change in the message ends up changing everything.
+It works on a block of 16 letters at a time. It mixes the letters, swaps their places, replaces them using a fixed table, and stirs in the secret number. <SeeIt tab="round" preset="sub" /> It does this ten times over for the shortest key, so a tiny change in the message ends up changing everything. <SeeIt tab="diffusion" preset="flip" />
 
-Could someone guess the secret number? The number has so many possibilities that if every computer on Earth guessed all day for longer than the universe has existed, they would still not get far. People have tried to find shortcuts for more than 25 years, and the best shortcut found only saves about three quarters of the work, which does not matter when the work is that big.
+Could someone guess the secret number? The number has so many possibilities that if every computer on Earth guessed all day for longer than the universe has existed, they would still not get far. <SeeIt tab="brute" preset="absurd" /> People have tried to find shortcuts for more than 25 years, and the best shortcut found only saves about three quarters of the work, which does not matter when the work is that big.
 
 In 2026 an AI model did find a faster way to attack a weakened version with only 7 of the 10 rounds. It still takes an absurd amount of work and does not touch the real thing.
 
@@ -115,9 +118,9 @@ The real dangers are elsewhere: sloppy programs that leak the secret through tim
   <Level id="eli18">
 A block cipher is a keyed scrambling function. Fix a secret key $K$. Then $E_K$ takes a 128-bit block of data and returns another 128-bit block, and it can be undone only with $K$. To encrypt long data you use $E_K$ inside a mode of operation (GCM, CTR, XTS) that handles chunking and prevents patterns from showing.
 
-AES does this by repeating a simple round. The state is 16 bytes in a 4×4 grid. One round replaces each byte using a lookup table (SubBytes), shifts the rows (ShiftRows), mixes each column (MixColumns) and XORs a round key derived from $K$ (AddRoundKey). Each step alone is weak. Together, after 10 rounds for a 128-bit key (12 for 192, 14 for 256), the output looks random and every output bit depends on every input bit and key bit. The first tab of the visualization lets you step through it, and the second shows a one-bit change filling the whole block within two rounds.
+AES does this by repeating a simple round. The state is 16 bytes in a 4×4 grid. One round replaces each byte using a lookup table (SubBytes), shifts the rows (ShiftRows), mixes each column (MixColumns) and XORs a round key derived from $K$ (AddRoundKey). Each step alone is weak. Together, after 10 rounds for a 128-bit key (12 for 192, 14 for 256), the output looks random and every output bit depends on every input bit and key bit. The first tab of the visualization lets you step through it <SeeIt tab="round" preset="mix" />, and the second shows a one-bit change filling the whole block within two rounds <SeeIt tab="diffusion" preset="flip" />.
 
-How hard is a brute-force search? A 128-bit key has $2^{128} \approx 3.4 \times 10^{38}$ possibilities. Say a machine tests a billion keys per second. A billion such machines test $10^{18}$ per second, and finding the key would still take about $3.4 \times 10^{20}$ seconds, roughly $10^{13}$ years, about 800 times the age of the universe. For a 256-bit key, the number is $1.2 \times 10^{77}$, and no change of hardware helps.
+How hard is a brute-force search? A 128-bit key has $2^{128} \approx 3.4 \times 10^{38}$ possibilities. Say a machine tests a billion keys per second. A billion such machines test $10^{18}$ per second, and finding the key would still take about $3.4 \times 10^{20}$ seconds, roughly $10^{13}$ years, about 800 times the age of the universe. For a 256-bit key, the number is $1.2 \times 10^{77}$, and no change of hardware helps. <SeeIt tab="brute" preset="gpu" />
 
 So cryptographers do not worry about brute force. They look for structural shortcuts, and the best known attack on full AES-128 takes about $2^{126.1}$ steps, a factor of 4 better than brute force but still far out of reach. AES is attacked on paper mostly in reduced-round versions (in July 2026 an AI model improved the best 7-round attack on AES-128, about 200 to 800 times faster, still around $2^{90}$ work), and in the real world through its implementations: timing, power use and faulty code. In July 2026 an AI model found a faster attack on 7-round AES-128, about 200 to 800 times faster than the previous best for that weakened cipher, but still around $2^{90}$ steps, and the real cipher has 10 rounds. A big quantum computer could search faster (Grover's algorithm, square root of the work), which is why guidance for long-term secrets tends to prefer 256-bit keys, but NIST's own FAQ says AES-128 should stay secure for decades.
   </Level>

@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'block' | 'diffusion' | 'rounds';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -112,9 +116,14 @@ const ROLE = ['const', 'const', 'const', 'const', 'key', 'key', 'key', 'key', 'k
 const ROLE_COLOR: Record<string, string> = { const: '#94a3b8', key: BLUE, counter: GREEN, nonce: PINK };
 
 /* ───────────── Tab 1: the block function, step by step ───────────── */
-function BlockView(): ReactElement {
+function BlockView({ preset }: { preset: Preset }): ReactElement {
   const init = useMemo(() => initState(KEY, COUNTER, NONCE), []);
   const [k, setK] = useState(0); // quarter rounds done, 0..80
+  // preset from a "see it" link: just the first quarter round, or all 20 rounds
+  useEffect(() => {
+    if (!preset || preset.tab !== 'block') return;
+    setK(preset.name === 'all' ? 80 : 1);
+  }, [preset]);
 
   const state = useMemo(() => runQr(init, k), [init, k]);
   const last = useMemo(() => {
@@ -143,6 +152,10 @@ function BlockView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A 4 by 4 board of numbers. Each step takes four of them, adds, spins and mixes them, and the cells that changed light up."
+        tryThis="Press Next quarter round a few times and watch which cells change. Then press Run all 20 rounds: the neat starting numbers become random-looking noise."
+      />
       <div style={S.row}>
         <button style={S.btn} onClick={() => setK(Math.min(80, k + 1))} disabled={k >= 80}>Next quarter round</button>
         <button style={S.btn} onClick={() => setK(Math.min(80, (Math.floor(k / 4) + 1) * 4))} disabled={k >= 80}>Next round (4 quarter rounds)</button>
@@ -214,8 +227,13 @@ function BlockView(): ReactElement {
 }
 
 /* ───────────── Tab 2: diffusion ───────────── */
-function DiffusionView(): ReactElement {
+function DiffusionView({ preset }: { preset: Preset }): ReactElement {
   const [bit, setBit] = useState(0);
+  // preset from a "see it" link: change the very first bit of the secret key
+  useEffect(() => {
+    if (!preset || preset.tab !== 'diffusion') return;
+    setBit(0);
+  }, [preset]);
   const data = useMemo(() => {
     const key2 = KEY.slice();
     key2[bit >> 3] ^= 1 << (bit & 7);
@@ -244,6 +262,10 @@ function DiffusionView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Bars showing how different two scrambled boards are after each round, when their secret keys differ by just one tiny bit."
+        tryThis="Slide to pick another key bit. Whichever you pick, the bars climb to about half the board within a few rounds: a tiny change spreads everywhere."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Flip key bit <span style={S.num}>{bit}</span> of 256 (byte {bit >> 3}, bit {bit & 7})
@@ -307,11 +329,20 @@ const ROWS: Row[] = [
   },
 ];
 
-function RoundsView(): ReactElement {
+function RoundsView({ preset }: { preset: Preset }): ReactElement {
   const [sel, setSel] = useState('r7');
+  // preset from a "see it" link: select the attack row named by the preset (r65, r7, r725 or full)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'rounds') return;
+    setSel(ROWS.some((r) => r.id === preset.name) ? (preset.name as string) : 'r7');
+  }, [preset]);
   const row = ROWS.find((r) => r.id === sel) ?? ROWS[1];
   return (
     <div>
+      <Says
+        see="Bars for the toy versions of ChaCha20 that experts have attacked. They only reach about 7 of the 20 rounds, far from the full recipe."
+        tryThis="Click the 7-round bar, then the full ChaCha20 bar. The first needs a huge amount of work, and for the full recipe nothing beats plain guessing."
+      />
       <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'grid', gap: 8 }} aria-label="Reduced-round attacks on ChaCha">
         {ROWS.map((r) => (
           <li key={r.id}>
@@ -350,20 +381,26 @@ function RoundsView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function ChaCha20Viz(): ReactElement {
   const [mode, setMode] = useState<Mode>('block');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['block', 'diffusion', 'rounds'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['block', 'Block function'], ['diffusion', 'Diffusion'], ['rounds', 'Rounds attacked']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of ChaCha20">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of ChaCha20">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'block' && <BlockView />}
-        {mode === 'diffusion' && <DiffusionView />}
-        {mode === 'rounds' && <RoundsView />}
+        {mode === 'block' && <BlockView preset={preset} />}
+        {mode === 'diffusion' && <DiffusionView preset={preset} />}
+        {mode === 'rounds' && <RoundsView preset={preset} />}
       </div>
     </section>
   );

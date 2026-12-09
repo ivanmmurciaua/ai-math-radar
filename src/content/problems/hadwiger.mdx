@@ -55,25 +55,28 @@ import HadwigerViz from '../../components/viz/HadwigerViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/hadwiger.json';
 
+<div id="viz">
 <HadwigerViz client:visible />
+</div>
 
 <Levels>
 <Level id="eli5">
 Imagine a map of countries and you want to colour it so that neighbours never share a colour. The fewer colours you need, the simpler the map. Mathematicians do the same with any network of dots and lines, called a graph.
 
-Now take a different game. You may glue two dots that are joined by a line into one bigger dot (that is called contracting the line), and you may throw dots away. If you keep gluing, can you end up with a network where every dot is joined to every other dot? Such a fully connected network of t dots is the biggest "knot" of connections you can squeeze out.
+Now take a different game. You may glue two dots that are joined by a line into one bigger dot (that is called contracting the line), and you may throw dots away. If you keep gluing, can you end up with a network where every dot is joined to every other dot? <SeeIt tab="contract" preset="petersen" /> Such a fully connected network of t dots is the biggest "knot" of connections you can squeeze out.
 
-In 1943 Hugo Hadwiger guessed a link between the two games: if a network needs t colours, you can always squeeze a fully connected network of t dots out of it. It is true for small numbers, and the hardest known case, with t = 5, is the famous four colour theorem.
+In 1943 Hugo Hadwiger guessed a link between the two games: if a network needs t colours, you can always squeeze a fully connected network of t dots out of it. <SeeIt tab="alpha2" preset="small" /> It is true for small numbers, and the hardest known case, with t = 5, is the famous four colour theorem.
 
-In September 2026, OpenAI said it found networks where the guess is false: they need many more colours than the biggest knot you can squeeze out. A proof checker called Lean accepted the argument, and a second person ran it again independently. The networks are huge, so the little ones on this page cannot show the break.
+In September 2026, OpenAI said it found networks where the guess is false: they need many more colours than the biggest knot you can squeeze out. A proof checker called Lean accepted the argument, and a second person ran it again independently. The networks are huge, so the little ones on this page cannot show the break. <SeeIt tab="asym" preset="big" />
 </Level>
 
 <Level id="eli18">
 A graph is a set of vertices and edges. Its chromatic number $\chi(G)$ is the least number of colours that can be given to the vertices so that no edge has two ends of the same colour. A complete graph $K_t$, where all $t$ vertices are joined to each other, needs exactly $t$ colours.
 
-A graph $H$ is a minor of $G$ if you can get $H$ from $G$ by deleting vertices, deleting edges and contracting edges (merging the two ends of an edge into one vertex). The Hadwiger number $h(G)$ is the largest $t$ such that $K_t$ is a minor of $G$. Contraction can make vertices adjacent that were far apart, so $h(G)$ is at least the size of the largest clique and often much larger.
+A graph $H$ is a minor of $G$ if you can get $H$ from $G$ by deleting vertices, deleting edges and contracting edges (merging the two ends of an edge into one vertex). The Hadwiger number $h(G)$ is the largest $t$ such that $K_t$ is a minor of $G$. Contraction can make vertices adjacent that were far apart, so $h(G)$ is at least the size of the largest clique and often much larger. <SeeIt tab="contract" preset="grid" />
 
 Hadwiger's conjecture says $\chi(G) \le h(G)$ for every finite graph $G$. Equivalently, every graph with no $K_t$ minor can be coloured with $t - 1$ colours.
 
@@ -82,7 +85,7 @@ Why people cared:
 - For $t = 5$ it says that graphs with no $K_5$ minor are 4-colourable. By Wagner's theorem planar graphs have no $K_5$ minor, so this contains the Four Color Theorem, and in fact Wagner showed the two are equivalent.
 - It is known for $t \le 6$, with the case $t = 6$ proved by Robertson, Seymour and Thomas in 1993 (it uses the Four Color Theorem). For $t \ge 7$ it was open for decades. It is often called one of the deepest open problems in graph theory.
 
-The 2026 claim is that it is false. OpenAI constructed graphs with $m$ vertices, for arbitrarily large $m$, in which no three vertices are pairwise non-adjacent. In such a graph each colour class has at most two vertices, so at least $m/2$ colours are needed. But they also show that no clique minor has order $26m/75 + 2/3$ or more, which is less than $m/2$. The Lean proof of that statement was checked by Lean's kernel and replayed by someone else.
+The 2026 claim is that it is false. OpenAI constructed graphs with $m$ vertices, for arbitrarily large $m$, in which no three vertices are pairwise non-adjacent. In such a graph each colour class has at most two vertices, so at least $m/2$ colours are needed. <SeeIt tab="alpha2" preset="small" /> But they also show that no clique minor has order $26m/75 + 2/3$ or more, which is less than $m/2$. <SeeIt tab="asym" preset="big" /> The Lean proof of that statement was checked by Lean's kernel and replayed by someone else.
 
 What a counterexample means: the conjecture is not "almost true". For these graphs $\chi$ is a fixed fraction larger than $h$. It does not touch the Four Color Theorem or the proven cases $t \le 6$: the counterexamples live at huge values of $t$.
 

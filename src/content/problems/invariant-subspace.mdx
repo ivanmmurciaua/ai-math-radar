@@ -67,25 +67,28 @@ import InvariantSubspaceViz from '../../components/viz/InvariantSubspaceViz.tsx'
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/invariant-subspace.json';
 
+<div id="viz">
 <InvariantSubspaceViz client:visible />
+</div>
 
 <Levels>
 <Level id="eli5">
-Imagine a machine that takes every point of a space and moves it somewhere else: it stretches, turns and shears the whole space at once. Now look for a "room" inside the space that the machine never lets you leave. If you stand in the room, the machine moves you to another spot in the same room. Such a room is called an invariant subspace.
+Imagine a machine that takes every point of a space and moves it somewhere else: it stretches, turns and shears the whole space at once. Now look for a "room" inside the space that the machine never lets you leave. <SeeIt tab="block" preset="tail" /> If you stand in the room, the machine moves you to another spot in the same room. Such a room is called an invariant subspace.
 
-If the space is small and finite (a flat sheet, or ordinary 3D space with a few more directions added), there is always such a room. Some direction exists along which the machine only stretches things, and that direction is a room made of one line.
+If the space is small and finite (a flat sheet, or ordinary 3D space with a few more directions added), there is always such a room. Some direction exists along which the machine only stretches things, and that direction is a room made of one line. <SeeIt tab="finite" preset="stretch" />
 
 Now take a space with infinitely many directions. The old argument stops working, and for about seventy years nobody knew whether the machine could always leave some room (not empty, not the whole space) untouched. The question is called the invariant subspace problem.
 
-On 2 December 2026 Anthropic reported that the answer is no. An internal Claude research model found a machine on an infinite space that has no such room: the only rooms it respects are "nothing" and "everything". The proof is also written in Lean, a language that a computer can check. A person has not yet reviewed it for a journal.
+On 2 December 2026 Anthropic reported that the answer is no. An internal Claude research model found a machine on an infinite space that has no such room: the only rooms it respects are "nothing" and "everything". <SeeIt tab="cartoon" preset="coupled" /> The proof is also written in Lean, a language that a computer can check. A person has not yet reviewed it for a journal.
 </Level>
 
 <Level id="eli18">
 A vector is a list of numbers, like $(2, 5, 1)$. A linear map $T$ turns vectors into vectors and respects addition and scaling; in coordinates it is a matrix. Most vectors change direction when you apply $T$. An eigenvector $v$ is a special vector that keeps its direction: $Tv = \lambda v$ for some number $\lambda$, called an eigenvalue. The line through $v$ is then a piece of the space that $T$ maps into itself. Such a piece is called an invariant subspace.
 
-Over the complex numbers, every square matrix has an eigenvalue. The reason is algebraic: the eigenvalues are the roots of a polynomial, and every nonconstant polynomial has a complex root. So in finite dimensions (at least 2), every $T$ has a nontrivial invariant subspace, one that is neither $\{0\}$ nor the whole space. This is true even for a rotation, which has no invariant line in the real plane but has one over the complex numbers (the first tab of the visualization).
+Over the complex numbers, every square matrix has an eigenvalue. The reason is algebraic: the eigenvalues are the roots of a polynomial, and every nonconstant polynomial has a complex root. So in finite dimensions (at least 2), every $T$ has a nontrivial invariant subspace, one that is neither $\{0\}$ nor the whole space. This is true even for a rotation, which has no invariant line in the real plane but has one over the complex numbers (the first tab of the visualization) <SeeIt tab="finite" preset="rotation" />.
 
 Now go to infinite dimensions. A Hilbert space is the natural infinite version of ordinary geometry. The standard example is $\ell^2$: infinite lists $(x_1, x_2, x_3, \dots)$ of complex numbers with $\sum |x_n|^2 < \infty$, with distances and angles defined by that sum. A bounded operator is a linear map that cannot blow vectors up arbitrarily. In this setting the polynomial argument fails, because an operator need not have any eigenvector at all.
 
@@ -95,7 +98,7 @@ The invariant subspace problem asks: does every bounded operator on a separable 
 
 What happened in December 2026: Anthropic published a paper and a Lean formalization of a bounded operator on $\ell^2$ whose only closed invariant subspaces are $\{0\}$ and $\ell^2$. For this operator every nonzero vector is "cyclic": its orbit, after closing up, fills the space. The operator was found by an internal Claude research model, and Anthropic researchers read and confirmed the argument.
 
-The second tab of the visualization shows the finite-dimensional ancestor of the idea: a "nilpotent block" $e_1 \to e_2 \to \dots \to e_n \to 0$, where one vector generates everything and the only invariant subspaces are the tails. The construction in the paper builds a tower of such blocks, each one a small perturbation of several copies of the previous one, so that the tails disappear in the limit.
+The second tab of the visualization shows the finite-dimensional ancestor of the idea: a "nilpotent block" $e_1 \to e_2 \to \dots \to e_n \to 0$, where one vector generates everything and the only invariant subspaces are the tails. <SeeIt tab="block" preset="cyclic" /> The construction in the paper builds a tower of such blocks, each one a small perturbation of several copies of the previous one, so that the tails disappear in the limit. <SeeIt tab="cartoon" preset="coupled" />
 </Level>
 
 <Level id="tech">

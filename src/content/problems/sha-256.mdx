@@ -93,31 +93,34 @@ import Sha256Viz from '../../components/viz/Sha256Viz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/sha-256.json';
 
+<div id="viz">
 <Sha256Viz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
-Imagine a magic blender. You can drop anything in it, a word, a photo or a whole movie, and out comes a smoothie of exactly the same size every time: 64 letters and digits. Put the same thing in again and you get the same smoothie. Change one tiny thing, a single comma, and the smoothie looks completely different.
+Imagine a magic blender. You can drop anything in it, a word, a photo or a whole movie, and out comes a smoothie of exactly the same size every time: 64 letters and digits. Put the same thing in again and you get the same smoothie. Change one tiny thing, a single comma, and the smoothie looks completely different. <SeeIt tab="avalanche" preset="flip" />
 
-The trick is that the blender only works one way. Given the smoothie, nobody can figure out what went in, short of trying things one by one. And nobody can find two different things that make the same smoothie.
+The trick is that the blender only works one way. Given the smoothie, nobody can figure out what went in, short of trying things one by one. And nobody can find two different things that make the same smoothie. <SeeIt tab="birthday" preset="short" />
 
-That is SHA-256. Websites use it to prove their certificates are real, Git uses it to name your files and Bitcoin uses it for its puzzles. It has been tried by experts for 25 years. They can beat a toy blender with fewer than 64 spinning steps, but not the real one. So far.
+That is SHA-256. Websites use it to prove their certificates are real, Git uses it to name your files and Bitcoin uses it for its puzzles. It has been tried by experts for 25 years. They can beat a toy blender with fewer than 64 spinning steps, but not the real one. <SeeIt tab="rounds" preset="sfs" /> So far.
   </Level>
 
   <Level id="eli18">
 A hash function turns any amount of data into a fixed-size fingerprint. SHA-256 always gives 256 bits, usually shown as 64 hex digits. The same input always gives the same output, and it is fast to compute. The useful part is what is supposed to be impossible.
 
-Avalanche effect: flip one bit of the input and about half of the 256 output bits change, in a way that looks random. The first tab above lets you try it. Because of this, similar inputs give unrelated fingerprints.
+Avalanche effect: flip one bit of the input and about half of the 256 output bits change, in a way that looks random. The first tab above lets you try it. <SeeIt tab="avalanche" preset="late" /> Because of this, similar inputs give unrelated fingerprints.
 
 Preimage resistance: given a fingerprint $y$, finding any message $m$ with $H(m) = y$ should cost about $2^{256}$ guesses. That is a number with 78 digits, so brute force is out of the question.
 
-Collision resistance: finding any two different messages with the same fingerprint should cost about $2^{128}$ guesses, not $2^{256}$. The reason is the birthday paradox. In a room of 23 people there is already a better than even chance that two share a birthday, because the number of pairs grows with the square of the crowd. With $N$ possible fingerprints, you expect a repeat after about $\sqrt N$ tries, and $\sqrt{2^{256}} = 2^{128}$. The second tab above shows it on a shortened hash: keep only the first 24 bits and a collision turns up after a few thousand tries.
+Collision resistance: finding any two different messages with the same fingerprint should cost about $2^{128}$ guesses, not $2^{256}$. The reason is the birthday paradox. In a room of 23 people there is already a better than even chance that two share a birthday, because the number of pairs grows with the square of the crowd. With $N$ possible fingerprints, you expect a repeat after about $\sqrt N$ tries, and $\sqrt{2^{256}} = 2^{128}$. The second tab above shows it on a shortened hash: keep only the first 24 bits and a collision turns up after a few thousand tries. <SeeIt tab="birthday" preset="short" />
 
 Why it matters: a TLS certificate is a signature over a hash, so a collision could let an attacker get one signature that covers two different certificates. Git names every object by its hash. Bitcoin miners search for inputs whose SHA-256 output starts with many zeros, which is a brute-force search for a partial preimage and is not an attack on the function.
 
-The warning story is SHA-1. It was believed to be as strong as the birthday bound, then researchers shaved the cost step by step until real collisions were computed in 2017 and 2020. For SHA-256 the best attacks only reach about 35 to 39 of its 64 steps. Nobody has shown it can break, and nobody can prove it cannot.
+The warning story is SHA-1. It was believed to be as strong as the birthday bound, then researchers shaved the cost step by step until real collisions were computed in 2017 and 2020. For SHA-256 the best attacks only reach about 35 to 39 of its 64 steps. <SeeIt tab="rounds" preset="sha1" /> Nobody has shown it can break, and nobody can prove it cannot.
   </Level>
 
   <Level id="tech">

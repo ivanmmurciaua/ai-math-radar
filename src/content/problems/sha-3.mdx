@@ -111,18 +111,21 @@ import Sha3Viz from '../../components/viz/Sha3Viz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/sha-3.json';
 
+<div id="viz">
 <Sha3Viz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
-Picture a big sponge sitting in a bucket. You squeeze some words into it, a few at a time, and between each squeeze you shake and stir the sponge very hard, 24 times. At the end you squeeze a few drops out, and that is the fingerprint of your words.
+Picture a big sponge sitting in a bucket. You squeeze some words into it, a few at a time, and between each squeeze you shake and stir the sponge very hard, 24 times. <SeeIt tab="round" preset="theta" /> At the end you squeeze a few drops out, and that is the fingerprint of your words.
 
-Only the top part of the sponge touches the outside. You pour words into the top part and you squeeze drops out of the top part. A big chunk of the sponge stays hidden and is never touched by anyone. That hidden part is what keeps the fingerprint safe: the bigger it is, the harder it is to cheat.
+<SeeIt tab="sponge" preset="s256" /> Only the top part of the sponge touches the outside. You pour words into the top part and you squeeze drops out of the top part. A big chunk of the sponge stays hidden and is never touched by anyone. That hidden part is what keeps the fingerprint safe: the bigger it is, the harder it is to cheat. <SeeIt tab="sponge" preset="hidden" />
 
-That is SHA-3, also called Keccak. It was picked in 2012, after a contest with many entries, to be a second hash next to SHA-2 that works in a completely different way. The new quantum-proof codes of 2024 use its cousin SHAKE for their stirring. People have found shortcuts when the sponge is stirred only 5 or 6 times, but not when it is stirred all 24 times.
+That is SHA-3, also called Keccak. It was picked in 2012, after a contest with many entries, to be a second hash next to SHA-2 that works in a completely different way. The new quantum-proof codes of 2024 use its cousin SHAKE for their stirring. People have found shortcuts when the sponge is stirred only 5 or 6 times, but not when it is stirred all 24 times. <SeeIt tab="rounds" preset="c5" />
 </Level>
 
 <Level id="eli18">
@@ -134,9 +137,9 @@ The state has 1600 bits, drawn as 5 by 5 lanes of 64 bits. It is split into the 
 - Absorb: XOR one block into the first $r$ bits of the state, apply the fixed permutation Keccak-f[1600], and repeat for each block.
 - Squeeze: read $r$ bits of the state as output, apply the permutation again if you need more, and so on.
 
-Because an attacker can never read or write the $c$ hidden bits directly, the generic attacks on a sponge cost about $2^{c/2}$. That is why SHA3-256 uses $c = 512$: its security level is 256 bits for preimages and 128 bits for collisions, not more, because a 256-bit output only gives $2^{128}$ by the birthday bound. The second tab above lets you move the split and see the trade: a larger capacity gives more margin but a smaller rate, so each of the 24-round permutation calls carries fewer message bits.
+Because an attacker can never read or write the $c$ hidden bits directly, the generic attacks on a sponge cost about $2^{c/2}$. That is why SHA3-256 uses $c = 512$: its security level is 256 bits for preimages and 128 bits for collisions, not more, because a 256-bit output only gives $2^{128}$ by the birthday bound. The second tab above lets you move the split and see the trade: a larger capacity gives more margin but a smaller rate, so each of the 24-round permutation calls carries fewer message bits. <SeeIt tab="sponge" preset="hidden" />
 
-The permutation does the mixing. One round has five small steps, called θ, ρ, π, χ and ι. Four of them are linear (they only XOR, rotate or shuffle bits). The step χ is the only nonlinear one, and it is tiny: it combines three neighbouring bits of a row with one AND. Everything strong in Keccak comes from repeating this simple round 24 times. The first tab above runs the real algorithm and shows which lanes each step touches. One flipped bit spreads over the whole state in about 3 to 4 rounds (third tab), and the cryptanalysis question is how much longer than that the permutation still needs.
+The permutation does the mixing. One round has five small steps, called θ, ρ, π, χ and ι. Four of them are linear (they only XOR, rotate or shuffle bits). The step χ is the only nonlinear one, and it is tiny: it combines three neighbouring bits of a row with one AND. <SeeIt tab="round" preset="chi" /> Everything strong in Keccak comes from repeating this simple round 24 times. The first tab above runs the real algorithm and shows which lanes each step touches. One flipped bit spreads over the whole state in about 3 to 4 rounds (third tab) <SeeIt tab="rounds" preset="c5" />, and the cryptanalysis question is how much longer than that the permutation still needs.
 
 Where it is used: FIPS 202 defines four hash functions and two extendable-output functions, SHAKE128 and SHAKE256, whose output can have any length. Post-quantum standards use them: ML-KEM (FIPS 203) takes its hashes from SHA3-256, SHA3-512 and SHAKE256, and expands its matrix with SHAKE128, and ML-DSA (FIPS 204) is written in terms of SHAKE128 and SHAKE256. SLH-DSA (FIPS 205) has parameter sets built on SHAKE as well as sets built on SHA-2. A break of Keccak would therefore not be only a hashing problem. The best attacks today reach 5 to 6 of the 24 rounds.
 </Level>

@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'round' | 'diffusion' | 'brute';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -148,7 +152,7 @@ function Grid({ s, prev, color, label }: { s: number[]; prev?: number[]; color: 
   );
 }
 
-function RoundView(): ReactElement {
+function RoundView({ preset }: { preset: Preset }): ReactElement {
   const [keyTxt, setKeyTxt] = useState(DEFAULT_KEY);
   const [ptTxt, setPtTxt] = useState(DEFAULT_PT);
   const [idx, setIdx] = useState(0); // number of steps already applied, 0..40
@@ -157,6 +161,15 @@ function RoundView(): ReactElement {
   const pt = parseHex(ptTxt);
   const tr = useMemo(() => (key && pt ? trace(pt, key) : null), [keyTxt, ptTxt]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // preset from a "see it" link: the FIPS example, stopped after the first SubBytes or the first MixColumns
+  useEffect(() => {
+    if (!preset || preset.tab !== 'round') return;
+    setKeyTxt(DEFAULT_KEY); setPtTxt(DEFAULT_PT); setPlaying(false);
+    if (preset.name === 'sub') setIdx(2);
+    else if (preset.name === 'mix') setIdx(4);
+    else if (preset.name === 'play') { setIdx(0); setPlaying(true); }
+  }, [preset]);
 
   useEffect(() => {
     if (!playing) return;
@@ -192,6 +205,10 @@ function RoundView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A grid of 16 bytes, shown as two-digit codes, being scrambled one small step at a time. Bright cells are the ones the last step changed."
+        tryThis="Press Next step a few times and watch which cells light up. Each step is simple alone. Ten rounds together turn the message into noise."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Key (128 bits, hex)
@@ -248,8 +265,13 @@ function RoundView(): ReactElement {
 
 /* ───────────── Tab 2: diffusion ───────────── */
 
-function DiffusionView(): ReactElement {
+function DiffusionView({ preset }: { preset: Preset }): ReactElement {
   const [bit, setBit] = useState(0);
+  // preset from a "see it" link: flip one bit of the message
+  useEffect(() => {
+    if (!preset || preset.tab !== 'diffusion') return;
+    setBit(preset.name === 'last' ? 127 : 0);
+  }, [preset]);
   const key = parseHex(DEFAULT_KEY) as number[];
   const pt = parseHex(DEFAULT_PT) as number[];
   const data = useMemo(() => {
@@ -266,6 +288,10 @@ function DiffusionView(): ReactElement {
   const bitsOf = (d: number[]) => d.reduce((t, v) => t + v.toString(2).replace(/0/g, '').length, 0);
   return (
     <div>
+      <Says
+        see="Two copies of the same message, one with a single tiny change. Orange squares mark where the two scrambled copies now differ, round after round."
+        tryThis="Move the slider to change a different bit. Notice that after only two rounds every square is orange: one small change touches everything."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Flip plaintext bit number
@@ -324,8 +350,13 @@ function fmtTime(log10s: number): string {
   return `10^${ly.toFixed(1)} years`;
 }
 
-function BruteView(): ReactElement {
+function BruteView({ preset }: { preset: Preset }): ReactElement {
   const [lg, setLg] = useState(12);
+  // preset from a "see it" link: a farm of GPUs, or an absurdly fast made-up machine
+  useEffect(() => {
+    if (!preset || preset.tab !== 'brute') return;
+    setLg(preset.name === 'absurd' ? 30 : 12);
+  }, [preset]);
   const univ = Math.log10(AGE_UNIVERSE_S);
   const W = 640;
   const H = 190;
@@ -334,6 +365,10 @@ function BruteView(): ReactElement {
   const rows = POINTS.map((p) => ({ ...p, t: p.bits * Math.log10(2) - lg }));
   return (
     <div>
+      <Says
+        see="Bars showing how long it would take to try every possible secret number, next to a green line for the age of the universe."
+        tryThis="Slide the guessing speed up to the absurd preset. The 128-bit bar shrinks, but the 256-bit bar stays far past the green line."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Keys tested per second: 10^<span style={S.num}>{lg.toFixed(1)}</span>
@@ -381,20 +416,26 @@ function BruteView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function AesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('round');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['round', 'diffusion', 'brute'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['round', 'One round, step by step'], ['diffusion', 'Diffusion'], ['brute', 'Brute force in perspective']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of AES">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of AES">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'round' && <RoundView />}
-        {mode === 'diffusion' && <DiffusionView />}
-        {mode === 'brute' && <BruteView />}
+        {mode === 'round' && <RoundView preset={preset} />}
+        {mode === 'diffusion' && <DiffusionView preset={preset} />}
+        {mode === 'brute' && <BruteView preset={preset} />}
       </div>
     </section>
   );

@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'finite' | 'block' | 'cartoon';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const PINK = '#f472b6';
@@ -34,9 +38,15 @@ function eigen(a: number, b: number, c: number, d: number): { eigs: Eig[]; scala
 
 const f2 = (x: number) => (Math.abs(x) < 0.005 ? '0.00' : x.toFixed(2));
 
-function FiniteView() {
+function FiniteView({ preset }: { preset: Preset }) {
   const [m, setM] = useState({ a: 1.5, b: 0.8, c: 0.3, d: 0.9 });
   const [t, setT] = useState(1);
+  // preset from a "see it" link: a stretch with real eigen-lines, or a rotation with none (over the real numbers)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'finite') return;
+    setT(1);
+    setM(preset.name === 'rotation' ? { a: 0.5, b: -0.866, c: 0.866, d: 0.5 } : { a: 1.6, b: 0, c: 0, d: 0.6 });
+  }, [preset]);
   const { a, b, c, d } = m;
   const info = useMemo(() => eigen(a, b, c, d), [a, b, c, d]);
 
@@ -75,6 +85,10 @@ function FiniteView() {
 
   return (
     <div>
+      <Says
+        see="A flat sheet of grid lines being stretched, turned or sheared by a machine. The coloured lines are directions the machine only stretches, never turns."
+        tryThis="Pick Stretch and drag Apply the map: the coloured lines stay put. Then pick Rotation: no line survives, but a hidden complex one always does."
+      />
       <div style={S.row} role="group" aria-label="Matrix presets">
         {presets.map(([n, pa, pb, pc, pd]) => (
           <button key={n} style={S.tab} onClick={() => setM({ a: pa, b: pb, c: pc, d: pd })}>{n}</button>
@@ -135,10 +149,16 @@ function FiniteView() {
 
 /* ───────────── Mode 2: nilpotent block with a cyclic vector ───────────── */
 
-function BlockView() {
+function BlockView({ preset }: { preset: Preset }) {
   const [n, setN] = useState(6);
   const [tail, setTail] = useState(2);
   const [v, setV] = useState<boolean[]>([false, false, true, false, false, false, false, false]);
+  // preset from a "see it" link: start from the first vector (it builds everything), or from a later one (it builds only a tail)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'block') return;
+    setN(6); setTail(2);
+    setV(preset.name === 'tail' ? [false, false, true, false, false, false, false, false] : [true, false, false, false, false, false, false, false]);
+  }, [preset]);
   const nn = n;
   const first = v.slice(0, nn).findIndex(Boolean); // index of the first nonzero coordinate, or -1
   const gen = first === -1 ? nn : first; // orbit of v spans the tail starting at index `gen`
@@ -148,6 +168,10 @@ function BlockView() {
   const x = (i: number) => pad + i * step;
   return (
     <div>
+      <Says
+        see="A chain of boxes where each one is pushed into the next, and the last falls off the end. Highlighted boxes are what a chosen starting vector can reach."
+        tryThis="Start from the first box: it reaches the whole chain. Start from a later box: it reaches only the tail. Rooms exist here. The big question is about infinite chains."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           <span>Block size n = <span style={S.num}>{n}</span></span>
@@ -207,9 +231,14 @@ function BlockView() {
 
 /* ───────────── Mode 3: cartoon of one construction step ───────────── */
 
-function CartoonView() {
+function CartoonView({ preset }: { preset: Preset }) {
   const [eps, setEps] = useState(0);
   const [d, setD] = useState(4);
+  // preset from a "see it" link: copies kept apart (coupling 0), or linked by a clear coupling
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cartoon') return;
+    setD(4); setEps(preset.name === 'apart' ? 0 : 0.8);
+  }, [preset]);
   const copies = 3;
   const W = 620, rowH = 70, H = copies * rowH + 40, pad = 50, step = (W - 2 * pad) / Math.max(d - 1, 1);
   const x = (i: number) => pad + i * step;
@@ -220,6 +249,10 @@ function CartoonView() {
 
   return (
     <div>
+      <Says
+        see="Three copies of the same chain of boxes. A faint set of arrows, tied to the coupling slider, can link the end of one copy to the start of the next."
+        tryThis="Raise the coupling from zero. The separate rooms each copy had get tied together, which is the idea for building an operator with no room at all."
+      />
       <p style={S.cap}>
         Cartoon, not the real construction. The real step (Lemma 3.2 in the paper) uses carefully chosen multipliers and proves estimates that this picture does not show. It illustrates only the idea: take several copies of a block, then add a small coupling between the copies so that the new operator is again one single block with a cyclic vector, a tiny distance from the old one.
       </p>
@@ -277,20 +310,26 @@ function CartoonView() {
 /* ───────────── Container ───────────── */
 export default function InvariantSubspaceViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('finite');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['finite', 'block', 'cartoon'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['finite', 'Finite dimensions: always one'], ['block', 'A nilpotent block'], ['cartoon', 'Cartoon: coupling copies']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the invariant subspace problem">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the invariant subspace problem">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'finite' && <FiniteView />}
-        {mode === 'block' && <BlockView />}
-        {mode === 'cartoon' && <CartoonView />}
+        {mode === 'finite' && <FiniteView preset={preset} />}
+        {mode === 'block' && <BlockView preset={preset} />}
+        {mode === 'cartoon' && <CartoonView preset={preset} />}
       </div>
     </section>
   );

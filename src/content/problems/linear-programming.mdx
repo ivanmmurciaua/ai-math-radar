@@ -75,17 +75,20 @@ import LinearProgrammingViz from '../../components/viz/LinearProgrammingViz.tsx'
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/linear-programming.json';
 
+<div id="viz">
 <LinearProgrammingViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Imagine you run a bakery with a limited amount of flour, butter and oven time. You can bake cakes and cookies, and each earns a different profit. How many of each should you make to earn the most? That kind of question is a linear program, and companies solve millions of them every day, for airline schedules, factory plans and power grids.
 
-A famous recipe is the simplex method. Picture the choices as a gemstone with flat sides. Start at one corner and keep sliding along an edge to a neighbouring corner that earns more, until none is better. It is very fast in real life, yet some nasty gemstones force it to visit every single corner.
+A famous recipe is the simplex method. Picture the choices as a gemstone with flat sides. Start at one corner and keep sliding along an edge to a neighbouring corner that earns more, until none is better. <SeeIt tab="simplex" preset="walk" /> It is very fast in real life, yet some nasty gemstones force it to visit every single corner. <SeeIt tab="km" preset="play" />
 
-Other recipes are provably quick, but they slow down if the prices are written with a billion digits. In 1998 Stephen Smale asked whether a recipe exists whose number of steps depends only on how many things you juggle, never on the size of the numbers.
+Other recipes are provably quick, but they slow down if the prices are written with a billion digits. <SeeIt tab="bits" preset="long" /> In 1998 Stephen Smale asked whether a recipe exists whose number of steps depends only on how many things you juggle, never on the size of the numbers.
 
 In November 2026, an AI system at OpenAI said yes, and also showed that some gemstones are so twisted that walking along edges can never be quick. Nobody independent has checked it yet.
   </Level>
@@ -93,9 +96,9 @@ In November 2026, an AI system at OpenAI said yes, and also showed that some gem
   <Level id="eli18">
 A linear program (LP) asks you to maximize a linear function, such as profit $3x + 2y$, over all points that satisfy a list of linear inequalities, such as $x + y \le 10$ or $2x + y \le 15$. In a factory, $x$ and $y$ are how much of two products to make, and each inequality is a limit on a resource. With $d$ variables and $m$ inequalities, the allowed points form a polytope, a flat-sided solid in $d$ dimensions. A basic fact: the best value is always reached at a vertex (a corner).
 
-The simplex method (Dantzig, 1947) exploits that. Start at a vertex, move along an edge to a neighbouring vertex with a better objective, and repeat. On a polygon it takes a few moves, as you can see in the first tab above. In practice it is excellent. In the worst case it is not: Klee and Minty (1972) deformed a cube so that the standard pivot rule visits all $2^d$ corners.
+The simplex method (Dantzig, 1947) exploits that. Start at a vertex, move along an edge to a neighbouring vertex with a better objective, and repeat. On a polygon it takes a few moves, as you can see in the first tab above. <SeeIt tab="simplex" preset="walk" /> In practice it is excellent. In the worst case it is not: Klee and Minty (1972) deformed a cube so that the standard pivot rule visits all $2^d$ corners. <SeeIt tab="km" preset="play" />
 
-Then came algorithms that are provably polynomial: Khachiyan's ellipsoid method (1979) and Karmarkar's interior point method (1984). But their running time is polynomial in the bit length $L$ of the input, the number of digits needed to write every coefficient. That is "polynomial". A strongly polynomial algorithm is stronger: the number of arithmetic operations (add, multiply, compare) is bounded by a polynomial in $m$ and $d$ alone, whatever the numbers are, and on rational input the numbers inside must also stay short. Tardos (1986) managed this for LPs with small matrix entries, such as network flows. For general LPs it was open. In 1998 Smale put it on his list of 18 problems for the next century, as the 9th.
+Then came algorithms that are provably polynomial: Khachiyan's ellipsoid method (1979) and Karmarkar's interior point method (1984). But their running time is polynomial in the bit length $L$ of the input, the number of digits needed to write every coefficient. <SeeIt tab="bits" preset="long" /> That is "polynomial". A strongly polynomial algorithm is stronger: the number of arithmetic operations (add, multiply, compare) is bounded by a polynomial in $m$ and $d$ alone, whatever the numbers are, and on rational input the numbers inside must also stay short. Tardos (1986) managed this for LPs with small matrix entries, such as network flows. For general LPs it was open. In 1998 Smale put it on his list of 18 problems for the next century, as the 9th.
 
 A related question about the geometry: Hirsch (1957) guessed that any two corners of a polytope with $n$ faces in $d$ dimensions are at most $n - d$ edges apart. Santos disproved that in 2012, but only slightly, and it remained possible that the distance is always bounded by some polynomial in $n$. That polynomial Hirsch conjecture, if true, would not give a fast pivot rule, but if false it shows that no edge-walking method can be fast.
 
