@@ -47,12 +47,26 @@ For a watched problem that has no page yet (its entry in `src/data/watch.json` c
 and `note`), apply the same rule there: when a primary source confirms that it was solved, disproved, or (for a
 cryptographic scheme) broken, update those three fields, citing the source in `note`.
 
-## 4. Honesty rules
+## 4. Readers' contributions
+The Action writes `src/data/contributions.json` (open issues and outside pull requests) and turns news issues
+into `discussion` feed entries, which you rate in step 1 like any inbox line (open the reader's link; a reader
+report is never a primary source by itself).
+- Correction issues: check the claim against the source the reader gives. If it holds, fix the page in your PR
+  and write `Fixes #N` in the PR description, so the issue closes when the maintainer merges; if it does not
+  hold or cannot be checked, say why under "Contributions" in the PR.
+- Outside pull requests: never merge, approve or push to them. Read the diff (`gh pr view N`, `gh pr diff N`; `gh issue view N` for issues), check its sources
+  against the honesty rules, and list each one under "Contributions" with a one-line assessment (ready /
+  needs changes / reject, and why) for the maintainer.
+- Never comment on, label or close issues or pull requests yourself: only the maintainer talks to contributors.
+
+## 5. Honesty rules
 - Always distinguish "Lean verified", "manuscript only" and "peer reviewed". A Lean proof verifies the
   proof, not that the formal statement is the famous problem: check the `Challenge.lean`.
 - Do not invent URLs, authors or numbers. If you cannot open a source, say so in the PR.
 - Everything you write in the repo is in English.
 - Run `npm run build` before opening the PR; if it fails, fix it or explain why.
 
-## 5. PR description
-List of gauge changes with their justification, the day's 3 most relevant signals, and the sources you could not read.
+## 6. PR description
+List of gauge changes with their justification, the day's 3 most relevant signals, a "Contributions" section
+(news issues rated, corrections fixed or not, outside PRs with your assessment; "none" if there are none), and
+the sources you could not read.
