@@ -1,0 +1,77 @@
+name: Report a news item
+description: A new result, attack, claim, warning or expert reaction the radar should know about.
+title: "[news] "
+labels: ["news"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The radar files only new facts with a primary source: a paper, a repository, an official post or advisory. Rumours are welcome too, labelled as such. Please check the [daily feed](https://ivanmmurciaua.github.io/ai-math-radar/feed/) first: repeats are dropped.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The primary source if you have it (arXiv, ePrint, GitHub, official blog); otherwise the post where you saw it.
+      placeholder: https://arxiv.org/abs/…
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem on the radar
+      description: Pick "other" if it is not on the radar yet.
+      options:
+        - other
+        - riemann
+        - p-vs-np
+        - bsd
+        - hodge
+        - navier-stokes
+        - yang-mills
+        - poincare
+        - collatz
+        - goldbach
+        - twin-primes
+        - matrix-multiplication
+        - linear-programming
+        - hadwiger
+        - factoring-rsa
+        - ecdlp
+        - sha-256
+        - aes
+        - lattices
+        - code-based
+        - sha-3
+        - chacha20
+        - pairings
+        - isogenies
+        - hawk
+        - eth
+        - unique-games
+        - vp-vnp
+        - invariant-subspace
+        - smooth-poincare-4d
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What does it claim?
+      description: One or two factual sentences. Who says what, and when.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: How solid is it?
+      options:
+        - Primary source (paper, repo, official statement)
+        - Expert reaction to a known claim
+        - Rumour (no primary source, or denied)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or doubts
+      description: Anything that supports or contradicts it (a Lean proof, a replay, a denial, a stake the author holds).

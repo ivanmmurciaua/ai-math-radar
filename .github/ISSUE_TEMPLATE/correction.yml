@@ -1,0 +1,57 @@
+name: Report a correction
+description: Something on a page is wrong, outdated or missing a source.
+title: "[correction] "
+labels: ["correction"]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - home / tier list
+        - daily feed
+        - riemann
+        - p-vs-np
+        - bsd
+        - hodge
+        - navier-stokes
+        - yang-mills
+        - poincare
+        - collatz
+        - goldbach
+        - twin-primes
+        - matrix-multiplication
+        - linear-programming
+        - hadwiger
+        - factoring-rsa
+        - ecdlp
+        - sha-256
+        - aes
+        - lattices
+        - code-based
+        - sha-3
+        - chacha20
+        - pairings
+        - isogenies
+        - hawk
+        - eth
+        - unique-games
+        - vp-vnp
+        - invariant-subspace
+        - smooth-poincare-4d
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence, number or gauge.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say, and the source
+      description: Every change needs a source we can open.
+    validations:
+      required: true
