@@ -134,20 +134,23 @@ import PairingsViz from '../../components/viz/PairingsViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/pairings.json';
 
+<div id="viz">
 <PairingsViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
-Imagine a box with two slots. You drop a locked safe into each slot, and a light turns on that tells you whether the two combinations are related in a certain way. The box never opens either safe. It only tests a relation between the hidden numbers.
+Imagine a box with two slots. You drop a locked safe into each slot, and a light turns on that tells you whether the two combinations are related in a certain way. The box never opens either safe. It only tests a relation between the hidden numbers. <SeeIt tab="toy" preset="bilinear" />
 
 That is a pairing. Normally, a secret number hidden in a public point is a dead end: you can compare two such points, but you cannot do arithmetic on what is inside. The box lets you do exactly one multiplication on the hidden numbers, and only the yes or no of the result comes out.
 
-One multiplication turns out to be enough for a lot. A signature can be checked without anyone seeing the key. A thousand signatures can be folded into one and checked together. A zero-knowledge proof can convince you that someone did a long calculation correctly, in a size that does not depend on how long it was.
+One multiplication turns out to be enough for a lot. A signature can be checked without anyone seeing the key. A thousand signatures can be folded into one and checked together. <SeeIt tab="bls" preset="aggregate" /> A zero-knowledge proof can convince you that someone did a long calculation correctly, in a size that does not depend on how long it was.
 
-This is why Ethereum validators sign with it and why some privacy coins and rollups prove with it. It is also why it counts as niche: your browser's secure connection does not use it. And like the other curve tricks, a large quantum computer would break it.
+This is why Ethereum validators sign with it and why some privacy coins and rollups prove with it. It is also why it counts as niche: your browser's secure connection does not use it. And like the other curve tricks, a large quantum computer would break it. <SeeIt tab="sec" preset="quantum" />
 </Level>
 
 <Level id="eli18">
@@ -157,13 +160,13 @@ $$e : G_1 \times G_2 \to G_T$$
 
 that takes two curve points and returns an element of a third group, with two properties. It is bilinear, meaning $e(aP, bQ) = e(P, Q)^{ab}$, and it is non-degenerate, meaning $e(P, Q) \ne 1$ for generators. So the box multiplies hidden exponents: from $aP$ and $bQ$ it gives you $e(P,Q)^{ab}$ without telling you $a$ or $b$.
 
-The target group $G_T$ lives in an extension field $\mathbb{F}_{p^k}$, not on the curve. The smallest $k$ with $r \mid p^k - 1$ is the embedding degree, and it has to be small enough for the pairing to be computable and large enough for the discrete log in $\mathbb{F}_{p^k}$ to stay hard. The standard way to compute a pairing is Miller's algorithm, in the Weil and Tate versions. The first tab runs a Tate pairing on a toy curve over $\mathbb{F}_{12107}$ with $k = 2$, and you can check $e(aP, bQ) = e(P,Q)^{ab}$ for any $a$ and $b$.
+The target group $G_T$ lives in an extension field $\mathbb{F}_{p^k}$, not on the curve. The smallest $k$ with $r \mid p^k - 1$ is the embedding degree, and it has to be small enough for the pairing to be computable and large enough for the discrete log in $\mathbb{F}_{p^k}$ to stay hard. The standard way to compute a pairing is Miller's algorithm, in the Weil and Tate versions. The first tab runs a Tate pairing on a toy curve over $\mathbb{F}_{12107}$ with $k = 2$, and you can check $e(aP, bQ) = e(P,Q)^{ab}$ for any $a$ and $b$. <SeeIt tab="toy" preset="other-numbers" />
 
-The history has a twist. In 1993 Menezes, Okamoto and Vanstone used the pairing to attack: for supersingular curves it moves a discrete log from the curve to $\mathbb{F}_{p^k}^\times$, where it is easier. Then people turned it around. Joux (2000) gave a one-round Diffie-Hellman among three parties. Boneh and Franklin (2001) built identity-based encryption, where your email address is your public key. Boneh, Lynn and Shacham (2001) built the BLS signature: the signature is $\sigma = sk \cdot H(m)$ and verification is $e(\sigma, G) = e(H(m), pk)$. Because $e$ is bilinear, signatures on different messages can be added into one point, which is the second tab.
+The history has a twist. In 1993 Menezes, Okamoto and Vanstone used the pairing to attack: for supersingular curves it moves a discrete log from the curve to $\mathbb{F}_{p^k}^\times$, where it is easier. Then people turned it around. Joux (2000) gave a one-round Diffie-Hellman among three parties. Boneh and Franklin (2001) built identity-based encryption, where your email address is your public key. Boneh, Lynn and Shacham (2001) built the BLS signature: the signature is $\sigma = sk \cdot H(m)$ and verification is $e(\sigma, G) = e(H(m), pk)$. Because $e$ is bilinear, signatures on different messages can be added into one point, which is the second tab. <SeeIt tab="bls" preset="aggregate" />
 
 Where it runs today: Ethereum's consensus layer signs with BLS12-381 and aggregates the attestations. Ethereum also has a precompile for the BN254 curve (EIP-197, called alt_bn128 there), used to verify Groth16 zk-SNARK proofs, and for BLS12-381 (EIP-2537). KZG polynomial commitments, which hold the data blobs of EIP-4844, are built on a BLS12-381 pairing. Zcash announced BLS12-381 for its proofs in 2017, for the Sapling upgrade.
 
-The security story is about the field $\mathbb{F}_{p^k}$. In 2016 Kim and Barbulescu found a faster number field sieve for the case where $k$ is composite, which includes the BN and BLS12 families ($k = 12$). BN254 was thought to give 128 bits and now gives about 100. That is the third tab. The curves in current use were chosen with the new attack in mind, and none has a published break. The remaining threat is quantum: Shor's algorithm computes discrete logs in all three groups.
+The security story is about the field $\mathbb{F}_{p^k}$. In 2016 Kim and Barbulescu found a faster number field sieve for the case where $k$ is composite, which includes the BN and BLS12 families ($k = 12$). BN254 was thought to give 128 bits and now gives about 100. That is the third tab. <SeeIt tab="sec" preset="classical" /> The curves in current use were chosen with the new attack in mind, and none has a published break. The remaining threat is quantum: Shor's algorithm computes discrete logs in all three groups.
 </Level>
 
 <Level id="tech">

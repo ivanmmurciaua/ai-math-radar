@@ -249,31 +249,34 @@ import EcdlpViz from '../../components/viz/EcdlpViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/ecdlp.json';
 
+<div id="viz">
 <EcdlpViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Imagine a pogo stick that hops over a huge board. You choose a secret number, say 1,234,567, and hop that many times from a starting square. You land on a square and show everybody where you ended up. Hopping is quick, because there is a shortcut for doing a million hops in about twenty steps.
 
-Now someone else sees the start and the end and has to guess your secret number. The squares look scrambled, so no hint tells them where on the path they are. The only way is to try the hops one after another, and with a board this big that takes longer than the age of the universe.
+Now someone else sees the start and the end and has to guess your secret number. The squares look scrambled, so no hint tells them where on the path they are. <SeeIt tab="field" preset="big-field" /> The only way is to try the hops one after another <SeeIt tab="field" preset="brute-force" />, and with a board this big that takes longer than the age of the universe.
 
 That is how your phone, Bitcoin and Ethereum prove that you own something without telling anybody your secret. The end square is public, the number is private, and the pogo trick is the lock.
 
-The worry is a very large quantum computer. It would play the game in a different way, and for the sort of board used today it could find the secret number quickly. Nobody has built such a computer yet. Experts are working on new locks in advance, so that the day it exists the old ones are already gone.
+The worry is a very large quantum computer. It would play the game in a different way, and for the sort of board used today it could find the secret number quickly. <SeeIt tab="cost" preset="bigger" /> Nobody has built such a computer yet. Experts are working on new locks in advance, so that the day it exists the old ones are already gone.
   </Level>
 
   <Level id="eli18">
-Take an elliptic curve, which is just the set of points satisfying an equation like $y^2 = x^3 + 7$. The remarkable fact, which goes back to the nineteenth century, is that points on such a curve can be added. Draw a line through two points $P$ and $Q$. It hits the curve in a third place. Reflect that point over the x-axis and you get $P + Q$. If $P = Q$ you use the tangent. This addition behaves like ordinary addition: it is associative and has a zero (a point at infinity), and every point has a negative. Mathematicians call that a group. The first tab above lets you move $P$ and $Q$ and watch it.
+Take an elliptic curve, which is just the set of points satisfying an equation like $y^2 = x^3 + 7$. The remarkable fact, which goes back to the nineteenth century, is that points on such a curve can be added. Draw a line through two points $P$ and $Q$. It hits the curve in a third place. Reflect that point over the x-axis and you get $P + Q$. If $P = Q$ you use the tangent. <SeeIt tab="real" preset="tangent" /> This addition behaves like ordinary addition: it is associative and has a zero (a point at infinity), and every point has a negative. Mathematicians call that a group. The first tab above lets you move $P$ and $Q$ and watch it. <SeeIt tab="real" preset="chord" />
 
-Cryptography uses the same formulas with coordinates in a finite field, numbers modulo a large prime $p$. The picture turns into scattered dots (second tab), but the algebra is unchanged. Pick a public base point $G$, and a secret integer $k$. Computing $Q = kG$ means adding $G$ to itself $k$ times, which sounds slow but takes only about $\log_2 k$ steps by repeated doubling. About 256 doublings for a 256-bit $k$.
+Cryptography uses the same formulas with coordinates in a finite field, numbers modulo a large prime $p$. The picture turns into scattered dots (second tab), but the algebra is unchanged. <SeeIt tab="field" preset="big-field" /> Pick a public base point $G$, and a secret integer $k$. Computing $Q = kG$ means adding $G$ to itself $k$ times, which sounds slow but takes only about $\log_2 k$ steps by repeated doubling. About 256 doublings for a 256-bit $k$.
 
 Going backward is the hard part. Given $G$ and $Q$, find $k$. This is the elliptic-curve discrete logarithm problem (ECDLP). The best known attacks on a well-chosen curve take about $\sqrt{n}$ steps, where $n$ is the size of the group. For $n \approx 2^{256}$ that is about $2^{128}$ steps, far out of reach of any computer.
 
 Where this matters: the private key in Bitcoin and Ethereum (curve secp256k1) is a number $k$ and the public key is $kG$. ECDSA and EdDSA signatures prove you know $k$ without revealing it. TLS handshakes, SSH keys, messaging apps and passports use curves such as P-256 and Curve25519 the same way.
 
-The catch is that nobody has proved ECDLP is hard. It is an assumption, supported by decades of failed attacks. And a large enough quantum computer running Shor's algorithm solves it in polynomial time. In March 2026, a Google Quantum AI team published estimates of what that would take. The third tab shows their numbers next to the classical cost. The practical answer is migration to post-quantum signatures and key exchange, such as ML-DSA and ML-KEM, which are built on lattices (see the lattice cryptography page of this site).
+The catch is that nobody has proved ECDLP is hard. It is an assumption, supported by decades of failed attacks. And a large enough quantum computer running Shor's algorithm solves it in polynomial time. In March 2026, a Google Quantum AI team published estimates of what that would take. The third tab shows their numbers next to the classical cost. <SeeIt tab="cost" preset="today" /> The practical answer is migration to post-quantum signatures and key exchange, such as ML-DSA and ML-KEM, which are built on lattices (see the lattice cryptography page of this site).
   </Level>
 
   <Level id="tech">

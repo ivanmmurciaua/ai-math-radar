@@ -1,6 +1,10 @@
-import { useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'lip' | 'cost' | 'timeline';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -81,9 +85,16 @@ function Mat({ rows }: { rows: [number, number][] }): ReactElement {
   );
 }
 
-function LipView(): ReactElement {
+function LipView({ preset }: { preset: Preset }): ReactElement {
   const [path, setPath] = useState<Basis[]>(() => gaussReduce([[3, 5], [2, 3]]));
   const [idx, setIdx] = useState(0);
+  // presets from a "see it" link: the tilted rulers, or the neat square ones after reduction
+  useEffect(() => {
+    if (!preset || preset.tab !== 'lip') return;
+    const fresh = gaussReduce([[3, 5], [2, 3]]);
+    setPath(fresh);
+    setIdx(preset.name === 'solved' ? fresh.length - 1 : 0);
+  }, [preset]);
   const B = path[idx];
   const Q = gram(B);
   const done = idx === path.length - 1;
@@ -114,6 +125,10 @@ function LipView(): ReactElement {
   const lenSq = `|u1|² = ${Q[0][0]}, |u2|² = ${Q[1][1]}`;
   return (
     <div>
+      <Says
+        see="A grid of dots with two arrows from the middle. The arrows are 'rulers' that measure the grid. Tilted rulers look messy, neat square ones look simple, and both describe the same grid."
+        tryThis="Press 'Reduce one step' again and again and watch the tilted rulers straighten into neat square ones. Then press 'Scramble' and try again."
+      />
       <div style={S_.row}>
         <button style={S_.btn} onClick={scrambleNow}>Scramble the secret basis</button>
         <button style={S_.btn} onClick={() => setIdx(Math.min(idx + 1, path.length - 1))}>Reduce one step</button>
@@ -157,9 +172,15 @@ const ROWS: ParamRow[] = [
 /** Core-SVP rule used in the paper: classical cost 2^(0.292 beta) (Becker, Ducas, Gama, Laarhoven 2016). */
 export const coreBits = (beta: number): number => 0.292 * beta;
 
-function CostView(): ReactElement {
+function CostView({ preset }: { preset: Preset }): ReactElement {
   const [beta, setBeta] = useState(452);
   const [metric, setMetric] = useState<'core' | 'total'>('core');
+  // presets from a "see it" link: the size the designers counted on, the half-size problem the attack needs, or the whole bill
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cost') return;
+    setMetric(preset.name === 'total' ? 'total' : 'core');
+    setBeta(preset.name === 'attack' ? 257 : 452);
+  }, [preset]);
   const W = 420, H = 260, L = 44, R = 12, T = 12, Bm = 34;
   const bx = (b: number) => L + ((b - 100) / (1000 - 100)) * (W - L - R);
   const by = (v: number) => H - Bm - (v / 300) * (H - T - Bm);
@@ -171,6 +192,10 @@ function CostView(): ReactElement {
   });
   return (
     <div>
+      <Says
+        see="A line that shows how much work grows as the puzzle gets bigger. Blue dots mark the puzzle size the designers counted on. Pink dots mark the much smaller one the attack needs."
+        tryThis="Drag the size slider from the blue dot's value down to the pink one's. Notice how much the amount of work drops, even though the size only halves."
+      />
       <div style={S_.row}>
         <button style={{ ...S_.btn, ...(metric === 'core' ? S_.btnOn : null) }} onClick={() => setMetric('core')}>One SVP call (core-SVP)</button>
         <button style={{ ...S_.btn, ...(metric === 'total' ? S_.btnOn : null) }} onClick={() => setMetric('total')}>Total key recovery (gates)</button>
@@ -262,11 +287,22 @@ const EVENTS: { date: string; title: string; text: string }[] = [
   { date: '2026-11-30', title: 'A quantum attack on the assumption (manuscript)', text: 'Jiang, Wang and Wang (Tsinghua) post ePrint 2026/3129, a quantum algorithm in quasi-polynomial time for the search version of the Z^n lattice isomorphism problem (abstract read).' },
 ];
 
-function TimelineView(): ReactElement {
+function TimelineView({ preset }: { preset: Preset }): ReactElement {
   const [sel, setSel] = useState(EVENTS.length - 2);
+  // presets from a "see it" link: the day the attack was published, or the day HAWK was withdrawn
+  useEffect(() => {
+    if (!preset || preset.tab !== 'timeline') return;
+    const date = preset.name === 'withdrawn' ? '2026-07-29' : '2026-07-28';
+    const i = EVENTS.findIndex((ev) => ev.date === date);
+    if (i >= 0) setSel(i);
+  }, [preset]);
   const e = EVENTS[sel];
   return (
     <div>
+      <Says
+        see="A list of dates, from the day HAWK was proposed to the day it was given up. Click a date to read what happened. The pink dates are the most recent."
+        tryThis="Click the attack date and then the day after. Notice how little time passed between the attack being published and the designers pulling HAWK."
+      />
       <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'grid', gap: 6 }}>
         {EVENTS.map((ev, i) => (
           <li key={ev.date}>
@@ -289,18 +325,24 @@ function TimelineView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function HawkViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('lip');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['lip', 'cost', 'timeline'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['lip', 'Lattice isomorphism in 2D'], ['cost', 'Block size and cost'], ['timeline', 'Timeline']];
   return (
-    <section style={S_.box} aria-label="Interactive visualization of HAWK signatures">
+    <section style={{ ...S_.box, ...frameStyle }} aria-label="Interactive visualization of HAWK signatures">
       <div role="tablist" style={S_.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S_.tab, ...(mode === m ? S_.tabOn : null) }}>{l}</button>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S_.tab, ...(mode === m ? S_.tabOn : null) }}>{l}</button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'lip' && <LipView />}
-        {mode === 'cost' && <CostView />}
-        {mode === 'timeline' && <TimelineView />}
+        {mode === 'lip' && <LipView preset={preset} />}
+        {mode === 'cost' && <CostView preset={preset} />}
+        {mode === 'timeline' && <TimelineView preset={preset} />}
       </div>
     </section>
   );

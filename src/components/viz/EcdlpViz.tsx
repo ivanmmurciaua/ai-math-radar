@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactElement } from 'react';
 
+import { Says, useVizShow } from './explain';
+
 type Mode = 'real' | 'field' | 'cost';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -71,7 +75,7 @@ function addReal(a: number, P: Pt, Q: Pt): Res {
   return { kind: 'pt', p: { x: x3, y: y3 }, third: { x: x3, y: -y3 }, lambda };
 }
 
-function RealView(): ReactElement {
+function RealView({ preset }: { preset: Preset }): ReactElement {
   const [a, setA] = useState(-2);
   const [b, setB] = useState(1);
   const [xp, setXp] = useState(-1.4);
@@ -81,6 +85,14 @@ function RealView(): ReactElement {
   const [next, setNext] = useState<'P' | 'Q'>('P');
   const [msg, setMsg] = useState('');
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  // presets from a "see it" link: a chord through two points, or the tangent at one point
+  useEffect(() => {
+    if (!preset || preset.tab !== 'real') return;
+    setA(-2); setB(1); setMsg(''); setNext('P');
+    setXp(-1.4); setSp(1);
+    if (preset.name === 'tangent') { setXq(-1.4); setSq(1); } else { setXq(1.8); setSq(-1); }
+  }, [preset]);
 
   const disc = 4 * a * a * a + 27 * b * b;
   const singular = Math.abs(disc) < 0.05;
@@ -133,6 +145,10 @@ function RealView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A smooth curve with two coloured dots, P and Q, and a dashed line through them. The line hits the curve a third time, and the green dot is where the 'adding' ends up."
+        tryThis="Drag the x(P) slider and watch the green dot move. Then press 'Q = P (tangent)' to see what happens when both dots sit on the same spot."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           a = <span style={S.num}>{a.toFixed(1)}</span>
@@ -308,13 +324,14 @@ function bsgs(Q: FP, G: { x: number; y: number }, n: number, p: number): Bsgs {
 
 const FW = 520;
 
-function FieldView(): ReactElement {
+function FieldView({ preset }: { preset: Preset }): ReactElement {
   const [p, setP] = useState(97);
   const [gi, setGi] = useState(0);
   const [kSel, setKSel] = useState(23);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [playTick, setPlayTick] = useState(0);
 
   const pts = useMemo(() => curvePoints(p), [p]);
   // Prefer base points of large order, so that the subgroup is as big as possible.
@@ -335,6 +352,19 @@ function FieldView(): ReactElement {
     setT(0);
     setPlaying(false);
   }, [p, gIndex, k]);
+
+  // presets from a "see it" link: a tiny field with a search running, or a bigger field that looks like noise
+  useEffect(() => {
+    if (!preset || preset.tab !== 'field') return;
+    setGi(0);
+    if (preset.name === 'big-field') { setP(523); setKSel(300); }
+    else { setP(211); setKSel(60); setPlayTick((v) => v + 1); }
+  }, [preset]);
+  useEffect(() => {
+    if (!playTick) return;
+    setT(0);
+    setPlaying(true);
+  }, [playTick]);
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -387,6 +417,10 @@ function FieldView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="The same kind of curve on a tiny clock-style number system. The dots now look like random sprinkles, and the amber dots hop from place to place."
+        tryThis="Press 'Brute-force search (play)' and watch the hops. Then pick a bigger field size and notice how the search needs many more hops to land on the pink ring."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Field size p
@@ -464,8 +498,13 @@ const YM = 270;
 const quantumLog2 = (bits: number): number => Math.log2(90e6) + 3 * Math.log2(bits / 256);
 const classicalLog2 = (bits: number): number => bits / 2;
 
-function CostView(): ReactElement {
+function CostView({ preset }: { preset: Preset }): ReactElement {
   const [bits, setBits] = useState(256);
+  // presets from a "see it" link: today's curve size, or a much bigger one
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cost') return;
+    setBits(preset.name === 'bigger' ? 512 : 256);
+  }, [preset]);
   const x = (v: number) => PAD.l + ((v - BMIN) / (BMAX - BMIN)) * (CW - PAD.l - PAD.r);
   const y = (v: number) => CH - PAD.b - (Math.min(v, YM) / YM) * (CH - PAD.t - PAD.b);
   const xs: number[] = [];
@@ -477,6 +516,10 @@ function CostView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="Two lines showing how much work it takes to break a curve of each size. The orange line climbs steeply for an ordinary computer. The blue line, for a quantum computer, stays low."
+        tryThis="Slide the curve size up to 512 and compare the dots. Notice the orange one shoots far up while the blue one barely moves."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Curve size = <span style={S.num}>{bits}</span> bits
@@ -530,20 +573,26 @@ function CostView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function EcdlpViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('real');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['real', 'field', 'cost'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['real', 'The curve over the reals'], ['field', 'A small finite field'], ['cost', 'Classical vs quantum cost']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the elliptic-curve discrete logarithm problem">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the elliptic-curve discrete logarithm problem">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'real' && <RealView />}
-        {mode === 'field' && <FieldView />}
-        {mode === 'cost' && <CostView />}
+        {mode === 'real' && <RealView preset={preset} />}
+        {mode === 'field' && <FieldView preset={preset} />}
+        {mode === 'cost' && <CostView preset={preset} />}
       </div>
     </section>
   );
