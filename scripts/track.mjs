@@ -7,6 +7,7 @@ import { ingest } from './ingest-repos.mjs';
 import { ingestCertMachine } from './ingest-certmachine.mjs';
 import { sideRepoItems } from './side-repos.mjs';
 import { ecdlpLiveItems } from './ecdlp-live.mjs';
+import { contributionItems } from './contributions.mjs';
 import { appendFeed, clip, getText, idOf, today, loadWatch, matchProblems, plain, readJSON, writeJSON, p } from './lib.mjs';
 
 const DAYS_BACK = Number(process.env.TRACK_DAYS ?? 7);
@@ -217,6 +218,10 @@ try {
 
 // ecdlp.live: only canary breaches, first breaks and frontier moves (see scripts/ecdlp-live.mjs).
 try { items.push(...await ecdlpLiveItems()); } catch (e) { console.warn(`ecdlp.live failed: ${e.message}`); }
+
+// Readers' contributions: news issues become unrated signals; corrections and outside PRs are listed
+// in src/data/contributions.json for the daily agent (see scripts/contributions.mjs).
+try { items.push(...await contributionItems()); } catch (e) { console.warn(`contributions failed: ${e.message}`); }
 
 // ── 3. IACR ePrint ───────────────────────────────────────────────────────────
 // Cryptography is published on ePrint rather than arXiv. One RSS feed with the latest
