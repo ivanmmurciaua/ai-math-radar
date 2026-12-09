@@ -77,17 +77,20 @@ import VpVnpViz from '../../components/viz/VpVnpViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/vp-vnp.json';
 
+<div id="viz">
 <VpVnpViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
-Imagine a recipe for a cake. Some recipes are short: a few steps and you are done, even for a giant cake. Other recipes get longer and longer as the cake grows, until you would need more steps than there are grains of sand.
+Imagine a recipe for a cake. Some recipes are short: a few steps and you are done, even for a giant cake. Other recipes get longer and longer as the cake grows, until you would need more steps than there are grains of sand. <SeeIt tab="growth" preset="big" />
 
-Now take a square grid of numbers. There are two famous ways to turn it into one number. Both start the same way: pick one number from every row and every column, multiply them, and add up all the ways to do that. The first way, the determinant, flips the sign of some of those products. The second way, the permanent, never flips anything.
+Now take a square grid of numbers. There are two famous ways to turn it into one number. Both start the same way: pick one number from every row and every column, multiply them, and add up all the ways to do that. The first way, the determinant, flips the sign of some of those products. The second way, the permanent, never flips anything. <SeeIt tab="same" preset="small" />
 
-That one small difference makes a huge gap. For the determinant, there is a short recipe, and computers use it all the time. For the permanent, nobody ever found a short recipe, and many people tried for almost 50 years.
+That one small difference makes a huge gap. For the determinant, there is a short recipe, and computers use it all the time. <SeeIt tab="circuit" preset="det" /> For the permanent, nobody ever found a short recipe, and many people tried for almost 50 years. <SeeIt tab="circuit" preset="perm" />
 
 In 2026, an AI system wrote a proof that no short recipe exists, at least for recipes made only of adding and multiplying. A computer program checked the proof, but humans have not yet checked what the program was told to check. This does not tell us whether ordinary computers can solve every hard puzzle quickly. That bigger question is still open.
   </Level>
@@ -95,7 +98,7 @@ In 2026, an AI system wrote a proof that no short recipe exists, at least for re
   <Level id="eli18">
 Take an $n\times n$ matrix of numbers. Its determinant and its permanent are built from the same ingredients: for every way $\sigma$ of choosing one entry in each row and each column, multiply the chosen entries, then add everything up. The determinant multiplies each term by the sign of the choice, $+1$ or $-1$. The permanent leaves the signs out.
 
-Signs make the determinant easy because they let terms cancel. Gaussian elimination, the row-reduction you learn in linear algebra, exploits that cancellation and finishes in about $n^3$ steps, while the formula has $n!$ terms. Without signs there is no cancellation to exploit. The best known method for the permanent, Ryser's formula, takes about $2^n\cdot n$ steps. That is far better than $n!$ but still exponential.
+Signs make the determinant easy because they let terms cancel. Gaussian elimination, the row-reduction you learn in linear algebra, exploits that cancellation and finishes in about $n^3$ steps, while the formula has $n!$ terms. <SeeIt tab="same" preset="big" /> Without signs there is no cancellation to exploit. The best known method for the permanent, Ryser's formula, takes about $2^n\cdot n$ steps. That is far better than $n!$ but still exponential. <SeeIt tab="growth" preset="big" />
 
 To say "no fast method exists" precisely, you need a model of computation. Here it is an arithmetic circuit: a recipe that starts from the matrix entries and some constants, and in each step adds or multiplies two earlier results. The size of the circuit is the number of steps. A circuit does not look at the digits of a number or branch on a comparison. It must work for every number you could put in, including fractions and complex numbers, because it computes the polynomial itself.
 

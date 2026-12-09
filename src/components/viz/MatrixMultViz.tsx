@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'strassen' | 'timeline' | 'cost';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -60,9 +64,16 @@ function strassen(A: M2, B: M2): { m: number[]; c: M2 } {
 const COMBOS = ['C11 = M1 + M4 − M5 + M7', 'C12 = M3 + M5', 'C21 = M2 + M4', 'C22 = M1 − M2 + M3 + M6'];
 const CELLS = ['11', '12', '21', '22'];
 
-function StrassenView(): ReactElement {
+function StrassenView({ preset }: { preset: Preset }): ReactElement {
   const [a, setA] = useState<string[]>(['1', '2', '3', '4']);
   const [b, setB] = useState<string[]>(['5', '6', '7', '8']);
+
+  // preset from a "see it" link: the default example, or an example with negative numbers
+  useEffect(() => {
+    if (!preset || preset.tab !== 'strassen') return;
+    if (preset.name === 'default') { setA(['1', '2', '3', '4']); setB(['5', '6', '7', '8']); }
+    if (preset.name === 'negatives') { setA(['1', '-2', '3', '-4']); setB(['5', '6', '-7', '8']); }
+  }, [preset]);
   const A = a.map(toInt) as M2;
   const B = b.map(toInt) as M2;
   const { m, c } = useMemo(() => strassen(A, B), [a, b]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -93,6 +104,10 @@ function StrassenView(): ReactElement {
   );
   return (
     <div>
+      <Says
+        see="Two small grids of numbers you can edit, and the two ways to multiply them. The schoolbook way needs 8 multiplications, and Strassen's trick gets the same answer with 7."
+        tryThis="Change any number and check that both ways still agree. Saving one multiplication on a tiny grid adds up to big savings when the trick is repeated on huge grids."
+      />
       <div style={S.row}>
         {grid('A', a, setA)}
         {grid('B', b, setB)}
@@ -170,8 +185,15 @@ const HIST: Pt[] = [
 const CLAIM_YEAR = 2026.75;
 const CLAIM_W = 2.25;
 
-function TimelineView(): ReactElement {
+function TimelineView({ preset }: { preset: Preset }): ReactElement {
   const [zoom, setZoom] = useState(false);
+
+  // preset from a "see it" link: the whole history, or a close-up on the recent records
+  useEffect(() => {
+    if (!preset || preset.tab !== 'timeline') return;
+    if (preset.name === 'history') setZoom(false);
+    if (preset.name === 'zoom') setZoom(true);
+  }, [preset]);
   const yMin = zoom ? 2.2 : 2.0;
   const yMax = zoom ? 2.4 : 2.9;
   const xMin = zoom ? 2005 : 1965;
@@ -184,6 +206,10 @@ function TimelineView(): ReactElement {
   const xt: number[] = zoom ? [2005, 2010, 2015, 2020, 2025, 2030] : [1970, 1980, 1990, 2000, 2010, 2020, 2030];
   return (
     <div>
+      <Says
+        see="The best known speed of multiplying big grids, year by year. Lower is faster. The dashed line at 2 is the bare minimum, and the hollow amber dot is the 2026 claim."
+        tryThis="Tick the zoom box to look at the last few records. Notice how small the steps got, then find the amber dot that claims we can never go lower than 2.25."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           <input type="checkbox" checked={zoom} onChange={(e) => setZoom(e.target.checked)} />
@@ -271,8 +297,15 @@ function pow10Text(d: number): string {
   return `${m.toFixed(1)}×10^${e}`;
 }
 
-function CostView(): ReactElement {
+function CostView({ preset }: { preset: Preset }): ReactElement {
   const [e, setE] = useState(3); // n = 10^e
+
+  // preset from a "see it" link: a grid 1,000 wide, or the widest one on the chart
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cost') return;
+    if (preset.name === 'thousand') setE(3);
+    if (preset.name === 'huge') setE(5);
+  }, [preset]);
   const n = Math.round(10 ** e);
   const xmin = 1;
   const xmax = 5;
@@ -282,6 +315,10 @@ function CostView(): ReactElement {
   const le = Math.log10(n);
   return (
     <div>
+      <Says
+        see="How many small steps it takes to multiply two grids, for different speeds. Each line is one speed; the schoolbook way is the steepest, the dream speed is the flattest."
+        tryThis="Slide the grid width to the right and read the step counts. The lines drift far apart, so a better speed saves a huge number of steps on big grids."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Matrix side n = <span style={S.num}>{n.toLocaleString('en-US')}</span>
@@ -336,20 +373,26 @@ function CostView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function MatrixMultViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('strassen');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['strassen', 'timeline', 'cost'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['strassen', 'Strassen’s trick'], ['timeline', 'Exponent timeline'], ['cost', 'What the exponent costs']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the matrix multiplication exponent">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the matrix multiplication exponent">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'strassen' && <StrassenView />}
-        {mode === 'timeline' && <TimelineView />}
-        {mode === 'cost' && <CostView />}
+        {mode === 'strassen' && <StrassenView preset={preset} />}
+        {mode === 'timeline' && <TimelineView preset={preset} />}
+        {mode === 'cost' && <CostView preset={preset} />}
       </div>
     </section>
   );

@@ -71,17 +71,20 @@ import MatrixMultViz from '../../components/viz/MatrixMultViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/matrix-multiplication.json';
 
+<div id="viz">
 <MatrixMultViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
-Picture two big grids of numbers. To multiply them, you take each row of the first grid and each column of the second and do a little sum for every pair. With a grid that is 1,000 numbers wide, that is a billion small multiplications.
+Picture two big grids of numbers. To multiply them, you take each row of the first grid and each column of the second and do a little sum for every pair. With a grid that is 1,000 numbers wide, that is a billion small multiplications. <SeeIt tab="cost" preset="thousand" />
 
-In 1969 a mathematician named Strassen found a trick for tiny grids: a 2 by 2 product that looks like it needs 8 multiplications can be done with 7. That sounds small, but when you apply it again and again inside bigger grids, the savings add up to a lot. Since then people have found cleverer and cleverer tricks, and everyone believed the work could be pushed close to the bare minimum: just touching every number once or twice.
+In 1969 a mathematician named Strassen found a trick for tiny grids: a 2 by 2 product that looks like it needs 8 multiplications can be done with 7. <SeeIt tab="strassen" preset="default" /> That sounds small, but when you apply it again and again inside bigger grids, the savings add up to a lot. Since then people have found cleverer and cleverer tricks <SeeIt tab="timeline" preset="history" />, and everyone believed the work could be pushed close to the bare minimum: just touching every number once or twice.
 
-In autumn 2026 an OpenAI system claimed something surprising. It said there is a hard wall: the work can never get close to the minimum, and the best possible amount is exactly the grid width raised to the power 9/4 (that is 2.25). This is a claim, checked only partly by a computer, and nobody outside OpenAI has confirmed the wall yet.
+In autumn 2026 an OpenAI system claimed something surprising. It said there is a hard wall: the work can never get close to the minimum, and the best possible amount is exactly the grid width raised to the power 9/4 (that is 2.25) <SeeIt tab="timeline" preset="zoom" />. This is a claim, checked only partly by a computer, and nobody outside OpenAI has confirmed the wall yet.
   </Level>
 
   <Level id="eli18">
@@ -91,7 +94,7 @@ Strassen (1969) multiplied $2 \times 2$ block matrices with 7 block products ins
 
 Why does $\omega$ matter? Because it is the exponent of a whole family of problems. Inverting a matrix, computing a determinant, and many graph problems (such as finding triangles) cost the same as matrix multiplication up to constants, so improving $\omega$ speeds up all of them in theory. In practice, the best algorithms are "galactic": their hidden constants are so large that they beat simpler methods only for matrices far bigger than any computer can hold. Real code uses the textbook method or a few levels of Strassen.
 
-The 2026 claims have two halves. First, OpenAI posted a proof that $\omega \le 9/4 = 2.25$, a jump down from 2.371. It was re-derived by outside researchers, including over every field, as a preprint. Second, a later OpenAI manuscript claims the matching lower bound: any arithmetic circuit for $n \times n$ matrices needs at least about $n^{9/4}/2$ multiplications, so $\omega = 9/4$ exactly and the conjecture $\omega = 2$ is false. That second half is the surprising one. It is the part nobody outside OpenAI has checked. The visualization above lets you run Strassen's trick, see the record history, and compare what the exponents cost.
+The 2026 claims have two halves. First, OpenAI posted a proof that $\omega \le 9/4 = 2.25$, a jump down from 2.371. It was re-derived by outside researchers, including over every field, as a preprint. Second, a later OpenAI manuscript claims the matching lower bound: any arithmetic circuit for $n \times n$ matrices needs at least about $n^{9/4}/2$ multiplications, so $\omega = 9/4$ exactly and the conjecture $\omega = 2$ is false. That second half is the surprising one. It is the part nobody outside OpenAI has checked. The visualization above lets you run Strassen's trick <SeeIt tab="strassen" preset="negatives" />, see the record history <SeeIt tab="timeline" preset="history" />, and compare what the exponents cost <SeeIt tab="cost" preset="huge" />.
   </Level>
 
   <Level id="tech">

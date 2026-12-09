@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'lattice' | 'gap' | 'proved';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 
@@ -122,12 +126,19 @@ function simulate(group: Group, beta: number, L: number, seed: number, burn: num
 /* END CORE */
 
 /* ───────────── Mode 1: 2D lattice gauge theory ───────────── */
-function LatticeView() {
+function LatticeView({ preset }: { preset: Preset }) {
   const [group, setGroup] = useState<Group>('u1');
   const [beta, setBeta] = useState(1.0);
   const [L, setL] = useState(12);
   const [seed, setSeed] = useState(1);
   const MAXL = 4;
+
+  // preset from a "see it" link: a cold lattice or a nearly frozen one, with a fresh random run
+  useEffect(() => {
+    if (!preset || preset.tab !== 'lattice') return;
+    if (preset.name === 'hot') { setGroup('u1'); setBeta(0.3); setL(12); setSeed((x) => x + 1); }
+    if (preset.name === 'frozen') { setGroup('u1'); setBeta(3.5); setL(12); setSeed((x) => x + 1); }
+  }, [preset]);
 
   const sim = useMemo(() => simulate(group, beta, L, seed * 7919 + 13, 150, 300, MAXL), [group, beta, L, seed]);
   const exact = exactPlaquette(group, beta);
@@ -158,6 +169,10 @@ function LatticeView() {
 
   return (
     <div>
+      <Says
+        see="A grid of squares standing in for space. Blue squares are calm, pink ones are twisted. The dots show how fast the chance of a big loop dies out as the loop grows."
+        tryThis="Slide the coupling from low to high and watch the grid go from a messy pink mix to calm blue. The dots always fall in a straight line: strong pull between far-apart charges."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Gauge group
@@ -233,9 +248,16 @@ function LatticeView() {
 }
 
 /* ───────────── Mode 2: what a mass gap means ───────────── */
-function GapView() {
+function GapView({ preset }: { preset: Preset }) {
   const [gap, setGap] = useState(0.8);
   const [logY, setLogY] = useState(true);
+
+  // preset from a "see it" link: a big floor (fast fade) or almost none (slow fade)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'gap') return;
+    if (preset.name === 'big') { setGap(2.5); setLogY(true); }
+    if (preset.name === 'tiny') { setGap(0.2); setLogY(true); }
+  }, [preset]);
   const W = 640, H = 300, ml = 52, mr = 16, mt = 14, mb = 40;
   const tMax = 10;
   const xT = (t: number) => ml + (t / tMax) * (W - ml - mr);
@@ -255,6 +277,10 @@ function GapView() {
   const ticksLin = [0, 0.25, 0.5, 0.75, 1];
   return (
     <div>
+      <Says
+        see="How much two measurements far apart still feel each other. The yellow line has an energy floor and fades fast. The pink line has no floor and fades very slowly."
+        tryThis="Drag the floor from small to large: the yellow line dives faster. With a tiny floor it hardly drops. The prize asks us to prove a real floor exists."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Mass gap Δ (in units of 1/a)
@@ -338,11 +364,23 @@ const CLS_STYLE: Record<Cls, { bg: string; fg: string; label: string }> = {
   open: { bg: 'rgba(244,114,182,0.18)', fg: '#f472b6', label: 'open' },
 };
 
-function ProvedView() {
+function ProvedView({ preset }: { preset: Preset }) {
   const [sel, setSel] = useState<[number, number]>([2, 1]);
+
+  // preset from a "see it" link: select one cell of the table
+  useEffect(() => {
+    if (!preset || preset.tab !== 'proved') return;
+    if (preset.name === 'toy') setSel([0, 3]);
+    if (preset.name === 'four-d') setSel([2, 3]);
+    if (preset.name === 'lattice-gap') setSel([2, 0]);
+  }, [preset]);
   const cell = ROWS[sel[0]].cells[sel[1]];
   return (
     <div>
+      <Says
+        see="A table of what mathematicians have proved. Green is proved long ago, blue is new in 2026 and not fully checked, pink is still open. Rows go from a toy model to real space."
+        tryThis="Click the toy model's last cell, then the bottom-right cell. The toy model has a claimed answer, but the real four-dimensional one is untouched."
+      />
       <div style={{ overflowX: 'auto' }}>
         <table style={{ borderCollapse: 'separate', borderSpacing: 4, width: '100%', fontSize: 13 }}>
           <thead>
@@ -393,20 +431,26 @@ function ProvedView() {
 /* ───────────── shell ───────────── */
 export default function YangMillsViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('lattice');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['lattice', 'gap', 'proved'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['lattice', '2D lattice gauge theory'], ['gap', 'What a mass gap means'], ['proved', 'What is proved']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of Yang–Mills theory and the mass gap">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of Yang–Mills theory and the mass gap">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'lattice' && <LatticeView />}
-        {mode === 'gap' && <GapView />}
-        {mode === 'proved' && <ProvedView />}
+        {mode === 'lattice' && <LatticeView preset={preset} />}
+        {mode === 'gap' && <GapView preset={preset} />}
+        {mode === 'proved' && <ProvedView preset={preset} />}
       </div>
     </section>
   );

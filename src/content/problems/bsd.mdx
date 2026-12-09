@@ -88,23 +88,26 @@ import BsdViz from '../../components/viz/BsdViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/bsd.json';
 
+<div id="viz">
 <BsdViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
 
-Take a curve drawn by a nice equation, such as $y^2 = x^3 - x$. Some points on it have whole-number or fraction coordinates, like $(1, 0)$. Those are the rational points. Here is a surprise: on some of these curves there are only a few rational points, and on others there are infinitely many, and one can take two and add them to get a third (the second tab above does it).
+Take a curve drawn by a nice equation, such as $y^2 = x^3 - x$. Some points on it have whole-number or fraction coordinates, like $(1, 0)$. Those are the rational points. Here is a surprise: on some of these curves there are only a few rational points, and on others there are infinitely many, and one can take two and add them to get a third (the second tab above does it). <SeeIt tab="points" preset="add" />
 
 How do you tell which curves have infinitely many? Hunting for points can go on forever without telling you that none exist.
 
-Birch and Swinnerton-Dyer tried something different in the 1960s. For every small prime number $p$ they counted how many points the curve has in a tiny world where only $p$ numbers exist. Then they multiplied lots of these counts together. For curves with more rational points, the product grew faster. The first tab above repeats that experiment, and you can see the curve with rank 0 (few points) grow slowly and the curve with rank 3 grow quickly.
+Birch and Swinnerton-Dyer tried something different in the 1960s. For every small prime number $p$ they counted how many points the curve has in a tiny world where only $p$ numbers exist. Then they multiplied lots of these counts together. For curves with more rational points, the product grew faster. The first tab above repeats that experiment, and you can see the curve with rank 0 (few points) grow slowly and the curve with rank 3 grow quickly. <SeeIt tab="count" preset="rank3" /> <SeeIt tab="count" preset="rank0">compare with rank 0</SeeIt>
 
 The conjecture says this is no accident. A single number built from all those prime counts, evaluated at one special place, tells you exactly how many independent rational points the curve has, and even more details.
 
-It is known to hold when the answer is 0 or 1. Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD. In October 2026 OpenAI posted papers claiming a big new case. They are raw research that experts are only starting to check, and curves with two or more independent points are still not covered.
+It is known to hold when the answer is 0 or 1. <SeeIt tab="known" preset="rank1" /> Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD. In October 2026 OpenAI posted papers claiming a big new case. They are raw research that experts are only starting to check, and curves with two or more independent points are still not covered. <SeeIt tab="known" preset="open" />
 
 </Level>
 
@@ -135,9 +138,9 @@ The original experiment. Heuristically, $L(E, 1)$ is $\prod_p N_p / p$ read the 
 
 $$\prod_{p \le X} \frac{N_p}{p} \sim C \, (\log X)^r.$$
 
-That is the plot in the first tab: against $\log\log X$ the logarithm of the product is a line of slope about $r$. The precise asymptotic is conditional, and convergence is slow, so the fitted slope is only a rough match to the rank.
+That is the plot in the first tab: against $\log\log X$ the logarithm of the product is a line of slope about $r$. <SeeIt tab="count" preset="rank3" /> The precise asymptotic is conditional, and convergence is slow, so the fitted slope is only a rough match to the rank.
 
-What is known. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, nothing is known, for any single curve, in the sources I read.
+What is known. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, nothing is known, for any single curve, in the sources I read. <SeeIt tab="known" preset="open" />
 
 </Level>
 

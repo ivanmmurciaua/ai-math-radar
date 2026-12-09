@@ -71,19 +71,22 @@ import UniqueGamesViz from '../../components/viz/UniqueGamesViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/unique-games.json';
 
+<div id="viz">
 <UniqueGamesViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Imagine a school dance where every pair of friends has a secret rule: "if you wear the red hat, your friend must wear the green scarf". Every rule is one to one. Tell me the first friend's outfit and the rule gives exactly one outfit for the other. You get a huge list of such rules and you must pick outfits to keep as many rules as possible.
 
-If some outfits break no rule, you can find them by following the rules from person to person. The hard question is the messy case: suppose that a perfect choice breaks almost nothing, but you only see the rules. Can you find a choice that keeps a decent share of them?
+If some outfits break no rule, you can find them by following the rules from person to person. <SeeIt tab="game" preset="perfect" /> The hard question is the messy case: suppose that a perfect choice breaks almost nothing, but you only see the rules. Can you find a choice that keeps a decent share of them? <SeeIt tab="game" preset="messy" />
 
-In 2002 the computer scientist Subhash Khot guessed that this can be extremely hard even for these very strict rules, and that this single guess would explain why many other problems, such as splitting a network into two groups, seem to have a best possible "good enough" answer that nobody can beat.
+In 2002 the computer scientist Subhash Khot guessed that this can be extremely hard even for these very strict rules, and that this single guess would explain why many other problems, such as splitting a network into two groups <SeeIt tab="cut" preset="search" />, seem to have a best possible "good enough" answer that nobody can beat.
 
-In September 2026 OpenAI posted a manuscript saying it proved the guess. The paper comes with a computer-checkable statement, but at the time of writing no outside expert has confirmed it. So treat it as a claim.
+In September 2026 OpenAI posted a manuscript saying it proved the guess. <SeeIt tab="claim" preset="claim" /> The paper comes with a computer-checkable statement, but at the time of writing no outside expert has confirmed it. So treat it as a claim.
   </Level>
 
   <Level id="eli18">
@@ -95,7 +98,7 @@ Khot's insight was to isolate one puzzle, Unique Games, in which every constrain
 
 Why care? Because reductions from this puzzle are unusually clean. If UGC is true, then the Goemans–Williamson $0.878$ is optimal for Max-Cut, $2$ is the right answer for Vertex Cover, and for every CSP a single semidefinite program gives the best possible ratio. One conjecture explains a whole zoo of thresholds that all sat exactly at the best known algorithm.
 
-The 2026 claim is that UGC is a theorem, so those results would stop being conditional. The visualization above lets you play a tiny Unique Games instance, run Max-Cut heuristics against the $0.878$ line, and see which gaps the claim would close. It does not show NP-hardness: no widget can, since hardness only appears on huge inputs.
+The 2026 claim is that UGC is a theorem, so those results would stop being conditional. The visualization above lets you play a tiny Unique Games instance <SeeIt tab="game" preset="messy" />, run Max-Cut heuristics against the $0.878$ line <SeeIt tab="cut" preset="search" />, and see which gaps the claim would close <SeeIt tab="claim" preset="ugc" />. It does not show NP-hardness: no widget can, since hardness only appears on huge inputs.
   </Level>
 
   <Level id="tech">

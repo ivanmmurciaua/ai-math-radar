@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'solve' | 'growth' | 'found';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -155,10 +159,17 @@ function fmt(v: number): string {
 }
 
 /* ───────────── Tab 1: brute force vs smarter ───────────── */
-function SolveView(): ReactElement {
+function SolveView({ preset }: { preset: Preset }): ReactElement {
   const [n, setN] = useState(14);
   const [ratio, setRatio] = useState(4.3);
   const [seed, setSeed] = useState(1);
+
+  // preset from a "see it" link: the biggest lock, with many rules (hard) or few rules (easy)
+  useEffect(() => {
+    if (!preset || preset.tab !== 'solve') return;
+    if (preset.name === 'grow') { setN(20); setRatio(4.3); }
+    if (preset.name === 'smart') { setN(20); setRatio(2.5); }
+  }, [preset]);
   // Debounce: heavy work runs shortly after the sliders stop moving.
   const [committed, setCommitted] = useState({ n: 14, ratio: 4.3, seed: 1 });
   useEffect(() => {
@@ -191,6 +202,10 @@ function SolveView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A lock with n on-off dials and a set of forbidden settings. Two solvers look for a legal setting: one tries every setting, the other gives up on bad branches early."
+        tryThis="Push the dial count up: brute force doubles with every dial. The smarter search tries far fewer settings, but its count still climbs steeply."
+      />
       <div style={S.row} role="group" aria-label="Random 3-CNF settings">
         <label style={S.lbl}>
           Variables n = <span style={S.num}>{n}</span>
@@ -258,8 +273,15 @@ const digits = {
   sub: (n: number) => (n * LOG10_2) / Math.sqrt(Math.log2(Math.max(n, 2))),
 };
 
-function GrowthView(): ReactElement {
+function GrowthView({ preset }: { preset: Preset }): ReactElement {
   const [n, setN] = useState(5000);
+
+  // preset from a "see it" link: a huge lock, where the slow-growing trick finally wins, or a small one
+  useEffect(() => {
+    if (!preset || preset.tab !== 'growth') return;
+    if (preset.name === 'big') setN(N_MAX);
+    if (preset.name === 'small') setN(100);
+  }, [preset]);
   const cross = useMemo(() => {
     for (let k = 4; k <= N_MAX; k++) if (digits.sub(k) < digits.ppsz(k)) return k;
     return null;
@@ -282,6 +304,10 @@ function GrowthView(): ReactElement {
   ];
   return (
     <div>
+      <Says
+        see="How many digits long the number of steps is, as the lock grows. The steep line is trying everything. The gentler line is a smarter exponential. The curve bending below them grows more slowly than any exponential."
+        tryThis="Drag the slider to the far right: the bending curve ends up well under both lines. But for small locks it is no better, so it only wins on absurdly large ones."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           n = <span style={S.num}>{n.toLocaleString('en-US')}</span>
@@ -372,12 +398,24 @@ const ITEMS: Item[] = [
   },
 ];
 
-function FoundView(): ReactElement {
+function FoundView({ preset }: { preset: Preset }): ReactElement {
   const [ethOn, setEthOn] = useState(true);
   const [sel, setSel] = useState('is');
+
+  // preset from a "see it" link: switch the hypothesis off (or back on) and pick a result
+  useEffect(() => {
+    if (!preset || preset.tab !== 'found') return;
+    if (preset.name === 'refuted') { setEthOn(false); }
+    if (preset.name === 'standing') { setEthOn(false); setSel('ov'); }
+    if (preset.name === 'assumed') { setEthOn(true); }
+  }, [preset]);
   const item = ITEMS.find((i) => i.id === sel) ?? ITEMS[0];
   return (
     <div>
+      <Says
+        see="A big switch on top, the Exponential Time Hypothesis, and a row of results hanging from it. Each box is something people said was impossible to speed up."
+        tryThis="Click the switch to refute the hypothesis. Most boxes turn grey: they lose their foundation. That does not mean they are false, only that nobody can cite it for them."
+      />
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6 }}>
         <button
           onClick={() => setEthOn((v) => !v)}
@@ -430,20 +468,26 @@ function FoundView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function EthViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('solve');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['solve', 'growth', 'found'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['solve', 'Brute force vs smarter'], ['growth', 'Exponential vs subexponential'], ['found', 'What ETH was holding up']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Exponential Time Hypothesis">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Exponential Time Hypothesis">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'solve' && <SolveView />}
-        {mode === 'growth' && <GrowthView />}
-        {mode === 'found' && <FoundView />}
+        {mode === 'solve' && <SolveView preset={preset} />}
+        {mode === 'growth' && <GrowthView preset={preset} />}
+        {mode === 'found' && <FoundView preset={preset} />}
       </div>
     </section>
   );
