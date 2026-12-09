@@ -61,29 +61,32 @@ import EthViz from '../../components/viz/EthViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/eth.json';
 
+<div id="viz">
 <EthViz client:visible />
+</div>
 
 <Levels>
   <Level id="eli5">
 Imagine a combination lock with 100 dials, each one either up or down. A rule book says which settings are forbidden, for example "dial 3 up, dial 17 down and dial 40 up is not allowed". Your job is to find one setting that breaks no rule, or say that none exists.
 
-The obvious way is to try every setting. With each extra dial the number of settings doubles, so 100 dials give more settings than there are grains of sand on Earth. For 25 years, experts believed that no clever trick could ever escape this: that any method must, in the worst case, still blow up exponentially as dials are added. They called that belief the Exponential Time Hypothesis, and a huge pile of other results was built on top of it.
+The obvious way is to try every setting. With each extra dial the number of settings doubles, so 100 dials give more settings than there are grains of sand on Earth. <SeeIt tab="solve" preset="grow" /> For 25 years, experts believed that no clever trick could ever escape this: that any method must, in the worst case, still blow up exponentially as dials are added. They called that belief the Exponential Time Hypothesis, and a huge pile of other results was built on top of it. <SeeIt tab="found" preset="refuted" />
 
-In October 2026, two AI systems, one at Anthropic and one at OpenAI, said they had found a trick that grows more slowly than any exponential. Anthropic's was also checked by a computer proof checker.
+In October 2026, two AI systems, one at Anthropic and one at OpenAI, said they had found a trick that grows more slowly than any exponential. <SeeIt tab="growth" preset="big" /> Anthropic's was also checked by a computer proof checker.
 
-Careful, though. The trick only wins for absurdly large locks, far bigger than anything that exists, so nobody will use it to crack real puzzles. And the growth is still huge. It is a surprise about what is possible in principle, not a shortcut for your computer.
+Careful, though. The trick only wins for absurdly large locks, far bigger than anything that exists, so nobody will use it to crack real puzzles. <SeeIt tab="growth" preset="small">see small locks</SeeIt> And the growth is still huge. It is a surprise about what is possible in principle, not a shortcut for your computer.
   </Level>
 
   <Level id="eli18">
 SAT asks: given a logical formula made of many small "OR" clauses joined by "AND", is there a way to set its $n$ variables to true or false so that every clause holds? In 3-SAT every clause has at most three literals, for example $(x_1 \lor \lnot x_5 \lor x_9)$. SAT was the first problem proved NP-complete, which means a huge family of other problems (scheduling, routing, graph coloring) can be translated into it.
 
-The brute-force method tries all $2^n$ assignments. Cleverer algorithms (branching, local search) cut that to about $(4/3)^n$ or $1.308^n$ steps. Notice what changed: only the base of the exponential. The time is still $c^n$ for some constant $c > 1$.
+The brute-force method tries all $2^n$ assignments. Cleverer algorithms (branching, local search) cut that to about $(4/3)^n$ or $1.308^n$ steps. <SeeIt tab="solve" preset="smart" /> Notice what changed: only the base of the exponential. The time is still $c^n$ for some constant $c > 1$.
 
-That led to a bold guess. The Exponential Time Hypothesis (ETH), by Impagliazzo and Paturi, says this is unavoidable: there is a constant $\delta > 0$ such that no algorithm solves 3-SAT in time $2^{\delta n}$. Equivalently, 3-SAT needs genuinely exponential time. A running time like $2^{n/\sqrt{\log n}}$ is "subexponential": it grows slower than $2^{\delta n}$ for every $\delta > 0$, yet it is still enormous.
+That led to a bold guess. The Exponential Time Hypothesis (ETH), by Impagliazzo and Paturi, says this is unavoidable: there is a constant $\delta > 0$ such that no algorithm solves 3-SAT in time $2^{\delta n}$. Equivalently, 3-SAT needs genuinely exponential time. A running time like $2^{n/\sqrt{\log n}}$ is "subexponential": it grows slower than $2^{\delta n}$ for every $\delta > 0$, yet it is still enormous. <SeeIt tab="growth" preset="big" />
 
-Why did ETH matter? Because P versus NP only separates "polynomial" from "not polynomial", which is too coarse to say whether a problem needs $2^n$ or $2^{\sqrt n}$. ETH is a sharper assumption. Under it, researchers proved that many specific problems cannot be solved faster than a specific bound: for example that finding a clique of size $k$ needs time $n^{\Omega(k)}$, or that certain problems on planar graphs need $2^{\Omega(\sqrt n)}$. Over 800 papers reportedly rest on ETH or something stronger.
+Why did ETH matter? Because P versus NP only separates "polynomial" from "not polynomial", which is too coarse to say whether a problem needs $2^n$ or $2^{\sqrt n}$. ETH is a sharper assumption. Under it, researchers proved that many specific problems cannot be solved faster than a specific bound: for example that finding a clique of size $k$ needs time $n^{\Omega(k)}$, or that certain problems on planar graphs need $2^{\Omega(\sqrt n)}$. Over 800 papers reportedly rest on ETH or something stronger. <SeeIt tab="found" preset="refuted" />
 
 The 2026 claim is that ETH is false: 3-SAT, and even the harder task of counting solutions, can be solved in time $2^{o(n)}$, meaning $2^{\delta n}$ for every $\delta > 0$ once $n$ is large enough. It does not show P = NP, it gives no practical speedup, and it leaves some assumptions (like the Orthogonal Vectors hypothesis) standing. The visualization above lets you run brute force against a smarter search, compare growth curves, and toggle ETH off to see which lower bounds lose their foundation.
   </Level>

@@ -1,6 +1,10 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'count' | 'points' | 'known';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 
@@ -91,13 +95,20 @@ function buildSeries(c: Coef): Series {
   return out;
 }
 
-function CountView() {
+function CountView({ preset: req }: { preset: Preset }) {
   const [pid, setPid] = useState('37a');
   const [custom, setCustom] = useState(false);
   const [ca, setCa] = useState(-1);
   const [cb, setCb] = useState(0);
   const [logX, setLogX] = useState(3.7); // X = 10^logX
   const X = Math.round(Math.pow(10, logX));
+
+  // preset from a "see it" link: a rank 3 curve or a rank 0 curve, with many primes
+  useEffect(() => {
+    if (!req || req.tab !== 'count') return;
+    if (req.name === 'rank3') { setPid('5077a'); setCustom(false); setLogX(4.3); }
+    if (req.name === 'rank0') { setPid('32a'); setCustom(false); setLogX(4.3); }
+  }, [req]);
 
   const preset = PRESETS.find((q) => q.id === pid)!;
   const coef: Coef = custom ? [0, 0, 0, ca, cb] : preset.c;
@@ -162,6 +173,10 @@ function CountView() {
 
   return (
     <div>
+      <Says
+        see="A running score for one curve: for each small prime we count its points in a tiny number world, and the line shows how fast the multiplied counts grow."
+        tryThis="Pick the rank 0 curve, then the rank 3 curve, and compare the lines. The steeper the line, the more rational points the curve has."
+      />
       <div style={S.row}>
         {PRESETS.map((q) => (
           <button key={q.id} onClick={() => { setPid(q.id); setCustom(false); }} style={{ ...S.tab, ...(!custom && pid === q.id ? S.tabOn : null) }}>{q.label}</button>
@@ -309,12 +324,19 @@ function showFr(a: Fr): string {
 }
 const digits = (a: Fr) => a.n.toString().replace('-', '').length + a.d.toString().length;
 
-function PointsView() {
+function PointsView({ preset: req }: { preset: Preset }) {
   const [pid, setPid] = useState('389a');
   const [N, setN] = useState(60);
   const [Dm, setDm] = useState(6);
   const [co, setCo] = useState<number[]>([1, 1, 1]);
   const preset = PRESETS.find((q) => q.id === pid)!;
+
+  // preset from a "see it" link: add two points of the rank 2 curve, or show that rank 0 has nothing new
+  useEffect(() => {
+    if (!req || req.tab !== 'points') return;
+    if (req.name === 'add') { setPid('389a'); setCo([2, 1, 1]); setN(60); setDm(6); }
+    if (req.name === 'rank0') { setPid('32a'); setCo([1, 1, 1]); setN(400); setDm(12); }
+  }, [req]);
   const c = preset.c;
   const gens: Pt[] = preset.gens.map(([x, y]) => ({ x: fint(x), y: fint(y) }));
   const pts = useMemo(() => searchPoints(c, N, Dm), [pid, N, Dm]);
@@ -351,6 +373,10 @@ function PointsView() {
 
   return (
     <div>
+      <Says
+        see="The curve drawn as a line, with a dot on every point whose coordinates are fractions. Adding two dots by a chord rule gives a third dot."
+        tryThis="Open the rank 2 curve and turn the multiplier sliders: new dots keep appearing with huge fractions. Then open the rank 0 curve and see that nothing new ever shows up."
+      />
       <div style={S.row}>
         {PRESETS.map((q) => (
           <button key={q.id} onClick={() => { setPid(q.id); setCo([1, 1, 1]); }} style={{ ...S.tab, ...(pid === q.id ? S.tabOn : null) }}>{q.label}</button>
@@ -441,10 +467,22 @@ const ROWS: { label: string; cells: [Cell, Cell] }[] = [
   },
 ];
 
-function KnownView() {
+function KnownView({ preset: req }: { preset: Preset }) {
   const [sel, setSel] = useState<string | null>(null);
+
+  // preset from a "see it" link: open one cell of the scoreboard
+  useEffect(() => {
+    if (!req || req.tab !== 'known') return;
+    if (req.name === 'rank1') setSel('Analytic rank 1 (simple zero at s = 1)-0');
+    if (req.name === 'open') setSel('Rank 2 or higher-0');
+    if (req.name === 'claimed') setSel('Selmer corank 0 or 1 at some prime-1');
+  }, [req]);
   return (
     <div>
+      <Says
+        see="A scoreboard of what is known. Green cells are proved, amber cells are new claims nobody has fully checked, red cells are still open."
+        tryThis="Click the green cell for curves with one independent point, then the red cell for two or more. The gap between them is why the prize is still open."
+      />
       <div style={S.stats}>
         {(Object.keys(TONE) as Tone[]).map((t) => (
           <span key={t} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
@@ -480,18 +518,24 @@ function KnownView() {
 
 export default function BsdViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('count');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['count', 'points', 'known'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['count', 'Counting points (the original experiment)'], ['points', 'Rational points'], ['known', 'What is proved']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Birch and Swinnerton-Dyer conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Birch and Swinnerton-Dyer conjecture">
       <div role="tablist" style={S.tabs}>
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>{l}</button>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>{l}</button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'count' && <CountView />}
-        {mode === 'points' && <PointsView />}
-        {mode === 'known' && <KnownView />}
+        {mode === 'count' && <CountView preset={preset} />}
+        {mode === 'points' && <PointsView preset={preset} />}
+        {mode === 'known' && <KnownView preset={preset} />}
       </div>
     </section>
   );

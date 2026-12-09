@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'game' | 'cut' | 'claim';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -134,7 +138,7 @@ function ugPropagate(edges: UGEdge[], k: number): number[] {
   return bestLabels;
 }
 
-function GameView(): ReactElement {
+function GameView({ preset }: { preset: Preset }): ReactElement {
   const [k, setK] = useState(3);
   const [noise, setNoise] = useState(10);
   const [seed, setSeed] = useState(1);
@@ -169,8 +173,23 @@ function GameView(): ReactElement {
   };
   const selEdge = sel === null ? null : inst.edges[sel];
 
+  // preset from a "see it" link: a clean instance or a messy one, then let propagation try to solve it
+  const [act, setAct] = useState<number | null>(null);
+  useEffect(() => {
+    if (!preset || preset.tab !== 'game') return;
+    if (preset.name === 'perfect') { setK(3); setNoise(0); setAct(preset.n); }
+    if (preset.name === 'messy') { setK(3); setNoise(30); setAct(preset.n); }
+  }, [preset]);
+  useEffect(() => {
+    if (act !== null) propagate();
+  }, [act]);
+
   return (
     <div>
+      <Says
+        see="Dots joined by lines. Each dot gets a label, and each line is a rule that says which label one end must have if you know the other end."
+        tryThis="Click Propagate on a perfect instance and it solves everything. Add broken rules, press Propagate again, then Show the best: the quick method falls short of the best."
+      />
       <div style={S.row} role="group" aria-label="Unique Games instance settings">
         <label style={S.lbl}>
           Labels k = <span style={S.num}>{k}</span>
@@ -289,7 +308,7 @@ function improving(edges: [number, number][], side: boolean[]): number {
   return -1;
 }
 
-function CutView(): ReactElement {
+function CutView({ preset }: { preset: Preset }): ReactElement {
   const [seed, setSeed] = useState(1);
   const edges = useMemo(() => genGraph(seed), [seed]);
   const opt = useMemo(() => maxCut(edges), [edges]);
@@ -301,6 +320,13 @@ function CutView(): ReactElement {
     setSide(new Array(MC_N).fill(false));
     setRunning(false);
   }, [seed]);
+
+  // preset from a "see it" link: start from the empty cut and let the local search run
+  useEffect(() => {
+    if (!preset || preset.tab !== 'cut' || preset.name !== 'search') return;
+    setSide(new Array(MC_N).fill(false));
+    setRunning(true);
+  }, [preset]);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -333,6 +359,10 @@ function CutView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A network of dots. Colouring each dot one of two colours cuts every line whose ends differ. The score is how many lines you cut compared with the best possible."
+        tryThis="Press Run local search and watch single dots flip until no flip helps. It stops short of the best, and nobody knows a quick way to do much better."
+      />
       <div style={S.row}>
         <button style={S.btn} onClick={() => setSeed((s) => s + 1)}>New graph</button>
         <button style={S.btn} onClick={randomCut}>Random cut</button>
@@ -453,8 +483,14 @@ function RulerView({ r, scenario }: { r: Ruler; scenario: Scenario }): ReactElem
   );
 }
 
-function ClaimView(): ReactElement {
+function ClaimView({ preset }: { preset: Preset }): ReactElement {
   const [scenario, setScenario] = useState<Scenario>('classical');
+
+  // preset from a "see it" link: pick the scenario
+  useEffect(() => {
+    if (!preset || preset.tab !== 'claim') return;
+    if (preset.name === 'classical' || preset.name === 'ugc' || preset.name === 'claim') setScenario(preset.name);
+  }, [preset]);
   const opts: [Scenario, string][] = [
     ['classical', 'Peer-reviewed results only'],
     ['ugc', 'Assume the UGC is true'],
@@ -467,6 +503,10 @@ function ClaimView(): ReactElement {
   };
   return (
     <div>
+      <Says
+        see="Two rulers, one for cutting a network and one for covering it. Green marks what quick methods reach today, pink is the zone proved hard, amber is the gap nobody can close."
+        tryThis="Click the three options in turn. Under the conjecture, or under OpenAI's claim, the amber gaps shrink to nothing. Under proven results only, they stay open."
+      />
       <div role="radiogroup" aria-label="Scenario" style={S.row}>
         {opts.map(([s, l]) => (
           <button key={s} role="radio" aria-checked={scenario === s} onClick={() => setScenario(s)} style={{ ...S.btn, ...(scenario === s ? S.btnOn : null) }}>{l}</button>
@@ -485,20 +525,26 @@ function ClaimView(): ReactElement {
 
 export default function UniqueGamesViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('game');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['game', 'cut', 'claim'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['game', 'A Unique Games instance'], ['cut', 'Max-Cut and the 0.878 line'], ['claim', 'What the claim would settle']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of the Unique Games Conjecture">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of the Unique Games Conjecture">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'game' && <GameView />}
-        {mode === 'cut' && <CutView />}
-        {mode === 'claim' && <ClaimView />}
+        {mode === 'game' && <GameView preset={preset} />}
+        {mode === 'cut' && <CutView preset={preset} />}
+        {mode === 'claim' && <ClaimView preset={preset} />}
       </div>
     </section>
   );

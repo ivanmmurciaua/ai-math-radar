@@ -78,19 +78,22 @@ import PvsNpViz from '../../components/viz/PvsNpViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/p-vs-np.json';
 
+<div id="viz">
 <PvsNpViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
 
-Think of a Sudoku. If a friend hands you a filled grid, you can check it in a minute: every row, column and box has to be right. But finding the filled grid from the clues can take far longer, and for huge puzzles nobody knows a way that does not blow up as the puzzle grows.
+Think of a Sudoku. If a friend hands you a filled grid, you can check it in a minute: every row, column and box has to be right. <SeeIt tab="check" preset="verify" /> But finding the filled grid from the clues can take far longer, and for huge puzzles nobody knows a way that does not blow up as the puzzle grows. <SeeIt tab="check" preset="search" />
 
 P vs NP asks whether that gap is real. P is the set of problems a computer can solve fast. NP is the set where a proposed answer can be checked fast. Everything in P is also in NP, because if you can solve it fast you can certainly check it fast. The big question is the other direction: is every checkable problem also quickly solvable? Almost everybody believes no, nobody has proved it, and it is one of the seven Clay Millennium Prize problems.
 
-In autumn 2026 AI systems made several big surprises in the neighbouring area. They showed that one famous guess about how hard puzzle-solving must be, called the Exponential Time Hypothesis, is false, and that a cousin question about formulas built from adding and multiplying has an answer too. Those are real news, and the visualization has a map of them. But none of them answers the big question. The puzzle solver they found is still much slower than anything you could call fast.
+In autumn 2026 AI systems made several big surprises in the neighbouring area. They showed that one famous guess about how hard puzzle-solving must be, called the Exponential Time Hypothesis, is false <SeeIt tab="map" preset="eth" />, and that a cousin question about formulas built from adding and multiplying has an answer too <SeeIt tab="map" preset="vpvnp" />. Those are real news, and the visualization has a map of them. But none of them answers the big question. <SeeIt tab="map" preset="pnp" /> The puzzle solver they found is still much slower than anything you could call fast.
 
 Also, if somebody did find a fast way to solve every puzzle, the internet would not break the next day. A method that is fast on paper can still be far too slow to run. It would matter for what mathematics is, a lot more than for your bank.
 
@@ -100,7 +103,7 @@ Also, if somebody did find a fast way to solve every puzzle, the internet would 
 
 Formally, a decision problem is a yes/no question about bit strings. P is the set of problems a deterministic computer solves in time polynomial in the input length $n$, meaning at most $n^c$ steps for some constant $c$. NP is the set of problems with a short certificate that can be checked in polynomial time: $x$ is a yes-instance if and only if some witness $w$, of length at most polynomial in $|x|$, makes a polynomial-time verifier accept $(x, w)$. Subset sum is the standard example. Given numbers and a target, a subset that hits it is the certificate, checked with a few additions. Finding it seems to need a search over $2^n$ subsets.
 
-$\mathsf{P} \subseteq \mathsf{NP}$ is easy (ignore the witness). The question is whether $\mathsf{P} = \mathsf{NP}$. Cook (1971) and Levin (1973, independently) proved that SAT, deciding whether a Boolean formula has a satisfying assignment, is NP-complete: it is in NP, and every problem in NP can be translated into it in polynomial time. Karp (1972) then showed that 21 other problems (Clique, Vertex Cover, Hamiltonian cycle and more) are NP-complete too, by a chain of translations called reductions. The second tab of the visualization runs one of them: a formula becomes a graph, and the formula is satisfiable if and only if the graph has an independent set of a given size. So one fast algorithm for any NP-complete problem would give a fast algorithm for all of NP.
+$\mathsf{P} \subseteq \mathsf{NP}$ is easy (ignore the witness). The question is whether $\mathsf{P} = \mathsf{NP}$. Cook (1971) and Levin (1973, independently) proved that SAT, deciding whether a Boolean formula has a satisfying assignment, is NP-complete: it is in NP, and every problem in NP can be translated into it in polynomial time. Karp (1972) then showed that 21 other problems (Clique, Vertex Cover, Hamiltonian cycle and more) are NP-complete too, by a chain of translations called reductions. The second tab of the visualization runs one of them <SeeIt tab="reduce" preset="sat" />: a formula becomes a graph, and the formula is satisfiable if and only if the graph has an independent set of a given size. So one fast algorithm for any NP-complete problem would give a fast algorithm for all of NP.
 
 Why it matters for security. If $\mathsf{P} = \mathsf{NP}$ with an algorithm that is practical, then breaking a cipher, forging a signature or inverting a hash is a search problem with a quickly checkable answer, so it becomes fast, and most of modern cryptography goes. But the converse fails. $\mathsf{P} \neq \mathsf{NP}$ is about the worst case, whereas a secure scheme needs problems that are hard on typical instances. Impagliazzo (1995) described five possible worlds. In Algorithmica, $\mathsf{P} = \mathsf{NP}$ or close to it. In Heuristica, NP is hard in the worst case but easy on average. In Pessiland, hard-on-average problems exist but one-way functions do not. In Minicrypt, one-way functions exist but public-key cryptography does not. In Cryptomania, public-key cryptography exists. We do not know which world we are in.
 

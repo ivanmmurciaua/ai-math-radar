@@ -1,7 +1,11 @@
-import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+
+import { Says, useVizShow } from './explain';
 import { url } from '../url';
 
 type Mode = 'check' | 'reduce' | 'map';
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
 
 const MONO = 'var(--mono)';
 const AMBER = '#f59e0b';
@@ -159,7 +163,7 @@ function fmtTime(seconds: number): string {
 }
 
 /* ───────────── Tab 1: check vs find ───────────── */
-function CheckView(): ReactElement {
+function CheckView({ preset }: { preset: Preset }): ReactElement {
   const [n, setN] = useState(16);
   const [seed, setSeed] = useState(1);
   const [solvable, setSolvable] = useState(true);
@@ -180,8 +184,25 @@ function CheckView(): ReactElement {
   };
   const showHidden = () => setMask(solvable ? inst.hidden : 0);
 
+  // preset from a "see it" link: set up an instance, then (once it exists) check the planted subset or run the search
+  const [act, setAct] = useState<{ n: number; kind: string } | null>(null);
+  useEffect(() => {
+    if (!preset || preset.tab !== 'check') return;
+    if (preset.name === 'verify') { setN(16); setSolvable(true); setSearch(null); setMask(0); setAct({ n: preset.n, kind: 'verify' }); }
+    if (preset.name === 'search') { setN(22); setSolvable(true); setSearch(null); setMask(0); setAct({ n: preset.n, kind: 'search' }); }
+  }, [preset]);
+  useEffect(() => {
+    if (!act) return;
+    if (act.kind === 'verify') showHidden();
+    if (act.kind === 'search') run();
+  }, [act]);
+
   return (
     <div>
+      <Says
+        see="A list of numbers and a target. You pick some numbers, and the page adds them up. A second box counts how many tries it takes to find a winning pick by brute force."
+        tryThis="Press Reveal the planted subset: checking takes an instant. Then drag the slider up and press Search: finding takes far longer, and doubles with every extra number."
+      />
       <div style={S.row} role="group" aria-label="Subset sum settings">
         <label style={S.lbl}>
           Numbers n = <span style={S.num}>{n}</span>
@@ -298,11 +319,18 @@ function litName(l: number): string {
   return `${l < 0 ? '¬' : ''}x${Math.abs(l)}`;
 }
 
-function ReduceView(): ReactElement {
+function ReduceView({ preset: req }: { preset: Preset }): ReactElement {
   const [pi, setPi] = useState(0);
   const preset = PRESETS[pi];
   const [assign, setAssign] = useState<boolean[]>([true, true, true]);
   const nv = preset.nv;
+
+  // preset from a "see it" link: a satisfiable formula with a winning assignment, or an impossible one
+  useEffect(() => {
+    if (!req || req.tab !== 'reduce') return;
+    if (req.name === 'sat') { setPi(0); setAssign(satisfiable(PRESETS[0].f, PRESETS[0].nv) ?? [true, true, true]); }
+    if (req.name === 'unsat') { setPi(2); setAssign([true, true]); }
+  }, [req]);
   const a = assign.slice(0, nv);
   while (a.length < nv) a.push(false);
 
@@ -326,6 +354,10 @@ function ReduceView(): ReactElement {
 
   return (
     <div>
+      <Says
+        see="A yes-or-no puzzle about true and false switches, redrawn as a drawing of dots and lines. The same puzzle in a new costume."
+        tryThis="Flip the switches until every clause turns green and watch the matching dots light up. Then pick an impossible formula: no switch setting ever works."
+      />
       <div style={S.row} role="group" aria-label="Formula choice">
         <label style={S.lbl}>
           Formula
@@ -460,12 +492,22 @@ const EDGES: { from: string; to: string; label?: string; dashed?: boolean }[] = 
   { from: 'vpvnp', to: 'pnp', label: 'no known link', dashed: true },
 ];
 
-function MapView(): ReactElement {
+function MapView({ preset }: { preset: Preset }): ReactElement {
   const [sel, setSel] = useState('pnp');
+
+  // preset from a "see it" link: select one box of the map
+  useEffect(() => {
+    if (!preset || preset.tab !== 'map') return;
+    if (preset.name && NODES.some((x) => x.id === preset.name)) setSel(preset.name);
+  }, [preset]);
   const node = NODES.find((n) => n.id === sel) ?? NODES[0];
   const get = (id: string) => NODES.find((n) => n.id === id) as MapNode;
   return (
     <div>
+      <Says
+        see="A map of the big ideas around P versus NP. Green boxes were settled by 2026 claims, pink is still open, blue is old and sure, amber is context."
+        tryThis="Click the ETH box, then the P vs NP box. The new results are close neighbours, but there is no arrow from them to the answer."
+      />
       <svg viewBox="0 0 660 290" style={S.svg} role="img" aria-label="Map of the 2026 neighbourhood of P vs NP">
         <defs>
           <marker id="pnp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -520,20 +562,26 @@ function MapView(): ReactElement {
 /* ───────────── Container ───────────── */
 export default function PvsNpViz(): ReactElement {
   const [mode, setMode] = useState<Mode>('check');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['check', 'reduce', 'map'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
   const tabs: [Mode, string][] = [['check', 'Check vs find'], ['reduce', 'A reduction you can watch'], ['map', 'The 2026 neighbourhood']];
   return (
-    <section style={S.box} aria-label="Interactive visualization of P versus NP">
+    <section style={{ ...S.box, ...frameStyle }} aria-label="Interactive visualization of P versus NP">
       <div role="tablist" style={S.tabs} aria-label="Views">
         {tabs.map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setPreset(null); }} style={{ ...S.tab, ...(mode === m ? S.tabOn : null) }}>
             {l}
           </button>
         ))}
       </div>
       <div role="tabpanel">
-        {mode === 'check' && <CheckView />}
-        {mode === 'reduce' && <ReduceView />}
-        {mode === 'map' && <MapView />}
+        {mode === 'check' && <CheckView preset={preset} />}
+        {mode === 'reduce' && <ReduceView preset={preset} />}
+        {mode === 'map' && <MapView preset={preset} />}
       </div>
     </section>
   );

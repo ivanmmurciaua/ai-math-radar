@@ -66,20 +66,23 @@ import YangMillsViz from '../../components/viz/YangMillsViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
 import graph from '../../data/lean/yang-mills.json';
 
+<div id="viz">
 <YangMillsViz client:visible />
+</div>
 
 <Levels>
 
 <Level id="eli5">
-Light is a wave in the electromagnetic field, and it has no mass: it travels at full speed and a light wave can be as faint as you like. The equations that describe the strong nuclear force, the Yang–Mills equations, look very much like the equations of light. Written down on paper, they also allow only massless waves that travel at full speed.
+Light is a wave in the electromagnetic field, and it has no mass: it travels at full speed and a light wave can be as faint as you like. <SeeIt tab="gap" preset="tiny">no floor</SeeIt> The equations that describe the strong nuclear force, the Yang–Mills equations, look very much like the equations of light. Written down on paper, they also allow only massless waves that travel at full speed.
 
-But the real strong force is nothing like that. It holds quarks inside protons and neutrons, it is short ranged, and the particles it builds have mass. Nobody ever sees a loose quark. The same equations that look like light on paper must somehow produce heavy, short-ranged objects once the quantum rules are applied. Physicists call the smallest possible energy of such an object the mass gap: there is a floor, and nothing sits just above empty space.
+But the real strong force is nothing like that. It holds quarks inside protons and neutrons, it is short ranged, and the particles it builds have mass. Nobody ever sees a loose quark. The same equations that look like light on paper must somehow produce heavy, short-ranged objects once the quantum rules are applied. Physicists call the smallest possible energy of such an object the mass gap: there is a floor, and nothing sits just above empty space. <SeeIt tab="gap" preset="big" />
 
 Computer simulations and experiments say the floor is there. What nobody has is a proof, in the strict sense of mathematics, that the quantum version of these equations even exists as a well-defined theory in our four-dimensional space and time, let alone that it has a floor. That is the Clay prize problem, with one million US dollars on it.
 
-In 2026 there is progress on easier cousins: a version of the problem on a grid of points, and a simpler two-dimensional model. The four-dimensional problem is untouched.
+In 2026 there is progress on easier cousins: a version of the problem on a grid of points <SeeIt tab="lattice" preset="frozen" />, and a simpler two-dimensional model <SeeIt tab="proved" preset="toy" />. The four-dimensional problem is untouched. <SeeIt tab="proved" preset="four-d" />
 </Level>
 
 <Level id="eli18">
@@ -93,9 +96,9 @@ To make sense of the quantum theory, Wilson put it on a lattice. The field becom
 
 $$S = \beta \sum_p \Bigl(1 - \tfrac{1}{N}\operatorname{Re}\operatorname{Tr}U_p\Bigr), \qquad \beta = \frac{2N}{g^2}.$$
 
-The path integral is now a finite-dimensional integral, and the Wilson loop $W(C) = \operatorname{Tr}\prod_{\ell\in C}U_\ell$ is the gauge-invariant observable. Confinement shows up as an area law, $\langle W(C)\rangle \sim e^{-\sigma\cdot\text{Area}(C)}$ with a string tension $\sigma > 0$, so the energy between a static quark and antiquark grows linearly with their distance. The first tab of the visualization simulates the simplest case, a two-dimensional lattice with the group $U(1)$ or $\mathbb{Z}_2$, where everything can also be computed exactly: the average plaquette is $I_1(\beta)/I_0(\beta)$ for $U(1)$ and $\tanh\beta$ for $\mathbb{Z}_2$, and a loop is that number to the power of its area.
+The path integral is now a finite-dimensional integral, and the Wilson loop $W(C) = \operatorname{Tr}\prod_{\ell\in C}U_\ell$ is the gauge-invariant observable. Confinement shows up as an area law, $\langle W(C)\rangle \sim e^{-\sigma\cdot\text{Area}(C)}$ with a string tension $\sigma > 0$, so the energy between a static quark and antiquark grows linearly with their distance. The first tab of the visualization <SeeIt tab="lattice" preset="hot" /> simulates the simplest case, a two-dimensional lattice with the group $U(1)$ or $\mathbb{Z}_2$, where everything can also be computed exactly: the average plaquette is $I_1(\beta)/I_0(\beta)$ for $U(1)$ and $\tanh\beta$ for $\mathbb{Z}_2$, and a loop is that number to the power of its area.
 
-The hard part is the continuum limit. One needs $a \to 0$ with $\beta$ tuned (asymptotic freedom says $\beta \to \infty$), and then the infinite-volume limit, with the mass gap staying positive in physical units. On the lattice, a mass gap is known only at strong coupling (small $\beta$), which is far from the continuum. This is what the visualization's third tab summarises.
+The hard part is the continuum limit. One needs $a \to 0$ with $\beta$ tuned (asymptotic freedom says $\beta \to \infty$), and then the infinite-volume limit, with the mass gap staying positive in physical units. On the lattice, a mass gap is known only at strong coupling (small $\beta$), which is far from the continuum. This is what the visualization's third tab summarises. <SeeIt tab="proved" preset="lattice-gap" />
 </Level>
 
 <Level id="tech">

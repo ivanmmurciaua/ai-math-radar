@@ -1,4 +1,6 @@
-import { useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+
+import { Says, useVizShow } from './explain';
 
 type Mode = 'same' | 'growth' | 'circuit';
 
@@ -125,9 +127,19 @@ const DEFAULT_M = [
   [2, 2, 0, 1, 1, 3],
 ];
 
-function SameTab() {
+/** A request to apply a preset: `n` changes on every request so the same preset can be applied twice. */
+type Preset = { n: number; tab: Mode; name?: string } | null;
+
+function SameTab({ preset }: { preset: Preset }) {
   const [n, setN] = useState(3);
   const [mat, setMat] = useState<number[][]>(DEFAULT_M);
+
+  // preset from a "see it" link: a small grid with its term table, or the biggest grid
+  useEffect(() => {
+    if (!preset || preset.tab !== 'same') return;
+    if (preset.name === 'small') { setMat(DEFAULT_M); setN(3); }
+    if (preset.name === 'big') { setMat(DEFAULT_M); setN(6); }
+  }, [preset]);
 
   const m = useMemo(() => mat.slice(0, n).map((r) => r.slice(0, n)), [mat, n]);
   const det = useMemo(() => detBareiss(m), [m]);
@@ -157,6 +169,10 @@ function SameTab() {
 
   return (
     <div>
+      <Says
+        see="A square grid of numbers you can edit, turned into one number in two ways. Both add up the same products. The determinant flips the sign of some, the permanent flips none."
+        tryThis="Keep the grid small and read the table of terms to see the sign column. Then slide the size up to 6 and compare how many steps each method needs."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Size n = <span style={S.num}>{n}</span>
@@ -252,9 +268,16 @@ function SameTab() {
 
 const LN10 = Math.LN10;
 
-function GrowthTab() {
+function GrowthTab({ preset }: { preset: Preset }) {
   const [c, setC] = useState(0.5);
   const [nSel, setNSel] = useState(64);
+
+  // preset from a "see it" link: read the curves at the far right (big grid) or at a tiny size
+  useEffect(() => {
+    if (!preset || preset.tab !== 'growth') return;
+    if (preset.name === 'big') { setC(0.5); setNSel(128); }
+    if (preset.name === 'small') { setC(0.5); setNSel(8); }
+  }, [preset]);
 
   const W = 560;
   const H = 300;
@@ -302,6 +325,10 @@ function GrowthTab() {
 
   return (
     <div>
+      <Says
+        see="How many steps a recipe needs as the grid grows. Green is the determinant, a gentle rise. Blue and amber are the slow ways to get the permanent. Pink is the new lower limit."
+        tryThis="Slide the size to the right and read the numbers. Green stays small while every recipe for the permanent explodes. Pink is the proved minimum: no short recipe can exist."
+      />
       <div style={S.row}>
         <label style={S.lbl}>
           Illustrative c = <span style={S.num}>{c.toFixed(2)}</span>
@@ -372,10 +399,16 @@ function buildCircuit(which: 'det' | 'perm'): { gates: Gate[]; out: string } {
   return { gates: gs, out: 'out' };
 }
 
-function CircuitTab() {
+function CircuitTab({ preset }: { preset: Preset }) {
   const [which, setWhich] = useState<'det' | 'perm'>('det');
   const [vals, setVals] = useState<Record<string, number>>({ a: 2, b: 3, c: 1, d: 4 });
   const [sel, setSel] = useState<string>('out');
+
+  // preset from a "see it" link: the determinant or the permanent circuit, output gate selected
+  useEffect(() => {
+    if (!preset || preset.tab !== 'circuit') return;
+    if (preset.name === 'det' || preset.name === 'perm') { setWhich(preset.name); setSel('out'); }
+  }, [preset]);
 
   const { gates } = useMemo(() => buildCircuit(which), [which]);
   const byId = useMemo(() => Object.fromEntries(gates.map((g) => [g.id, g])), [gates]);
@@ -414,6 +447,10 @@ function CircuitTab() {
 
   return (
     <div>
+      <Says
+        see="A recipe drawn as a diagram. Each circle adds or multiplies two earlier results, and the number of circles is the length of the recipe."
+        tryThis="Switch between the determinant and the permanent and count the circles: at this tiny size they are about the same. The question is how that count grows."
+      />
       <div style={S.row}>
         <button style={which === 'det' ? S.tabOn : S.tab} onClick={() => { setWhich('det'); setSel('out'); }} aria-pressed={which === 'det'}>2×2 determinant</button>
         <button style={which === 'perm' ? S.tabOn : S.tab} onClick={() => { setWhich('perm'); setSel('out'); }} aria-pressed={which === 'perm'}>2×2 permanent</button>
@@ -489,6 +526,12 @@ const TABS: { id: Mode; label: string }[] = [
 
 export default function VpVnpViz() {
   const [mode, setMode] = useState<Mode>('same');
+  const [preset, setPreset] = useState<Preset>(null);
+  const seq = useRef(0);
+  const { frameStyle } = useVizShow(['same', 'growth', 'circuit'], (tab, name) => {
+    setMode(tab as Mode);
+    setPreset({ n: ++seq.current, tab: tab as Mode, name });
+  });
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const i = TABS.findIndex((t) => t.id === mode);
@@ -497,7 +540,7 @@ export default function VpVnpViz() {
   };
 
   return (
-    <section style={S.wrap} aria-label="Interactive: permanent versus determinant">
+    <section style={{ ...S.wrap, ...frameStyle }} aria-label="Interactive: permanent versus determinant">
       <div style={S.tabs} role="tablist" aria-label="Visualization" onKeyDown={onKey}>
         {TABS.map((t) => (
           <button
@@ -508,16 +551,16 @@ export default function VpVnpViz() {
             aria-controls={'vpvnp-panel-' + t.id}
             tabIndex={mode === t.id ? 0 : -1}
             style={mode === t.id ? S.tabOn : S.tab}
-            onClick={() => setMode(t.id)}
+            onClick={() => { setMode(t.id); setPreset(null); }}
           >
             {t.label}
           </button>
         ))}
       </div>
       <div role="tabpanel" id={'vpvnp-panel-' + mode} aria-labelledby={'vpvnp-tab-' + mode}>
-        {mode === 'same' && <SameTab />}
-        {mode === 'growth' && <GrowthTab />}
-        {mode === 'circuit' && <CircuitTab />}
+        {mode === 'same' && <SameTab preset={preset} />}
+        {mode === 'growth' && <GrowthTab preset={preset} />}
+        {mode === 'circuit' && <CircuitTab preset={preset} />}
       </div>
     </section>
   );
