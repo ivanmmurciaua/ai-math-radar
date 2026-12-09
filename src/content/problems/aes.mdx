@@ -7,7 +7,7 @@ status: open
 verification: none
 breakRisk: 3
 riskNote: "No full-cipher attack is near practical: the best saves a factor of about 4 on AES-128, and the 2026 7-round result is reduced-round and paper-only, so the break risk stays at 3."
-riskDetail: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and I could not find an independent check yet, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+riskDetail: "No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and Three further 2026 ePrint papers (2026/1549, 2026/1039, 2026/1865) are also reduced-round and the first two state or imply no threat to the full cipher; I could not find an independent check of the 7-round key-recovery claim, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
 variants:
   - name: "AES-128"
     usedIn: "TLS, disk encryption, most deployments"
@@ -52,6 +52,12 @@ sources:
     url: "https://anthropic.com/document/aes_mobius_bridge.pdf"
   - label: "Derbez, Fouque and Jean, Improved Key Recovery Attacks on Reduced-Round AES in the Single-Key Setting, EUROCRYPT 2013 (ePrint 2012/477), the previous best 7-round attack, as cited and summarised in the Nasr and Carlini paper (not opened directly)"
     url: "https://eprint.iacr.org/2012/477"
+  - label: "Bao, Guo, List and Wang, The Cross-ratio Property and Its Use for Cryptanalysis of Round-reduced AES (ePrint 2026/1549, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1549"
+  - label: "Yan, Tan and Qi, Related-Differential Distinguishers on up to 7 Rounds of AES (ePrint 2026/1039, ASIACRYPT 2026, abstract read)"
+    url: "https://eprint.iacr.org/2026/1039"
+  - label: "Kolbl, Polytopic Sieving: Practical Low-Data Key-Recovery Attacks on Reduced-Round AES (ePrint 2026/1865, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1865"
   - label: "IACR ePrint 2026/2636, Revisiting AES Key Wrap: Cryptanalysis and Recommendations for NIST SP 800-38F (a mode, not the cipher)"
     url: "https://eprint.iacr.org/2026/2636"
   - label: "Wikipedia: Advanced Encryption Standard"
@@ -79,6 +85,8 @@ timeline:
     text: "Bogdanov, Khovratovich and Rechberger publish biclique key recovery on full AES: about 2^126.1 for AES-128, 2^189.7 for AES-192, 2^254.4 for AES-256."
   - date: "2026-07-28"
     text: "Anthropic publishes an attack on 7-round AES-128 found autonomously by Claude Mythos Preview: about 2^89.3 to 2^91.4 time with 2^105 chosen plaintexts, against 2^99 for the 2013 best. It does not touch the full 10-round cipher."
+  - date: "2026"
+    text: "Three more reduced-round AES papers on ePrint: a cross-ratio property improving the 7-round AES-128 meet-in-the-middle attack (2026/1549, preprint), a first 7-round secret-key distinguisher with data below the full codebook (2026/1039, ASIACRYPT 2026) and practical low-data key recovery on 4 and 5 rounds (2026/1865, preprint). None touches the full cipher."
   - date: "2026-10-25"
     text: "ePrint 2026/2636 analyzes the AES Key Wrap modes of NIST SP 800-38F and recommends changes. It concerns the mode, not the AES block cipher."
 tags: ["block cipher", "symmetric", "FIPS 197", "wide trail", "biclique", "Grover"]
@@ -150,6 +158,14 @@ Reduced-round results are how cryptanalysts measure the safety margin. The table
 | Dunkelman, Keller, Shamir (2010) | $2^{113}$ | $2^{113}$ | $2^{129}$ |
 | Derbez, Fouque, Jean (2013), with 2^105 plaintexts | $2^{105}$ | $2^{99}$ | $2^{90}$ |
 | Nasr, Carlini (2026) | $2^{105}$ | $2^{89.3}$ to $2^{91.4}$ | not restated in what I read |
+
+Three other 2026 ePrint papers, read at the abstract level only, fit the same reduced-round picture:
+
+| Paper | Rounds | What the abstract states |
+|---|---|---|
+| 2026/1549, Bao, Guo, List, Wang (preprint) | 7 (AES-128), 3 and 4 | A cross-ratio property used in a Demirci-Selçuk meet-in-the-middle attack on 7-round AES-128 that lowers online and offline time and memory against Derbez et al. (EUROCRYPT 2013), plus new reduced-data 3-round and 4-round distinguishers. The abstract gives no exact complexities, so none are quoted here, and the authors say full AES is not threatened. |
+| 2026/1039, Yan, Tan, Qi (ASIACRYPT 2026) | 5, 6, 7 | A 5-round distinguisher at data/time $2^{27.2}$ / $2^{28.05}$ (chosen plaintext) and $2^{23.32}$ / $2^{23.54}$ (adaptive chosen plaintext); the first non-random property for 7 rounds and a 7-round secret-key distinguisher with data below the full codebook. A distinguisher is not a key recovery. |
+| 2026/1865, Kölbl (preprint) | 4, 5 | Practical key recovery on 4 rounds with 3 chosen plaintexts at $2^{40}$ time or 4 chosen plaintexts below $2^{34}$, and on 5 rounds with 10 plaintexts; the author claims the lowest data known for practical 4-round key recovery. |
 
 The 2013 attack is a meet-in-the-middle attack in the Demirci–Selçuk style: four middle rounds are described by a precomputed table, and the attacker guesses key bytes at both ends. Dunkelman, Keller and Shamir had already removed the guess of one key byte by using a multiset fingerprint, which does not change when the 256 values are permuted. The 2026 paper's Möbius bridge builds a fingerprint that is also invariant to a second guessed byte, which enters after the S-box, by using that $S(a) = M\,a^{-1} \oplus c$ is an inversion followed by an affine map. That removes one of the nine guessed key bytes and saves a factor of $2^8$ in guesses, but computing the fingerprint costs more, so the net gain, after further optimizations, is a factor of $2^{7.6}$ to $2^{9.7}$ (about 200 to 800, depending on how the runtime is counted). The paper also gives a balanced variant with $\max(D, T, M) = 2^{96.3}$, against $2^{99}$ for the 2013 balanced point.
 

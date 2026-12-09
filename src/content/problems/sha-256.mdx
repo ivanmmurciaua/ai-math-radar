@@ -1,13 +1,13 @@
 ---
 title: "SHA-256"
-short: "The hash behind TLS certificates, Git and Bitcoin has stood for 25 years. The best attacks reach only about 40 of its 64 steps, and the late-November 2026 rumors that AI broke it have no source."
+short: "The hash behind TLS certificates, Git and Bitcoin has stood for 25 years. The best attacks reach only about 35 to 39 of its 64 steps, and the late-November 2026 rumors that AI broke it have no source."
 kind: algorithm
 area: "Cryptography / hash functions"
 status: open
 verification: none
 breakRisk: 5
-riskNote: "No attack on the full 64 steps beats the generic bounds. The best results reach 39 steps (collision, free start) and 42 steps (preimage, 2^251.7), and AI-break rumours cite no paper."
-riskDetail: "No attack on the full 64 steps beats the generic bounds (2^128 for collisions, 2^256 for preimages). The best published results I read are a practical semi-free-start collision on 39 steps (Li, Liu and Wang, EUROCRYPT 2024) and a theoretical preimage attack on 42 steps at 2^251.7 (Aoki et al., 2009). I found no 2026 SHA-2 cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in the recent IACR ePrint feed. Posts that an AI broke SHA-256 in late November 2026 cite no paper and were rated noise by this site's tracker. Low is not zero: SHA-1 fell the same way, slowly and then in public."
+riskNote: "No attack on the full 64 steps beats the generic bounds. 2026 papers push reduced-step collisions to 35-38 steps (one unverified 38-step claim); preimages reach 42 steps (2^251.7). AI-break rumours cite no paper."
+riskDetail: "No attack on the full 64 steps beats the generic bounds (2^128 for collisions, 2^256 for preimages). The results I read are a practical semi-free-start collision on 39 steps (Li, Liu and Wang, EUROCRYPT 2024), a theoretical preimage attack on 42 steps at 2^251.7 (Aoki et al., 2009), and a wave of 2026 ePrint papers on reduced-step collisions: practical 35-step collisions (2026/1080, CRYPTO 2026), a 37-step attack (2026/232), a 38-step attack at 2^104.3 and a colliding pair for 36 steps (2026/1120), a 39-step estimate (2026/2867) and a single-author claim of a practical 38-step collision from the standard IV (2026/2913, unverified). The abstracts of the first four do not say whether the starting value is the standard IV, so I do not claim any of them is a collision of the real hash. None of this moves the full 64 steps. I found no 2026 SHA-2 cryptanalysis in the openai/math and anthropics/formal-math snapshots or in google-deepmind/formal-conjectures. Posts that an AI broke SHA-256 in late November 2026 cite no paper and were rated noise by this site's tracker. Low is not zero: SHA-1 fell the same way, slowly and then in public."
 variants:
   - name: "SHA-224"
     usedIn: "Truncated SHA-256 state, less common"
@@ -19,7 +19,7 @@ variants:
     usedIn: "Bitcoin, TLS certificates, git objects, most signatures"
     security: "256-bit output; generic 2^128 collisions, 2^256 preimages"
     risk: 5
-    note: "Reduced-step results only: 39-step semi-free-start collision and 42-step preimage at 2^251.7."
+    note: "Reduced-step results only: 39-step semi-free-start collision (2024), 35-38-step collision attacks in 2026 ePrints, 42-step preimage at 2^251.7."
     source: "https://doi.org/10.6028/NIST.FIPS.180-4"
   - name: "SHA-384"
     usedIn: "TLS cipher suites, some certificates and signatures"
@@ -31,7 +31,7 @@ variants:
     usedIn: "SHA-512-based signatures and KDFs, SHA-2 on 64-bit CPUs"
     security: "512-bit output; generic collision bound 2^256"
     risk: 4
-    note: "Same exposure as SHA-384: no attack read on it, and the largest output of the family."
+    note: "Reduced-step results only: practical 35-step collisions (2026/1080), a 38-step attack at 2^125.4 and a 39-step one at 2^178 (2026/1120). Largest output of the family."
     source: "https://doi.org/10.6028/NIST.FIPS.180-4"
 year:
   posed: 2001
@@ -44,6 +44,16 @@ sources:
     url: "https://eprint.iacr.org/2024/349"
   - label: "Springer, EUROCRYPT 2024 chapter of the same paper"
     url: "https://doi.org/10.1007/978-3-031-58716-0_6"
+  - label: "Li, Liu, Wang and Shi, Pushing the Limit of Memory-efficient Collision Attack Framework for SHA-2, CRYPTO 2026 (ePrint 2026/1080, abstract read)"
+    url: "https://eprint.iacr.org/2026/1080"
+  - label: "Zhang, Li, Gao and Wang, Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search (ePrint 2026/232, abstract read)"
+    url: "https://eprint.iacr.org/2026/232"
+  - label: "Li, Zhang, Li, Liu, Qian and Zhu, Pushing Collision Attacks on SHA-2 to 39 Steps (ePrint 2026/1120, abstract read)"
+    url: "https://eprint.iacr.org/2026/1120"
+  - label: "Gong, Wei, Zhang and Wei, Collision Attacks on SHA-2: 39-Step SHA-256 below the Birthday Bound (ePrint 2026/2867, abstract read, estimates)"
+    url: "https://eprint.iacr.org/2026/2867"
+  - label: "Goldzweig, A Collision for 38-Step SHA-256 (ePrint 2026/2913, abstract read, single author, unverified)"
+    url: "https://eprint.iacr.org/2026/2913"
   - label: "Aoki, Guo, Matusiewicz, Sasaki and Wang, Preimages for Step-Reduced SHA-2, ASIACRYPT 2009 (ePrint 2009/477, abstract read)"
     url: "https://eprint.iacr.org/2009/477"
   - label: "Khovratovich, Rechberger and Savelieva, Bicliques for Preimages: Attacks on Skein-512 and the SHA-2 family, FSE 2012 (ePrint 2011/286)"
@@ -73,6 +83,8 @@ timeline:
     text: "The first practical chosen-prefix collision for SHA-1, strong enough for a PGP/GnuPG impersonation attack (ePrint 2020/014)."
   - date: "2024"
     text: "Li, Liu and Wang find a practical semi-free-start collision for 39-step SHA-256 (EUROCRYPT 2024)."
+  - date: "2026"
+    text: "A wave of ePrint papers extends reduced-step SHA-2 collisions: practical 35-step collisions (2026/1080, CRYPTO 2026), 37 steps (2026/232), 38 steps at 2^104.3 and a 36-step colliding pair (2026/1120), a 39-step estimate at 2^108.8 (2026/2867), and a claimed practical 38-step collision from the standard IV (2026/2913, one author, not verified here). The full 64 steps are untouched."
   - date: "2026-11"
     text: "Social media posts claim AI broke SHA-256 or RSA. They link no paper or code, and this site's tracker rated them noise."
 tags: ["hash function", "cryptography", "collision", "preimage", "birthday bound", "Merkle-Damgard", "Bitcoin"]
@@ -105,7 +117,7 @@ Collision resistance: finding any two different messages with the same fingerpri
 
 Why it matters: a TLS certificate is a signature over a hash, so a collision could let an attacker get one signature that covers two different certificates. Git names every object by its hash. Bitcoin miners search for inputs whose SHA-256 output starts with many zeros, which is a brute-force search for a partial preimage and is not an attack on the function.
 
-The warning story is SHA-1. It was believed to be as strong as the birthday bound, then researchers shaved the cost step by step until real collisions were computed in 2017 and 2020. For SHA-256 the best attacks only reach about 40 of its 64 steps. Nobody has shown it can break, and nobody can prove it cannot.
+The warning story is SHA-1. It was believed to be as strong as the birthday bound, then researchers shaved the cost step by step until real collisions were computed in 2017 and 2020. For SHA-256 the best attacks only reach about 35 to 39 of its 64 steps. Nobody has shown it can break, and nobody can prove it cannot.
   </Level>
 
   <Level id="tech">
@@ -136,6 +148,13 @@ All published attacks that I verified work on reduced versions. I only list numb
 - Semi-free-start collision, practical: Li, Liu and Wang (EUROCRYPT 2024) report the first practical semi-free-start colliding pair for 39-step SHA-256, improving the best 38-step attack from EUROCRYPT 2013. Their tool is a SAT/SMT search for differential characteristics. Semi-free-start means the attacker chooses the starting chaining value, so this does not give a collision of the real, fixed-IV hash.
 - Free-start on SHA-224: the same paper reports a practical free-start collision for 40-step SHA-224, against a previous theoretical result at $2^{110}$.
 - Preimage: Aoki, Guo, Matusiewicz, Sasaki and Wang (ASIACRYPT 2009) attack 42 steps of SHA-256 in time $2^{251.7}$ with about $2^{12}$ memory, a saving of about $2^{4.3}$ over exhaustive search. A later biclique paper (Khovratovich, Rechberger, Savelieva, FSE 2012) says it attacks SHA-2 with more steps than before. I did not verify its step count and give none.
+- 2026 collision attacks (abstracts read; the abstracts of 2026/232, 2026/1120 and 2026/2867 do not say semi-free-start, free-start or standard IV, and 2026/1080 only frames its starting point as the 38/39-step semi-free-start attacks):
+  - 2026/1080 (Li, Liu, Wang, Shi, CRYPTO 2026): the first practical collision attacks on 35-step SHA-256 and SHA-512, 4 and 6 steps more than the best practical attacks before; theoretical attacks up to 36/37 steps.
+  - 2026/232 (Zhang, Li, Gao, Wang): a 37-step collision attack on SHA-256, six steps beyond the previous 31-step attack of Mendel et al. (EUROCRYPT 2013).
+  - 2026/1120 (Li et al.): 38-step collision attacks at $2^{104.3}$ for SHA-256 and $2^{125.4}$ for SHA-512, a 36-step SHA-256 attack at $2^{57}$ with a colliding pair, and a 39-step attack on SHA-512 at $2^{178}$. The paper says its method gives no effective 39-step SHA-256 attack.
+  - 2026/2867 (Gong, Wei, Zhang, Wei): estimates, not verified results: 38-step SHA-256 at $2^{90.9}$ and 39-step SHA-256 at $2^{108.8}$ per expected collision, with a first-collision cost bounded near $2^{124.6}$.
+  - 2026/2913 (Goldzweig, single author, not peer reviewed, not checked by this site): claims a collision for 38-step SHA-256 from the standard initial value, expected time $2^{54.8}$ calls of the reduced compression function, and says the search found it with 53 GPU-hours. If it holds, it is the first standard-IV result among these, but it is still 38 of 64 steps.
+  Attack costs between these papers are not comparable one to one, since the abstracts do not fix a common model.
 - A journal version of the 2024 paper, with more authors, appeared in the Journal of Cryptology in 2026. I read only the EUROCRYPT abstract, so later improvements in that version are not covered here.
 
 Every one of these is far from 64 steps. The step count is a poor yardstick for the real margin (security margin is judged by how much longer the best attack would have to be, and attacks tend to get harder very fast with every added step), but it is the one used in the literature, and it is why NIST still keeps SHA-256 in FIPS 180-4.
@@ -154,7 +173,7 @@ Bitcoin mining is a search for a header whose double SHA-256 falls below a targe
 
 ## 2026 status
 
-I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math), the google-deepmind/formal-conjectures file list and the recent IACR ePrint RSS feed, looking for SHA-2 results. I found none. The posts from late November 2026 that AI "broke SHA-256 or RSA" link no paper, code or colliding pair, so I treat them as unsupported. This is a statement about what I could find, not proof that nothing exists.
+I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math) and the google-deepmind/formal-conjectures file list, and I read the 2026 ePrint abstracts listed above. There is real 2026 progress on reduced-step collisions (35 to 39 steps, see above), and none on the full 64 steps or on preimages. The posts from late November 2026 that AI "broke SHA-256 or RSA" link no paper, code or colliding pair, so I treat them as unsupported. This is a statement about what I could find, not proof that nothing exists.
   </Level>
 
   <Level id="lean">

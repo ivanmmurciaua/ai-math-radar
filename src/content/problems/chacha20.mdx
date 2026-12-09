@@ -1,19 +1,19 @@
 ---
 title: "ChaCha20"
-short: "The stream cipher behind WireGuard, SSH and TLS 1.3 on phones uses only add, rotate and xor. The best attacks reach about 7 of its 20 rounds, and no 2026 cryptanalysis showed up."
+short: "The stream cipher behind WireGuard, SSH and TLS 1.3 on phones uses only add, rotate and xor. The best attacks reach about 7 of its 20 rounds, and a 2026 paper lowers the 7-round cost to about 2^142."
 kind: algorithm
 area: "Cryptography / stream ciphers"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "The best attacks reach about 7 to 7.5 rounds of 20, at costs above 2^170 and never practical. Nothing in 2026 changes that."
-riskDetail: "The best published key-recovery attacks I read reach about 7 rounds out of 20 (7 rounds at about 2^189.7 time, Xu, Xu, Tan and Qi, ToSC 2024; a 2025 paper re-estimates that attack at 2^178.12) and about 7.25 and 7.5 rounds at higher cost. None of that is practical, and none comes near the full 20 rounds or the 2^256 brute force. I found no 2026 ChaCha cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in this site's feed; the only 2026 ePrint paper that mentions ChaCha20 (2026/3089) is an engineering paper on AI accelerators. Low is not zero: reduced-round results have preceded real breaks before, but ChaCha has kept a margin of almost 3 to 1 for years."
+riskNote: "The best attacks reach about 7 to 7.5 rounds of 20: 2^142.08 for 7 rounds (2026/1837), 2^242.02 for 7.5. None is practical, and the full 20 rounds are untouched."
+riskDetail: "The best published key-recovery attacks I read reach about 7 rounds out of 20. The lowest cost is now 2^142.08 time for 7 rounds and 2^242.02 for 7.5 rounds, from Wang, Ding, Li, Wang, Wan and Hu (ePrint 2026/1837, listed as published in IEEE Internet of Things Journal; the authors call them the best known key recovery attacks on 7 and 7.5 rounds of ChaCha256, 2^6.12 and 2^1.58 times faster than before). Before it, the 7-round figures were about 2^189.7 (Xu, Xu, Tan and Qi, ToSC 2024) and 2^178.12 (a 2025 re-estimate). Practice also matters: Tezcan, Leander and Hadipour (ToSC 2025 issue 3, FSE 2026 artifact) ran the best known 7 and 7.5-round differential-linear distinguishers for ChaCha on GPUs and report that they do not work in practice, so published theoretical costs can overstate an attack. None of this is practical, and none comes near the full 20 rounds or the 2^256 brute force. I found no other 2026 ChaCha cryptanalysis in the openai/math and anthropics/formal-math snapshots, in google-deepmind/formal-conjectures, or in this site's feed; the only other 2026 ePrint paper that mentions ChaCha20 (2026/3089) is an engineering paper on AI accelerators. Low is not zero: reduced-round results have preceded real breaks before, but ChaCha has kept a margin of almost 3 to 1 for years."
 variants:
   - name: "ChaCha20 (RFC 8439)"
     usedIn: "TLS 1.3, OpenSSH, WireGuard, Linux random"
     security: "256-bit key; designed for 256-bit security"
     risk: 3
-    note: "20 rounds against attacks that reach about 7.5; the margin is almost 3 to 1."
+    note: "20 rounds against attacks that reach about 7.5 (7 rounds at 2^142.08, 7.5 at 2^242.02); the margin is almost 3 to 1."
     source: "https://www.rfc-editor.org/rfc/rfc8439"
   - name: "XChaCha20-Poly1305"
     usedIn: "WireGuard cookie replies (24-byte nonce)"
@@ -60,6 +60,12 @@ sources:
     url: "https://tosc.iacr.org/index.php/ToSC/article/view/11626"
   - label: "Sharma, Dey, Sarkar and Maitra, On Improved Cryptanalytic Results against ChaCha for Reduced Rounds 7 and above (ePrint 2025/428, abstract read)"
     url: "https://eprint.iacr.org/2025/428"
+  - label: "Wang, Ding, Li, Wang, Wan and Hu, Enhanced Differential-Linear Cryptanalysis of ChaCha Based on Bit Puncturing (ePrint 2026/1837, listed as IEEE Internet of Things Journal, abstract read)"
+    url: "https://eprint.iacr.org/2026/1837"
+  - label: "Tezcan, Leander and Hadipour, Cryptanalysis: Theory Versus Practice, ToSC 2025(3), pages 729 to 754 (FSE 2026 artifact a6; abstract read)"
+    url: "https://doi.org/10.46586/tosc.v2025.i3.729-754"
+  - label: "FSE 2026 artifact for Cryptanalysis: Theory Versus Practice"
+    url: "https://artifacts.iacr.org/fse/2026/a6"
   - label: "Grover, A fast quantum mechanical algorithm for database search (arXiv quant-ph/9605043)"
     url: "https://arxiv.org/abs/quant-ph/9605043"
   - label: "NIST post-quantum FAQ: should we double the key length for AES now? (Grover's algorithm)"
@@ -85,6 +91,8 @@ timeline:
     text: "Xu, Xu, Tan and Qi report a 7-round key recovery at about 2^189.7 time, which the authors say improves the previous best by 2^17.1 (ToSC 2024)."
   - date: "2025"
     text: "Sharma, Dey, Sarkar and Maitra re-estimate that attack at 2^178.12 time and add results for 7.25 and 7.5 rounds; they state that this does not affect the full 20 rounds."
+  - date: "2026"
+    text: "Wang, Ding, Li, Wang, Wan and Hu report key recovery on 7-round ChaCha256 at 2^142.08 time and on 7.5 rounds at 2^242.02 (ePrint 2026/1837), now the best known. The same year, a GPU study (Tezcan, Leander and Hadipour, FSE 2026 artifact) finds the best known 7 and 7.5-round differential-linear distinguishers do not work in practice."
   - date: "2026-11"
     text: "ePrint 2026/3089 implements ChaCha20 on edge AI accelerators. It is engineering, not cryptanalysis; the tracker rated it noise for this problem."
 tags: ["stream cipher", "ARX", "cryptography", "symmetric", "RFC 8439", "WireGuard", "TLS 1.3", "Salsa20", "Grover"]
@@ -171,9 +179,11 @@ The state of the art is attacks on reduced rounds. All these figures are from ab
 - Beierle, Leander and Todo (CRYPTO 2020) improved differential-linear attacks and applied them to ChaCha and Chaskey, "significantly" improving on earlier attacks (I read only that statement).
 - Dey, Garai, Sarkar and Sharma (EUROCRYPT 2022) lowered the time for the 256-bit version to about $2^{221.95}$ from $2^{230.86}$ and gave an attack on 6.5-round ChaCha with a 128-bit key at about $2^{123.04}$.
 - Xu, Xu, Tan and Qi (ToSC 2024(2)) combine a 4-round differential-linear distinguisher with PNB and report 7-round key recovery at about $2^{189.7}$ time (and 7.25 rounds at about $2^{223.9}$), improving the previous best by $2^{17.1}$.
-- Sharma, Dey, Sarkar and Maitra (ePrint 2025/428) re-estimate the 7-round attack at $2^{178.12}$ time and $2^{101.09}$ data (against $2^{189.7}$ and $2^{102.63}$) and add results for 7.25 and 7.5 rounds. Their abstract says the results "do not affect the security claims of the complete algorithm with 20 rounds". I could not read the sources enough to say whether another paper has since lowered these numbers, so "current best" means the best I found.
+- Sharma, Dey, Sarkar and Maitra (ePrint 2025/428) re-estimate the 7-round attack at $2^{178.12}$ time and $2^{101.09}$ data (against $2^{189.7}$ and $2^{102.63}$) and add results for 7.25 and 7.5 rounds. Their abstract says the results "do not affect the security claims of the complete algorithm with 20 rounds". 
+- Wang, Ding, Li, Wang, Wan and Hu (ePrint 2026/1837, abstract read) introduce a guessed key covering technique and a refined differential-linear framework (ReBitP) using bit puncturing, and report 7-round key recovery at $2^{142.08}$ and 7.5-round at $2^{242.02}$ on ChaCha256, $2^{6.12}$ and $2^{1.58}$ times faster than existing attacks. These are the current best figures I found.
+- Tezcan, Leander and Hadipour (ToSC 2025(3), FSE 2026 artifact) test published cryptanalysis of Ascon, ChaCha and Serpent on GPUs. For ChaCha they report that the best known 7 and 7.5-round differential-linear distinguishers do not work in practice. I read the abstract only and do not know which specific papers or probabilities they tested, so I do not say whether the 2026/1837 attack is affected.
 
-The conclusion that holds in every source I opened: the best published attacks reach about 7 to 7.5 rounds out of 20, at costs beyond $2^{170}$, which is a long way from 20 rounds and from the $2^{256}$ of brute force. Even the 6.5-round result at $2^{123.04}$ is on the 128-bit-key variant, where brute force is $2^{128}$.
+The conclusion that holds in every source I opened: the best published attacks reach about 7 to 7.5 rounds out of 20, at costs of $2^{142}$ or more, which is a long way from 20 rounds and from the $2^{256}$ of brute force. Even the 6.5-round result at $2^{123.04}$ is on the 128-bit-key variant, where brute force is $2^{128}$.
 
 ## Quantum
 
@@ -181,7 +191,7 @@ Grover's algorithm searches $N$ keys in about $\sqrt N$ steps (Grover, 1996), so
 
 ## 2026 status
 
-I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math), the google-deepmind/formal-conjectures file list and this site's feed, looking for ChaCha or Salsa cryptanalysis. I found none. The one 2026 item that names ChaCha20, ePrint 2026/3089, implements SHA-3, AES, ChaCha20 and others bit-exactly on edge AI accelerators, which is engineering. This is a statement about what I could find, not a proof that nothing exists.
+I checked the 2026 AI-for-math repositories this site tracks (openai/math, anthropics/formal-math), the google-deepmind/formal-conjectures file list and this site's feed, looking for ChaCha or Salsa cryptanalysis, and I read the 2026 ePrint abstracts cited above: 2026/1837 lowers the best 7-round and 7.5-round costs, and nothing reaches beyond 7.5 rounds. Another 2026 item that names ChaCha20, ePrint 2026/3089, implements SHA-3, AES, ChaCha20 and others bit-exactly on edge AI accelerators, which is engineering. This is a statement about what I could find, not a proof that nothing exists.
 
 </Level>
 

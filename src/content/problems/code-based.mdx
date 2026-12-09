@@ -6,8 +6,8 @@ area: "Cryptography / post-quantum"
 status: open
 verification: manuscript
 breakRisk: 40
-riskNote: "No practical break of any parameter set, but a 2026 manuscript gives a quasipolynomial distinguisher for Classic McEliece keys and heuristic key recovery. HQC is a different construction and nothing was found against it."
-riskDetail: "I found no practical break of any standardised or proposed parameter set of Classic McEliece or HQC, so the status is open. The risk is well above that of SHA-256 or AES because of a real asymptotic result: ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun, August 2026) gives a provable classical distinguisher for Goppa-McEliece public keys in time n^O(log n), which the authors say applies to all Classic McEliece parameter sets considered in the NIST process, plus heuristic decryption and key-recovery attacks. Its authors call the concrete estimates improved but not yet practical, and a follow-up (ePrint 2026/1984) lowers the estimated key-recovery cost but still calls it nowhere near practical, with heuristic steps tested only on small keys. Both are manuscripts, not peer reviewed. The cap is not 85 because nothing concrete is broken; it is 40 rather than 15 because a quasi-polynomial attack on the assumption itself is exactly the kind of thing that later gets sharpened. HQC, the NIST-selected code-based KEM, is a different construction and I found nothing against it. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on this problem."
+riskNote: "No break of any parameter set, but 2026 manuscripts give a quasipolynomial McEliece distinguisher and heuristic key recovery. No maths attack on HQC; implementation side-channel key recoveries exist."
+riskDetail: "I found no practical break of any standardised or proposed parameter set of Classic McEliece or HQC, so the status is open. The risk is well above that of SHA-256 or AES because of a real asymptotic result: ePrint 2026/1630 (Ghoshal, Ishai, Jain, Sun, August 2026) gives a provable classical distinguisher for Goppa-McEliece public keys in time n^O(log n), which the authors say applies to all Classic McEliece parameter sets considered in the NIST process, plus heuristic decryption and key-recovery attacks. Its authors call the concrete estimates improved but not yet practical, and a follow-up (ePrint 2026/1984) lowers the estimated key-recovery cost but still calls it nowhere near practical, with heuristic steps tested only on small keys. Both are manuscripts, not peer reviewed. The cap is not 85 because nothing concrete is broken; it is 40 rather than 15 because a quasi-polynomial attack on the assumption itself is exactly the kind of thing that later gets sharpened. Other 2026 key-recovery lines (2026/1232, 2026/1339, 2026/1747 and its rebuttal 2026/1810, 2026/2993) break toy or challenge instances or give estimates far above the security levels, not standard parameter sets. HQC, the NIST-selected code-based KEM, is a different construction: I read no mathematical attack on it, but two 2026 implementation attacks recover HQC secret keys through side channels (2026/693 cache timing, 2026/1491 electromagnetic leakage), which are attacks on code, not on the scheme. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math: none has anything on this problem."
 variants:
   - name: "mceliece348864"
     usedIn: "Classic McEliece, NIST category 1; ISO consideration"
@@ -54,6 +54,20 @@ sources:
     url: "https://eprint.iacr.org/2026/1630"
   - label: "Weis, Improving GIJS Key Recovery for Classic McEliece, ePrint 2026/1984 (abstract read)"
     url: "https://eprint.iacr.org/2026/1984"
+  - label: "Briaud, Lemoine, Randriambololona and Tillich, A Heuristic Subexponential Attack on the McEliece Cryptosystem (ePrint 2026/1232, ASIACRYPT 2026, abstract read)"
+    url: "https://eprint.iacr.org/2026/1232"
+  - label: "Hemmert, Key recovery for the McEliece cryptosystem using higher-order vanishing (ePrint 2026/1339, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1339"
+  - label: "Vedenev, Extending Distinguishing to Key Recovery for Subfield Subcodes of GRS codes (ePrint 2026/1747, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1747"
+  - label: "Apon, An Algebraic-Geometry Lower Bound against the ePrint:2026/1747 McEliece Key-Recovery Attack (ePrint 2026/1810, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1810"
+  - label: "Chai and Fan, Packing Stern into L2: GPU-Accelerated Primal-Shortened ISD for High-Codimension Binary Goppa Key Recovery (ePrint 2026/2993, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/2993"
+  - label: "Banegas, Smith and Zahreddine, Exploiting Load/Store Leakage of Sparse Vectors for Key Recovery in HQC (ePrint 2026/1491, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/1491"
+  - label: "Dong and Guo, Breaking Optimized HQC: The First Cache-Timing Full Decryption Oracle Key-Recovery Attack in Post-Quantum Cryptography (ePrint 2026/693, CRYPTO 2026, abstract read)"
+    url: "https://eprint.iacr.org/2026/693"
   - label: "PostQuantum.com, Classic McEliece Distinguisher Is Not a Break (2026-08-10, secondary commentary)"
     url: "https://postquantum.com/security-pqc/mceliece-quasipolynomial-distinguisher/"
   - label: "NIST IR 8545, Status Report on the Fourth Round of the NIST PQC Standardization Process (March 2025)"
@@ -89,6 +103,8 @@ timeline:
     text: "ePrint 2026/1630 appears: a classical quasi-polynomial distinguisher for Classic McEliece public keys, with heuristic decryption and key-recovery attacks (revised 2026-08-27 with details of key recovery)."
   - date: "2026-09/10"
     text: "ePrint 2026/1984 (Weis, affiliation listed as Anthropic) improves the key-recovery estimates and recovers the key of a toy-sized challenge instance, while saying none of it is close to practical for the NIST parameters."
+  - date: "2026"
+    text: "More McEliece key-recovery lines appear on ePrint: Briaud et al. (2026/1232, ASIACRYPT 2026), Hemmert (2026/1339), Vedenev (2026/1747, contested by Apon, 2026/1810) and GPU-accelerated challenge solving (2026/2993). None is claimed as a break of a standard Classic McEliece parameter set. Two HQC implementation attacks also appear (2026/693, CRYPTO 2026; 2026/1491)."
   - date: "2026-10"
     text: "An IETF draft notes that FIPS 207, the planned HQC standard, has not been published, not even as an initial public draft."
 tags: ["post-quantum", "McEliece", "Classic McEliece", "HQC", "Goppa codes", "syndrome decoding", "KEM"]
@@ -160,9 +176,24 @@ ePrint 2026/1984, Weis (abstract read; the author's affiliation is listed as Ant
 
 A commentary on the first paper (PostQuantum.com, secondary) reports the authors' estimate for the distinguisher at about $2^{114}$ to $2^{124}$ operations across the five parameter sets and that no parameter set is broken. I did not verify those exact figures in the paper itself. I also saw an unsourced article quoting 2^94 and BSI advice for Classic McEliece; I do not repeat those numbers because I found no primary source for them.
 
+## Other 2026 McEliece lines (abstracts read)
+
+- ePrint 2026/1232, Briaud, Lemoine, Randriambololona and Tillich (ASIACRYPT 2026): a heuristic, conjectured subexponential algebraic attack on binary Goppa McEliece and a distinguisher for Goppa codes in even characteristic. It was run on TII challenges aimed at 83, 89, 119, 166, 210 and 248 bits of security and on a CFS key (14 hours, 24 GB). The abstract says that on Classic McEliece it is "at best of complexity of order $2^{454}$" for NIST level 1, so it is not a threat there.
+- ePrint 2026/1339, Hemmert (BSI, preprint): key recovery using higher-order vanishing polynomials, reported to break several previously unbroken TII challenges. The abstract conjectures it applies to Classic McEliece parameter sets but says the complexity is still significantly higher than the targeted security level. It gives no numbers.
+- ePrint 2026/1747, Vedenev (preprint): turns the 2026/1630 distinguisher into key recovery, solves TII-173, TII-249 and TII-253, and estimates about $2^{90}$ to $2^{101}$ bit operations for Classic McEliece, under heuristic rank conditions.
+- ePrint 2026/1810, Apon (preprint): argues the held-position count in 2026/1747 is too optimistic, because additional positions add only one independent equation each, and derives a bound implying that attack costs more than $2^{1500}$ for mceliece8192128. This contradicts the lower estimate of 2026/1747, and I did not check either computation.
+- ePrint 2026/2993, Chai and Fan (preprint): GPU-accelerated information-set decoding that recovers keys of TII challenges (for example TII-228 in 18.9 minutes on eight GPUs). The authors state this does not demonstrate practical recovery against Classic McEliece parameters.
+
+## HQC implementation attacks (abstracts read)
+
+- ePrint 2026/693, Dong and Guo (CRYPTO 2026): a cache-timing attack on the official AVX2-optimised HQC implementation, which claims to be constant-time. Compiler optimisation introduces secret-dependent control flow; they recover the full secret key for hqc-1 with under 10 seconds of online trace collection.
+- ePrint 2026/1491, Banegas, Smith and Zahreddine (preprint): electromagnetic load/store leakage on the reference implementation on a Cortex-M4 tells which words of the sparse secret are zero (about 500 to 5,000 traces); for HQC-1 this cuts the remaining decoding to about $2^{46}$ bit operations.
+
+Both attack implementations, not the mathematical assumption,. They show HQC implementations need careful constant-time and leakage-aware code; the 2026/1491 abstract also discusses countermeasures.
+
 ## Reading it correctly
 
-Today nobody has decrypted a real Classic McEliece ciphertext or recovered a real key at a NIST parameter set. But the assumption that a scrambled Goppa code is indistinguishable from random is now known to be false asymptotically, with a quasi-polynomial algorithm, and the follow-up work pushes the heuristic key-recovery estimates down towards, but not under, the generic-attack costs the designers claim. If heuristics hold at full size, parameters could need to grow. If they do not, the standard parameter sets stand. HQC, a different construction, is not covered by these papers. (HAWK, a lattice signature, was withdrawn in July 2026 after a separate attack and is not related.)
+Today nobody has decrypted a real Classic McEliece ciphertext or recovered a real key at a NIST parameter set. But the assumption that a scrambled Goppa code is indistinguishable from random is now known to be false asymptotically, with a quasi-polynomial algorithm, and the follow-up work pushes the heuristic key-recovery estimates down towards, but not under, the generic-attack costs the designers claim. If heuristics hold at full size, parameters could need to grow. If they do not, the standard parameter sets stand. HQC, a different construction, is not covered by these papers; I read no mathematical attack on it, but side-channel key recoveries on its implementations exist (see above). (HAWK, a lattice signature, was withdrawn in July 2026 after a separate attack and is not related.)
 </Level>
 
 <Level id="lean">
