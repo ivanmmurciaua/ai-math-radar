@@ -28,6 +28,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - An independent replay that could not run or finish (REFUSED) is never shown or described as a refutation; read the newest run, not a pinned old copy (a 2026-10-10 REFUSED for Unique Games became CERTIFIED on 2026-11-09).
 - Do not invent URLs, authors, numbers or Mathlib names; check sources before citing them (Mathlib names against leanprover-community/mathlib4).
 - Code and texts are CC0; `src/data/repos/*.json` keeps the license of its sources (Apache-2.0 for the AI repos and formal-conjectures, MIT for cert-machine).
+- A cryptanalysis challenge site becomes an automatic tracker source only if it (1) attacks real production parameters, (2) publishes verifiable results (offline proofs or public adjudication), (3) offers machine-readable data (an API or a feed) and (4) adds something ePrint, arXiv and ecdlp.live do not bring; otherwise it is followed through the owner's Grok X scan and the inbox. ecdlp.live passes; CurveSmash (Yukon, 2026-12-09) fails (3) and is followed through Grok only.
 - Microsoft Research was evaluated as a source (2026-12-02): no AI-for-math repo to ingest and no 2026 math announcement; its RSS rejects automated clients, and we do not disguise the tracker as a browser.
 
 ## Features built
