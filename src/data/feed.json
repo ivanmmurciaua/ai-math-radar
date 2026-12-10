@@ -1,5 +1,279 @@
 [
   {
+    "id": "aef6b3cb951b",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.13952",
+    "title": "Primes Between Consecutive Cubes in Lean",
+    "summary": "We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \\geq 511$, an explicit bound of Schoenfeld for Chebyshev's function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel checks a finite family of Pratt certificates. The final declarations do not assume the Riemann hypothesis: the imported…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bad11982fb97",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14190",
+    "title": "The $\\Lambda(4)$ constant of the squares",
+    "summary": "Let $K_4(N)$ denote the $\\Lambda(4)$ constant of the first $N$ squares, that is, the best constant in the inequality $\\left\\lVert\\sum_{n=1}^N a_n e(n^2t)\\right\\rVert_{L^4(\\mathbb{T})}\\leq K_4(N)\\left(\\sum_{n=1}^N |a_n|^2\\right)^{1/2}$, where $e(t)=\\exp(2\\pi i t)$. We prove that $K_4(N)\\lesssim(\\log N)^{1/2}$. This confirms a conjecture of Bourgain, who asked for a bound by a power of $\\log N$.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a63001fe6fc5",
+    "date": "2026-12-10",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14484",
+    "title": "Existence of weak solutions for the distributed order time-fractional Navier-Stokes equations",
+    "summary": "This paper studies the distributed order time-fractional Navier-Stokes equations, which are used to model ultra-slow diffusion processes in fluids. We establish some useful properties of the distributed order fractional calculus and use them to prove the local existence of solutions to the initial value problem for a system of distributed order nonlinear fractional ordinary differential…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9d6956491b84",
+    "date": "2026-12-10",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14525",
+    "title": "Products of five consecutive integers equal to products of two or four consecutive integers",
+    "summary": "In 1970 MacLeod and Barrodale conjectured that a product of two consecutive positive integers cannot equal a product of $\\ell$ consecutive positive integers for any $\\ell\\ge4$. They proved the cases $\\ell=4,6,8,12$. We settle the case $\\ell=5$. Writing $P_k(x)=x(x+1)\\cdots(x+k-1)$, we determine all integral solutions of $P_5(x)=P_2(y)$ and $P_5(x)=P_4(y)$. The latter equation has the unique…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f2684340016e",
+    "date": "2026-12-10",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14574",
+    "title": "Stability of Forced 2D Couette Flow at High Reynolds Number",
+    "summary": "We study the nonlinear stability of 2D Couette flow for the incompressible Navier-Stokes equations on $\\mathbb{T}\\times\\mathbb{R}$ under external forcing at high Reynolds number. The forcing may contain a slowly-varying component and components that are integrable in time. When the forcing persists in time, the Couette flow is generally no longer the equilibrium state of the Navier-Stokes…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "41de0a20f3f6",
+    "date": "2026-12-10",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14853",
+    "title": "Mean-Field Phase Diagram of the $\\gamma_{11}$ Model",
+    "summary": "We investigate the phase diagram of an asymptotically free quantum field theory of self-interacting relativistic Luttinger fermions at finite temperature and chemical potential. The model features a fermionic condensate in vacuum inducing an imaginary mass gap for the fermions, such that the thermodynamic stability of the model is a priori unclear. Within mean-field theory, we show that the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7532dc1b057a",
+    "date": "2026-12-10",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14964",
+    "title": "On the Hodge conjecture for hyper-K\\\"ahler varieties of generalized Kummer type of dimension not divisible by 4",
+    "summary": "Our recent work proves the Hodge conjecture for powers of hyper-K\\\"ahler varieties of generalized Kummer type of dimension divisible by 4. Based on it, we present here a short proof of the Hodge conjecture for powers of hyper-K\\\"ahler varieties of generalized Kummer type of dimension not divisible by 4. This result has already been proved by Wen and Wen. Our proof is conceptual and geometric,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a78b04ca0186",
+    "date": "2026-12-10",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15252",
+    "title": "Weak and strong solutions to Vlasov-Fokker-Planck-Navier-Stokes systems with general equilibria",
+    "summary": "We study the Vlasov-Fokker-Planck equation coupled to the incompressible Navier-Stokes equations on the torus $\\mathbb{T}^d$, with velocity relaxation determined by a general prescribed equilibrium. For positive normalized equilibria with bounded logarithmic Laplacian, we construct global entropy-energy weak solutions in every dimension $d\\geqslant 2$. The initial kinetic density is only required…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "63698d3f309a",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15262",
+    "title": "Coupling nearby heights in the sixth moment of the Riemann zeta function",
+    "summary": "Conrey and Ghosh conjectured that the sixth moment of the Riemann zeta function on the critical line, divided by $a_3T(\\log T)^9/9!$, tends to $42$, where $a_3$ is the arithmetic factor. We prove unconditionally that the lower limit exceeds $41.7623$, improving the previous bound of $41.6609$. We couple the values of Hardy's function at ten heights separated by multiples of $1/\\log T$. On fixed…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1419282160ef",
+    "date": "2026-12-10",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15390",
+    "title": "Strongly Polynomial Linear Programming in $O(nm^2 + m^{50})$ Operations",
+    "summary": "Linear programming is a cornerstone of optimization, yet classical polynomial-time methods depend on the binary encoding length of the input data. Answering Smale's ninth problem, OpenAI (2026) recently gave the first deterministic strongly polynomial algorithm for general linear programs $\\max\\{c^{\\mathsf T}x : Ax\\le b\\}$ with arbitrary real coefficients $A\\in\\mathbb{R}^{m\\times n}$,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1ce69f2150cc",
+    "date": "2026-12-10",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14037",
+    "title": "Continuous data assimilation for the compressible Navier-Stokes equations",
+    "summary": "We consider continuous data assimilation technique for the compressible Navier-Stokes equations. It is based on a feedback mechanism that incorporates coarse observational measurements over a time interval into the mathematical model. We perform rigorous numerical analysis to establish that the numerical solution of the synchronised system yields a reliable approximation of the compressible…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "83d5f9282416",
+    "date": "2026-12-10",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14593",
+    "title": "Applying Reinforcement Learning to Fast Matrix Multiplication via Flip Graphs",
+    "summary": "Beginning with Volker Strassen's discovery, which reduced the rank for $2 \\times 2 \\times 2$ matrix multiplication from $8$ to $7$, a variety of schemes have been developed and used to discover rank reductions -- some direct and some dependent on earlier reductions. The problem poses challenges related to the large exploration space and the plethora of symmetries involved. In the present work, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "28c40c5f860a",
+    "date": "2026-12-10",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14665",
+    "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
+    "summary": "Fast implementations of standardized post-quantum cryptography rely heavily on architecture-specific optimizations, making performance portability difficult to achieve. We present pqc-mlir, an MLIR-based compiler that generates high-performance implementations of ML-KEM and ML-DSA for RISC-V, x86-64, and AArch64 from a unified algorithmic description. Four domain-specific dialects preserve…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cdd8ed638195",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15105",
+    "title": "Fidelity susceptibility across the long-range Ising phase diagram from Foundation Neural Quantum States",
+    "summary": "We compute the fidelity susceptibility of the long-range transverse-field Ising chain with respect to both the transverse field $h$ and the interaction exponent $\\alpha$, using Foundation Neural Quantum States, which are differentiable in the Hamiltonian parameters. The $h$-susceptibility follows the known finite-size scaling in the mean-field, long-range and short-range regimes. The…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d7dcd21f3165",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15215",
+    "title": "Bernhard Riemann, the Imprecise Probabilist",
+    "summary": "In the spirit of Broughan's work, we establish a new equivalent formulation of the Riemann Hypothesis within the theory of imprecise probabilities. We construct a statistical experiment in which the aim is to estimate the probability of success under a different input distribution from the one used to collect the observations, given a convex set of plausible population distributions, called a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2013154fb144",
+    "date": "2026-12-10",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.09110",
+    "title": "Averages in the Elliott--Halberstam problem twisted by the M\\\"obius function with Sobolev and H\\\"older--Zygmund weights",
+    "summary": "Huang and Li connected the binary Goldbach problem with an Elliott--Halberstam conjecture twisted by the M\\\"obius function. We study signed weighted averages of the nonprincipal character components of their discrepancy, taken over the additive parameter at the endpoint of summation. Assuming GRH, simple nontrivial zeros of the Riemann zeta function and a weak form of the Gonek--Hejhal…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "56cd58d72105",
+    "date": "2026-12-10",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2609.16216",
+    "title": "$d$-pod realization of nonadiabatic holonomic quantum computation",
+    "summary": "Holonomic quantum computation (HQC) realizes quantum gates through non-Abelian geometric phases, providing an experimentally accessible approach to quantum control. While the nonadiabatic HQC framework has been extensively developed for three-level $\\Lambda$ systems encoding qubits, its systematic extension to higher-dimensional qudits remains largely unexplored. In this work, we generalize…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "05e1eee00d35",
+    "date": "2026-12-10",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.31631",
+    "title": "Nonvanishing of 2-primary Kolyvagin classes via simultaneous quadratic twists",
+    "summary": "Let $E/\\mathbb{Q}$ be an elliptic curve with surjective $2$-adic Galois representation, and let $K=\\mathbb{Q}(\\sqrt{D})$ be an imaginary quadratic field satisfying the Heegner hypothesis. We show that a mod-$4$ exclusion condition is necessary and sufficient for the existence of a twist $E^d$, built from a bounded number of auxiliary primes, such that $E^d$ and $E^{dD}$ have $2$-Selmer groups of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bcb0e6523f04",
+    "date": "2026-12-10",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.23145",
+    "title": "Global strong solutions and large-time behavior for the two-dimensional compressible Navier-Stokes-Poisson system with general bulk viscosity and Navier slip boundary conditions",
+    "summary": "We study the two-dimensional compressible Navier-Stokes-Poisson system in a smooth bounded domain with Navier slip boundary conditions, allowing holes, vacuum and arbitrarily large initial data. Global existence and uniqueness of strong solutions are established for a positive doping profile with large spatial variations. The bulk viscosity satisfies a logarithmic derivative bound and a lower…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5dd27eca9724",
+    "date": "2026-12-10",
+    "problems": [
+      "collatz"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/bd1200d69ed9a0d2b83a2419c8fd4616a7eb2331/FormalConjectures/Wikipedia/CollatzConjecture.lean#L136",
+    "title": "formal-conjectures marks diophantine_terminal as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement diophantine_terminal (Wikipedia/CollatzConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-15-000008",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
+    "id": "34ff0c4421ec",
+    "date": "2026-12-10",
+    "problems": [
+      "collatz"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/bd1200d69ed9a0d2b83a2419c8fd4616a7eb2331/FormalConjectures/Wikipedia/CollatzConjecture.lean#L149",
+    "title": "formal-conjectures marks not_isMCycle_of_le_91_of_barina as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement not_isMCycle_of_le_91_of_barina (Wikipedia/CollatzConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-15-000008",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
     "id": "e68f63e59705",
     "date": "2026-12-09",
     "problems": [],
