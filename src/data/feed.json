@@ -250,6 +250,45 @@
     "addedBy": "action"
   },
   {
+    "id": "a4e17a9f9773",
+    "date": "2026-12-10",
+    "problems": [],
+    "source": "inbox",
+    "url": "https://github.com/google-research/symmetric-q-stability-lean",
+    "title": "GitHub - google-research/symmetric-q-stability-lean: Lean 4 formalization of Yu&#39;s symmetric q-stability conjecture for q ∈ [1/2, 9] (arXiv:2612.11578)",
+    "summary": "From Grok's X scan, checked (repo README read; post by @papexlabs, 2026-12-10): Javanmard, Mirrokni and Woodruff (Google Research) prove Yu's symmetric q-stability conjecture for balanced Boolean functions for q in [1/2, 9], including the balanced Courtade–Kumar inequality (q -> 1), with equality only for dictators (arXiv:2612.11578). Lean 4 proof, standard axioms only, no sorry or native_decide per the README; 1.78 billion lines, mostly kernel-checked numerical certificates, checked in 30 slabs. Not a watched problem; candidate for the watch list (Courtade–Kumar). SERIOUS (primary repo and preprint), not replayed by us.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "78064690c783",
+    "date": "2026-12-10",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/xxiang_xie/status/2130117882361360485",
+    "title": "Post on X by @xxiang_xie",
+    "summary": "From Grok's X scan, post checked (Xiang Xie, Primus Labs, 2026-12-08): \"Now secp112k1 is broken!\" by an advisor team led by Yu Yu, \"still no impact to any systems in use today\". The post has only a photo; Grok reports about 3.5 days on up to 10,240 CPU cores and a published discrete log, which I could not find. If confirmed, a record for an ordinary prime-field curve (113-bit group; the 2009 record was 112-bit secp112r1), expected classical progress on a tiny curve, no gauge move. RUMOUR until a primary write-up or the discrete log is found.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "fccdea7ed9a0",
+    "date": "2026-12-10",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "lattices"
+    ],
+    "source": "industry",
+    "url": "https://blog.google/security/post-quantum-security-on-android/",
+    "title": "Post-quantum security on Android: From hardware to applications",
+    "summary": "Post on blog.google. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "e68f63e59705",
     "date": "2026-12-09",
     "problems": [],
@@ -1549,6 +1588,17 @@
     "summary": "NACRE, an anonymous credential system built on SQIsign-like isogeny assumptions. A construction, not an attack.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "5e44e054230e",
+    "date": "2026-12-04",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-research/symmetric-q-stability-lean",
+    "title": "New repository google-research/symmetric-q-stability-lean: Lean 4 formalization of Yu's symmetric q-stability conjecture for q ∈ [1/2, 9] (arXiv:2612.11578)",
+    "summary": "Created 2026-12-04, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "0e1d969f379a",
