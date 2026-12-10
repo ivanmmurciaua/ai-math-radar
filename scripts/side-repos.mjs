@@ -5,7 +5,7 @@
 // mathematics: Lean as main language, or math/proof/crypto words in the name or description.
 import { getJSON, idOf, matchProblems } from './lib.mjs';
 
-const ORGS = ['openai', 'anthropics', 'google-deepmind'];
+const ORGS = ['openai', 'anthropics', 'google-deepmind', 'google-research']; // google-research added 2026-12-10 (q-stability Lean proof was missed)
 // Ingested in full elsewhere: their own commits are tracked there.
 const INGESTED = new Set(['openai/math', 'anthropics/formal-math', 'google-deepmind/formal-conjectures', 'google-deepmind/alphaevolve']);
 const MATHY = /\blean\b|lean4|mathlib|proof|prove|theorem|conjecture|formali[sz]|certificate|math|prime|lattice|crypt|navier|riemann|erd[őo]s|graph theory|combinator|number theory/i;
