@@ -2,80 +2,68 @@
   {
     "id": "aef6b3cb951b",
     "date": "2026-12-10",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.13952",
     "title": "Primes Between Consecutive Cubes in Lean",
-    "summary": "We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \\geq 511$, an explicit bound of Schoenfeld for Chebyshev's function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel checks a finite family of Pratt certificates. The final declarations do not assume the Riemann hypothesis: the imported…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A Lean 4 proof that there is always a prime between consecutive cubes: an explicit Chebyshev bound covers n ≥ 511 and Pratt certificates checked by the kernel cover the rest. A nice formalization of a known theorem; it does not assume or bear on the Riemann hypothesis.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "bad11982fb97",
     "date": "2026-12-10",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14190",
     "title": "The $\\Lambda(4)$ constant of the squares",
-    "summary": "Let $K_4(N)$ denote the $\\Lambda(4)$ constant of the first $N$ squares, that is, the best constant in the inequality $\\left\\lVert\\sum_{n=1}^N a_n e(n^2t)\\right\\rVert_{L^4(\\mathbb{T})}\\leq K_4(N)\\left(\\sum_{n=1}^N |a_n|^2\\right)^{1/2}$, where $e(t)=\\exp(2\\pi i t)$. We prove that $K_4(N)\\lesssim(\\log N)^{1/2}$. This confirms a conjecture of Bourgain, who asked for a bound by a power of $\\log N$.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proves that the Λ(4) constant of the first N squares is at most (log N)^(1/2), confirming a conjecture of Bourgain. Harmonic analysis, not about the Riemann hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a63001fe6fc5",
     "date": "2026-12-10",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14484",
     "title": "Existence of weak solutions for the distributed order time-fractional Navier-Stokes equations",
-    "summary": "This paper studies the distributed order time-fractional Navier-Stokes equations, which are used to model ultra-slow diffusion processes in fluids. We establish some useful properties of the distributed order fractional calculus and use them to prove the local existence of solutions to the initial value problem for a system of distributed order nonlinear fractional ordinary differential…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Weak solutions for a time-fractional variant of the Navier–Stokes equations. Not about the Clay regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9d6956491b84",
     "date": "2026-12-10",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14525",
     "title": "Products of five consecutive integers equal to products of two or four consecutive integers",
-    "summary": "In 1970 MacLeod and Barrodale conjectured that a product of two consecutive positive integers cannot equal a product of $\\ell$ consecutive positive integers for any $\\ell\\ge4$. They proved the cases $\\ell=4,6,8,12$. We settle the case $\\ell=5$. Writing $P_k(x)=x(x+1)\\cdots(x+k-1)$, we determine all integral solutions of $P_5(x)=P_2(y)$ and $P_5(x)=P_4(y)$. The latter equation has the unique…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Settles the case ℓ = 5 of a 1970 MacLeod–Barrodale conjecture on products of consecutive integers. Diophantine equations, unrelated to lattice cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "f2684340016e",
     "date": "2026-12-10",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14574",
     "title": "Stability of Forced 2D Couette Flow at High Reynolds Number",
-    "summary": "We study the nonlinear stability of 2D Couette flow for the incompressible Navier-Stokes equations on $\\mathbb{T}\\times\\mathbb{R}$ under external forcing at high Reynolds number. The forcing may contain a slowly-varying component and components that are integrable in time. When the forcing persists in time, the Couette flow is generally no longer the equilibrium state of the Navier-Stokes…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Nonlinear stability of forced 2D Couette flow at high Reynolds number. A 2D stability result, not the 3D regularity problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "41de0a20f3f6",
     "date": "2026-12-10",
-    "problems": [
-      "yang-mills"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14853",
     "title": "Mean-Field Phase Diagram of the $\\gamma_{11}$ Model",
-    "summary": "We investigate the phase diagram of an asymptotically free quantum field theory of self-interacting relativistic Luttinger fermions at finite temperature and chemical potential. The model features a fermionic condensate in vacuum inducing an imaginary mass gap for the fermions, such that the thermodynamic stability of the model is a priori unclear. Within mean-field theory, we show that the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Mean-field phase diagram of a fermionic quantum field theory. Mentions a mass gap, but is unrelated to the Yang–Mills Millennium problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7532dc1b057a",
@@ -86,35 +74,32 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14964",
     "title": "On the Hodge conjecture for hyper-K\\\"ahler varieties of generalized Kummer type of dimension not divisible by 4",
-    "summary": "Our recent work proves the Hodge conjecture for powers of hyper-K\\\"ahler varieties of generalized Kummer type of dimension divisible by 4. Based on it, we present here a short proof of the Hodge conjecture for powers of hyper-K\\\"ahler varieties of generalized Kummer type of dimension not divisible by 4. This result has already been proved by Wen and Wen. Our proof is conceptual and geometric,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Floccari and Fu give a short, conceptual proof of the Hodge conjecture for powers of generalized Kummer hyper-Kähler varieties of dimension not divisible by 4, a case already proved by Wen and Wen. A new proof of a known special case, so no change to the general picture.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a78b04ca0186",
     "date": "2026-12-10",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15252",
     "title": "Weak and strong solutions to Vlasov-Fokker-Planck-Navier-Stokes systems with general equilibria",
-    "summary": "We study the Vlasov-Fokker-Planck equation coupled to the incompressible Navier-Stokes equations on the torus $\\mathbb{T}^d$, with velocity relaxation determined by a general prescribed equilibrium. For positive normalized equilibria with bounded logarithmic Laplacian, we construct global entropy-energy weak solutions in every dimension $d\\geqslant 2$. The initial kinetic density is only required…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Weak and strong solutions for a coupled Vlasov–Fokker–Planck–Navier–Stokes system. Not about the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "63698d3f309a",
     "date": "2026-12-10",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15262",
     "title": "Coupling nearby heights in the sixth moment of the Riemann zeta function",
-    "summary": "Conrey and Ghosh conjectured that the sixth moment of the Riemann zeta function on the critical line, divided by $a_3T(\\log T)^9/9!$, tends to $42$, where $a_3$ is the arithmetic factor. We prove unconditionally that the lower limit exceeds $41.7623$, improving the previous bound of $41.6609$. We couple the values of Hardy's function at ten heights separated by multiples of $1/\\log T$. On fixed…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Improves the unconditional lower bound for the sixth moment of the zeta function (lower limit above 41.7623, conjecture 42). Real progress on moments, but it does not bear on the (already Lean-certified) Riemann hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1419282160ef",
@@ -125,22 +110,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15390",
     "title": "Strongly Polynomial Linear Programming in $O(nm^2 + m^{50})$ Operations",
-    "summary": "Linear programming is a cornerstone of optimization, yet classical polynomial-time methods depend on the binary encoding length of the input data. Answering Smale's ninth problem, OpenAI (2026) recently gave the first deterministic strongly polynomial algorithm for general linear programs $\\max\\{c^{\\mathsf T}x : Ax\\le b\\}$ with arbitrary real coefficients $A\\in\\mathbb{R}^{m\\times n}$,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Li, Tang and Fang (arXiv, 2026-12-09) build on OpenAI's 2026 strongly polynomial algorithm for real-coefficient LP and claim a faster one, O(nm^2 + m^50) operations, shrinking OpenAI's O(N^60) search tree. An outside group working on top of OpenAI's claim is mild support for it; still a manuscript, not a check of the original proof.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 2
   },
   {
     "id": "1ce69f2150cc",
     "date": "2026-12-10",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14037",
     "title": "Continuous data assimilation for the compressible Navier-Stokes equations",
-    "summary": "We consider continuous data assimilation technique for the compressible Navier-Stokes equations. It is based on a feedback mechanism that incorporates coarse observational measurements over a time interval into the mathematical model. We perform rigorous numerical analysis to establish that the numerical solution of the synchronised system yields a reliable approximation of the compressible…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Continuous data assimilation for the compressible Navier–Stokes equations, a numerical analysis paper. Not about the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "83d5f9282416",
@@ -151,35 +135,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14593",
     "title": "Applying Reinforcement Learning to Fast Matrix Multiplication via Flip Graphs",
-    "summary": "Beginning with Volker Strassen's discovery, which reduced the rank for $2 \\times 2 \\times 2$ matrix multiplication from $8$ to $7$, a variety of schemes have been developed and used to discover rank reductions -- some direct and some dependent on earlier reductions. The problem poses challenges related to the large exploration space and the plethora of symmetries involved. In the present work, we…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Fu and Mortazavi train a decision transformer on flip-graph walks to rediscover rank reductions for small matrix multiplication tensors (2×2×2 to 3×3×3). Known ranks on small cases; nothing about the exponent ω.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "28c40c5f860a",
     "date": "2026-12-10",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.14665",
     "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
-    "summary": "Fast implementations of standardized post-quantum cryptography rely heavily on architecture-specific optimizations, making performance portability difficult to achieve. We present pqc-mlir, an MLIR-based compiler that generates high-performance implementations of ML-KEM and ML-DSA for RISC-V, x86-64, and AArch64 from a unified algorithmic description. Four domain-specific dialects preserve…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An MLIR compiler that generates fast ML-KEM and ML-DSA code for RISC-V, x86-64 and AArch64. Engineering, not cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cdd8ed638195",
     "date": "2026-12-10",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15105",
     "title": "Fidelity susceptibility across the long-range Ising phase diagram from Foundation Neural Quantum States",
-    "summary": "We compute the fidelity susceptibility of the long-range transverse-field Ising chain with respect to both the transverse field $h$ and the interaction exponent $\\alpha$, using Foundation Neural Quantum States, which are differentiable in the Hamiltonian parameters. The $h$-susceptibility follows the known finite-size scaling in the mean-field, long-range and short-range regimes. The…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Fidelity susceptibility of the long-range Ising chain with neural quantum states. Physics, unrelated to the Riemann hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d7dcd21f3165",
@@ -190,36 +170,33 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15215",
     "title": "Bernhard Riemann, the Imprecise Probabilist",
-    "summary": "In the spirit of Broughan's work, we establish a new equivalent formulation of the Riemann Hypothesis within the theory of imprecise probabilities. We construct a statistical experiment in which the aim is to estimate the probability of success under a different input distribution from the one used to collect the observations, given a convex set of plausible population distributions, called a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A new equivalent formulation of the Riemann hypothesis in imprecise probability theory. A reformulation, not progress; RH is already Lean-certified.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "2013154fb144",
     "date": "2026-12-10",
     "problems": [
-      "riemann",
       "goldbach"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2607.09110",
     "title": "Averages in the Elliott--Halberstam problem twisted by the M\\\"obius function with Sobolev and H\\\"older--Zygmund weights",
-    "summary": "Huang and Li connected the binary Goldbach problem with an Elliott--Halberstam conjecture twisted by the M\\\"obius function. We study signed weighted averages of the nonprincipal character components of their discrepancy, taken over the additive parameter at the endpoint of summation. Assuming GRH, simple nontrivial zeros of the Riemann zeta function and a weak form of the Gonek--Hejhal…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Signed averages in a Möbius-twisted Elliptic–Halberstam problem linked to binary Goldbach by Huang and Li, assuming GRH, simple zeros and a Gonek–Hejhal-type hypothesis. Conditional and far from Goldbach itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "56cd58d72105",
     "date": "2026-12-10",
-    "problems": [
-      "code-based"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2609.16216",
     "title": "$d$-pod realization of nonadiabatic holonomic quantum computation",
-    "summary": "Holonomic quantum computation (HQC) realizes quantum gates through non-Abelian geometric phases, providing an experimentally accessible approach to quantum control. While the nonadiabatic HQC framework has been extensively developed for three-level $\\Lambda$ systems encoding qubits, its systematic extension to higher-dimensional qudits remains largely unexplored. In this work, we generalize…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Nonadiabatic holonomic quantum computation for qudits. Quantum control, unrelated to code-based cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "05e1eee00d35",
@@ -230,22 +207,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.31631",
     "title": "Nonvanishing of 2-primary Kolyvagin classes via simultaneous quadratic twists",
-    "summary": "Let $E/\\mathbb{Q}$ be an elliptic curve with surjective $2$-adic Galois representation, and let $K=\\mathbb{Q}(\\sqrt{D})$ be an imaginary quadratic field satisfying the Heegner hypothesis. We show that a mod-$4$ exclusion condition is necessary and sufficient for the existence of a twist $E^d$, built from a bounded number of auxiliary primes, such that $E^d$ and $E^{dD}$ have $2$-Selmer groups of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows when an elliptic curve with surjective 2-adic image has quadratic twists with controlled 2-Selmer groups and nonvanishing 2-primary Kolyvagin classes. Technical input to the rank 0 and 1 machinery around BSD; no change to the open cases.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "bcb0e6523f04",
     "date": "2026-12-10",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.23145",
     "title": "Global strong solutions and large-time behavior for the two-dimensional compressible Navier-Stokes-Poisson system with general bulk viscosity and Navier slip boundary conditions",
-    "summary": "We study the two-dimensional compressible Navier-Stokes-Poisson system in a smooth bounded domain with Navier slip boundary conditions, allowing holes, vacuum and arbitrarily large initial data. Global existence and uniqueness of strong solutions are established for a positive doping profile with large spatial variations. The bulk viscosity satisfies a logarithmic derivative bound and a lower…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global strong solutions for the 2D compressible Navier–Stokes–Poisson system. 2D and compressible, not the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5dd27eca9724",
@@ -443,9 +419,10 @@
     "source": "inbox",
     "url": "https://ecdlp.live/feed.xml",
     "title": "ecdlp.live | Verified Breaks, Records &amp; Canary Alerts",
-    "summary": "From Grok's X scan, checked: Raullen (X, 2026-12-09) claims classical attacks on BN254 cut to about 68 bits with a one-time table, \"validated on NVIDIA B200s\" by solving the live MNT4-126 challenge on ecdlp.live; the site's feed lists proof  \"MNT4-126 broken by Raullen in 1h 42m 56s\" (solved the same day by forwardsecrecy and by DrWhax with an \"SexTNFS CUDA + M5 Pro Metal\" solver). MNT4-126 is a 126-bit-r, k=4 curve the site rates at about 2^52 NFS, not BN254 (the site rates BN254 at about 2^100 NFS). RUMOUR for the BN254 number: only the tweet's opening and ecdlp.live were readable; the ~52-bit / ~48k USD Groth16 forgery figure, the paper and the GitHub artifacts could not be read or found. The MNT4-126 break itself is listed as verified on the site (not re-checked by us).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "IoTeX (Raullen Chai, 2026-12-09) claims a classical attack on BN254 with a one-time precomputation of about 2^68, about 30 times faster than before, with Groth16 forgeries said to cost about 48k USD in rented GPUs after the table. Only a smaller related curve, MNT4-126, was actually solved (listed as a verified break on ecdlp.live); no paper or code found, so recorded as evidence, not a gauge move.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "aa602a23ed08",
@@ -1080,28 +1057,24 @@
   {
     "id": "7a6308ffa0a8",
     "date": "2026-12-05",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3215",
     "title": "SRD-HIBE: Hierarchical Identity-Based Encryption from Single NTRU Relations",
-    "summary": "Trapdoor delegation is a fundamental technique for constructing lattice-based hierarchical identity-based encryption (HIBE). Existing lattice basis delegation techniques require the storage and manipulation of a short lattice basis at each level of the hierarchy, incurring substantial storage and computational costs. Gadget trapdoor delegation avoids lattice basis manipulation but still requires…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A lattice-based hierarchical identity-based encryption scheme from NTRU. A construction, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "46232ec5fd57",
     "date": "2026-12-05",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3220",
     "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
-    "summary": "We extended to Keccak and Ascon our observation that one old sponge hash design, GAGE, can be expressed with one binary state vector and one AND layer per transform (and, for Keccak and Ascon, per round). That representation is the foundation of our OneVec design for non-interactive zero-knowledge proofs of knowledge of a secret preimage of a public SHA3-256 or Ascon-Hash256 digest from hash…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Compact zero-knowledge proofs of knowing a SHA3-256 or Ascon preimage. A proof system, not an attack on SHA-3.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "276e5717eafe",
@@ -1550,36 +1523,32 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3208",
     "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
-    "summary": "We extend Anthropic's quasi-polynomial-time quantum algorithm for search Ring-LWE from power-of-two cyclotomic rings to the rings of integers of every subfield of $\\mathbb{Q}(\\zeta_M)$ when the degree $\\varphi(M)$ is smooth. Here smooth means that every prime factor is bounded by a fixed power of $\\log(2M)$. This covers both smooth cyclotomic indices $M$ and prime indices $M=p$ with smooth $p-1$.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Kim (Stanford, ePrint 2026/3208) extends Anthropic's quasi-polynomial quantum algorithm for search Ring-LWE from power-of-two cyclotomics to subfields of cyclotomic fields of smooth degree. Widens the family of rings affected; still a galactic quantum algorithm, and ML-KEM's power-of-two ring was already covered.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a302edc22a35",
     "date": "2026-12-04",
-    "problems": [
-      "ecdlp",
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3204",
     "title": "Exploiting Multiple Residue Relations in CICO Attacks on Polocolo",
-    "summary": "Polocolo uses a power-residue S-box to reduce zero-knowledge circuit cost. Ha et al. studied the CICO-2 problem for its underlying permutation, which asks for an input and its corresponding output both having last coordinate zero. After bypassing the first S-box layer, their attack guesses a power-residue index separately for each remaining S-box input and solves a univariate equation for each…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Improved CICO attacks on the Polocolo permutation, a ZK-friendly hash. Not about elliptic curves or pairings.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e1de912b3e30",
     "date": "2026-12-04",
-    "problems": [
-      "isogenies"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3203",
     "title": "NACRE: Non-transferable Anonymous Credentials with optional anonymity Revocation from supersingular Elliptic-curve isogenies",
-    "summary": "We present NACRE, an anonymous credential system in the line of Camenisch and Lysyanskaya whose security rests on isogeny-based assumptions, those of SQIsign and of the MIKE key exchange, and on the random oracle model; to our knowledge, it is the first such system on isogenies. An issuer signs a user's attributes with a SQIsign-like signature; the user then shows the credential any number of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "NACRE, an anonymous credential system built on SQIsign-like isogeny assumptions. A construction, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0e1d969f379a",
@@ -1977,80 +1946,71 @@
     "id": "ea9c5d57d637",
     "date": "2026-12-03",
     "problems": [
-      "lattices"
+      "factoring-rsa"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3201",
     "title": "A Generalized Lattice Attack Against Some RSA Variants",
-    "summary": "The RSA cryptosystem, introduced by Rivest, Shamir, and Adleman in 1978, has become one of the most widely used public-key cryptosystems in the world. The security of RSA relies on the difficulty of factoring large composite integers $N$ that are products of two large prime numbers. One of the most sophisticated attacks against RSA exploits the relationship between the public exponent $e$ and the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A generalized lattice (Coppersmith-type) attack on RSA variants with special key relations. Targets weak variants, not standard RSA moduli.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "f2c199c08f7c",
     "date": "2026-12-03",
     "problems": [
-      "factoring-rsa",
-      "lattices"
+      "factoring-rsa"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3200",
     "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
-    "summary": "Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task. One such problem is the square-free decomposition of integers, which has received much attention in computational number theory and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A quantum algorithm for square-free decomposition of integers using the Jacobi symbol. A structured factoring problem, not RSA moduli.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6cb3242f5546",
     "date": "2026-12-03",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3198",
     "title": "Just Hit the Bound: Tight b/3 Bits of Indifferentiability Security for the JH Mode",
-    "summary": "The sponge construction is a standard approach for permutation-based hashing. Operating on a permutation size of $b=r+c$ bits, it absorbs and squeezes at a rate of $r$ bits, and enjoys $c/2$ bits of indifferentiability security. The mode of the hash function JH (SHA-3 finalist, Wu) departs from the sponge in three ways: it fixes the absorption rate to $b/2$ bits, it absorbs the same message block…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Tight b/3-bit indifferentiability bound for the JH hash mode. A proof of security, not an attack on SHA-3.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bb36ac46eb77",
     "date": "2026-12-03",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3197",
     "title": "Hint-Free Aggregate Signatures via Proof Composition in the Plain Model",
-    "summary": "An aggregate signature scheme allows individual signatures from distinct users (on potentially different messages) to be aggregated into a single, succinct signature. Ideally, a signature should be verifiable using minimal information of the corresponding set of users and messages A multi-hop aggregate signature enables further aggregation, where already-aggregated signatures can be combined…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hint-free aggregate signatures via proof composition. A construction, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a203c4a50063",
     "date": "2026-12-03",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3195",
     "title": "Enriching Standardized Lattice Signatures, Generically",
-    "summary": "Rich authentication primitives, such as ring signatures and anonymous credentials, offer more privacy and functionality than ordinary digital signatures. A very attractive property for such primitives is legacy compatibility: the ability to \"post-process\" ordinary signatures into rich ones, without knowing any secret keys. There has been exciting recent progress in using zero-knowledge proofs…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Generic post-processing of standardized lattice signatures into ring signatures and credentials. A construction, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7aebad48a47c",
     "date": "2026-12-03",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3194",
     "title": "Cryptanalysis for Adaptive Learning with Errors Problem",
-    "summary": "In adaptive Learning with Errors (ALWE), an adversary chooses a $k$-bit selector after seeing the public matrices. We study how many selector bits suffice to distinguish ALWE from uniform in polynomial time. For secret dimension $n$ and power-of-two modulus $q$, a baseline distinguisher uses $n\\log_2 q$ bits to cancel the secret in a single scalar test. Our anchor construction reduces the modulus…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Distinguishers for adaptive LWE, a variant where the adversary picks a selector after seeing the matrices. Not standard LWE, ML-KEM or ML-DSA.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "4debd8bd0134",

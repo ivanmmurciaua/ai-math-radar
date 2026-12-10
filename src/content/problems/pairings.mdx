@@ -27,6 +27,9 @@ watchFor:
       - text: "Botrel, ePrint 2026/2831: a fully costed STNFS puts BN254 at about 2^95.4 scalar instructions, 39 bits below rho; extrapolated, no full run, and no practical break today per the paper"
         level: A
         url: "https://eprint.iacr.org/2026/2831"
+      - text: "IoTeX claims a classical BN254 attack with a one-time table of about 2^68, tested only on the smaller MNT4-126 curve; press coverage only, no paper or code found (2026-12-09)"
+        level: D
+        url: "https://www.tokenpost.com/news/technology/71591"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken; page to 100"
     variants: ["BN254 (alt_bn128)"]
@@ -42,6 +45,10 @@ watchFor:
       - text: "Botrel, ePrint 2026/2831: same costing gives BLS12-381 about 2^120.4 scalar instructions, 16.8 bits below rho; a thinner margin than 126 bits, not a break (extrapolated)"
         level: A
         url: "https://eprint.iacr.org/2026/2831"
+      - text: "Vitalik Buterin on X: BLS12-381 is 'maybe within nation-state reach, in any case no longer comfortably safe' (2026-12-06, quoted by The Register; opinion, no method)"
+        level: C
+        url: "https://x.com/VitalikButerin/status/2129619575419617493"
+        stance: against
     awaiting: "a warning naming BLS12-381"
     then: "BLS12-381 to 85"
     variants: ["BLS12-381"]
