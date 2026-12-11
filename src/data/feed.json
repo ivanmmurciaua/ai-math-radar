@@ -1,29 +1,53 @@
 [
   {
-    "id": "667f58b61b4d",
+    "id": "9e3e05c57ffe",
+    "date": "2026-12-09",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "web",
+    "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
+    "title": "Quanta: AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+    "summary": "Charlie Wood (Quanta, 9 December 2026) on OpenAI's Lean construction of 4D Yang–Mills and a Claude-assisted construction by Ethan Sussman and Levent Alpöge (about 1,400 pages, Lean version on 20 November; no primary page found by us). Both are existence results; the article says neither touches the mass gap. Press coverage; the primary item is the Yang–Mills group's validation.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
+  },
+  {
+    "id": "68ec58aac220",
     "date": "2026-12-11",
     "problems": [
-      "invariant-subspace"
+      "yang-mills"
     ],
+    "source": "web",
+    "url": "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf",
+    "title": "Yang–Mills group: Validation of the OpenAI Yang–Mills construction (10 November 2026)",
+    "summary": "The Yang–Mills group (chair David Gross) released OpenAI's Lean construction of 4D pure Yang–Mills (code submitted 28 October 2026) with a validation: a QFT satisfying the Wightman axioms is built as a scaling limit of 4D Wilson lattice gauge theory for any simple compact gauge group, but the infinite-volume limit is not proved unique and there is no mass gap. Missed by the tracker for a month; found through Quanta. The existence half of the Clay problem is Lean verified, the mass gap is open.",
+    "signal": "breakthrough",
+    "addedBy": "claude",
+    "riskDelta": 25
+  },
+  {
+    "id": "667f58b61b4d",
+    "date": "2026-12-11",
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.15962",
     "title": "Second-Type Carleman Linearization of equivariant Dynamical Systems with Permutation Symmetry",
-    "summary": "Equivariant dynamical systems, whose dynamics are equivariant under the action of a symmetry group, arise naturally in numerous applications and exhibit rich structures in which symmetries reduce the effective dimensionality, organize solutions into invariant subspaces, and constrain the possible bifurcation behaviors. In this paper, we propose a symmetry-aware Carleman linearization that…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Carleman linearization for equivariant dynamical systems; \"invariant subspaces\" here are symmetry subspaces of ODEs, not the invariant subspace problem for operators (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "457cdf670e93",
     "date": "2026-12-11",
-    "problems": [
-      "navier-stokes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.16429",
     "title": "Geometrical Matter",
-    "summary": "We present the theory of Dirac spinor fields in polar formulation, in which the spinor components are expressed as the product of module times phase while preserving manifest covariance: in such a decomposition, the spinor field is re-arranged into a form where its components are a chiral angle, a velocity vector, a density, a spin axial-vector, and because these variables are those one would…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Polar form of Dirac spinor fields in mathematical physics. Nothing about the Navier–Stokes equations (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "97d5514ca2b7",
@@ -34,22 +58,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.16495",
     "title": "Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci",
-    "summary": "We develop two geometric approaches to improving lower bounds for the determinantal complexity of homogeneous polynomials. We consider the affine hypersurface defined by a given homogeneous polynomial. The first approach is based on the codimensions of affine linear subspaces contained in the hypersurface. This approach extends to border determinantal complexity. As an application, we establish a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "New geometric methods (affine linear subspaces in the hypersurface, Hessian rank loci) for lower bounds on determinantal complexity, the measure behind Valiant's determinant vs permanent question. Incremental lower-bound technique; it does not affect the 2026 VP ≠ VNP result on the page.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "b39df11ad6c0",
     "date": "2026-12-11",
-    "problems": [
-      "sha-3"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.16739",
     "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
-    "summary": "Long-lived Internet of Things (IoT) telemetry requires verifiable retention and recovery despite intermittent connectivity. Post-quantum signatures increase ledger overhead, while synchronous quorum finalization can delay recovery. QEdgeChainDB extends a continuity-aware edge ledger with standardized ML-DSA-65 signatures, SHA-384 commitments, single-device signed record envelopes, authenticated…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An IoT ledger design using ML-DSA-65 signatures and SHA-384 commitments. Engineering, no cryptanalysis of SHA-3 or any hash.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "87f63f3006a6",
@@ -60,22 +83,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.16858",
     "title": "Rigidity Results for Leray's Self-Similar Solutions of the Navier-Stokes Equations in Morrey Spaces",
-    "summary": "We establish Liouville theorems for backward self-similar profiles of the three-dimensional Navier--Stokes equations in homogeneous Morrey spaces. For outer exponents $1<q\\le3/2$, a weak profile in $\\Morrey^{q,\\ell}(\\R^3)$ vanishes whenever $1<\\ell\\le q$. Divergence-free localization and interpolation on spheres yield sublinear growth of the Dirichlet integral, including the critical case…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Liouville theorems: backward self-similar (Leray) profiles of 3D Navier–Stokes vanish in certain homogeneous Morrey spaces. Rules out self-similar blow-up in a new class of spaces; it does not conflict with the 2026 blow-up claims, which are not of this Leray self-similar type in these spaces.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "afa51cec9dd9",
     "date": "2026-12-11",
-    "problems": [
-      "code-based"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17014",
     "title": "Learning Atom Loss with Scalable Neural Decoders for Quantum Error Correction",
-    "summary": "Neutral-atom quantum processors provide a scalable platform for fault-tolerant quantum computing, with atom loss representing a primary physical error mechanism. Lost atoms complicate syndrome decoding and must be actively replaced before vacancies accumulate. We address both challenges on surface codes with a single causal, multi-scale convolutional architecture, ASCEND. Progressively grown from…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Neural decoders for atom loss in surface-code quantum error correction. \"Syndrome decoding\" here is about quantum codes, not code-based cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "281e5c3c41d4",
@@ -86,9 +108,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17054",
     "title": "Deterministic Primality Testing in Nearly Cubic Time under GRH",
-    "summary": "Under the generalized Riemann hypothesis for Dirichlet $L$-functions (GRH), Miller's primality test determines whether an $L$-bit integer is prime in $\\tilde{O}(L^4)$ deterministic bit operations, a bound that has stood as the best known for decades. In this note, we present a deterministic primality test assuming only GRH, running in $O(L^3 e^{O(\\sqrt{\\ln L\\,\\ln\\ln L})})$ bit operations, which…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A deterministic primality test running in about L^3 bit operations (times a subpolynomial factor) assuming GRH, improving the decades-old L^4 bound for Miller's test. Relevant because GRH for primitive Dirichlet L-functions is now claimed proved in Lean (see the Riemann page), which would make the result unconditional for those L-functions; the abstract states it under GRH only.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "04d901ac3861",
@@ -99,9 +122,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17198",
     "title": "Contractible Fillings, Exotic Embeddings of Homology Three-Spheres, and Braided Surface Bundles",
-    "summary": "We construct infinitely many smooth embeddings of a fixed integral homology three-sphere $N$ in the standard $S^4$. The embeddings are topologically ambiently isotopic, and their complementary closures form two families of pairwise nondiffeomorphic contractible four-manifolds. Every orientation-compatible gluing of a member of one family to a member of the other gives $S^4$. The cut-open…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Infinitely many smooth embeddings of a fixed homology 3-sphere in S^4 that are topologically isotopic but split S^4 into nondiffeomorphic contractible pieces. Exotic phenomena inside the standard S^4; not an exotic 4-sphere and no bearing on OpenAI's family 381 claim.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "39e91da64c47",
@@ -112,22 +136,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17242",
     "title": "The source of the Riemann xi-function",
-    "summary": "Lagarias (2006) pointed out that, under the Riemann hypothesis and the assumption that the nontrivial zeros are simple, there exists a system of linear ordinary differential equations whose solution gives the Riemann xi-function and its derivative. In this paper, we use Weil's explicit formula to construct this system explicitly without assuming the Riemann hypothesis. We then study the evolution…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Builds Lagarias's linear ODE system for the Riemann xi-function from Weil's explicit formula without assuming RH, and studies its evolution. A reformulation; nothing changes for the Riemann page.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "2d627bad7449",
     "date": "2026-12-11",
-    "problems": [
-      "factoring-rsa"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2406.01704",
     "title": "Distributed Quantum Computing in Silicon",
-    "summary": "Commercially impactful quantum algorithms such as quantum chemistry and Shor's algorithm require a number of qubits and gates far beyond the capacity of any existing quantum processor. Distributed architectures, which scale horizontally by networking modules, provide a route to commercial utility and will eventually surpass the capability of any single quantum computing module. Such processors…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A 2024 architecture paper on distributed silicon quantum computing that mentions Shor's algorithm as a motivation. No new resource estimate for factoring.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "fb0421fa5641",
@@ -138,22 +160,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2604.02960",
     "title": "Large values of $L(\\sigma,\\chi)$ over ratio sets of thin sets of characters",
-    "summary": "Under the assumption of the Quasi-Generalised Riemann Hypothesis with an arbitrary parameter $\\sigma_0 \\in [1/2,1]$, we obtain a series of results on large values of $L$-functions $L(s,\\chi)$ in the critical strip $1/2 \\leq \\Re s \\leq 1$ when the character $\\chi$ runs through the ratio set ${\\mathcal A}/{\\mathcal A}$ of a thin set ${\\mathcal A}$ of characters modulo a prime $q$. This is based on…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Large values of Dirichlet L-functions over thin sets of characters under a quasi-GRH hypothesis. Uses the hypothesis, does not bear on it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "adc8fbb537cf",
     "date": "2026-12-11",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.13810",
     "title": "Universal Crossovers of Stabilizer Entropy Beyond Criticality",
-    "summary": "Stabilizer R\\'enyi entropy has emerged as a probe of nonstabilizerness in quantum many-body systems, but its scaling structure beyond critical points remains poorly understood compared with entanglement entropy. Recent field-theory approaches indicate that stabilizer entropy contains universal critical data and boundary-sensitive terms, raising the question of how these structures extend into…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Stabilizer entropy scaling in quantum many-body physics; unrelated to the Riemann hypothesis (keyword false positive).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "834de5702c20",
@@ -164,9 +184,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2606.27516",
     "title": "Sharp Upper Bounds for Moments of Dedekind Zeta Functions",
-    "summary": "Assuming the Generalised Riemann Hypothesis for the Dedekind zeta function of the common Galois closure, we prove conjecturally sharp upper bounds for shifted moments of products of Dedekind zeta functions over arbitrary number fields. Our bounds improve a result of Milinovich and Turnage-Butterbaugh and extend a result of Hagen. As applications, we also obtain upper bounds for large values and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Sharp upper bounds for moments of Dedekind zeta functions assuming GRH. A consequence-type result that uses the hypothesis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c2e2a092fdee",
@@ -177,9 +197,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2607.02739",
     "title": "On the sharpness of bounds on the rate of growth of Lebesgue norms of the velocity in Navier-Stokes flows",
-    "summary": "In this paper we consider solutions $\\boldsymbol{u}$ of the three-dimensional Navier-Stokes system and investigate sharpness of the a priori bound \\begin{align*} \\frac{d}{dt}\\|\\boldsymbol{u}\\|_q^q \\leq C\\|\\boldsymbol{u}\\|_q^{q\\frac{q-1}{q-3}}, \\qquad q > 3. \\end{align*} This bound is closely related to the Ladyzhenskaya-Prodi-Serrin conditions characterizing classical solutions of the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies how sharp the classical a priori bound on the growth of the L^q norm of 3D Navier–Stokes velocity is, the bound behind Ladyzhenskaya–Prodi–Serrin regularity criteria. A finer picture of how blow-up could happen; no new claim either way.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "86229d4b4495",
@@ -190,9 +211,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2607.21439",
     "title": "Evolution of viscous vortex filaments and soliton-type propagation",
-    "summary": "We study the evolution of a viscous incompressible fluid whose initial vorticity is supported on a smooth open curve. We show that, for $\\nu t\\ll 1$ and sufficiently small Reynolds number $\\Gamma/\\nu$, the vorticity is described at leading order by a Lamb-Oseen type vortex concentrated around a curve evolving according to the binormal flow predicted by the localized induction approximation. The…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Viscous vortex filaments at small Reynolds number follow the binormal flow at leading order. Classical fluid asymptotics, not about regularity or blow-up.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3e9789721bdf",
@@ -203,22 +224,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2607.28240",
     "title": "Improved Learning with Structure: Fine-Grained Complexity of Minimum Consistent Subset",
-    "summary": "Instance selection is a vital technique for mitigating the computational bottlenecks of nearest-neighbor classification in large-scale supervised clustering. A classical theoretical formulation of this objective is the Minimum Consistent Subset (MCS) problem. While recent research has explored its complexity on unweighted graphs to uncover structural boundaries of tractability, arbitrary metric…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Fine-grained complexity of the Minimum Consistent Subset problem for nearest-neighbour classification. Uses ETH-style hardness, does not bear on ETH (already refuted on the page).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "66ca35a3e4d7",
     "date": "2026-12-11",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.31963",
     "title": "Blow-up size for the noncommutative rank of linear symbolic matrices with low-rank coefficients",
-    "summary": "The noncommutative rank (nc-rank) of a linear symbolic matrix $A = A_0 x_0 + A_1 x_1 + \\dots + A_m x_m$ is the supremum of $1/k$ times the rank of the $k$-th blow-up $\\sum_i A_i \\otimes X_i$ of $A$, where $X_i$ are $k \\times k$ matrices consisting of distinct variables. In this paper, we show that the blow-up size needed to attain the nc-rank is bounded by the ranks of the coefficient matrices.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Bounds on the blow-up size needed to reach the noncommutative rank of linear symbolic matrices. Algebraic complexity, but not about the matrix multiplication exponent.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "865fee1a13a8",
@@ -229,22 +248,21 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.32030",
     "title": "Inverse-Linear and Inverse-Square Gains over Threshold Rounding at Bounded Degree: Reasonable Boolean 2-CSPs and Beyond",
-    "summary": "How much can we improve Gaussian threshold rounding with at most $d$ occurrences per variable? For weighted Max-Cut and Max-2-Lin(2), the known gain over the unrestricted ratio is $\\Omega(1/(d\\log d))$ (Buhai, Ghoshal, Huang, Kothari, Lee, Makarychev, and Makarychev, 2027). Previous gains were $\\Omega(1/(d^2\\log d))$ for weighted Max 2-SAT and $\\Omega(1/(d^4(\\log d)^{7/2}))$ over rounding a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Better gains over Goemans–Williamson-style threshold rounding for bounded-degree Max-Cut, Max-2-Lin(2) and Max 2-SAT. Approximation algorithms near the Unique Games frontier on bounded-degree instances; no effect on the UGC claim on the page.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "54b395d19f47",
     "date": "2026-12-11",
-    "problems": [
-      "matrix-multiplication"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.09049",
     "title": "Unknown-scale sharp mean estimation under finite covariance",
-    "summary": "For mean estimation from $N$ iid observations in $\\mathbb{R}^d$ with finite covariance, the Gaussian leading constant is uniformly attainable along $L=\\log(1/\\delta)\\to\\infty$ if and only if $d=o(L)$ and $L=o(N)$. Gaussian and two-point submodels force these conditions even with a supplied covariance bound. In this window, an estimator without a scale input has radius…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Statistical mean estimation under finite covariance; \"matrix\" keyword false positive, unrelated to matrix multiplication.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d60e6bc98ff8",
@@ -517,9 +535,9 @@
     "source": "inbox",
     "url": "https://github.com/google-research/symmetric-q-stability-lean",
     "title": "GitHub - google-research/symmetric-q-stability-lean: Lean 4 formalization of Yu&#39;s symmetric q-stability conjecture for q ∈ [1/2, 9] (arXiv:2612.11578)",
-    "summary": "From Grok's X scan, checked (repo README read; post by @papexlabs, 2026-12-10): Javanmard, Mirrokni and Woodruff (Google Research) prove Yu's symmetric q-stability conjecture for balanced Boolean functions for q in [1/2, 9], including the balanced Courtade–Kumar inequality (q -> 1), with equality only for dictators (arXiv:2612.11578). Lean 4 proof, standard axioms only, no sorry or native_decide per the README; 1.78 billion lines, mostly kernel-checked numerical certificates, checked in 30 slabs. Not a watched problem; candidate for the watch list (Courtade–Kumar). SERIOUS (primary repo and preprint), not replayed by us.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Javanmard, Mirrokni and Woodruff (Google Research, arXiv:2612.11578) prove Yu's symmetric q-stability conjecture for balanced Boolean functions for q in [1/2, 9], including the balanced Courtade–Kumar inequality, with a Lean 4 proof (standard axioms, no sorry per the README; about 1.78 billion lines, mostly kernel-checked numerical certificates). Not a watched problem; Courtade–Kumar is a watch-list candidate. Not replayed by us.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "78064690c783",
@@ -530,9 +548,10 @@
     "source": "x",
     "url": "https://x.com/xxiang_xie/status/2130117882361360485",
     "title": "Post on X by @xxiang_xie",
-    "summary": "From Grok's X scan, post checked (Xiang Xie, Primus Labs, 2026-12-08): \"Now secp112k1 is broken!\" by an advisor team led by Yu Yu, \"still no impact to any systems in use today\". The post has only a photo; Grok reports about 3.5 days on up to 10,240 CPU cores and a published discrete log, which I could not find. If confirmed, a record for an ordinary prime-field curve (113-bit group; the 2009 record was 112-bit secp112r1), expected classical progress on a tiny curve, no gauge move. RUMOUR until a primary write-up or the discrete log is found.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Yu Yu and team (Shi Bai, Jiangxia Ge, Juanru Li, Chao Sun) solved the secp112k1 challenge of the Pauli Group series (arXiv 2508.14011) in about 3.5 days on up to 10,240 AMD EPYC cores, 6.81e16 group operations, per CryptoSlate (9 December); Pauli Group acknowledged it on X. Likely a group-order record (113-bit) for non-pairing-friendly prime-field curves, beating the 112-bit secp112r1 of 2009. Generic Pollard rho scale, expected classical progress on a tiny curve; no write-up or published discrete log found.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "fccdea7ed9a0",
@@ -545,9 +564,10 @@
     "source": "industry",
     "url": "https://blog.google/security/post-quantum-security-on-android/",
     "title": "Post-quantum security on Android: From hardware to applications",
-    "summary": "Post on blog.google. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Google's Android security post (Eric Lynch and Max Bires, 10 December 2026): a quantum-resistant chain of trust (ML-DSA in Verified Boot and Keystore, hybrid Play App Signing), Google's migration timeline moved to 2029, and advice to leave ECDSA P-256 CA keys before Chrome's 15 March 2027 distrust. It says there is \"no immediate crisis\" but \"recent advances in cryptanalysis\" call for hybrid PQC; no attack named. Consistent with the existing gauges, no new evidence.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "e68f63e59705",
@@ -1857,9 +1877,9 @@
     "source": "github",
     "url": "https://github.com/google-research/symmetric-q-stability-lean",
     "title": "New repository google-research/symmetric-q-stability-lean: Lean 4 formalization of Yu's symmetric q-stability conjecture for q ∈ [1/2, 9] (arXiv:2612.11578)",
-    "summary": "Created 2026-12-04, main language Lean. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "New google-research repository with the Lean 4 proof of Yu's symmetric q-stability conjecture for q in [1/2, 9] (Javanmard, Mirrokni, Woodruff; arXiv:2612.11578), including the balanced Courtade–Kumar inequality. Same result as the inbox entry; not a watched problem.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "0e1d969f379a",

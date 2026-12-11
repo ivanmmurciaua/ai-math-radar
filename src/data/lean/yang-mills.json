@@ -1,6 +1,6 @@
 {
  "title": "Yang–Mills and the mass gap: problem map",
- "note": "Map of the problem, not an extracted Lean project. I found no Lean statement of Yang–Mills existence or the mass gap (google-deepmind/formal-conjectures has none) and the nodes are conceptual, not Mathlib names. The one Lean-checked item is a finite-volume correlation decay statement for 2D O(n) models from openai/math family 215, unchecked research data.",
+ "note": "Map of the problem, not an extracted Lean project. google-deepmind/formal-conjectures has no Lean statement of Yang–Mills existence or the mass gap, and the nodes are conceptual, not Mathlib names. Two items are Lean-checked: OpenAI's 4D construction (yang-mills-group/OpenAI-YM-20261028, validated by the Yang–Mills group on 10 November 2026; existence only, no mass gap) and a finite-volume correlation decay statement for 2D O(n) models from openai/math family 215.",
  "nodes": [
   {
    "id": "wilson",
@@ -67,16 +67,16 @@
   },
   {
    "id": "cont4",
-   "label": "4D continuum Yang–Mills theory",
-   "kind": "gap",
-   "plain": "A non-trivial quantum Yang–Mills theory on R^4 satisfying axioms at least as strong as Wightman or Osterwalder–Schrader. No non-trivial four-dimensional theory of that kind is known. Open.",
-   "ref": "open"
+   "label": "4D Yang–Mills built (OpenAI 2026)",
+   "kind": "main",
+   "plain": "OpenAI's Lean construction (submitted 28 October 2026): a scaling limit of 4D Wilson lattice gauge theory for any simple compact gauge group; each pure phase satisfies the Osterwalder–Schrader axioms and reconstruction gives a QFT satisfying the formalisation's Wightman axioms. The infinite-volume limit is only subsequential and not proved unique. The Yang–Mills group (chair David Gross) judged it Yang–Mills under its existence criterion on 10 November 2026. Not in Mathlib.",
+   "ref": "yang-mills-group/OpenAI-YM-20261028"
   },
   {
    "id": "gap4",
    "label": "Mass gap Delta greater than 0 (Clay)",
    "kind": "gap",
-   "plain": "The Millennium problem: for every compact simple gauge group, the 4D theory above has a mass gap, uniform in the volume. Open. No present idea gives the uniform gap, according to Jaffe and Witten.",
+   "plain": "The other half of the Millennium problem: the 4D theory has a mass gap, uniform in the volume, for every compact simple gauge group. Open. The 2026 construction provides no evidence for or against a gap, per the Yang–Mills group's validation.",
    "ref": "open"
   }
  ],

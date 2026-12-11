@@ -352,8 +352,8 @@ const ROWS: { name: string; cells: Cell[] }[] = [
     cells: [
       { cls: 'known', short: 'known', detail: "Same as 3D: the lattice mass gap at strong coupling is the known regime (Shen's abstract). Far from the weak coupling that the continuum limit needs." },
       { cls: 'y2026', short: '2026: R²×T² with flux, SU(2)', detail: "Misumi (arXiv 2612.00849, abstract read): glueball bound state and mass gap at weak coupling, on R²×T² with 't Hooft flux and a fixed number N of sites in the two compact directions. Not a four-dimensional lattice, and no limit in N or in the lattice spacing." },
-      { cls: 'open', short: 'open', detail: "Balaban's 1987 work on 4D (renormalization group in a small-field approximation, with asymptotic freedom) is the deepest step; Jaffe and Witten say no known method gives the infinite-volume limit T⁴ → R⁴. No non-trivial 4D theory satisfying the Wightman axioms is known." },
-      { cls: 'open', short: 'open', detail: "This is the Millennium problem: existence of the theory on R⁴ and a mass gap Δ greater than 0." },
+      { cls: 'y2026', short: '2026: built, Lean (no uniqueness)', detail: "OpenAI's Lean construction (code submitted 28 October 2026, released by the Yang–Mills group chaired by David Gross with a validation on 10 November 2026): a scaling limit of 4D Wilson lattice gauge theory for any simple compact gauge group, with each pure phase satisfying the Osterwalder–Schrader axioms and, by reconstruction, a QFT satisfying the formalisation's Wightman axioms. The infinite-volume limit is only subsequential and is not proved unique. The group judges it Yang–Mills by its existence criterion, not a full solution of the Clay problem." },
+      { cls: 'open', short: 'open', detail: "The mass gap Δ greater than 0, the other half of the Millennium problem. The Yang–Mills group's validation says the 2026 construction provides no evidence for or against a mass gap." },
     ],
   },
 ];
@@ -379,7 +379,7 @@ function ProvedView({ preset }: { preset: Preset }) {
     <div>
       <Says
         see="A table of what mathematicians have proved. Green is proved long ago, blue is new in 2026 and not fully checked, pink is still open. Rows go from a toy model to real space."
-        tryThis="Click the toy model's last cell, then the bottom-right cell. The toy model has a claimed answer, but the real four-dimensional one is untouched."
+        tryThis="Click the toy model's last cell, then the bottom-right cell. The toy model has a claimed mass gap; in four dimensions the theory was built in 2026, but its mass gap is still open."
       />
       <div style={{ overflowX: 'auto' }}>
         <table style={{ borderCollapse: 'separate', borderSpacing: 4, width: '100%', fontSize: 13 }}>
@@ -422,7 +422,7 @@ function ProvedView({ preset }: { preset: Preset }) {
         <b>{ROWS[sel[0]].name}, {COLS[sel[1]].toLowerCase()}.</b> {cell.detail}
       </p>
       <p style={S.cap}>
-        Everything in blue is a 2026 item from the arXiv listing or from openai/math, and none of it is a continuum four-dimensional result. Only the Lean part of the O(3) family is machine-checked, and only the finite-volume decay statement.
+        Everything in blue is a 2026 item. The one continuum four-dimensional result is OpenAI's Lean construction of the theory (existence, with a non-unique infinite-volume limit and no mass gap). For the O(3) toy model only the finite-volume decay statement is machine-checked.
       </p>
     </div>
   );
