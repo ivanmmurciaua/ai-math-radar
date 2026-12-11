@@ -1,13 +1,13 @@
 ---
 title: "Yang–Mills and the mass gap"
-short: "Why do the strong-force particles have mass when the classical equations only allow massless waves? Open: 2026 brought lattice results and a claimed 2D toy-model mass gap, but nothing in four dimensions."
+short: "Why do the strong-force particles have mass when the classical equations only allow massless waves? Half done: in 2026 OpenAI built 4D quantum Yang–Mills in Lean, but the mass gap, the other half of the prize, is still open."
 kind: millennium
 area: "Mathematical physics / quantum field theory"
-status: open
-verification: none
-breakRisk: 10
-riskNote: "Open. The 2026 items are lattice-only (Misumi, Shen) plus a claimed mass gap for a 2D toy model, an unchecked OpenAI manuscript. Nothing reaches continuum 4D, so the gauge sits low at 10."
-riskDetail: "I read the two 2026 arXiv abstracts in the site feed and the openai/math family 215 entry. Misumi (arXiv 2612.00849, 1 December 2026) proves a glueball bound state and a mass gap at weak coupling for SU(2) lattice gauge theory on R^2 x T^2 with 't Hooft flux and a fixed number of sites in the compact directions: a rigorous lattice result, but not four dimensional and with no continuum limit. Shen (arXiv 2611.39042, 28 November 2026) proves a mass gap for an anisotropic lattice model at semi-strong couplings, beyond the strong-coupling regime that was the only one known in dimension 3 and higher; again a lattice result. OpenAI's family 215 (October 2026 manuscripts) claims a canonical continuum limit with a positive mass gap for the two-dimensional O(3) sigma model, an old toy model with asymptotic freedom; the Lean part covers only finite-volume exponential decay of correlations for O(n) models, and the continuum construction is manuscript only, unreviewed. None of this touches the Clay statement, which needs a theory on R^4 satisfying the Wightman or Osterwalder-Schrader axioms. Jaffe and Witten write that no non-trivial 4D relativistic theory satisfying the Wightman axioms is known and that no present idea gives a mass gap uniform in the volume. I checked google-deepmind/formal-conjectures (its Millennium folder has BSD, Navier-Stokes, Poincare, P versus NP and Riemann, and no Yang-Mills file), openai/math and anthropics/formal-math: nothing on four-dimensional Yang-Mills. 10 reflects steady partial progress on lattice and toy versions, not a visible route to R^4."
+status: partial
+verification: lean-partial
+breakRisk: 35
+riskNote: "Half of the Clay problem fell (2026-12-11 update): OpenAI's Lean construction of 4D Yang–Mills, validated by the Gross-chaired Yang–Mills group on 10 Nov 2026. No mass gap and no unique limit, so 35."
+riskDetail: "Raised from 10 to 35 on 2026-12-11, after a Quanta article (9 December 2026) showed the page had missed a big 2026 result. I read the primary validation: the Yang–Mills group (chair David Gross; Douglas, Jaffe, Klebanov and Nekrasov on its steering committee) released OpenAI's Lean code (submitted 28 October 2026, repository yang-mills-group/OpenAI-YM-20261028) on 10 November 2026, with a validation saying that in its judgment the submission proves that a relativistic QFT satisfying the Wightman axioms can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group, and that it does not prove that the infinite-volume limit is unique or that there is a mass gap. Per the group, a clean rebuild, an axiom audit and a Comparator check passed; it does not certify the full Jaffe–Witten problem and says the construction gives no evidence for or against a mass gap. Quanta also reports a Claude-assisted short-distance construction by Ethan Sussman and Levent Alpöge (about 1,400 pages on 9 November, Lean version on 20 November); I found no primary page for it, so it does not count here. Why 35: existence of a non-trivial 4D theory was the step Jaffe and Witten said nobody knew how to reach, and it is now Lean-checked, but the mass gap is the core of the prize, nothing in 2026 bears on it in four dimensions, and uniqueness of the limit is also open. Not higher: nobody claims the mass gap. Earlier reasoning, still valid for the other 2026 items: Misumi (arXiv 2612.00849, 1 December 2026) proves a glueball bound state and a mass gap at weak coupling for SU(2) lattice gauge theory on R^2 x T^2 with 't Hooft flux and a fixed number of sites in the compact directions: a rigorous lattice result, but not four dimensional and with no continuum limit. Shen (arXiv 2611.39042, 28 November 2026) proves a mass gap for an anisotropic lattice model at semi-strong couplings, beyond the strong-coupling regime that was the only one known in dimension 3 and higher; again a lattice result. OpenAI's family 215 (October 2026 manuscripts) claims a canonical continuum limit with a positive mass gap for the two-dimensional O(3) sigma model, an old toy model with asymptotic freedom; the Lean part covers only finite-volume exponential decay of correlations for O(n) models, and the continuum construction is manuscript only, unreviewed. None of this touches the Clay statement, which needs a theory on R^4 satisfying the Wightman or Osterwalder-Schrader axioms. Jaffe and Witten write that no non-trivial 4D relativistic theory satisfying the Wightman axioms is known and that no present idea gives a mass gap uniform in the volume. google-deepmind/formal-conjectures (its Millennium folder has BSD, Navier-Stokes, Poincare, P versus NP and Riemann) has no Yang-Mills file, and openai/math and anthropics/formal-math have nothing on four-dimensional Yang-Mills: the 4D construction lives in the Yang–Mills group's repositories, which the tracker does not read."
 year:
   posed: 2000
 solvers: []
@@ -21,6 +21,16 @@ sources:
     url: "https://arxiv.org/abs/2612.00849"
   - label: "Shen, Anisotropic lattice Yang–Mills: mass gap at semi-strong couplings (arXiv 2611.39042, abstract read)"
     url: "https://arxiv.org/abs/2611.39042"
+  - label: "Yang–Mills group, Validation of the OpenAI Yang–Mills construction (10 November 2026 release, read)"
+    url: "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf"
+  - label: "yang-mills-group/OpenAI-YM-20261028: OpenAI's Lean construction of pure Yang–Mills (Apache-2.0)"
+    url: "https://github.com/yang-mills-group/OpenAI-YM-20261028"
+  - label: "Yang–Mills group on GitHub: members and submissions"
+    url: "https://github.com/yang-mills-group"
+  - label: "Armstrong et al., yang-mills-informalization: a natural-language map of OpenAI's Lean construction (README read)"
+    url: "https://github.com/scottnarmstrong/yang-mills-informalization"
+  - label: "Quanta Magazine (Charlie Wood, 9 December 2026): AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem"
+    url: "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/"
   - label: "openai/math, Lean scope document for family 215 (exponential decay for classical O(n) models)"
     url: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/215.md"
   - label: "OpenAI, The canonical massive continuum limit of the two-dimensional O(3) model (4 October 2026, manuscript in openai/math, abstract read)"
@@ -56,11 +66,15 @@ timeline:
     text: "Chatterjee constructs a scaling limit of SU(2) lattice Yang–Mills–Higgs theory in any dimension 2 or higher: a massive Gaussian field, the first rigorous Higgs mechanism in the continuum for d at least 3. A non-Gaussian limit stays open."
   - date: "2026-10-04"
     text: "OpenAI posts manuscripts claiming a canonical continuum limit of the 2D O(3) model with a positive mass gap and an isolated particle pole (openai/math family 215). Lean covers only finite-volume exponential correlation decay for O(n) models. Unchecked."
+  - date: "2026-10-28"
+    text: "OpenAI submits a Lean construction of four-dimensional pure Yang–Mills (a scaling limit of Wilson lattice gauge theory, any simple compact gauge group) to the Yang–Mills group chaired by David Gross."
+  - date: "2026-11-10"
+    text: "The Yang–Mills group releases OpenAI's Lean code with a validation: a QFT satisfying the Wightman axioms is constructed, but uniqueness of the infinite-volume limit and the mass gap are not proved. The existence half is Lean verified; the mass gap stays open."
   - date: "2026-11-28"
     text: "Shen (arXiv 2611.39042): a mass gap for an anisotropic lattice Yang–Mills model at semi-strong couplings."
   - date: "2026-12-01"
     text: "Misumi (arXiv 2612.00849): a glueball bound state and a mass gap at weak coupling for SU(2) lattice gauge theory on R^2 x T^2 with 't Hooft flux."
-tags: ["Yang–Mills", "mass gap", "Millennium Prize", "lattice gauge theory", "constructive QFT", "Wilson loops", "O(3) sigma model", "openai/math"]
+tags: ["Yang–Mills", "mass gap", "Lean", "OpenAI", "Millennium Prize", "lattice gauge theory", "constructive QFT", "Wilson loops", "O(3) sigma model", "openai/math"]
 ---
 import YangMillsViz from '../../components/viz/YangMillsViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
@@ -82,7 +96,7 @@ But the real strong force is nothing like that. It holds quarks inside protons a
 
 Computer simulations and experiments say the floor is there. What nobody has is a proof, in the strict sense of mathematics, that the quantum version of these equations even exists as a well-defined theory in our four-dimensional space and time, let alone that it has a floor. That is the Clay prize problem, with one million US dollars on it.
 
-In 2026 there is progress on easier cousins: a version of the problem on a grid of points <SeeIt tab="lattice" preset="frozen" />, and a simpler two-dimensional model <SeeIt tab="proved" preset="toy" />. The four-dimensional problem is untouched. <SeeIt tab="proved" preset="four-d" />
+In 2026 half of that fell. OpenAI's AI built the quantum theory in four dimensions; the proof was checked by the Lean proof checker and reviewed by a group of senior physicists led by the Nobel laureate David Gross. What is still missing is the floor: nobody has proved the mass gap. <SeeIt tab="proved" preset="four-d" /> There is also progress on easier cousins: a version of the problem on a grid of points <SeeIt tab="lattice" preset="frozen" />, and a simpler two-dimensional model with a claimed floor <SeeIt tab="proved" preset="toy" />.
 </Level>
 
 <Level id="eli18">
@@ -108,13 +122,15 @@ Jaffe and Witten (the official Clay description) state it this way: prove that f
 
 ## What is known, by dimension
 
-- Constructive QFT built non-trivial Wightman theories with a mass gap for $P(\varphi)_2$ models (a polynomial self-interaction in two dimensions) and a quartic theory in three. In four dimensions Jaffe and Witten say there is no non-trivial relativistic theory known that satisfies the Wightman axioms.
+- Constructive QFT built non-trivial Wightman theories with a mass gap for $P(\varphi)_2$ models (a polynomial self-interaction in two dimensions) and a quartic theory in three. In four dimensions Jaffe and Witten (2000) say there is no non-trivial relativistic theory known that satisfies the Wightman axioms; OpenAI's 2026 Lean construction, below, is the first claimed one for Yang–Mills.
 - Lattice: the Wilson action is reflection positive (Osterwalder and Seiler 1978), so a Hilbert space exists on the lattice. A mass gap is known on the lattice at strong coupling, which in dimension 3 and higher is, per Shen's 2026 abstract, the only regime where it was proven. Strong coupling is far from the continuum limit, which needs $\beta \to \infty$ in the four-dimensional theory.
 - Balaban studied the program with a renormalization group on the lattice: ultraviolet stability on a torus in 3D (1985), then an analysis in 4D with a small-field approximation and a control of asymptotic freedom (1987). Jaffe and Witten note that these estimates need to be extended to expectations of gauge-invariant observables, and that even a full construction on a compact $T^4$ would be a breakthrough, because no present idea gives a mass gap uniform in the volume nor the limit $T^4 \to \mathbb{R}^4$.
 - Stochastic quantisation: the Langevin dynamics of Yang–Mills can be renormalised in 2D and 3D, but a 2022 review (Chevyrev) says that constructing the 3D Yang–Mills measure, even on $T^3$, remains open.
 - Higgs-type results: Chatterjee (2024, abstract read) built a scaling limit of SU(2) lattice Yang–Mills–Higgs theory in any dimension $d \ge 2$, a massive Gaussian field, the first rigorous mass generation by the Higgs mechanism in such a theory in the continuum for $d \ge 3$. The question of a non-Gaussian limit remains open, and this is not pure Yang–Mills.
 
 ## The 2026 items
+
+OpenAI's construction (Lean code submitted 28 October 2026, repository `yang-mills-group/OpenAI-YM-20261028`, about one million lines of Lean per the informalization README). The Yang–Mills group, chaired by David Gross with Douglas, Jaffe, Klebanov and Nekrasov on its steering committee, released it with a validation on 10 November 2026. Its initial assessment, which I read: "In our judgment the submission proves that a relativistic quantum field theory satisfying the Wightman axioms can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group. It does not prove that the infinite-volume limit is unique or that there is a mass gap." The route: continuum correlation functions at fixed physical volume as the lattice spacing goes to zero, then a subsequential infinite-volume limit by compactness; any such limit splits into pure phases, each satisfying the Osterwalder–Schrader axioms, and OS reconstruction (also proved in the submission) gives the Wightman theory. Local fields, a stress tensor, short-distance laws and an operator product expansion are the evidence that the theory is Yang–Mills; the operator product expansion is not shown to match perturbation theory. Of the four Jaffe–Witten requirements, the group says the construction provides no evidence for or against the fourth, the mass gap. Per the group, a clean rebuild, an axiom audit and a Comparator check passed; it also writes that it used OpenAI's Astra model to digest the code and that a full review comes in later releases. Quanta (9 December 2026) also reports a Claude-assisted short-distance construction by Ethan Sussman and Levent Alpöge (about 1,400 pages on 9 November, a Lean version on 20 November); I found no primary page for it, so it is not used here.
 
 Misumi (arXiv 2612.00849, abstract read): in pure SU(2) Wilson lattice gauge theory on $\mathbb{R}^2\times T^2$ with one unit of magnetic 't Hooft flux and a fixed number $N \ge 2$ of sites in each compact direction, for small bare coupling there is a glueball as a two-torelon bound state, with mass $2m_{ch}$ minus a correction of order $g_0^4/L$, and a mass gap that approaches the free value $\omega_0 = 2\operatorname{arcsinh}[\sin(\pi/(2N))]$ as $g_0 \to 0$. The flux removes the zero modes, which is where the free gap comes from. It also proves exponential clustering and an upper bound of area-law type for Wilson loops. It is rigorous (per the abstract), but with fixed $N$ the lattice is not a limit towards four dimensions.
 
@@ -126,23 +142,23 @@ What this proves, if correct: a rigorous asymptotically free continuum theory wi
 
 ## Verification level
 
-None for the Clay problem: there is no claimed solution, only partial results on relatives. The Misumi and Shen items are arXiv preprints I read at the abstract level. The O(3) items are raw openai/math data with review status unchecked.
+Partly in Lean. The existence half is Lean verified (OpenAI's construction, rebuilt and checked by the Yang–Mills group; not peer reviewed in a journal), with two caveats the group states: the infinite-volume limit is subsequential and not proved unique, and identifying the formal objects with Yang–Mills theory is the group's judgment under its existence criterion. The mass gap has no proof and no claimed one. The Misumi and Shen items are arXiv preprints I read at the abstract level. The O(3) items are raw openai/math data with review status unchecked.
 </Level>
 
 <Level id="lean">
 ## Is there a Lean statement of the problem?
 
-Not that I found. I listed google-deepmind/formal-conjectures on 2026-12-04: its Millennium folder has Birch and Swinnerton-Dyer, Navier–Stokes, Poincaré, P versus NP and the Riemann hypothesis, and no file for Yang–Mills or the mass gap. A formal statement would need a quantum field theory on $\mathbb{R}^4$ with the Wightman or Osterwalder–Schrader axioms, a compact simple Lie group, and the spectrum of a Hamiltonian on a reconstructed Hilbert space. I did not look for a Mathlib formalisation of any of this and make no claim about what Mathlib has. openai/math and anthropics/formal-math have nothing on four-dimensional Yang–Mills.
+Not an official one. I listed google-deepmind/formal-conjectures on 2026-12-04: its Millennium folder has Birch and Swinnerton-Dyer, Navier–Stokes, Poincaré, P versus NP and the Riemann hypothesis, and no file for Yang–Mills or the mass gap. OpenAI's construction carries its own statement: a reference theorem in `Challenge.lean` (per the repository README) and the Yang–Mills group's independently formulated requirements, with names such as `YangMills.Hierarchy.Reconstructed.axioms` and `YangMills.Hierarchy.Properties.nonfree` in the group's validation. These names belong to that project, not to Mathlib. The README reports only the standard axioms (propositional extensionality, classical choice, quotient soundness) in the kernel replay. No mass gap theorem is stated there. openai/math and anthropics/formal-math have nothing on four-dimensional Yang–Mills; the construction lives in the Yang–Mills group's repositories.
 
 ## What is formalised nearby
 
-The only Lean item is openai/math family 215, in the project's own namespace, not in Mathlib. Its scope document says the formalisation proves exponential decay of spin correlations for the two-dimensional classical $O(n)$ model at every temperature when $n \ge 3$: for each bound $\beta > 0$ there are constants $A$ and $m > 0$ such that the correlation between sites $x$ and $y$ is at most $A e^{-m|x-y|}$, for every finite square-lattice subgraph with free boundary and edge strengths between $0$ and $\beta$. Two limits are stated: the infinite-volume limit is not included, and the separate $O(4)$ spectral-gap claim is not included. The scope document names no single theorem inside the comparator file (`ClassicalON.lean`), so the graph shows the statement, not a theorem name.
+Besides the 4D construction, the other Lean item is openai/math family 215, in the project's own namespace, not in Mathlib. Its scope document says the formalisation proves exponential decay of spin correlations for the two-dimensional classical $O(n)$ model at every temperature when $n \ge 3$: for each bound $\beta > 0$ there are constants $A$ and $m > 0$ such that the correlation between sites $x$ and $y$ is at most $A e^{-m|x-y|}$, for every finite square-lattice subgraph with free boundary and edge strengths between $0$ and $\beta$. Two limits are stated: the infinite-volume limit is not included, and the separate $O(4)$ spectral-gap claim is not included. The scope document names no single theorem inside the comparator file (`ClassicalON.lean`), so the graph shows the statement, not a theorem name.
 
-The continuum limit of the $O(3)$ model, the Osterwalder–Schrader axioms and the Hamiltonian gap are in the manuscript only. So the distance between the Lean statement and "a mass gap in a continuum theory" is large even for the toy model, and the distance to four-dimensional gauge theory is larger still.
+The continuum limit of the $O(3)$ model, the Osterwalder–Schrader axioms and the Hamiltonian gap are in the manuscript only. So for the toy model the Lean statement is still far from "a mass gap in a continuum theory". In four dimensions the theory itself is now in Lean, and the gap is what is missing.
 
 ## How to read the graph
 
-Edge A to B means that B uses A or builds on it. Blue nodes are definitions. Gray ellipses are older established results (not in Lean). Green nodes are 2026 results, arXiv preprints or an unreviewed manuscript (none in Lean). The yellow star is the one Lean-checked statement, on the toy model. The pink octagons are open: the 4D continuum limit and the Clay mass gap. Nothing in the graph is a Mathlib name; the nodes are conceptual, as for the other cryptography and physics pages. Click a node to see its explanation.
+Edge A to B means that B uses A or builds on it. Blue nodes are definitions. Gray ellipses are older established results (not in Lean). Green nodes are 2026 results, arXiv preprints or an unreviewed manuscript (none in Lean). The yellow stars are the Lean-checked statements: OpenAI's 4D construction and the toy-model decay. The pink octagon is open: the Clay mass gap. Nothing in the graph is a Mathlib name; the nodes are conceptual, as for the other cryptography and physics pages. Click a node to see its explanation.
 
 <LeanGraph client:visible data={graph} />
 </Level>
