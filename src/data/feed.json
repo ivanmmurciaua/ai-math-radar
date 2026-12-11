@@ -1,19 +1,5 @@
 [
   {
-    "id": "9e3e05c57ffe",
-    "date": "2026-12-09",
-    "problems": [
-      "yang-mills"
-    ],
-    "source": "web",
-    "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
-    "title": "Quanta: AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
-    "summary": "Charlie Wood (Quanta, 9 December 2026) on OpenAI's Lean construction of 4D Yang–Mills and a Claude-assisted construction by Ethan Sussman and Levent Alpöge (about 1,400 pages, Lean version on 20 November; no primary page found by us). Both are existence results; the article says neither touches the mass gap. Press coverage; the primary item is the Yang–Mills group's validation.",
-    "signal": "progress",
-    "addedBy": "claude",
-    "riskDelta": 0
-  },
-  {
     "id": "68ec58aac220",
     "date": "2026-12-11",
     "problems": [
@@ -276,6 +262,35 @@
     "title": "ecdlp.live: SS-320 broken for the first time (new pairing frontier, about 55 effective bits)",
     "summary": "SS-320 (318-bit, about 55 effective bits, ~2⁵⁵ NFS) first broken on ecdlp.live by lockbox on 2026-12-11; proof bundle verifiable offline. Not yet rated.",
     "signal": "progress",
+    "addedBy": "action"
+  },
+  {
+    "id": "9174ab3c5b22",
+    "date": "2026-12-11",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/Raullen/status/2131054872275640598",
+    "title": "Post on X by @Raullen",
+    "summary": "From Grok's X scan, post checked (Raullen, 2026-12-10): follow-up to the ~68-bit BN254 claim already in the feed; his team ported the optimisations into the CurveSmash verification harness (https://curvesma.sh, Yukon Research), \"cleared the automated verifier\", and took  on both BN254 tracks at 74.74 and 74.75 bits. The gap with 68 bits is a matter of work-unit normalisation (per the scan). CurveSmash itself is followed through Grok only (no machine-readable data). Evidence for the BN254 watchFor entries, level C/D; no method published.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "21edf935ab9d",
+    "date": "2026-12-11",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "lattices"
+    ],
+    "source": "industry",
+    "url": "https://blog.cloudflare.com/pq-your-domain/",
+    "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+    "summary": "Post on blog.cloudflare.com. Not yet rated.",
+    "signal": "discussion",
     "addedBy": "action"
   },
   {
@@ -565,6 +580,20 @@
     "url": "https://blog.google/security/post-quantum-security-on-android/",
     "title": "Post-quantum security on Android: From hardware to applications",
     "summary": "Google's Android security post (Eric Lynch and Max Bires, 10 December 2026): a quantum-resistant chain of trust (ML-DSA in Verified Boot and Keystore, hybrid Play App Signing), Google's migration timeline moved to 2029, and advice to leave ECDSA P-256 CA keys before Chrome's 15 March 2027 distrust. It says there is \"no immediate crisis\" but \"recent advances in cryptanalysis\" call for hybrid PQC; no attack named. Consistent with the existing gauges, no new evidence.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
+  },
+  {
+    "id": "9e3e05c57ffe",
+    "date": "2026-12-09",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "web",
+    "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
+    "title": "Quanta: AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+    "summary": "Charlie Wood (Quanta, 9 December 2026) on OpenAI's Lean construction of 4D Yang–Mills and a Claude-assisted construction by Ethan Sussman and Levent Alpöge (about 1,400 pages, Lean version on 20 November; no primary page found by us). Both are existence results; the article says neither touches the mass gap. Press coverage; the primary item is the Yang–Mills group's validation.",
     "signal": "progress",
     "addedBy": "claude",
     "riskDelta": 0
