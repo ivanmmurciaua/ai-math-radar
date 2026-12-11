@@ -1,5 +1,266 @@
 [
   {
+    "id": "667f58b61b4d",
+    "date": "2026-12-11",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.15962",
+    "title": "Second-Type Carleman Linearization of equivariant Dynamical Systems with Permutation Symmetry",
+    "summary": "Equivariant dynamical systems, whose dynamics are equivariant under the action of a symmetry group, arise naturally in numerous applications and exhibit rich structures in which symmetries reduce the effective dimensionality, organize solutions into invariant subspaces, and constrain the possible bifurcation behaviors. In this paper, we propose a symmetry-aware Carleman linearization that…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "457cdf670e93",
+    "date": "2026-12-11",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.16429",
+    "title": "Geometrical Matter",
+    "summary": "We present the theory of Dirac spinor fields in polar formulation, in which the spinor components are expressed as the product of module times phase while preserving manifest covariance: in such a decomposition, the spinor field is re-arranged into a form where its components are a chiral angle, a velocity vector, a density, a spin axial-vector, and because these variables are those one would…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "97d5514ca2b7",
+    "date": "2026-12-11",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.16495",
+    "title": "Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci",
+    "summary": "We develop two geometric approaches to improving lower bounds for the determinantal complexity of homogeneous polynomials. We consider the affine hypersurface defined by a given homogeneous polynomial. The first approach is based on the codimensions of affine linear subspaces contained in the hypersurface. This approach extends to border determinantal complexity. As an application, we establish a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b39df11ad6c0",
+    "date": "2026-12-11",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.16739",
+    "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
+    "summary": "Long-lived Internet of Things (IoT) telemetry requires verifiable retention and recovery despite intermittent connectivity. Post-quantum signatures increase ledger overhead, while synchronous quorum finalization can delay recovery. QEdgeChainDB extends a continuity-aware edge ledger with standardized ML-DSA-65 signatures, SHA-384 commitments, single-device signed record envelopes, authenticated…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "87f63f3006a6",
+    "date": "2026-12-11",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.16858",
+    "title": "Rigidity Results for Leray's Self-Similar Solutions of the Navier-Stokes Equations in Morrey Spaces",
+    "summary": "We establish Liouville theorems for backward self-similar profiles of the three-dimensional Navier--Stokes equations in homogeneous Morrey spaces. For outer exponents $1<q\\le3/2$, a weak profile in $\\Morrey^{q,\\ell}(\\R^3)$ vanishes whenever $1<\\ell\\le q$. Divergence-free localization and interpolation on spheres yield sublinear growth of the Dirichlet integral, including the critical case…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "afa51cec9dd9",
+    "date": "2026-12-11",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.17014",
+    "title": "Learning Atom Loss with Scalable Neural Decoders for Quantum Error Correction",
+    "summary": "Neutral-atom quantum processors provide a scalable platform for fault-tolerant quantum computing, with atom loss representing a primary physical error mechanism. Lost atoms complicate syndrome decoding and must be actively replaced before vacancies accumulate. We address both challenges on surface codes with a single causal, multi-scale convolutional architecture, ASCEND. Progressively grown from…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "281e5c3c41d4",
+    "date": "2026-12-11",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.17054",
+    "title": "Deterministic Primality Testing in Nearly Cubic Time under GRH",
+    "summary": "Under the generalized Riemann hypothesis for Dirichlet $L$-functions (GRH), Miller's primality test determines whether an $L$-bit integer is prime in $\\tilde{O}(L^4)$ deterministic bit operations, a bound that has stood as the best known for decades. In this note, we present a deterministic primality test assuming only GRH, running in $O(L^3 e^{O(\\sqrt{\\ln L\\,\\ln\\ln L})})$ bit operations, which…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "04d901ac3861",
+    "date": "2026-12-11",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.17198",
+    "title": "Contractible Fillings, Exotic Embeddings of Homology Three-Spheres, and Braided Surface Bundles",
+    "summary": "We construct infinitely many smooth embeddings of a fixed integral homology three-sphere $N$ in the standard $S^4$. The embeddings are topologically ambiently isotopic, and their complementary closures form two families of pairwise nondiffeomorphic contractible four-manifolds. Every orientation-compatible gluing of a member of one family to a member of the other gives $S^4$. The cut-open…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "39e91da64c47",
+    "date": "2026-12-11",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.17242",
+    "title": "The source of the Riemann xi-function",
+    "summary": "Lagarias (2006) pointed out that, under the Riemann hypothesis and the assumption that the nontrivial zeros are simple, there exists a system of linear ordinary differential equations whose solution gives the Riemann xi-function and its derivative. In this paper, we use Weil's explicit formula to construct this system explicitly without assuming the Riemann hypothesis. We then study the evolution…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2d627bad7449",
+    "date": "2026-12-11",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2406.01704",
+    "title": "Distributed Quantum Computing in Silicon",
+    "summary": "Commercially impactful quantum algorithms such as quantum chemistry and Shor's algorithm require a number of qubits and gates far beyond the capacity of any existing quantum processor. Distributed architectures, which scale horizontally by networking modules, provide a route to commercial utility and will eventually surpass the capability of any single quantum computing module. Such processors…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fb0421fa5641",
+    "date": "2026-12-11",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.02960",
+    "title": "Large values of $L(\\sigma,\\chi)$ over ratio sets of thin sets of characters",
+    "summary": "Under the assumption of the Quasi-Generalised Riemann Hypothesis with an arbitrary parameter $\\sigma_0 \\in [1/2,1]$, we obtain a series of results on large values of $L$-functions $L(s,\\chi)$ in the critical strip $1/2 \\leq \\Re s \\leq 1$ when the character $\\chi$ runs through the ratio set ${\\mathcal A}/{\\mathcal A}$ of a thin set ${\\mathcal A}$ of characters modulo a prime $q$. This is based on…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "adc8fbb537cf",
+    "date": "2026-12-11",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.13810",
+    "title": "Universal Crossovers of Stabilizer Entropy Beyond Criticality",
+    "summary": "Stabilizer R\\'enyi entropy has emerged as a probe of nonstabilizerness in quantum many-body systems, but its scaling structure beyond critical points remains poorly understood compared with entanglement entropy. Recent field-theory approaches indicate that stabilizer entropy contains universal critical data and boundary-sensitive terms, raising the question of how these structures extend into…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "834de5702c20",
+    "date": "2026-12-11",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.27516",
+    "title": "Sharp Upper Bounds for Moments of Dedekind Zeta Functions",
+    "summary": "Assuming the Generalised Riemann Hypothesis for the Dedekind zeta function of the common Galois closure, we prove conjecturally sharp upper bounds for shifted moments of products of Dedekind zeta functions over arbitrary number fields. Our bounds improve a result of Milinovich and Turnage-Butterbaugh and extend a result of Hagen. As applications, we also obtain upper bounds for large values and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c2e2a092fdee",
+    "date": "2026-12-11",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.02739",
+    "title": "On the sharpness of bounds on the rate of growth of Lebesgue norms of the velocity in Navier-Stokes flows",
+    "summary": "In this paper we consider solutions $\\boldsymbol{u}$ of the three-dimensional Navier-Stokes system and investigate sharpness of the a priori bound \\begin{align*} \\frac{d}{dt}\\|\\boldsymbol{u}\\|_q^q \\leq C\\|\\boldsymbol{u}\\|_q^{q\\frac{q-1}{q-3}}, \\qquad q > 3. \\end{align*} This bound is closely related to the Ladyzhenskaya-Prodi-Serrin conditions characterizing classical solutions of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "86229d4b4495",
+    "date": "2026-12-11",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.21439",
+    "title": "Evolution of viscous vortex filaments and soliton-type propagation",
+    "summary": "We study the evolution of a viscous incompressible fluid whose initial vorticity is supported on a smooth open curve. We show that, for $\\nu t\\ll 1$ and sufficiently small Reynolds number $\\Gamma/\\nu$, the vorticity is described at leading order by a Lamb-Oseen type vortex concentrated around a curve evolving according to the binormal flow predicted by the localized induction approximation. The…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3e9789721bdf",
+    "date": "2026-12-11",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.28240",
+    "title": "Improved Learning with Structure: Fine-Grained Complexity of Minimum Consistent Subset",
+    "summary": "Instance selection is a vital technique for mitigating the computational bottlenecks of nearest-neighbor classification in large-scale supervised clustering. A classical theoretical formulation of this objective is the Minimum Consistent Subset (MCS) problem. While recent research has explored its complexity on unweighted graphs to uncover structural boundaries of tractability, arbitrary metric…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "66ca35a3e4d7",
+    "date": "2026-12-11",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.31963",
+    "title": "Blow-up size for the noncommutative rank of linear symbolic matrices with low-rank coefficients",
+    "summary": "The noncommutative rank (nc-rank) of a linear symbolic matrix $A = A_0 x_0 + A_1 x_1 + \\dots + A_m x_m$ is the supremum of $1/k$ times the rank of the $k$-th blow-up $\\sum_i A_i \\otimes X_i$ of $A$, where $X_i$ are $k \\times k$ matrices consisting of distinct variables. In this paper, we show that the blow-up size needed to attain the nc-rank is bounded by the ranks of the coefficient matrices.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "865fee1a13a8",
+    "date": "2026-12-11",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.32030",
+    "title": "Inverse-Linear and Inverse-Square Gains over Threshold Rounding at Bounded Degree: Reasonable Boolean 2-CSPs and Beyond",
+    "summary": "How much can we improve Gaussian threshold rounding with at most $d$ occurrences per variable? For weighted Max-Cut and Max-2-Lin(2), the known gain over the unrestricted ratio is $\\Omega(1/(d\\log d))$ (Buhai, Ghoshal, Huang, Kothari, Lee, Makarychev, and Makarychev, 2027). Previous gains were $\\Omega(1/(d^2\\log d))$ for weighted Max 2-SAT and $\\Omega(1/(d^4(\\log d)^{7/2}))$ over rounding a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "54b395d19f47",
+    "date": "2026-12-11",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.09049",
+    "title": "Unknown-scale sharp mean estimation under finite covariance",
+    "summary": "For mean estimation from $N$ iid observations in $\\mathbb{R}^d$ with finite covariance, the Gaussian leading constant is uniformly attainable along $L=\\log(1/\\delta)\\to\\infty$ if and only if $d=o(L)$ and $L=o(N)$. Gaussian and two-point submodels force these conditions even with a supplied covariance bound. In this window, an estimator without a scale input has radius…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d60e6bc98ff8",
+    "date": "2026-12-11",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/3128",
+    "title": "ecdlp.live: SS-320 broken for the first time (new pairing frontier, about 55 effective bits)",
+    "summary": "SS-320 (318-bit, about 55 effective bits, ~2⁵⁵ NFS) first broken on ecdlp.live by lockbox on 2026-12-11; proof bundle verifiable offline. Not yet rated.",
+    "signal": "progress",
+    "addedBy": "action"
+  },
+  {
     "id": "aef6b3cb951b",
     "date": "2026-12-10",
     "problems": [],
