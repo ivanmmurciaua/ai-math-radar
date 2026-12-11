@@ -10,3 +10,4 @@ Examples (lines starting with `<!--` are ignored):
 
 ## Pending
 
+- https://x.com/Raullen/status/2131054872275640598 #pairings #ecdlp From Grok's X scan, post checked (Raullen, 2026-12-10): follow-up to the ~68-bit BN254 claim already in the feed; his team ported the optimisations into the CurveSmash verification harness (https://curvesma.sh, Yukon Research), "cleared the automated verifier", and took #1 on both BN254 tracks at 74.74 and 74.75 bits. The gap with 68 bits is a matter of work-unit normalisation (per the scan). CurveSmash itself is followed through Grok only (no machine-readable data). Evidence for the BN254 watchFor entries, level C/D; no method published.
