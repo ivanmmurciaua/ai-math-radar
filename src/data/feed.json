@@ -1,5 +1,53 @@
 [
   {
+    "id": "dbdd6e1ebb44",
+    "date": "2026-12-12",
+    "problems": [
+      "riemann"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "title": "openai/math · New Results Added",
+    "summary": "We have added a total of twelve new manuscripts.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "53cdfa679354",
+    "date": "2026-12-12",
+    "problems": [],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-382",
+    "title": "New family 382: Arithmetic tensor geometry, periods and transcendence",
+    "summary": "Proves Schanuel’s conjecture over ℂ and its p-adic analogue for every prime. In particular, e and π are algebraically independent. The complex case also implies the four exponentials conjecture. The first-order theory of the real exponential field is decidable, answering Tarski’s question. The numbers π, ζ(3), ζ(5), … are algebraically independent, and Zagier’s dimension formula holds for…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "e19ef14ccdb7",
+    "date": "2026-12-12",
+    "problems": [],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-383",
+    "title": "New family 383: Diophantine problems",
+    "summary": "Proves the abc conjecture over every number field and an effective form of Vojta’s truncated height conjecture. For coprime positive integers with a + b = c, the least constant Kε in c ≤ Kε rad(abc)1+ε is computable for rational ε > 0. The papers also prove Lang’s geometric conjecture and strong Bombieri–Lang over finitely generated fields of characteristic zero. On smooth projective curves of…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "e3b0d7fe493e",
+    "date": "2026-12-12",
+    "problems": [
+      "riemann"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-384",
+    "title": "New family 384: The extended Riemann hypothesis for Dedekind zeta functions",
+    "summary": "Proves the Riemann hypothesis and extends it to every number field. Every zero of a Dedekind zeta function in the strip 0 < Re s < 1 has real part 1/2. The same holds for Dirichlet L-functions and for finite-order Hecke L-functions over any number field.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
     "id": "68ec58aac220",
     "date": "2026-12-11",
     "problems": [
