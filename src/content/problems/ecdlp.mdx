@@ -30,6 +30,10 @@ watchFor:
       - text: "NYT via The Block (2026-12-07, unnamed sources): a serious mathematical attack on elliptic-curve cryptography; one source says only a weaker version of the standard. No curve named"
         level: D
         url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
+      - text: "Cloudflare moves customers off P-256 CA chains to P-384 after AI-found classical weaknesses that 'can be exploited without a quantum computer'; no curve named (2026-12-11)"
+        level: B
+        indirect: true
+        url: "https://blog.cloudflare.com/pq-your-domain/"
     awaiting: "a primary source naming P-256 or secp256k1, or a published method against 256-bit curves"
     then: "P-256 and secp256k1 to 85; page to 85"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)"]
@@ -76,6 +80,9 @@ watchFor:
       - text: "Chrome recommends CNSA 1.0 (P-384) for replacement CAs (2026-12-03)"
         level: B
         url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+      - text: "Cloudflare moves customers' CA chains to P-384 as the interim choice, citing its 'additional security margin' until post-quantum CAs are trusted (2026-12-11)"
+        level: B
+        url: "https://blog.cloudflare.com/pq-your-domain/"
     awaiting: "a warning that extends to P-384"
     then: "P-384 and P-521 to 75"
     variants: ["P-384 (secp384r1)", "P-521 (secp521r1)"]
@@ -94,6 +101,9 @@ watchFor:
       - text: "IoTeX claims a classical BN254 attack with a one-time table of about 2^68, tested only on the smaller MNT4-126 curve; press coverage only, no paper or code found (2026-12-09)"
         level: D
         url: "https://www.tokenpost.com/news/technology/71591"
+      - text: "Raullen Chai (IoTeX) on X: the BN254 work cleared Yukon's CurveSmash verifier on both BN254 tracks (74.74 and 74.75 bits); his own account, no method published (2026-12-10)"
+        level: D
+        url: "https://x.com/Raullen/status/2131054872275640598"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken"
     variants: ["BN254 (alt_bn128)"]
@@ -122,6 +132,10 @@ watchFor:
       - text: "NYT sources (via The Block) call the labs' attack practical without quantum computers (2026-12-07)"
         level: D
         url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
+        stance: against
+      - text: "Cloudflare: the AI-found weaknesses disclosed to the US government 'can be exploited without a quantum computer' (2026-12-11; algorithms not named)"
+        level: B
+        url: "https://blog.cloudflare.com/pq-your-domain/"
         stance: against
     awaiting: "a primary source saying the findings are quantum-only, or Mozilla or the EF clarifying that no classical attack is involved"
     then: "ECDLP down to 60 and its 256-bit variants down by 10; BN254 unchanged (its own EF warning)"
