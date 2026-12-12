@@ -274,24 +274,24 @@
     "source": "x",
     "url": "https://x.com/Raullen/status/2131054872275640598",
     "title": "Post on X by @Raullen",
-    "summary": "From Grok's X scan, post checked (Raullen, 2026-12-10): follow-up to the ~68-bit BN254 claim already in the feed; his team ported the optimisations into the CurveSmash verification harness (https://curvesma.sh, Yukon Research), \"cleared the automated verifier\", and took  on both BN254 tracks at 74.74 and 74.75 bits. The gap with 68 bits is a matter of work-unit normalisation (per the scan). CurveSmash itself is followed through Grok only (no machine-readable data). Evidence for the BN254 watchFor entries, level C/D; no method published.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Raullen Chai (IoTeX) says on X (2026-12-10) that his team's BN254 optimisations, ported into Yukon Research's CurveSmash harness, cleared its automated verifier on both BN254 tracks, reported at 74.74 and 74.75 bits (the gap with the earlier ~2^68 figure is said to be work-unit normalisation). The claimant's own account with no method or paper; CurveSmash publishes no machine-readable data, so we cannot check it. Supports the BN254 concern, does not break the curve.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "21edf935ab9d",
     "date": "2026-12-11",
     "problems": [
-      "factoring-rsa",
-      "ecdlp",
-      "lattices"
+      "ecdlp"
     ],
     "source": "industry",
     "url": "https://blog.cloudflare.com/pq-your-domain/",
     "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-    "summary": "Post on blog.cloudflare.com. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Cloudflare (Sharon Goldberg and Alex Krivit, 2026-12-11) is upgrading customers' cryptography after newly disclosed, AI-found weaknesses in classical cryptography that 'can be exploited without a quantum computer': managed certificates reissued by 2027-01-15, and P-256 CA chains replaced with P-384 ahead of the browsers' distrust (Windows 2027-02-23, Chrome and Edge 2027-03-15). A named vendor confirming the weakness is classical; no algorithm or curve is named as broken, and RSA is not mentioned.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "aef6b3cb951b",
@@ -1086,35 +1086,31 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3258",
     "title": "On the Public-Actionability of Algebraic Coincidences in ECDSA Signatures",
-    "summary": "This working paper studies when the public data of a single ECDSA signature (z, r, s) allow the hidden term of the signing equation, s_zk = z·k⁻¹, to be guessed, and the private key recovered from it. Signatures are partitioned into five coincidence classes (A–E) according to how this term relates to the public values. For classes A, B and E, exact closed-form recovery formulas are given and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A working paper classifying ECDSA signatures by algebraic coincidences between the nonce term and public values, with key-recovery formulas for some of those special classes. The abstract describes recovery only for signatures that fall into such coincidence classes and claims no general attack on the elliptic-curve discrete log. Rated from the RSS abstract; the ePrint page answered 403.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "73d23f4b29ee",
     "date": "2026-12-08",
-    "problems": [
-      "ecdlp"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3256",
     "title": "OpenAC+: Generalized Predicates, Issuer Hiding and Revocation for Transparent Anonymous Credentials",
-    "summary": "Anonymous credentials let a holder prove claims about certified attributes without revealing their values. OpenAC supports such presentations for device-bound credentials signed with ECDSA. The holder can authenticate the signed attributes in Prepare before a verifier's request and later use Show to prove a claim about them. However, the verifier's policy may change between requests, and a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A construction paper extending OpenAC anonymous credentials for ECDSA-signed device credentials (general predicates, issuer hiding, revocation). It uses elliptic-curve signatures; it says nothing about the hardness of ECDLP.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ab0e48436338",
     "date": "2026-12-08",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3255",
     "title": "Pairing-Based Locally Verifiable Aggregate Signatures without Random Oracles",
-    "summary": "Aggregate signatures proposed by Boneh et al. (Eurocrypt 2003) allow $N$ signatures on $N$ messages to be compressed into a short aggregate signature. This reduces the space complexity of storing the signatures, but verifying the aggregate signature requires access to all messages. To address this issue, Goyal and Vaikuntanathan (Crypto 2022) introduced the notion of locally verifiable aggregate…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A new pairing-based aggregate signature scheme with local verifiability and no random oracles. A construction that uses pairings; no bearing on the security of pairing-friendly curves.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a00fb3526675",
@@ -1300,81 +1296,68 @@
   {
     "id": "78e27431acbe",
     "date": "2026-12-07",
-    "problems": [
-      "ecdlp",
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3236",
     "title": "Ring-Bound Linkable Ring Signatures with Constant Online Cost",
-    "summary": "Linkable ring signatures allow a member to sign anonymously on behalf of a ring and let anyone link signatures made with the same key within a designated scope. Existing static-ring schemes can move some verification work into preprocessing, yet generating each signature still requires work that grows with the ring size. We present RB-EQ-LRS for verifier-defined static rings. With one-time O(N)…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A linkable ring signature scheme with constant online signing cost after preprocessing. A construction; no cryptanalysis of elliptic curves or pairings.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5f7edc705611",
     "date": "2026-12-07",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3250",
     "title": "Groth’s Lower Bound Is Tight: Two-Group-Element zk-SNARKs for NP Without Random Oracles",
-    "summary": "In his seminal work, Groth (EUROCRYPT 2016) proved that a pairing-based SNARK in the generic group model cannot have a proof of a single group element, and asked whether this lower bound can be extended to rule out SNARKs with two group elements, which would prove the optimality of his three-element construction. Shorter proofs have since been obtained by bypassing the impossibility, either with…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows that Groth's lower bound for pairing-based SNARKs is tight by building zk-SNARKs for NP with two group elements and no random oracles. An efficiency result for proof systems; it does not touch the hardness of pairing curves such as BN254.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6c50c9221f67",
     "date": "2026-12-07",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3249",
     "title": "Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality",
-    "summary": "Post-quantum key encapsulation rests almost entirely on LWE and structured codes. We ask what it would cost to hedge against a structural break of LWE with a problem not known to fall with it, and study the approximate common divisor problem (ACD; Howgrave-Graham 2001) in that role. Assembling known reductions of Regev, Cheon–Stehlé and Brakerski et al., we make explicit that ACD with a rational…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies the approximate common divisor problem as a hedge in case LWE were broken structurally, assembling known reductions and costing the price of integrality. A design analysis, not an attack on LWE or the NIST standards. Rated from the RSS abstract; the ePrint page answered 403.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c30068740588",
     "date": "2026-12-07",
-    "problems": [
-      "code-based"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3247",
     "title": "Amortizing SDitH Proofs: Direct Sums and Joint Signatures",
-    "summary": "MPC-in-the-Head techniques allow post-quantum signatures to be built from hard problems without requiring a trapdoor. SDitH builds on the Regular Syndrome Decoding (RSD) problem and is the only code-based signature candidate remaining in the third round of NIST’s Additional Digital Signatures standardization process. We present a direct-sum construction that allows a single signer holding several…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A direct-sum technique to amortise SDitH signature proofs across several keys. An efficiency result for a code-based signature candidate; no cryptanalysis of McEliece or HQC.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "558fc3296985",
     "date": "2026-12-07",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3242",
     "title": "If Lattices Weaken: A Cryptographic-Engineering View of FHE and Advanced Cryptography",
-    "summary": "Lattice-based cryptography underlies the new post-quantum standards ML-KEM and ML-DSA, but also fully homomorphic encryption (FHE), private information retrieval (PIR), zero-knowledge proofs, secure multiparty computation, and advanced encryption such as attribute-based and functional encryption. Lattice-based cryptography is not broken. However, recent quantum algorithms for certain structured…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An engineering view of what FHE, PIR, zero-knowledge and advanced encryption would lose if lattice assumptions weakened; the abstract states that lattice cryptography is not broken. A contingency survey, no new attack. Rated from the RSS abstract; the ePrint page answered 403.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "581f5ed430e3",
     "date": "2026-12-07",
-    "problems": [
-      "isogenies"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3241",
     "title": "E$\\ell\\ell$Poly: On $\\ell-$Polynomials for Isogeny-based Cryptography and zk-SNARKs",
-    "summary": "The advent of quantum computing poses significant challenges to the security of many cryptographic systems. This motivates the development and analysis of mathematical structures suitable for post-quantum cryptography. In isogeny-based cryptography, the well-known $\\ell$-modular polynomials have attracted renewed attention following their use by Cong et al. (ACNS 2023) in the design of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Studies l-modular polynomials for isogeny-based cryptography and zk-SNARKs. Tooling for constructions; it does not change the cost of finding isogeny paths.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0d2fa6154f78",
@@ -1385,9 +1368,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3238",
     "title": "Space-Efficient Quantum Algorithm for the CSIDH Group Action",
-    "summary": "We study the quantum circuit resources required to implement the class-group action oracle in Kuperberg's hidden-shift attack on CSIDH. Following Bonnetain and Schrottenloher, we account for reversible uncomputation and checkpoint scheduling via Bennett pebbling, and extend their approach with compact checkpoint representations and low-workspace reversible schedules. Our construction reduces…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Reduces the quantum memory needed to evaluate the CSIDH class-group action inside Kuperberg's hidden-shift attack (reversible pebbling, compact checkpoints). Quantum resource estimation for CSIDH, which is known to be quantum-vulnerable at subexponential cost; no change to the classical path-finding picture behind the page's gauge. Rated from the RSS abstract; the ePrint page answered 403.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "29bb433032cb",
