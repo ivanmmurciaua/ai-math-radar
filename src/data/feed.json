@@ -1,31 +1,43 @@
 [
   {
+    "id": "210dc4155f51",
+    "date": "2026-12-13",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "web",
+    "url": "https://isitsolved.com/lean/receipts/d02985e9d68f",
+    "title": "isitsolved.com: outside Lean build of OpenAI's smooth 4D Poincaré counterexample (2026-12-05)",
+    "summary": "isitsolved.com built openai/math at commit 231fff3d84 (Lean v4.34.1) and reports that smooth_dimension_four_false compiles with no sorry and only propext, Classical.choice and Quot.sound. It is the first outside compile, but the receipt says it was not reviewed by a person and lists no Comparator run, so it is not a full replay. Missed by the tracker; found on 2026-12-13 via CryptoSlate (2026-12-08).",
+    "signal": "formalization",
+    "riskDelta": 5,
+    "addedBy": "claude"
+  },
+  {
     "id": "10ee8498b7fa",
     "date": "2026-12-13",
     "problems": [
-      "pairings",
-      "ecdlp"
+      "pairings"
     ],
     "source": "web",
     "url": "https://ecdlp.live/proof/3230",
     "title": "ecdlp.live: SS-68 broken for the first time",
-    "summary": "SS-68 (60-bit, about 30 effective bits, 2³⁰ ops) first broken on ecdlp.live by grittygrease on 2026-12-13; proof bundle verifiable offline. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "SS-68, a toy supersingular pairing curve with about 30 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). It sits far below the SS-320 frontier (about 55 bits) reached on 2026-12-11, so it says nothing new about deployed curves.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a47cbd9eab03",
     "date": "2026-12-13",
     "problems": [
-      "pairings",
-      "ecdlp"
+      "pairings"
     ],
     "source": "web",
     "url": "https://ecdlp.live/proof/3254",
     "title": "ecdlp.live: SS-224 broken for the first time",
-    "summary": "SS-224 (222-bit, about 46 effective bits, ~2⁴⁶ NFS) first broken on ecdlp.live by grittygrease on 2026-12-13; proof bundle verifiable offline. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "SS-224, a supersingular pairing curve with about 46 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). It is below the SS-320 frontier (about 55 bits) set on 2026-12-11, so it is a routine fill-in, not a frontier move.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "dbdd6e1ebb44",
@@ -858,22 +870,20 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3290",
     "title": "Exact Covariance Leakage at Ramified Points: Decision Attacks on Known-Covariance Ring/Module-LWE at Even Moduli",
-    "summary": "Known-Covariance Ring-LWE strengthens ordinary Ring-LWE by revealing the exact covariance of the hidden secret and errors. Recent Gram-determinant attacks invalidate its decisional pseudorandomness for broad odd-prime modulus families, but pure power-of-two moduli remain outside that analysis. We study the complementary even-modulus regime. Reduction modulo 2 followed by augmentation at the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Extends earlier Gram-determinant attacks on Known-Covariance Ring/Module-LWE, a non-standard variant that reveals the exact covariance of the secret and errors, to power-of-two moduli. It does not touch plain LWE, Module-LWE or ML-KEM/ML-DSA parameters.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "65f43720e26f",
     "date": "2026-12-09",
-    "problems": [
-      "ecdlp"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3287",
     "title": "Olive: A Hash-Based Successor Chain for Bitcoin Holders",
-    "summary": "Bitcoin’s signatures rest on the discrete logarithm problem on secp256k1, which Shor’s algorithm solves; resource estimates published in 2026 put the attack at fewer than half a million physical qubits and minutes of run time. The post-quantum signature most systems are adopting, ML-DSA, rests on structured lattices, and in 2026 AI systems contributed cryptanalytic results on lattice schemes,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Proposes Olive, a hash-based migration path for Bitcoin holders worried about quantum attacks on secp256k1. A protocol design paper that cites existing quantum estimates; it brings no new cryptanalysis of the elliptic-curve discrete log.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3a4340e2186a",
@@ -884,36 +894,32 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3284",
     "title": "Small Potatoes Before Doomsday: AI-Generated Cryptanalysis of Digital Signature Schemes",
-    "summary": "We present 20 cryptanalytic results against specified versions of multivariate, lattice, code-based, pairing-based, and multi-party digital signature schemes. The attacks exploit accepted witnesses outside the intended language, publicly solvable verification relations, adversarial control of statement fields, and information accumulated across signing interactions. Consequences include…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Twenty AI-generated attacks on specified versions of multivariate, lattice, code-based, pairing-based and multi-party signature schemes. Per the abstract they exploit specification flaws (accepted witnesses outside the language, solvable verification relations, adversarial statement fields), not the hardness of pairings or discrete logs, so the pairings gauge is unchanged. Full text not read (ePrint answered 403).",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "3d4a8aa359e5",
     "date": "2026-12-09",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3279",
     "title": "Semi-Quantum Money from Trapdoor One-Way Permutations",
-    "summary": "The learning with errors (LWE) assumption underlies many quantum cryptographic primitives with classical communication. Recent work has established the post-quantum security of the NOVY statistically hiding commitment scheme (CRYPTO'92) from trapdoor one-way permutations (TDOWPs). A coherent execution of NOVY provides a form of remote state preparation similar to that used in LWE-based…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Builds semi-quantum money from trapdoor one-way permutations instead of LWE. A constructive quantum-cryptography result; it says nothing about the hardness of LWE.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3e752d29f90e",
     "date": "2026-12-09",
-    "problems": [
-      "ecdlp",
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3278",
     "title": "Algebraic Cryptanalysis of ZK-Friendly Hash Function Polocolo",
-    "summary": "Polocolo is an arithmetization-oriented (AO) hash function introduced at EUROCRYPT 2025 for zero-knowledge (ZK) proof systems with lookup arguments. Its S-box is built on power residues and has high algebraic degree. In this paper, we study the algebraic properties of the Polocolo S-box and present a constrained-input constrained-output (CICO) attack based on them. We refine the designers'…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An algebraic (CICO) attack on Polocolo, a ZK-friendly hash from EUROCRYPT 2025. Relevant to ZK hash design, but not to elliptic-curve discrete logs or pairings.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "aa602a23ed08",
