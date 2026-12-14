@@ -603,5 +603,57 @@
     "formalConjectures": [
       "FormalConjectures/Millennium/Poincare.lean"
     ]
+  },
+  "abc": {
+    "title": "The abc conjecture",
+    "short": "abc",
+    "match": [
+      "abc conjecture",
+      "abc-conjecture",
+      "szpiro conjecture",
+      "masser–oesterlé",
+      "masser-oesterle",
+      "mochizuki",
+      "inter-universal teichmüller",
+      "inter-universal teichmuller"
+    ],
+    "arxiv": "ti:\"abc conjecture\""
+  },
+  "schanuel": {
+    "title": "Schanuel's conjecture",
+    "short": "Schanuel",
+    "match": [
+      "schanuel's conjecture",
+      "schanuel conjecture",
+      "four exponentials",
+      "algebraic independence of e and π",
+      "algebraic independence of e and pi",
+      "tarski's exponential",
+      "transcendence of e+π",
+      "transcendence of e + π"
+    ],
+    "arxiv": "ti:Schanuel"
+  },
+  "arithmetic-2026": {
+    "title": "Arithmetic geometry and transcendence: OpenAI's December 2026 claims",
+    "short": "Arithmetic 2026",
+    "match": [
+      "vojta's conjecture",
+      "bombieri–lang",
+      "bombieri-lang",
+      "zilber–pink",
+      "zilber-pink",
+      "leopoldt's conjecture",
+      "leopoldt conjecture",
+      "gross–kuz'min",
+      "gross-kuzmin",
+      "zagier's conjecture",
+      "multiple zeta values",
+      "odd zeta values",
+      "mumford–tate conjecture",
+      "mumford-tate conjecture",
+      "uniform mordell"
+    ],
+    "arxiv": "ti:\"Zilber-Pink\" OR ti:Leopoldt OR ti:Vojta"
   }
 }

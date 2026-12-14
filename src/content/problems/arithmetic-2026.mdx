@@ -1,0 +1,297 @@
+---
+title: "Arithmetic geometry and transcendence: OpenAI's December 2026 claims"
+short: "On 2026-12-12 OpenAI posted twelve manuscripts claiming a long list of arithmetic conjectures: Vojta, strong Bombieri-Lang, Zilber-Pink, Leopoldt, Gross-Kuz'min, odd zeta values, Zagier, Mumford-Tate. Lean states most headlines; nothing is peer reviewed."
+kind: famous
+area: "Number theory / arithmetic geometry"
+status: claimed
+verification: lean-partial
+breakRisk: 75
+riskNote: "Claimed by OpenAI, not peer reviewed. Lean states most headlines (not Mumford-Tate or the uniform bound for curves). The only independent replay found covers the abc proof modules, not the statements here."
+riskDetail: "These are lab claims, 2026-12-12 (families 382 and 383 of openai/math). Most headlines have a statement in OpenAI's Lean Comparator files: Schanuel (complex and p-adic), four exponentials, Leopoldt and Gross-Kuz'min, independence of pi and the odd zeta values, Zagier's dimension formula, truncated Vojta, Lang's geometric conjecture, strong Bombieri-Lang, and a computable form of Zilber-Pink. The Mumford-Tate conjecture and the uniform bound for rational points on curves have no Lean statement, so they rest on manuscripts alone. I did not check axioms or sorries of the proof modules of families 382 and 383; the only independent replay I found is Andrew Sutherland's, which built 927 modules of the abc proof (family 383) and replayed them with two checkers, but says that whether the statements match the papers is a separate question. No result was audited by someone outside OpenAI, no referee has read these papers, and the unrelated 2026 results show that Lean statements can drift from the papers (see the Navier-Stokes page). The size of the list, many open problems at once, is a reason to wait for replays rather than to move the number up. So 75 for the group, capped at 85 per result: 80 where Lean states the headline, 70 or less where it states part, and 55 to 65 where there is no Lean statement."
+year:
+  posed: 1966
+  solved: 2026
+solvers: ["OpenAI (internal model), Lean formalization"]
+leanGraph: arithmetic-2026
+variants:
+  - name: "Vojta's truncated inequality"
+    usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
+    security: "Lean states it for points of bounded degree, with computable constant"
+    status: claimed
+    risk: 80
+    note: "Effective truncated height inequality for points of bounded degree, any dimension. Vojta's full conjecture (unbounded degree) is not claimed."
+    source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - name: "Lang's geometric conjecture"
+    usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
+    security: "Lean states it (TruncatedVojta.lean)"
+    status: claimed
+    risk: 80
+    note: "In characteristic zero the subvarieties not of general type have a proper closed union."
+    source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - name: "Strong Bombieri-Lang"
+    usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
+    security: "Lean states finiteness over finitely generated fields"
+    status: claimed
+    risk: 80
+    note: "Finitely many rational points off the geometric exceptional locus, and finitely many integral sections."
+    source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - name: "Uniform bound for curves of genus 2 or more"
+    usedIn: "Family 383, same paper (consequence through Caporaso, Harris and Mazur)"
+    security: "No Lean statement: the scope note says finiteness gives no such bound"
+    status: claimed
+    risk: 60
+    note: "A bound on rational points depending on the genus and the number field alone, so not on the Mordell-Weil rank."
+    source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - name: "Effective Zilber-Pink (mixed Shimura)"
+    usedIn: "Family 383, Effective Zilber-Pink for mixed Shimura varieties"
+    security: "Lean states a computable degree bound and a listing algorithm"
+    status: claimed
+    risk: 70
+    note: "Degrees of all optimal subvarieties bounded by a recursive function, which gives Pink's conjecture in this setting."
+    source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - name: "Leopoldt and Gross-Kuz'min"
+    usedIn: "Family 382, The conjectures of Leopoldt and Gross-Kuz'min"
+    security: "Lean states the rank formulas for every number field and prime"
+    status: claimed
+    risk: 80
+    note: "Proved through the weak p-adic Schanuel conjecture: p-adic logs of algebraic numbers are independent if linearly independent."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - name: "pi, zeta(3), zeta(5), ... independent"
+    usedIn: "Family 382, Algebraic independence of odd zeta values"
+    security: "Lean states it (HoffmanBasis.lean)"
+    status: claimed
+    risk: 80
+    note: "Joint algebraic independence over the algebraic numbers. Also in Lean: irrationality of the odd zeta values and transcendence of zeta(3)."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - name: "Zagier's dimension formula"
+    usedIn: "Family 382, Algebraic independence of odd zeta values"
+    security: "Lean states the formula over the rationals (ZagierMZV.lean)"
+    status: claimed
+    risk: 80
+    note: "Weight-w multiple zeta values have dimension d_w, the coefficient of t^w in 1/(1 - t^2 - t^3); the upper bound was known."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - name: "Four exponentials and p-adic Schanuel"
+    usedIn: "Family 382, Schanuel and p-adic Schanuel (own page: Schanuel)"
+    security: "Lean states complex, strong and p-adic forms"
+    status: claimed
+    risk: 80
+    note: "Shown here only as context; the gauge and the details live on the Schanuel page."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - name: "Mumford-Tate for abelian varieties"
+    usedIn: "Family 382, The Mumford-Tate conjecture for abelian varieties"
+    security: "No Lean statement (excluded by the scope note)"
+    status: claimed
+    risk: 60
+    note: "Manuscript only. It is about Galois and Hodge symmetries, not the Hodge conjecture itself."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - name: "Mumford-Tate for 1-motives"
+    usedIn: "Family 382, same paper (via Jossen's reduction to abelian varieties)"
+    security: "No Lean statement"
+    status: claimed
+    risk: 55
+    note: "Over finitely generated subfields of the complex numbers; depends on the abelian case plus a reduction."
+    source: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+sources:
+  - label: "openai/math, history.md (the 2026-12-12 entry: twelve new manuscripts)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "openai/math, CONTENTS.md (families 382, 383 and 384)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md"
+  - label: "openai/math, Lean scope document for family 382 (arithmetic tensor geometry, periods and transcendence)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - label: "openai/math, Lean scope document for family 383 (Diophantine problems)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - label: "openai/math, ComparatorChallenges (all statement files)"
+    url: "https://github.com/openai/math/tree/main/lean/ComparatorChallenges"
+  - label: "OpenAI, Vojta's conjecture and strong Bombieri-Lang (2026-12-11, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+  - label: "OpenAI, Effective Zilber-Pink for mixed Shimura varieties (2026-12-11, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf"
+  - label: "OpenAI, The conjectures of Leopoldt and Gross-Kuz'min (2026-12-08, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf"
+  - label: "OpenAI, Algebraic independence of odd zeta values (2026-12-09, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf"
+  - label: "OpenAI, The Mumford-Tate conjecture for abelian varieties (2026-12-09, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf"
+  - label: "OpenAI, The p-adic Schanuel conjecture (2026-12-09, manuscript)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+  - label: "Sutherland (MIT), verification of OpenAI's Lean proofs of 12 December 2026 (family 384 and 927 modules of the abc proof)"
+    url: "https://math.mit.edu/~drew/erh/"
+  - label: "Dimitrov, Gao and Habegger, Uniformity in Mordell-Lang for curves (arXiv:2001.10276, Annals of Mathematics)"
+    url: "https://arxiv.org/abs/2001.10276"
+  - label: "google-deepmind/formal-conjectures, Paper/ZagierMZV.lean (Zagier's conjecture marked open, upper bound solved)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/ZagierMZV.lean"
+  - label: "google-deepmind/formal-conjectures, Wikipedia/RiemannZetaValues.lean (odd zeta values, transcendence of zeta(3) marked open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RiemannZetaValues.lean"
+  - label: "google-deepmind/formal-conjectures, Wikipedia/Schanuel.lean (Schanuel's conjecture marked open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Schanuel.lean"
+  - label: "Alpoge on X (2026-12-07): statements-only Lean archive for several of these problems"
+    url: "https://x.com/__alpoge__/status/2130080183470411888"
+timeline:
+  - date: "1966"
+    text: "Schanuel's conjecture is recorded by Lang in his book on transcendental numbers (historical note to Chapter III, as cited in OpenAI's papers); it is the model for most transcendence statements on this page."
+  - date: "1979"
+    text: "Apery proves that zeta(3) is irrational. Whether zeta(3) is transcendental, or zeta(5) irrational, stays open."
+  - date: "1983"
+    text: "Faltings proves Mordell's conjecture: a curve of genus 2 or more has finitely many rational points."
+  - date: "1997"
+    text: "Caporaso, Harris and Mazur show that strong Bombieri-Lang would give a bound on the number of rational points on curves of a fixed genus over a fixed number field."
+  - date: "2020"
+    text: "Dimitrov, Gao and Habegger (arXiv:2001.10276, Annals) bound the number of rational points by a function of the genus, the degree of the field and the Mordell-Weil rank of the Jacobian."
+  - date: "2026-12-07"
+    text: "Alpoge announces on X that he and a colleague, using Claude, obtained results on several of these problems, and shares Lean statements without proofs."
+  - date: "2026-12-12"
+    text: "OpenAI adds twelve manuscripts to openai/math: eight in family 382 (transcendence), three in family 383 (Diophantine problems, including abc) and one in family 384 (extended Riemann hypothesis). Sutherland's replay of family 384 also builds 927 modules of the abc proof."
+tags: ["Vojta", "Bombieri-Lang", "Zilber-Pink", "Leopoldt", "multiple zeta values", "Mumford-Tate", "transcendence", "Lean 4"]
+---
+import Arithmetic2026Viz from '../../components/viz/Arithmetic2026Viz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
+import { url as siteUrl } from '../../components/url';
+import graph from '../../data/lean/arithmetic-2026.json';
+
+<div id="viz">
+<Arithmetic2026Viz client:visible />
+</div>
+
+<Levels>
+
+<Level id="eli5">
+
+Some questions in number theory sound simple. Are there infinitely many whole-number solutions to this equation? Is this number a fraction of two whole numbers? Can this number be written using simpler ones? Most of the famous ones have stayed open for decades.
+
+On 12 December 2026 OpenAI posted twelve long papers, with computer-checked proof files, saying that a whole list of them is now settled. Here are the ones this page covers.
+
+Draw a circle and look for points on it whose coordinates are fractions. There are infinitely many, and one formula makes them all. <SeeIt tab="points" preset="g0">see it</SeeIt> Now take a curve with more bends in it (mathematicians say a higher genus). In 1983 Faltings proved it can only have a finite number of such points. <SeeIt tab="points" preset="g2">see it</SeeIt> The new claim says the number of points can be bounded using only the shape of the curve and the kind of numbers allowed, with nothing else to know in advance.
+
+Another claim is about a list of famous numbers: pi, zeta(3), zeta(5), and so on. They look related, but the claim says they are completely unrelated: no equation built from sums and products, with whole-number coefficients, links them. <SeeIt tab="mzv" preset="w12">see it</SeeIt> A related claim counts exactly how many truly different sums of a certain kind exist at each size, and gets a pattern that grows like a Fibonacci sequence.
+
+The rest are about how big the numbers in an equation can get, and about the symmetries hidden in shapes defined by polynomial equations.
+
+Careful: these are claims from one company. No mathematician outside OpenAI has refereed the papers. The computer-checked files state most of the headlines, but not all, and the computer only checks that the stated claim follows from the rules, not that the claim says what the paper says it does. <SeeIt tab="map" preset="mt">see it</SeeIt>
+
+</Level>
+
+<Level id="eli18">
+
+All of these come from two families in OpenAI's openai/math repository, 382 (transcendence) and 383 (Diophantine problems). Each section below gives the statement, what was known before 2026, and what OpenAI claims. The abc conjecture and Schanuel's conjecture have their own pages: see <a href={siteUrl('/problems/abc')}>abc</a> and <a href={siteUrl('/problems/schanuel')}>Schanuel</a>.
+
+## Vojta's conjecture and strong Bombieri-Lang
+
+Statement. Rational points on a curve of genus 2 or more are finite in number (Faltings, 1983). Lang and Bombieri conjectured the higher-dimensional version: on a variety of general type the rational points are not dense, and (strong form) all but finitely many lie in a small exceptional set of special subvarieties. Vojta's conjecture is a height inequality that would imply these and abc. Known before: the case of subvarieties of abelian varieties (Faltings), and for curves the Dimitrov-Gao-Habegger bound in terms of genus, degree of the field and Mordell-Weil rank (2020). Claim: an effective, truncated form of Vojta's inequality for points of bounded degree, Lang's geometric conjecture, and strong Bombieri-Lang over finitely generated fields of characteristic zero. <SeeIt tab="map" preset="vojta">see it</SeeIt> Through Caporaso, Harris and Mazur it would also give a bound on the number of rational points on curves of a given genus that depends on the genus and the number field only. <SeeIt tab="points" preset="g1">see it</SeeIt>
+
+## Effective Zilber-Pink for mixed Shimura varieties
+
+Statement. Take a subvariety of a Shimura variety (a moduli space with a rich supply of symmetries). The special subvarieties are the ones coming from those symmetries. Zilber-Pink predicts that the points of the subvariety on special subvarieties of too-small dimension all fall in a proper closed subset. Known before: the André-Oort conjecture for pure Shimura varieties (Pila, Shankar and Tsimerman, as cited in the paper) and many special cases. Claim: for complex mixed Shimura varieties the sum of the degrees of the subvarieties that matter is bounded by a computable function, and an algorithm lists them.
+
+## Leopoldt's and Gross-Kuz'min's conjectures
+
+Statement. Take a number field and a prime $p$. Leopoldt predicts that the $p$-adic logarithms of its units are as independent as they can be; Gross and Kuz'min predict the same for the logarithms of local norms of $p$-units. Known before (per the paper's introduction): Leopoldt for abelian extensions of the rationals (Ax, Brumer, using Baker-type theorems), Gross-Kuz'min for those with odd $p$ (Greenberg), both for abelian fields at all primes (Jaulent); in general only that the rank is at least half the expected one (Waldschmidt). Claim: both hold for every number field and every prime, as a consequence of a $p$-adic transcendence statement: $p$-adic logarithms of algebraic numbers that are independent over the rationals are algebraically independent.
+
+## Odd zeta values and multiple zeta values
+
+Statement. Euler gave $\zeta(2n)$ as a rational multiple of $\pi^{2n}$. The question is whether the odd values $\zeta(3),\zeta(5),\dots$ have any relations beyond what is forced. Known before: $\zeta(3)$ is irrational (Apéry, 1979), infinitely many odd values are irrational (Rivoal, Ball-Rivoal), and Zudilin showed that at least one of a few of them is, but no odd value was known to be transcendental. Multiple zeta values $\zeta(n_1,\dots,n_r)$ are sums over several indices; Zagier conjectured that those of weight $w$ span a space of dimension $d_w$, with $d_w=d_{w-2}+d_{w-3}$, and the upper bound was proved (Terasoma, Goncharov). Claim: $\pi,\zeta(3),\zeta(5),\dots$ are algebraically independent, and the values indexed by words in 2 and 3 are a basis, which gives Zagier's formula. <SeeIt tab="mzv" preset="w12">see it</SeeIt>
+
+## Four exponentials and p-adic Schanuel
+
+Both are on the <a href={siteUrl('/problems/schanuel')}>Schanuel page</a>. Short version: Schanuel's conjecture about exponentials of rationally independent numbers is claimed over the complex numbers, with the four exponentials conjecture as a consequence, and the full $p$-adic version is claimed for every prime.
+
+## Mumford-Tate for abelian varieties and 1-motives
+
+Statement. An abelian variety over a number field carries two symmetry groups: a Hodge one (from complex geometry) and a Galois one (from arithmetic, $\ell$-adic). Mumford-Tate says that the Galois group's Zariski closure matches the Hodge group. Known before, per the paper: elliptic curves without complex multiplication (Serre), CM type (Pohlmann, Yu), products when it holds for the factors (Commelin), and the inclusion one way (Deligne). Claim: it holds for every abelian variety over a number field and every prime, and for 1-motives. This is related to the <a href={siteUrl('/problems/hodge')}>Hodge conjecture</a> but is not the Hodge conjecture: it is about symmetry groups, and it does not say that Hodge classes are algebraic.
+
+## How far the evidence goes
+
+OpenAI's Lean files state most of these headlines. Mumford-Tate and the uniform bound for curves have no Lean statement. The independent check found, Andrew Sutherland's, covers the abc proof modules and the extended Riemann hypothesis, not the statements on this page. <SeeIt tab="map" preset="abc">see it</SeeIt>
+
+</Level>
+
+<Level id="tech">
+
+## Vojta's conjecture, Lang and strong Bombieri-Lang
+
+For a smooth projective variety $X$ over a number field with a normal crossings divisor $D$, Vojta's truncated conjecture bounds the canonical height:
+
+$$h_{K_X+D}(x) \le N^{(1)}(D,x) + d_F(x) + o(h_A(x))$$
+
+outside a proper closed set, where $N^{(1)}$ counts each prime of contact with $D$ once and $d_F$ is the logarithmic root discriminant of the field of definition. OpenAI's manuscript "Vojta's conjecture and strong Bombieri-Lang" (2026-12-11) proves it for points of any fixed degree bound, in every dimension, computes a proper exceptional set and an additive constant by an algorithm (the proof is a compactness and proof-search argument, with auxiliary points built by congruences), and gets coefficient one on the discriminant term. On the line with three marked points this gives effective abc. A relative version lets the base field vary. The full conjecture, with no degree bound, is not claimed.
+
+The manuscript also proves Lang's geometric conjecture: on a projective variety of general type over an algebraically closed field of characteristic zero, the union of the positive-dimensional subvarieties not of general type is a proper closed subset. For pairs of log general type it bounds an ample height outside a geometric exceptional locus, and deduces strong Bombieri-Lang over finitely generated fields of characteristic zero (finiteness of rational points off that locus) and finiteness of integral sections over finitely generated rings. Earlier: Faltings for subvarieties of abelian varieties (1994); Bresciani showed that geometric Lang plus weak Bombieri-Lang over $\mathbb{Q}$ imply strong Bombieri-Lang over finitely generated fields.
+
+## Uniform bounds for curves
+
+By Caporaso, Harris and Mazur (1997), strong Bombieri-Lang implies a bound $N(g,K)$ on the number of rational points of smooth projective curves of genus $g\ge 2$ over a number field $K$. The OpenAI paper states this as a consequence. Before 2026 the best unconditional result was Dimitrov-Gao-Habegger (2020, Annals): a bound depending on $g$, $[K:\mathbb{Q}]$ and the Mordell-Weil rank of the Jacobian. The Lean scope note says explicitly that the finiteness statement in Lean does not give a bound in terms of the genus and the field alone, so this consequence is not formalized. <SeeIt tab="points" preset="g2">see it</SeeIt>
+
+## Effective Zilber-Pink for mixed Shimura varieties
+
+For $Z$ in a mixed Shimura variety $S$, let $S_Z$ be the smallest special subvariety containing it and $\delta(Z)=\dim S_Z-\dim Z$ its defect. $Z\subseteq Y$ is optimal if every strictly larger irreducible closed subset of $Y$ has larger defect. Pink's conjecture follows once the set $O(Y)$ of optimal subvarieties is finite, which is the mixed Shimura case of the Habegger-Pila conjecture. Claim: for $Y$ of degree at most $d$ the sum of degrees of the optima is at most $F_S(d)$ with $F_S$ recursive (Theorem 1.1), and over the algebraic numbers an algorithm lists the optima with their defects and special closures (Theorem 1.2). The bound need not be good; it is a computability result.
+
+## Leopoldt and Gross-Kuz'min
+
+Weak $p$-adic Schanuel (Theorem 1.1 of the paper): fix $p$ with $\log_p p=0$. If $p$-adic logarithms $L_i=\log_p\alpha_i$ of nonzero algebraic numbers are linearly independent over $\mathbb{Q}$, they are algebraically independent over $\overline{\mathbb{Q}}$; in general the polynomial relations are generated by the linear ones. This was conjectured by Kuz'min and called the weak $p$-adic Schanuel conjecture by Calegari and Mazur. Leopoldt's regulator and the Gross-Kuz'min regulator are determinants of such logarithms, so their nonvanishing follows. The paper also gives Gross's order and leading term for $p$-adic $L$-functions of totally odd Artin representations over totally real fields, and the $p$-adic four exponentials conjecture on the disc of convergence. Earlier results, from the paper: Leopoldt for abelian extensions of $\mathbb{Q}$ (Ax, Brumer), Gross-Kuz'min for odd $p$ there (Greenberg), both for abelian fields at every prime (Jaulent), and a rank of at least half the expected one in general (Waldschmidt).
+
+## Odd zeta values, Hoffman basis, Zagier
+
+Claim: $\pi,\zeta(3),\zeta(5),\dots$ are algebraically independent over $\overline{\mathbb{Q}}$. The Hoffman values $\zeta(u)$, $u\in\{2,3\}^*$, are a basis of the algebra of multiple zeta values over $\mathbb{Q}$ and over $\overline{\mathbb{Q}}$, also across weights (the weight is a grading). Brown had shown the motivic version. The dimension in weight $w$ then satisfies $d_w=d_{w-2}+d_{w-3}$ with $d_0=1$, so $\sum d_w t^w=1/(1-t^2-t^3)$, which is Zagier's conjecture (1994); the bound $\le d_w$ is Terasoma and Goncharov. In weight 12 there are $2^{10}=1024$ admissible indices and only 12 basis elements. <SeeIt tab="mzv" preset="w12">see it</SeeIt> Note that the Lean file lists the words as compositions of $w$ into parts 2 and 3, the same count as $d_w$, which is why the two rows of the visualization agree. DeepMind's formal-conjectures still lists Zagier's conjecture, the irrationality of the odd zeta values and the transcendence of $\zeta(3)$ as open, as of this writing.
+
+## Four exponentials and p-adic Schanuel
+
+See the <a href={siteUrl('/problems/schanuel')}>Schanuel page</a>. The complex Schanuel conjecture states $\mathrm{trdeg}_\mathbb{Q}\,\mathbb{Q}(z,e^z)\ge \mathrm{rk}_\mathbb{Q}(z)$; the four exponentials conjecture and the algebraic independence of $e$ and $\pi$ follow. The $p$-adic version is claimed on the open disc where the exponential converges, for every prime.
+
+## Mumford-Tate for abelian varieties and 1-motives
+
+For an abelian variety $A$ over a number field $F\subset\mathbb{C}$, $W=H_1(A(\mathbb{C}),\mathbb{Q})$, $\mathrm{MT}(A)$ is the smallest $\mathbb{Q}$-group through which the Hodge map factors over $\mathbb{R}$, and $G_\ell$ the identity component of the Zariski closure of the Galois image on $W\otimes\mathbb{Q}_\ell$. Deligne (absolute Hodge cycles) gives $G_\ell\subseteq\mathrm{MT}(A)_{\mathbb{Q}_\ell}$; Faltings gives that $G_\ell$ is reductive with the same commutant. Claim (Theorem 1.1): equality for every prime $\ell$. The hard step, per the introduction, is normality of a derived group at $\ell=2$. Via Jossen's reduction and specialization it extends to 1-motives over finitely generated subfields of $\mathbb{C}$. A stated consequence is that potential Tate classes on powers of $A$ are spanned by rational Hodge classes; the converse direction, that Hodge classes are algebraic, is the Hodge conjecture and is not claimed here. The transcendence formulation: the period matrix has transcendence degree over $\overline{\mathbb{Q}}$ equal to $\dim\mathrm{MT}(A)$.
+
+## Status and caveats
+
+- Lab claims, not peer reviewed, 2026-12-12.
+- Alpöge announced on 2026-12-07 that he and a colleague, with Claude, had results on several of the same problems; the OpenAI work says it was done independently.
+- I did not read the proof modules and did not check axioms and sorries for families 382 and 383.
+- Sutherland's page replays family 384 and builds 927 modules of the abc proof; it states that matching of statements to papers is a separate question.
+
+</Level>
+
+<Level id="lean">
+
+OpenAI's Lean files, as described by the scope notes `lean/docs/382.md` and `lean/docs/383.md`, state the following in Comparator files (statements only; the proof is the solution module). I read the scope notes and the file list, not the proof modules.
+
+## Family 382
+
+- Schanuel over the complex numbers and, for every prime, on the open disc of convergence of the $p$-adic exponential; rank of the differentials $dz-d(\exp z)/\exp z$ equals the rational rank.
+- Algebraic independence of $e$ and $\pi$, of $e^\beta$ and $\pi$ for nonzero algebraic $\beta$, and of $e+\pi$ and $e\pi$; transcendence of $e^e$ and $2^e$.
+- Four exponentials: complex, strong complex, and $p$-adic.
+- Algebraic independence of complex and $p$-adic logarithms; Leopoldt's rank formula and the local norm statement for Gross-Kuz'min.
+- Joint independence of $\pi$ and the odd zeta values from $\zeta(3)$ (HoffmanBasis.lean), the Hoffman basis over $\mathbb{Q}$ and $\overline{\mathbb{Q}}$, and Zagier's formula over $\mathbb{Q}$ (ZagierMZV.lean):
+
+```lean
+theorem zagier_conjecture :
+    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) = zagierDim n
+```
+
+The recurrence in the same file is `zagierDim (n + 3) = zagierDim (n + 1) + zagierDim n`. In DeepMind's formal-conjectures the same statement, `zagier_conjecture`, is marked `research open`, with `zagier_upper_bound` marked solved.
+
+- Irrationality exponent two for irrational real periods of curves, sharp approximation bounds at $\pi$, and the subspace theorem with coefficients in the period field.
+
+Not stated: the general tensor bounds, the adelic comparison of Hodge filtrations, the monodromy theorem for period relations, the Mumford-Tate conjecture, decidability of the real exponential field, Gross's leading-term formula and the local dimension formula for the $p$-adic exponential graph.
+
+## Family 383
+
+- Truncated Vojta for bounded degree, effective versions (computation of an exceptional set and constant), the relative version, an ample height bound outside the geometric exceptional locus, and strong Bombieri-Lang over finitely generated fields.
+- Lang's geometric conjecture.
+- A computable bound for the total degree of optimal subvarieties of a mixed Shimura variety and a listing algorithm (EffectiveZilberPink.lean).
+- abc in explicit form (own page).
+
+Not stated: a bound for rational points on curves in terms of the genus and the number field alone. The scope note says the finiteness statement does not give it.
+
+## What "Lean states it" guarantees
+
+If the Lean kernel accepts a proof of a Comparator statement and Comparator confirms it uses only the standard axioms, the statement is true relative to Lean and Mathlib. Two caveats apply. First, someone has to read the definitions (the Hoffman words, mixed Shimura varieties, optimal subvarieties) against the intended mathematics; I did not audit them. Second, the independent check found is Sutherland's: his build covers 927 modules of the abc proof and his page says that whether the statements say what the papers claim is a separate question. For the other results here I found no independent replay.
+
+The graph below maps the statements and gaps; edges are the relations named in the papers and scope notes, not Lean imports.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>

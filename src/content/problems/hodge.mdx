@@ -7,7 +7,7 @@ status: partial
 verification: lean-partial
 breakRisk: 18
 riskNote: "Updated 2026-12-02: the general conjecture is open. OpenAI's unreviewed manuscript covers only complex multiplication abelian varieties, and the independent replay did not finish. 18 reflects active progress on special cases."
-riskDetail: "Updated 2026-12-02. The general conjecture is open and nothing in the 2026 results settles it. What exists is a partial result: on 6 October 2026 OpenAI posted a manuscript proving the rational Hodge conjecture for complex abelian varieties with complex multiplication (CM), in every dimension and codimension, with a Lean statement and solution (openai/math family 32). openai/math is raw research data, with review status unchecked: no peer review, no independent audit of the Lean library. The Lean scope document says it formalizes only the CM abelian variety theorem itself, using a Hodge-theory setup from a community repository; the consequences for the Tate and Hodge standard conjectures are outside it. CM abelian varieties are a very special family, so even if everything checks out, the distance to the general conjecture stays large. Recent related manuscripts from the same project were withdrawn on 7 October 2026 (Weil classes on split abelian eightfolds and two dependants); the CM paper was not among them. 18 reflects unusually active AI-assisted progress on special cases, not a close approach to the full problem. Independent replay: cert-machine's single attempt on 2026-10-27 ended without a result (the runner terminated the job), so the Lean proof has not been independently confirmed; this is not a refutation."
+riskDetail: "Updated 2026-12-14. On 2026-12-12 OpenAI added a manuscript proving the Mumford-Tate conjecture for abelian varieties and 1-motives (openai/math family 382). It does not move the gauge: that conjecture compares the Hodge structure with the Galois action and is not the Hodge conjecture, the manuscript does not claim the Hodge conjecture, and the Comparator statements of the Lean development do not cover it, so it is manuscript only. Everything below dates from 2026-12-02. The general conjecture is open and nothing in the 2026 results settles it. What exists is a partial result: on 6 October 2026 OpenAI posted a manuscript proving the rational Hodge conjecture for complex abelian varieties with complex multiplication (CM), in every dimension and codimension, with a Lean statement and solution (openai/math family 32). openai/math is raw research data, with review status unchecked: no peer review, no independent audit of the Lean library. The Lean scope document says it formalizes only the CM abelian variety theorem itself, using a Hodge-theory setup from a community repository; the consequences for the Tate and Hodge standard conjectures are outside it. CM abelian varieties are a very special family, so even if everything checks out, the distance to the general conjecture stays large. Recent related manuscripts from the same project were withdrawn on 7 October 2026 (Weil classes on split abelian eightfolds and two dependants); the CM paper was not among them. 18 reflects unusually active AI-assisted progress on special cases, not a close approach to the full problem. Independent replay: cert-machine's single attempt on 2026-10-27 ended without a result (the runner terminated the job), so the Lean proof has not been independently confirmed; this is not a refutation."
 year:
   posed: 1950
 solvers: []
@@ -27,6 +27,10 @@ sources:
     url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Challenge.lean"
   - label: "openai/math repository (raw research data, review status unchecked)"
     url: "https://github.com/openai/math"
+  - label: "OpenAI, The Mumford-Tate conjecture for abelian varieties (dated 2026-12-09, in openai/math family 382)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf"
+  - label: "openai/math, Lean scope document for family 382 (states that the Mumford-Tate result is outside the Comparator statements)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
   - label: "HodgeConjecture: Lean statement of the Hodge conjecture used by the challenge (Paul-Lez)"
     url: "https://github.com/Paul-Lez/HodgeConjecture"
 timeline:
@@ -50,6 +54,8 @@ timeline:
     text: "openai/math adjusts diverging namespaces between the Comparator challenge and the solution for family 32."
   - date: "2026-10-27"
     text: "cert-machine attempts an independent replay of the Hodge CM challenge; the runner terminates the job, so it stays unconfirmed (not refuted)."
+  - date: "2026-12-12"
+    text: "OpenAI adds family 382 to openai/math, including a manuscript proving the Mumford-Tate conjecture for abelian varieties over number fields and for 1-motives. Related but not the Hodge conjecture; manuscript only, outside the Lean Comparator statements."
 tags: ["Hodge conjecture", "algebraic cycles", "abelian varieties", "complex multiplication", "Millennium Prize", "Lean 4", "openai/math"]
 ---
 import HodgeViz from '../../components/viz/HodgeViz.tsx';
@@ -125,6 +131,10 @@ OpenAI's manuscript of 6 October 2026 states: for every complex CM abelian varie
 Verification level here: lean-partial. The theorem itself, in the form above, has a Lean statement and a claimed solution; the consequences do not. The material sits in openai/math, whose review status is "unchecked": no peer review, and no independent audit of the Lean library or of its definitions. A formalization is only as meaningful as its statement. This one is expressed in a Hodge-theory setup from a community repository, not in Mathlib, so a reader must trust that those definitions mean what they should, and that the statement matches the textbook one. The project wording is also precise about scope: only the CM abelian variety theorem is formalized.
 
 A caution from the same project: on 7 October 2026 OpenAI withdrew three related manuscripts (Weil classes on split abelian eightfolds and two that depended on its construction) after a sign error. The CM paper was not on that list, but it shows that raw openai/math results can break.
+
+## A related 2026 claim: the Mumford–Tate conjecture
+
+On 2026-12-12 OpenAI added family 382 to openai/math, whose manuscripts include a proof of the Mumford–Tate conjecture for abelian varieties over number fields (at every prime), extended to 1-motives over finitely generated subfields of $\mathbb{C}$. This is not the Hodge conjecture, and the manuscript does not claim it. Per its introduction, the Hodge structure on $H_1(A(\mathbb{C}), \mathbb{Q})$ defines the Mumford–Tate group $\mathrm{MT}(A)$, while the Galois action on the $\ell$-adic Tate module has a Zariski closure whose identity component is $G_\ell$; the conjecture says $G_\ell = \mathrm{MT}(A)_{\mathbb{Q}_\ell}$. Deligne's absolute Hodge cycles give the inclusion $G_\ell \subseteq \mathrm{MT}(A)_{\mathbb{Q}_\ell}$, and the paper's contribution is the reverse. A stated consequence is that on every power of $A$ the potential Tate classes are spanned over $\mathbb{Q}_\ell$ by the rational Hodge classes, a link between the Hodge and Tate sides. It does not say these classes are algebraic, which is exactly what the Hodge conjecture asks. The Lean scope document lists the Mumford–Tate conjecture among results the Comparator statements do not cover, so it is manuscript only.
 
 ## What remains open
 

@@ -7,7 +7,7 @@ status: solved
 verification: lean-verified
 breakRisk: 100
 riskNote: "Updated 2026-12-01: proved by Alpöge as a Lean library, certified correct by the Lean FRO on 2026-11-21. There is no peer-reviewed paper or human-readable account yet."
-riskDetail: "Updated 2026-12-01: proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions (theorem LFunction_eq_zero_re_of_isPrimitive), and Google DeepMind's formal-conjectures marked both RH and that GRH as solved on 2026-11-24; the Lean FRO's certification statement names RH. No decision about the Clay Millennium Prize is known."
+riskDetail: "Updated 2026-12-14 (first written 2026-12-01): proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions (theorem LFunction_eq_zero_re_of_isPrimitive), and Google DeepMind's formal-conjectures marked both RH and that GRH as solved on 2026-11-24; the Lean FRO's certification statement names RH. On 2026-12-12 OpenAI added a second, independent route (openai/math family 384): the extended Riemann hypothesis for Dedekind zeta functions, which contains RH and GRH as special cases, with a Lean formalization that Andrew Sutherland (MIT) replayed with no failures; the paper says its method is very different from Alpöge's, so RH now has two Lean-checked proofs from two labs. That does not move the gauge, already at the 100 ceiling, and it does not change what is still missing for the first proof: a peer-reviewed or human-readable account. The OpenAI paper is itself unreviewed, and Sutherland's page says that whether the challenge statements say what the papers claim is a separate question. No decision about the Clay Millennium Prize is known."
 year:
   posed: 1859
   solved: 2026
@@ -40,6 +40,12 @@ sources:
     url: "https://github.com/anthropics/formal-math/tree/main/zeta23"
   - label: "openai/math, family 003: The Quasi-Riemann Hypothesis, a zero-free half-plane Re s > 7/8"
     url: "https://github.com/openai/math/blob/main/lean/docs/003.md"
+  - label: "openai/math, family 384: The extended Riemann hypothesis for Dedekind zeta functions (paper dated 2026-12-11)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+  - label: "openai/math, Lean scope document for family 384"
+    url: "https://github.com/openai/math/blob/main/lean/docs/384.md"
+  - label: "Sutherland (MIT), The extended Riemann hypothesis: verification status of OpenAI's Lean proofs (2026-12-12)"
+    url: "https://math.mit.edu/~drew/erh/"
   - label: "openai/math, CONTENTS.md (index of families and review status)"
     url: "https://github.com/openai/math/blob/main/CONTENTS.md"
 timeline:
@@ -73,6 +79,10 @@ timeline:
     text: "Eryk Schiller posts an independent build and dependency audit of the Lean archive (arXiv:2611.37492), answering an objection that a trivially true predicate invalidates the proof."
   - date: "2026-11-28"
     text: "Takamatsu, Murakami and coauthors post arXiv:2611.38669, tracing declarations across three versions of the Lean proof to see whether the shrinking came from pruning or rewriting."
+  - date: "2026-12-12"
+    text: "OpenAI adds family 384 to openai/math: the extended Riemann hypothesis for Dedekind zeta functions of every number field (paper dated 2026-12-11), which contains RH as the case K = Q, with a Lean formalization. Its paper says the method is very different from Alpöge's."
+  - date: "2026-12-12"
+    text: "Andrew Sutherland (MIT, checks run with Claude Code) replays family 384: 1,081 modules built in a sandbox, the challenge files compiled against a pristine Mathlib, standard axioms only, and the Lean kernel and lean4lean accept every module. All checks pass; whether the statements say what the paper claims is left as a separate question."
 tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
 ---
 import RiemannViz from '../../components/viz/RiemannViz.tsx';
@@ -199,6 +209,17 @@ Not established:
 - The meaning of intermediate objects. Schiller's audit addresses an objection that a trivially true predicate in the proof invalidates it. He separates two questions: what the intermediate constructions mean, and whether the closed formal derivation is valid. His result addresses that specific logical objection; the paper states it is not itself a certification of the proof, and that he did not identify the proof's mathematical mechanism.
 - The Clay Millennium Prize: no decision is known, and this page does not speculate.
 
+## A second route: the extended Riemann hypothesis (OpenAI, 2026-12-12)
+
+On 2026-12-12 OpenAI added family 384 to openai/math (paper dated 2026-12-11). For every number field $K$, with Dedekind zeta function $\zeta_K(s) = \sum_{\mathfrak a \ne 0} (N\mathfrak a)^{-s}$, every zero in $0 < \operatorname{Re} s < 1$ has real part $1/2$ (the extended Riemann hypothesis, ERH). Per the paper's corollary, the same holds for finite-order Hecke $L$-functions over any number field, and for Artin $L$-functions both zeros and poles lie on the line (the argument does not exclude poles on the line).
+
+How it sits relative to what the page already covers:
+
+- $K = \mathbb{Q}$ gives $\zeta_K = \zeta$, so ERH contains RH. The paper calls this a new proof of RH.
+- Dirichlet $L$-functions are the abelian case, so ERH also contains GRH for primitive Dirichlet characters, the statement the Alpöge library already proves. ERH is broader: it covers every number field, not only $\mathbb{Q}$.
+- The method is different. According to the paper, its model is Stepanov's method for counting points on curves over finite fields, in Bombieri's version, with a tensor in place of a single determinant, and it says the argument is "very different" from Alpöge's, even specialized to $\mathbb{Q}$. Alpöge, per the same paper, announced Claude proofs of ERH that had not appeared when it was written, so priority is left open.
+- Status: OpenAI's paper is a manuscript in a repository whose review status is unchecked, with no peer review. The Lean side is covered below.
+
 ## Why it resisted for so long
 
 Zeros are controlled through the behavior of $\zeta$ on the line $\operatorname{Re} s = 1$ and to its right, where the Euler product holds. On the other side of the strip there is no product and no sum that converges. Everything below $\sigma = 1$ relied on delicate estimates of exponential sums, and these had stopped at fixed distances from $1/2$.
@@ -249,6 +270,12 @@ The second is Theorem B of the zeta23 formalization by Anthropic (anthropics/for
 theorem two_thirds_simple_on_critical_line :
     ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T)
 ```
+
+## Family 384: the extended Riemann hypothesis in Lean
+
+OpenAI's family 384 comes with its own Lean development, built on Mathlib and nothing else. Its scope document says Lean proves, for every number field, that the zeros of the Dedekind zeta function in the open strip lie on the critical line, together with the classical RH and GRH for primitive Dirichlet characters, and also the Hecke and Artin $L$-function statements. The comparator challenge files state Mathlib's `RiemannHypothesis` and the ERH statement `extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K]`, with a `sorry` in the challenge and the proof in the solution.
+
+Andrew Sutherland (MIT) ran independent checks on 2026-12-12, with Claude Code, on openai/math commit `0a7d702ba75d` (Lean v4.34.1): the solution and what it imports come to 1,081 modules and 199,784 lines; a sandboxed build had 0 errors; the challenge files compiled against a separate pristine Mathlib; the proof's Mathlib is byte-identical to that copy; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for all five theorems; the Lean kernel (`leanchecker`) and lean4lean accepted every module. His verdict for both challenge files, `ExtendedRiemannHypothesis` and `HeckeArtin`, is "all pass". He is explicit that whether the statements say what the papers claim is a separate question. For RH the challenge theorem is stated as Mathlib's `RiemannHypothesis`, the same definition the Lean FRO certification used for Alpöge's proof, so on this page it counts as a second independent Lean proof of RH, though not yet audited with the Lean FRO's comparator process.
 
 In the map below, gray nodes are in Mathlib, green ones are theorems (the labels say who verified what, and the Alpöge node is the 2026 proof), and the blue node is a definition used by the zeta23 counting functions. Click a node to see its explanation.
 
