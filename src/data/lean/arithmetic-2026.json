@@ -1,0 +1,257 @@
+{
+  "title": "Arithmetic geometry and transcendence, 2026-12-12: map of the Lean statements",
+  "note": "Built from the scope notes lean/docs/382.md and 383.md and the Comparator file list of openai/math; the proof modules were not read. An edge A to B means B follows from or is stated through A in the papers or scope notes, not a Lean import. Family 384 (extended Riemann hypothesis) is on the Riemann page.",
+  "nodes": [
+    {
+      "id": "exp",
+      "label": "Complex and p-adic exponential",
+      "kind": "mathlib",
+      "plain": "The exponential on the complex numbers is in Mathlib. The p-adic exponential on its disc of convergence is a definition in OpenAI’s repository, not in Mathlib (not checked file by file)."
+    },
+    {
+      "id": "trdeg",
+      "label": "Transcendence degree",
+      "kind": "def",
+      "plain": "The size of the largest algebraically independent subset of a tuple of numbers over the rationals. Schanuel-type statements are lower bounds on it."
+    },
+    {
+      "id": "schanuel",
+      "label": "Schanuel (complex)",
+      "kind": "theorem",
+      "plain": "The transcendence degree of z1..zn and exp(z1)..exp(zn) is at least the rational rank of z1..zn. Stated in Schanuel.lean; formal-conjectures lists the same statement as open.",
+      "ref": "Schanuel.lean"
+    },
+    {
+      "id": "schdisc",
+      "label": "Exponential differentials rank",
+      "kind": "lemma",
+      "plain": "The rank of the differentials dz - d(exp z)/exp z equals the rational rank of the tuple (SchanuelDiscrepancies.lean). The scope note uses it to phrase the bound.",
+      "ref": "SchanuelDiscrepancies.lean"
+    },
+    {
+      "id": "padic",
+      "label": "p-adic Schanuel",
+      "kind": "theorem",
+      "plain": "The same lower bound for a tuple in the disc of convergence of the p-adic exponential, for every prime p (PadicSchanuel.lean).",
+      "ref": "PadicSchanuel.lean"
+    },
+    {
+      "id": "padiclog",
+      "label": "p-adic logarithms independent",
+      "kind": "theorem",
+      "plain": "Rationally independent p-adic logarithms of nonzero algebraic numbers are algebraically independent over the algebraic numbers (PadicLogarithms.lean). Used by the p-adic Schanuel paper as its weak case.",
+      "ref": "PadicLogarithms.lean"
+    },
+    {
+      "id": "leo",
+      "label": "Leopoldt and Gross-Kuz’min",
+      "kind": "theorem",
+      "plain": "Leopoldt’s regulator rank formula for fundamental units, and the statement that local norm logarithms of p-units span the sum-zero hyperplane (PadicLogarithms.lean).",
+      "ref": "PadicLogarithms.lean"
+    },
+    {
+      "id": "epi",
+      "label": "e and pi independent",
+      "kind": "theorem",
+      "plain": "e and pi are algebraically independent over the rationals (AlgebraicIndependenceEPi.lean).",
+      "ref": "AlgebraicIndependenceEPi.lean"
+    },
+    {
+      "id": "four",
+      "label": "Four exponentials",
+      "kind": "theorem",
+      "plain": "The complex four exponentials conjecture, its strong form and the p-adic form on the exponential disc (FourExponentials.lean, ComplexFourExponentials.lean, PadicLogarithms.lean).",
+      "ref": "FourExponentials.lean"
+    },
+    {
+      "id": "hoffman",
+      "label": "Hoffman basis",
+      "kind": "theorem",
+      "plain": "Multiple zeta values indexed by words in 2 and 3 form a basis over the rationals and the algebraic numbers; pi, zeta(3), zeta(5), ... are algebraically independent (HoffmanBasis.lean).",
+      "ref": "HoffmanBasis.lean"
+    },
+    {
+      "id": "zagier",
+      "label": "Zagier dimension formula",
+      "kind": "theorem",
+      "plain": "The dimension of weight-w multiple zeta values over the rationals is the coefficient of t^w in 1/(1 - t^2 - t^3) (ZagierMZV.lean). formal-conjectures lists the conjecture as open.",
+      "lean": "theorem zagier_conjecture :\n    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) = zagierDim n",
+      "ref": "ZagierMZV.lean"
+    },
+    {
+      "id": "vojta",
+      "label": "Truncated Vojta (bounded degree)",
+      "kind": "theorem",
+      "plain": "Vojta’s truncated height inequality for points of bounded degree on smooth proper varieties over number fields with a normal crossings boundary, with a computable exceptional set and constant (TruncatedVojta.lean, EffectiveVojta.lean, UnboundedVojta.lean).",
+      "ref": "TruncatedVojta.lean"
+    },
+    {
+      "id": "lang",
+      "label": "Lang geometric conjecture",
+      "kind": "theorem",
+      "plain": "On a projective variety of general type in characteristic zero, the positive-dimensional subvarieties not of general type have a proper closed union (TruncatedVojta.lean).",
+      "ref": "TruncatedVojta.lean"
+    },
+    {
+      "id": "bl",
+      "label": "Strong Bombieri-Lang",
+      "kind": "theorem",
+      "plain": "Finitely many rational points outside the geometric exceptional locus over finitely generated fields of characteristic zero, and finitely many integral sections over finitely generated rings (TruncatedVojta.lean).",
+      "ref": "TruncatedVojta.lean"
+    },
+    {
+      "id": "abc",
+      "label": "abc (explicit, all fields)",
+      "kind": "theorem",
+      "plain": "The explicit abc bound for integers, the computable best constant, and abc over every number field (ClassicalABC.lean, EffectiveABC.lean). Has its own page.",
+      "ref": "EffectiveABC.lean"
+    },
+    {
+      "id": "zp",
+      "label": "Effective Zilber-Pink",
+      "kind": "theorem",
+      "plain": "A computable function of the degree bounds the sum of degrees of all optimal subvarieties of a complex mixed Shimura variety, and an algorithm lists them (EffectiveZilberPink.lean).",
+      "ref": "EffectiveZilberPink.lean"
+    },
+    {
+      "id": "unif",
+      "label": "Uniform bound on points of curves",
+      "kind": "gap",
+      "plain": "Gap: the paper deduces from strong Bombieri-Lang, through Caporaso, Harris and Mazur, a bound for rational points on curves of genus at least 2 in terms of the genus and the number field alone. The Lean scope note says the finiteness statement does not give that bound, so it is not in the Lean files."
+    },
+    {
+      "id": "mt",
+      "label": "Mumford-Tate (abelian varieties)",
+      "kind": "gap",
+      "plain": "Gap: the Mumford-Tate conjecture for abelian varieties and 1-motives is a paper result with no Comparator statement."
+    },
+    {
+      "id": "tensor",
+      "label": "Tensor, adelic and monodromy theorems",
+      "kind": "gap",
+      "plain": "Gap: the general tensor bounds, the adelic comparison of Hodge filtrations and the monodromy theorem for period relations are not stated in the Comparator files."
+    },
+    {
+      "id": "review",
+      "label": "Peer review and audit of statements",
+      "kind": "gap",
+      "plain": "Missing: refereed confirmation of any of these results, and an audit that each Lean statement says what the paper claims. The only independent replay found is Sutherland’s of the abc proof modules (927 modules), and his page says that whether the statements match the papers is a separate question."
+    },
+    {
+      "id": "main",
+      "label": "Arithmetic claims of 2026-12-12",
+      "kind": "main",
+      "plain": "OpenAI’s claim, in families 382 and 383, that a long list of arithmetic conjectures hold, with Lean statements for most of the headlines and none for Mumford-Tate or the uniform bound for curves."
+    }
+  ],
+  "edges": [
+    {
+      "from": "exp",
+      "to": "schanuel"
+    },
+    {
+      "from": "trdeg",
+      "to": "schanuel"
+    },
+    {
+      "from": "schdisc",
+      "to": "schanuel"
+    },
+    {
+      "from": "exp",
+      "to": "padic"
+    },
+    {
+      "from": "trdeg",
+      "to": "padic"
+    },
+    {
+      "from": "padiclog",
+      "to": "padic"
+    },
+    {
+      "from": "padiclog",
+      "to": "leo"
+    },
+    {
+      "from": "schanuel",
+      "to": "epi"
+    },
+    {
+      "from": "schanuel",
+      "to": "four"
+    },
+    {
+      "from": "hoffman",
+      "to": "zagier"
+    },
+    {
+      "from": "vojta",
+      "to": "abc"
+    },
+    {
+      "from": "vojta",
+      "to": "bl"
+    },
+    {
+      "from": "lang",
+      "to": "bl"
+    },
+    {
+      "from": "bl",
+      "to": "unif"
+    },
+    {
+      "from": "schanuel",
+      "to": "main"
+    },
+    {
+      "from": "padic",
+      "to": "main"
+    },
+    {
+      "from": "leo",
+      "to": "main"
+    },
+    {
+      "from": "epi",
+      "to": "main"
+    },
+    {
+      "from": "four",
+      "to": "main"
+    },
+    {
+      "from": "zagier",
+      "to": "main"
+    },
+    {
+      "from": "abc",
+      "to": "main"
+    },
+    {
+      "from": "zp",
+      "to": "main"
+    },
+    {
+      "from": "unif",
+      "to": "main"
+    },
+    {
+      "from": "mt",
+      "to": "main"
+    },
+    {
+      "from": "tensor",
+      "to": "main"
+    },
+    {
+      "from": "review",
+      "to": "main"
+    },
+    {
+      "from": "bl",
+      "to": "main"
+    }
+  ]
+}

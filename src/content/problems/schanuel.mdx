@@ -1,0 +1,221 @@
+---
+title: "Schanuel's conjecture"
+short: "Take numbers that are not rationally related, and look at them together with their exponentials: Schanuel's conjecture says that many of them must be algebraically independent. It would settle whether e and π are independent, and whether e + π is even irrational. In December 2026 OpenAI claimed a proof, with Lean statements, not yet independently replayed or peer reviewed."
+kind: famous
+area: "Number theory / transcendence"
+status: claimed
+verification: lean-partial
+breakRisk: 80
+riskNote: "OpenAI (family 382, 2026-12-12) claims a proof over the complex numbers and the p-adics, with Lean statements for the headline. No independent replay, no peer review; decidability of exp over the reals is only in the paper."
+riskDetail: "On 2026-12-12 OpenAI posted the manuscript Schanuel's conjecture (dated 2026-12-09) in family 382 of openai/math, with Lean statements for the complex conjecture, the p-adic one, the four exponentials conjecture, and the algebraic independence of e and π. The Lean scope note says that Lean proves Schanuel's conjecture over C and on the p-adic disk of convergence, and that the Comparator statements do not cover the papers' general tensor bounds, the adelic comparison, the monodromy theorem or the Mumford–Tate conjecture, nor the decidability of the real exponential field. I read the challenge statement in Schanuel.lean: it is the standard statement with the Mathlib notions of transcendence degree and rational independence, so it is not a toy version. I did not read the proof files, and I did not run Lean or list the axioms myself. Independent check: Andrew Sutherland's page of 2026-12-12 replayed family 384 and, in the same run, 927 modules of the abc proof (family 383); it says nothing about family 382, and our cert-machine snapshot has no Schanuel entry. So there is no independent replay yet. That is why I keep the verification at lean-partial and the gauge at 80, below the 85 cap: the claim settles a famous open problem of about sixty years, from one lab, and its proof method (arithmetic tensor geometry, developed with AI) is new. What would move the number is an independent replay with an audit of the statement (up to 90), or a flaw in the Lean statement or the papers (down)."
+watchFor:
+  - inference: "OpenAI's Lean proof of Schanuel's conjecture compiles, with standard axioms, when someone else builds it."
+    label: "Independent Lean replay"
+    waitShort: "a replay of family 382"
+    to: 90
+    because:
+      - text: "OpenAI's Lean scope note says Lean proves the complex and p-adic Schanuel statements, with comparator challenge files."
+        url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+        stance: for
+        level: B
+      - text: "Sutherland replayed family 384 (1,081 modules) and 927 modules of the abc proof with kernel and lean4lean checks; the same pipeline would apply to 382, but his page does not list it."
+        url: "https://math.mit.edu/~drew/erh/"
+        stance: for
+        level: B
+        indirect: true
+      - text: "No replay of family 382 found in our cert-machine snapshot or on Sutherland's page."
+        stance: against
+        level: C
+    awaiting: "A replay of the Schanuel challenge by cert-machine, Sutherland or another independent party, plus an audit that the statement says what it should."
+    then: "Gauge to 90 and verification stays lean-partial until the statements are audited."
+  - inference: "The Lean statement or the manuscripts have a gap, and the claim shrinks to a weaker result."
+    label: "Gap in statement or paper"
+    waitShort: "an expert report of a flaw"
+    to: 30
+    because:
+      - text: "The tensor-geometry machinery behind the proof is new and was developed with AI; the scope note lists parts of the papers that Lean does not cover."
+        url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+        stance: for
+        level: B
+        indirect: true
+      - text: "The Lean challenge statement is the standard one with Mathlib definitions (transcendence degree of the adjoined field is at least n)."
+        url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Schanuel.lean"
+        stance: against
+        level: A
+    awaiting: "A written critique from number theorists, or a mismatch between the Lean statement and the paper, as happened with the Navier–Stokes autoformalisation debate."
+    then: "Gauge down to 30 and verification to manuscript."
+year:
+  posed: 1966
+  solved: 2026
+solvers: ["OpenAI (internal model), Lean formalization"]
+leanGraph: schanuel
+sources:
+  - label: "OpenAI, Schanuel's conjecture (manuscript, PDF, dated 2026-12-09, posted 2026-12-12)"
+    url: "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+  - label: "OpenAI, The p-adic Schanuel conjecture (manuscript, PDF)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf"
+  - label: "openai/math, CONTENTS.md, family 382 (Arithmetic tensor geometry, periods and transcendence)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-382"
+  - label: "openai/math, history.md, entry of 2026-12-12"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "openai/math, lean/docs/382.md (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+  - label: "openai/math, ComparatorChallenges/Schanuel.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Schanuel.lean"
+  - label: "openai/math, ComparatorChallenges/FourExponentials.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/FourExponentials.lean"
+  - label: "openai/math, ComparatorChallenges (all statement files)"
+    url: "https://github.com/openai/math/tree/main/lean/ComparatorChallenges"
+  - label: "Sutherland (MIT), Verification of OpenAI's Lean proofs of 12 December 2026 (covers family 384 and abc modules, not 382)"
+    url: "https://math.mit.edu/~drew/erh/"
+  - label: "google-deepmind/formal-conjectures, Wikipedia/Schanuel.lean (research open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Schanuel.lean"
+  - label: "google-deepmind/formal-conjectures, Wikipedia/TarskiExponentialFunctionProblem.lean (open; Macintyre–Wilkie solved)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean"
+  - label: "google-deepmind/formal-conjectures, Wikipedia/Irrational.lean (e + π, eπ, e^e, π^e, log π listed as open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Irrational.lean"
+  - label: "Waldschmidt, Schanuel's conjecture: algebraic independence of transcendental numbers (survey, PDF)"
+    url: "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SchanuelEn.pdf"
+  - label: "Berarducci and Gallinaro, On the elementary theory of the real exponential field (arXiv:2603.08365)"
+    url: "https://arxiv.org/abs/2603.08365"
+  - label: "Wikipedia: Schanuel's conjecture"
+    url: "https://en.wikipedia.org/wiki/Schanuel%27s_conjecture"
+  - label: "Wikipedia: Four exponentials conjecture"
+    url: "https://en.wikipedia.org/wiki/Four_exponentials_conjecture"
+  - label: "Wikipedia: Tarski's exponential function problem"
+    url: "https://en.wikipedia.org/wiki/Tarski%27s_exponential_function_problem"
+timeline:
+  - date: "1873"
+    text: "Hermite proves that e is transcendental: it is not a root of any nonzero polynomial with rational coefficients."
+  - date: "1882"
+    text: "Lindemann proves that π is transcendental, which settles that a circle cannot be squared with ruler and compass. Weierstrass generalizes the result in 1885 (Lindemann–Weierstrass): exponentials of rationally independent algebraic numbers are algebraically independent."
+  - date: "1934"
+    text: "Gelfond and Schneider independently prove that a^b is transcendental when a is algebraic (not 0 or 1) and b is algebraic and irrational. This covers 2^√2 and e^π, but not 2^e, since e is not algebraic."
+  - date: "1960s"
+    text: "Baker proves that linear forms in logarithms of algebraic numbers are well behaved (transcendence of such sums), work that earned him the Fields Medal in 1970. In the same decade the six exponentials theorem is proved (credited to Siegel, Lang and Ramachandra), and Schanuel's conjecture appears in print in Lang's book Introduction to Transcendental Numbers (1966)."
+  - date: "1996"
+    text: "Nesterenko proves that π and e^π are algebraically independent. Macintyre and Wilkie show that the real case of Schanuel's conjecture would imply that the first-order theory of the real exponential field is decidable (Tarski's question); Wilkie proves the model completeness of that theory."
+  - date: "2026-03"
+    text: "Berarducci and Gallinaro (arXiv:2603.08365) give an axiomatisation of the real exponential field assuming Schanuel's conjecture and recover the Macintyre–Wilkie decidability result."
+  - date: "2026-12-12"
+    text: "OpenAI adds family 382 to openai/math: manuscripts claiming Schanuel's conjecture over the complex numbers (dated 2026-12-09) and the p-adic analogue for every prime, with the four exponentials conjecture, the algebraic independence of e and π, the odd zeta values and Zagier's dimension formula in the same family, and Lean comparator statements. Not peer reviewed, and no independent replay of this family is known to us."
+tags: ["transcendence", "Schanuel", "four exponentials", "e and pi", "Tarski", "Lean 4"]
+---
+import SchanuelViz from '../../components/viz/SchanuelViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
+import graph from '../../data/lean/schanuel.json';
+
+<div id="viz">
+<SchanuelViz client:visible />
+</div>
+
+<Levels>
+
+<Level id="eli5">
+Some numbers are easy to describe with whole-number equations. The square root of 2 is the answer to "what times itself is 2?". We call such numbers algebraic. Other numbers, like π and e, are not the answer to any equation like that, however long you make it. We call them transcendental. <SeeIt tab="ladder" preset="open" />
+
+Here is a strange gap in what we know. We know that π is transcendental, and that e is transcendental. But nobody has been able to prove that e + π is not a simple fraction. Nobody could prove it for e × π either. All anyone could show is that they cannot both be simple, because if they were, then e and π would be the answers to one small equation, and they are not.
+
+Schanuel's conjecture is a guess about how numbers and their exponentials behave. Take some numbers that do not simply relate to each other (no one is a fraction-multiple combination of the others). Now also take what you get when you raise e to each of them. The guess says that, among all those numbers together, at least as many as you started with are truly independent of each other: none can be built from the others with sums and products. In one line: a number and its exponential cannot both be tame.
+
+If the guess is true, a lot follows at once: e and π are independent, so e + π and e × π cannot be fractions, and many other strange numbers like e to the power e are transcendental too. <SeeIt tab="fourexp" preset="log23" /> It would also let a computer decide any true or false question you can write using adding, multiplying and the exponential function on real numbers, a question a famous logician, Tarski, asked long ago. <SeeIt tab="tarski" preset="tangent" />
+
+For about sixty years it was a guess. In December 2026 OpenAI posted a paper saying it is true, and a computer-checked version in Lean of the main statement. Other mathematicians have not yet checked it, and nobody outside OpenAI has re-run the Lean proof that we know of. So this is a big claim, and not a confirmed fact.
+</Level>
+
+<Level id="eli18">
+A complex number is algebraic if it is a root of a nonzero polynomial with rational coefficients, and transcendental otherwise. Several numbers are algebraically independent if no nonzero polynomial with rational coefficients vanishes at them together. The transcendence degree of a field $K$ over $\mathbb{Q}$ is the largest number of algebraically independent elements of $K$.
+
+Schanuel's conjecture: if $z_1,\dots,z_n \in \mathbb{C}$ are linearly independent over $\mathbb{Q}$, then the field $\mathbb{Q}(z_1,\dots,z_n,e^{z_1},\dots,e^{z_n})$ has transcendence degree at least $n$ over $\mathbb{Q}$. Counting the arguments as well as their exponentials is the point: one number, $z_1 = 1$, and its exponential $e$ already give the case $n = 1$, which says that $1$ or $e$ is transcendental, true because $e$ is.
+
+What was known before 2026:
+
+- Lindemann–Weierstrass (1882 and 1885): for algebraic, rationally independent $z_i$, the numbers $e^{z_i}$ are algebraically independent. This is Schanuel's conjecture for algebraic inputs only.
+- Gelfond–Schneider (1934): $a^b$ is transcendental for algebraic $a \ne 0,1$ and irrational algebraic $b$. So $e^\pi = (-1)^{-i}$ and $2^{\sqrt2}$ are transcendental.
+- Baker (late 1960s): a nonzero linear combination of logarithms of algebraic numbers, with algebraic coefficients, is transcendental when the logarithms are rationally independent.
+- The six exponentials theorem (Siegel, Lang, Ramachandra): if $x_1,x_2,x_3$ are rationally independent, and so are $y_1,y_2$, then at least one of the six numbers $e^{x_i y_j}$ is transcendental. The four exponentials conjecture asks for the same with two $x$'s and two $y$'s. <SeeIt tab="fourexp" preset="e" />
+- Nesterenko (1996): $\pi$ and $e^\pi$ are algebraically independent.
+- Open: whether $e + \pi$ or $e\pi$ is even irrational (DeepMind's formal-conjectures lists both as open), and whether $e$ and $\pi$ are algebraically independent. What was known is that they are not both algebraic: $e+\pi$ and $e\pi$ determine the quadratic $x^2-(e+\pi)x+e\pi$ with roots $e$ and $\pi$.
+
+What Schanuel would imply:
+
+- With the arguments $1$ and $i\pi$: $e$ and $\pi$ are algebraically independent, so $e+\pi$ and $e\pi$ are transcendental.
+- Five numbers, $e$, $\pi$, $\log\pi$, $e^\pi$ and $\pi^e$, are algebraically independent (Corollary 1.2 of the paper). <SeeIt tab="ladder" preset="claim" />
+- The four exponentials conjecture: if $x_1,x_2$ and $y_1,y_2$ are each rationally independent, some $e^{x_iy_j}$ is transcendental. Taking $x=(1,t)$, $y=(\ln 2,\ln 3)$ with $t$ irrational gives: $2^t$ or $3^t$ is transcendental.
+- Macintyre and Wilkie (1996): the real case of Schanuel implies that the first-order theory of $(\mathbb{R},<,+,\cdot,\exp)$ is decidable. Tarski had proved (published 1951) that the theory without $\exp$ is decidable and asked about the extension. <SeeIt tab="tarski" preset="none" />
+
+OpenAI's claim (family 382 of openai/math, posted 2026-12-12): a proof of the complex conjecture, written as $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(z,e^z) \ge \operatorname{rk}_{\mathbb{Q}} z$ for every tuple $z$, and of its $p$-adic analogue for every prime $p$ on the disk of convergence of the $p$-adic exponential. The manuscript says the method writes $z$ as the integral of $du/u$ along a path from $1$ to $e^z$ and uses arithmetic estimates for periods, from a theory of "arithmetic tensor geometry" developed with AI. The same family also claims: the algebraic independence of $\pi,\zeta(3),\zeta(5),\dots$ and Zagier's dimension formula for multiple zeta values (the overview page of the 2026 arithmetic results covers these in detail), the Mumford–Tate conjecture for abelian varieties, and the conjectures of Leopoldt and Gross–Kuz'min.
+
+Status: a lab claim. The Lean statements are comparator challenges that Lean proves; I read the statements, not the proofs. No independent replay of this family and no peer review are known.
+</Level>
+
+<Level id="tech">
+## Statement and equivalent forms
+
+For $z \in \mathbb{C}^n$ let $\operatorname{rk}_{\mathbb{Q}} z$ be the dimension of the $\mathbb{Q}$-span of its entries. The conjecture, in the form the paper proves (Theorem 1.1):
+$$\operatorname{trdeg}_{\mathbb{Q}}\, \mathbb{Q}(z_1,\dots,z_n,e^{z_1},\dots,e^{z_n}) \;\ge\; \operatorname{rk}_{\mathbb{Q}} z.$$
+For rationally independent $z_j$ the right side is $n$; the general case follows by choosing a rational basis of the entries. One variable is equivalent to Hermite–Lindemann (formal-conjectures proves that equivalence in Lean).
+
+## What was known
+
+- Lindemann–Weierstrass covers algebraic arguments. Gelfond–Schneider and Baker cover one or a linear family of logarithms of algebraic numbers.
+- Six exponentials (Siegel, Lang, Ramachandra): $x_1,x_2,x_3$ and $y_1,y_2$ each $\mathbb{Q}$-independent imply that one of the six $e^{x_iy_j}$ is transcendental. Four exponentials (and its strong form, in Waldschmidt's survey) remained open. The paper notes the conjecture is attributed to Schneider, Lang and Ramachandra.
+- Nesterenko (1996), via modular functions: $\pi$ and $e^\pi$ are algebraically independent.
+
+## Consequences in the manuscript
+
+1. Algebraic independence of $e$ and $\pi$ (arguments $1, i\pi$), and of $e,\pi,\log\pi,e^\pi,\pi^e$ (arguments $1, i\pi, \pi, \log\pi, e\log\pi$). Also $\pi,\log 2, 2^\pi$ and $e, e^e$.
+2. Logarithms of algebraic numbers: rationally independent logarithms of nonzero algebraic numbers are algebraically independent. Hence $\pi$ and the real logarithms of all primes are algebraically independent.
+3. The four exponentials conjecture and its strong form, by writing the determinant of the matrix $(x_iy_j)$ as zero and using a polynomial-identity argument. With $x=(1,t)$ and $y=(\ln2,\ln3)$: for irrational $t$, $2^t$ or $3^t$ is transcendental.
+4. Iterated exponentials and logarithms: with $E$ and $L$ the fields built by closing under exponentials and under logarithms, Cheng et al. deduce from Schanuel that $E$ and $L$ are linearly disjoint over $\mathbb{Q}$; the paper then gets $E \cap L = \mathbb{Q}$.
+5. Decidability of $(\mathbb{R},<,+,\cdot,\exp)$ by Macintyre–Wilkie, with the axiomatisation of Berarducci and Gallinaro (ordered field, definable completeness, $\exp' = \exp$, $\exp(0)=1$). The Lean scope note says decidability is not among the Lean statements.
+
+## Method, as described in the abstract and introduction
+
+The proof treats $z_j$ as $\int du/u$ along a path from $1$ to $e^{z_j}$ and uses arithmetic estimates for periods. For algebraic endpoints it uses the Galois action on 2-adic relative homology and a fixed-line test from the companion manuscript "Monodromy and algebraic relations among periods". For a transcendental endpoint it lets the endpoint vary on an algebraic variety and bounds orders of vanishing using an arithmetic orbit estimate. I read the abstract and introduction; I did not check the proof.
+
+## The p-adic version
+
+For $z_1,\dots,z_n$ in the open disk of convergence of $\exp_p$ and rationally independent, at least $n$ of the $2n$ numbers $z_i,\exp_p(z_i)$ are algebraically independent over $\mathbb{Q}$ (separate manuscript). For arbitrary tuples the transcendence degree is the sum of the rational rank and a local dimension of the exponential graph.
+
+## The rest of the family
+
+Family 382 also claims the algebraic independence of $\pi,\zeta(3),\zeta(5),\dots$ over $\overline{\mathbb{Q}}$, a basis of multiple zeta values indexed by words in 2 and 3 with Zagier's dimension formula, the Mumford–Tate conjecture for abelian varieties and 1-motives, and the conjectures of Leopoldt and Gross–Kuz'min. These are not analysed on this page; the overview page on OpenAI's December 2026 arithmetic results covers them.
+
+## Where the claim could fail
+
+The method is new and was developed with AI; the manuscripts build on several others of the same family. The comparator statements are the standard ones, which is the best protection against a statement mismatch, but I have not audited the proof files, and nobody independent has replayed this family.
+</Level>
+
+<Level id="lean">
+The Lean statements live in `lean/ComparatorChallenges/` in openai/math, with the scope note `lean/docs/382.md`. The challenge file `Schanuel.lean` states the conjecture in the standard form, with Mathlib's `Algebra.trdeg`, `IntermediateField.adjoin` and `LinearIndependent`:
+
+```lean
+theorem schanuel (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) :
+    n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) := by
+  sorry
+```
+
+The `sorry` is how comparator challenge files are written: the proof is in the OAI library (`OAI/NumberTheory/Transcendence/Schanuel.lean`, per `formalization.yaml`), and the comparator checks that the library proof has the same statement. DeepMind's formal-conjectures has the same statement as `Schanuel.schanuel_conjecture`, marked research open.
+
+What the scope note says Lean covers:
+
+- Schanuel's conjecture over $\mathbb{C}$ and, for every prime $p$, on the open disk of convergence of the $p$-adic exponential (`PadicSchanuel.lean`), plus the rank of the exponential differentials.
+- Algebraic independence of $e$ and $\pi$ (`AlgebraicIndependenceEPi.lean`: `AlgebraicIndependent ℚ ![e, π]`), of $e+\pi$ and $e\pi$ over the algebraic numbers, and of $e^\beta$ and $\pi$ for algebraic $\beta \ne 0$.
+- Transcendence of $e^e$ (`TranscendentalExpExp.lean`), of $2^e$ and of the nontrivial integer-power products of $e^e$ and $2^e$ (`ExponentialPowers.lean`).
+- The four exponentials conjecture, in its complex, strong complex and $p$-adic forms; `FourExponentials.lean` also states that for irrational real $t$, $2^t$ or $3^t$ is transcendental.
+- Algebraic independence of complex and $p$-adic logarithms, Leopoldt's and Gross–Kuz'min's formulas, the odd zeta values, Zagier's dimension formula, and approximation bounds for periods.
+
+What it does not cover, in the note's own words: the papers' general tensor bounds, the adelic comparison of Hodge filtrations, the monodromy theorem for period relations, the Mumford–Tate conjecture, the decidability of the real exponential field, Gross's leading-term formula and the local dimension formula for the $p$-adic exponential graph. So the decidability of Tarski's problem is claimed in the paper through the Macintyre–Wilkie theorem, not in Lean. DeepMind's formal-conjectures states Macintyre–Wilkie as solved (its Lean proof is a `sorry`) and Tarski's question as open.
+
+Independent check: none found. Sutherland's page of 2026-12-12 covers family 384 and 927 modules of the abc proof (family 383), with Lean kernel and lean4lean replays, and does not mention family 382. Our cert-machine snapshot has no Schanuel entry. I did not compile anything or list axioms myself.
+
+The map below shows the Mathlib notions the statement uses (gray), the Lean challenge statements (green), and what is outside Lean or unchecked (pink).
+
+<LeanGraph client:visible data={graph} />
+</Level>
+
+</Levels>

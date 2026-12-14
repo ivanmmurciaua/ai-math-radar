@@ -1,0 +1,318 @@
+---
+title: "The abc conjecture"
+short: "Add two numbers that share no factor. Is the sum always built from enough different primes to be big? Since 1985 nobody could prove that. On 12 December 2026 OpenAI posted a Lean proof, and an independent replay at MIT accepted it."
+kind: famous
+area: "Number theory / Diophantine"
+status: claimed
+verification: lean-verified
+breakRisk: 90
+riskNote: "Claimed 2026-12-12: OpenAI's Lean proof of abc passes Sutherland's independent replay and its statement matches DeepMind's. No peer review, no readable account, and DeepMind's file still says open."
+riskDetail: "OpenAI's family 383 (2026-12-12) claims the abc conjecture over the integers with an explicit constant, and over every number field. I label it lean-verified for the integer statement and keep the status at claimed, with the gauge at the 90 cap. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code) built the 1,189 modules of the abc proof, replayed every module with Lean's kernel and with lean4lean, and ran Comparator and several other checkers on the challenge files; ClassicalABC, EffectiveABC and SharpHigherABC pass every check, and all 11 theorems depend only on propext, Classical.choice and Quot.sound. I also compared the text of the ClassicalABC statement with google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ABC.lean): apart from comment layout and the namespace it is the same, so it is the standard statement. Why not 100: nobody has refereed the manuscript, there is no human-readable account that experts have checked, DeepMind's file still marks abc as research open when I read it on 2026-12-14, and Sutherland notes that the checks do not settle whether the statements say what the papers claim (I did the integer case by comparison). The fourth challenge of the family, MinimalFourTermException, fails lake comparator on an auxiliary proof term while eight other checks accept it; it is outside the abc statements. The number-field theorem is the Lean statement sharp_higher_abc, which passes; its constant depends on the field through degree and discriminant. Separately, Alpöge announced on X on 2026-12-07 results on abc, Szpiro, effective Roth and Mordell, and Vojta, obtained with Claude; only Lean statements ending in sorry are public, so I treat it as a separate, unverified claim. Mochizuki's inter-universal Teichmüller theory, published in 2021, is disputed and plays no role in the gauge."
+watchFor:
+  - inference: "OpenAI's integer abc is accepted by the community as a proof of the classical conjecture"
+    label: "DeepMind marks abc solved"
+    waitShort: "formal-conjectures: solved"
+    to: 100
+    because:
+      - text: "Sutherland's replay: the three integer and number-field challenges pass Comparator, nanoda, con-leche and Lean's kernels; 1,189 modules replayed."
+        url: "https://math.mit.edu/~drew/abc/"
+        stance: "for"
+        level: "A"
+      - text: "The ClassicalABC statement matches the one in google-deepmind/formal-conjectures, apart from comments and the namespace."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
+        stance: "for"
+        level: "A"
+      - text: "formal-conjectures still marks abc as research open (read 2026-12-14), and no refereed paper or human-readable account exists."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
+        stance: "against"
+        level: "B"
+    awaiting: "formal-conjectures marks abc solved with a proof link, or the Lean FRO and Mathlib Initiative certify it, or a refereed account appears"
+    then: "Gauge to 100 and status to solved"
+    variants: ["abc over the integers"]
+    variantTo:
+      "abc over the integers": 100
+variants:
+  - name: "abc over the integers"
+    usedIn: "ClassicalABC.lean, EffectiveABC.lean (openai/math family 383)"
+    security: "explicit K_ε, computable for rational ε"
+    status: "claimed"
+    risk: 90
+    note: "Lean statement matches DeepMind's; replayed by Sutherland; not peer reviewed, formal-conjectures still open."
+    source: "https://math.mit.edu/~drew/abc/"
+  - name: "abc over every fixed number field"
+    usedIn: "SharpHigherABC.lean (sharp_higher_abc), Theorem B of the paper"
+    security: "constant depends on degree and discriminant"
+    status: "claimed"
+    risk: 85
+    note: "Passes Sutherland's checks. Not in formal-conjectures; I did not audit the statement against an outside source."
+    source: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SharpHigherABC.lean"
+  - name: "Szpiro, effective Roth and Mordell"
+    usedIn: "Alpöge's X post of 2026-12-07"
+    security: "statements only"
+    status: "claimed"
+    risk: 50
+    note: "Only Lean statements ending in sorry are public; OpenAI's Comparator list does not include these."
+    source: "https://x.com/__alpoge__/status/2130080183470411888"
+  - name: "Mochizuki's IUT proof"
+    usedIn: "Publ. RIMS 57 (2021)"
+    security: "published, disputed"
+    status: "open"
+    risk: 15
+    note: "Regarded as incomplete by the mainstream per Wikipedia (2026); Scholze and Stix (2018) point to a gap."
+    source: "https://en.wikipedia.org/wiki/Abc_conjecture"
+year:
+  posed: 1985
+  solved: 2026
+solvers: ["OpenAI (internal model)"]
+leanGraph: abc
+sources:
+  - label: "openai/math, CONTENTS.md: family 383, Diophantine problems"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-383"
+  - label: "openai/math, lean/docs/383.md (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+  - label: "OpenAI, The abc conjecture (manuscript, 2026-12-11)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+  - label: "openai/math, ClassicalABC.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ClassicalABC.lean"
+  - label: "openai/math, EffectiveABC.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EffectiveABC.lean"
+  - label: "openai/math, SharpHigherABC.lean (comparator statement, abc over number fields)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SharpHigherABC.lean"
+  - label: "openai/math, history.md (entry of 2026-12-12)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "Andrew Sutherland (MIT), The abc conjecture: verification status"
+    url: "https://math.mit.edu/~drew/abc/"
+  - label: "Andrew Sutherland (MIT), the same replay for family 384 (counts the 927 further modules of the abc proof)"
+    url: "https://math.mit.edu/~drew/erh/"
+  - label: "google-deepmind/formal-conjectures: ABC.lean (abc marked research open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
+  - label: "Alpöge on X, 2026-12-07: abc over number fields, Szpiro, effective Roth and Mordell, Vojta, with Claude"
+    url: "https://x.com/__alpoge__/status/2130080183470411888"
+  - label: "Alpöge's 41 Lean statements (archive), described by Rubinstein and others"
+    url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/"
+  - label: "Abhishek Saha on X, 2026-12-14: the result treats algebraic integers, so it is more general"
+    url: "https://x.com/ObhishekSaha/status/2132363276314886195"
+  - label: "Scholze and Stix, Why abc is still a conjecture (2018)"
+    url: "http://www.kurims.kyoto-u.ac.jp/~motizuki/SS2018-08.pdf"
+  - label: "Mochizuki, Comments on the 2018-08 version of the Scholze-Stix manuscript"
+    url: "http://www.kurims.kyoto-u.ac.jp/~motizuki/Cmt2018-08.pdf"
+  - label: "Publications of the RIMS 57 (2021), issue 1: Mochizuki's inter-universal Teichmüller theory"
+    url: "https://www.ems-ph.org/journals/show_issue.php?issn=0034-5318&vol=57&iss=1"
+  - label: "Nature, Proof claimed for deep connection between primes (2012)"
+    url: "https://www.nature.com/news/proof-claimed-for-deep-connection-between-primes-1.11378"
+  - label: "Nature, Mathematical proof that rocked number theory will be published (2020)"
+    url: "https://doi.org/10.1038/d41586-020-00998-2"
+  - label: "Wikipedia: abc conjecture"
+    url: "https://en.wikipedia.org/wiki/Abc_conjecture"
+timeline:
+  - date: "1981-1984"
+    text: "Stothers (1981) and Mason (1984) prove the polynomial version: for coprime polynomials with f + g = h, the largest degree is at most the number of distinct roots of fgh minus one. It is the model for the integer conjecture."
+  - date: "1985"
+    text: "Oesterlé and Masser formulate the conjecture while discussing Szpiro's conjecture on the discriminant and conductor of elliptic curves."
+  - date: "1986"
+    text: "Stewart and Tijdeman prove the first effective bound: log c is at most a constant times rad(abc) to the 15th power."
+  - date: "1991"
+    text: "Stewart and Yu improve the bound to an exponent 2/3 + ε. Elkies shows that abc over number fields implies Mordell's conjecture, which Faltings had proved in 1983."
+  - date: "2001"
+    text: "Stewart and Yu reach log c below a constant times rad(abc)^(1/3) times (log rad(abc))^3, the best unconditional bound before 2026."
+  - date: "2012-08"
+    text: "Shinichi Mochizuki announces a proof by inter-universal Teichmüller theory (IUT)."
+  - date: "2018"
+    text: "Scholze and Stix visit Kyoto in March and write Why abc is still a conjecture, pointing to a gap in Corollary 3.12 of IUT part III. Mochizuki replies that they misunderstood the theory."
+  - date: "2021-03"
+    text: "The four IUT papers appear in Publications of the RIMS 57. As of 2026 the mainstream community still regards the proof as incomplete."
+  - date: "2026-12-07"
+    text: "Levent Alpöge posts on X that he and an unnamed colleague, using Claude heavily, obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta. Only Lean statements, each ending in sorry, are public."
+  - date: "2026-12-12"
+    text: "OpenAI adds family 383 to openai/math: three manuscripts, with a Lean formalization, proving abc with an explicit constant over the integers, abc over every number field, an effective truncated Vojta inequality, and effective Zilber–Pink. Andrew Sutherland posts a replay the same day: the abc challenges ClassicalABC, EffectiveABC and SharpHigherABC pass every check."
+  - date: "2026-12-14"
+    text: "Abhishek Saha remarks on X that the result covers algebraic integers, so it is more general than abc as normally stated for integers. DeepMind's formal-conjectures still lists abc as open."
+tags: ["abc conjecture", "radical", "Szpiro", "Diophantine", "Mochizuki", "Lean 4"]
+---
+import AbcViz from '../../components/viz/AbcViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
+import graph from '../../data/lean/abc.json';
+
+<div id="viz">
+<AbcViz client:visible />
+</div>
+
+<Levels>
+
+<Level id="eli5">
+
+Every whole number is built from prime numbers, like a Lego model from bricks. The number 128 is the brick 2 used seven times. The number 125 is the brick 5 used three times. The number 3 is one brick of its own.
+
+Now add: 3 + 125 = 128. <SeeIt tab="anatomy" preset="example" /> Look at all the different bricks that show up anywhere in the sum: 2, 3 and 5. Multiply them once each and you get 30. That number is called the radical. The answer 128 is much bigger than 30, because the brick 2 is used seven times and only counts once in the radical.
+
+That is unusual. Normally the bricks of a, b and c are all different, and their radical is much bigger than c. <SeeIt tab="explore" preset="typical" /> A radical that is smaller than c only happens when some brick is used again and again.
+
+Here is the surprise. Addition cares about size. Multiplication, the way you build numbers from bricks, cares about which bricks you use. The two almost never talk to each other. The abc conjecture says they do talk, a little: if you add two numbers with no brick in common, the answer cannot be much bigger than its radical, except for a short list of unlucky cases. Even 3 + 125 = 128 is one of them, and the list of such cases is thin. <SeeIt tab="explore" preset="search" />
+
+Since 1985 nobody could show this, although it would settle dozens of other questions. A Japanese mathematician, Shinichi Mochizuki, said in 2012 that he had a proof, using a theory so new that few people could follow it. Other top mathematicians did not accept it, and the disagreement is still open today.
+
+On 12 December 2026 OpenAI posted a new proof, written as a computer program in Lean, a language that checks every step. A professor at MIT, Andrew Sutherland, rebuilt that program on his own machine and had several checkers go through it. They accepted it. What is missing is a paper that people have read and refereed. So the best summary is: a very strong claim, checked by machines, not yet understood by people.
+
+</Level>
+
+<Level id="eli18">
+
+Write $\operatorname{rad}(n)$ for the product of the distinct primes dividing $n$, so $\operatorname{rad}(128) = 2$ and $\operatorname{rad}(30) = 30$. For coprime positive integers with $a + b = c$, the abc conjecture of Masser and Oesterlé (1985) says: for every real $\varepsilon > 0$ only finitely many triples have
+
+$$c > \operatorname{rad}(abc)^{1+\varepsilon}.$$
+
+An equivalent form: there is a constant $K_\varepsilon$ with $c \le K_\varepsilon \operatorname{rad}(abc)^{1+\varepsilon}$ for all coprime triples. The quality of a triple is $q = \log c / \log \operatorname{rad}(abc)$. Quality above 1 means the radical is smaller than $c$. <SeeIt tab="explore" preset="example" /> Infinitely many triples have $q > 1$, but the conjecture says only finitely many have $q > 1.01$, or $q > 1.0001$, and so on.
+
+The record is $q \approx 1.6299$, for $2 + 3^{10}\cdot 109 = 23^5$ (found by Eric Reyssat). <SeeIt tab="explore" preset="reyssat" /> The triple $3 + 125 = 128$ has $q \approx 1.4266$. A search over every coprime triple with $c \le 10^4$ finds only 121 triples with $q > 1$, and three above 1.4 (this page's search runs in your browser). <SeeIt tab="explore" preset="search" />
+
+Why the $\varepsilon$ is needed: for $m = 2^j$ the number $3^m - 1$ is divisible by $2^{j+2}$, and for $1 + (3^m - 1) = 3^m$ the ratio $c / \operatorname{rad}(abc)$ is at least $2^{j+1}/3$, which has no bound. <SeeIt tab="anatomy" preset="power" />
+
+## Why people care
+
+- Szpiro's conjecture. The question came from elliptic curves: the Frey–Hellegouarch curve $y^2 = x(x-a)(x+b)$ has discriminant $16(abc)^2$, and its conductor only records each prime of $abc$ once. A bound on the discriminant in terms of the conductor is an abc statement. The modified Szpiro conjecture is equivalent to abc.
+- Mordell's conjecture, proved by Faltings in 1983. Elkies (1991) showed that abc over number fields implies it.
+- Roth's theorem on approximating algebraic numbers (Bombieri), and an effective version of Siegel's theorem on integral points.
+- Fermat's Last Theorem for large exponents. Wiles proved all of it; abc would give it for $n \ge 6$ from an effective weak form.
+
+## What was known before December 2026
+
+The polynomial analogue is a theorem (Stothers 1981, Mason 1984). For integers the best proved results bound $\log c$ by a power of the radical: Stewart–Tijdeman (1986) $\operatorname{rad}(abc)^{15}$, Stewart–Yu (1991) exponent $2/3 + \varepsilon$, Stewart–Yu (2001) $\operatorname{rad}(abc)^{1/3}(\log \operatorname{rad}(abc))^3$. <SeeIt tab="proved" preset="ladder" /> Mochizuki's inter-universal Teichmüller theory (2012, published in PRIMS in 2021) claims a proof. Scholze and Stix (2018) point to a gap in one corollary, Mochizuki disagrees, and as of 2026 the mainstream regards it as incomplete.
+
+## What happened on 12 December 2026
+
+OpenAI's openai/math repository added family 383, with three manuscripts. The first, The abc conjecture, proves:
+
+- abc over the integers with an explicit constant: $c \le \max(\operatorname{tow}_6(10^{15} N),\ \operatorname{rad}(abc)^{1+\varepsilon})$ with $N = 1 + \lceil 1/\varepsilon \rceil$. The tower function is $\operatorname{tow}_0(t) = t$, $\operatorname{tow}_{j+1}(t) = 2^{\operatorname{tow}_j(t)}$. The constant is finite and absurdly large. <SeeIt tab="proved" preset="tower" />
+- For rational $\varepsilon$, the least possible $K_\varepsilon$ is computable.
+- abc over every fixed number field.
+
+The proof is formalized in Lean. Andrew Sutherland (MIT) rebuilt it the same day, replayed every module, and ran several independent checkers: the abc statements pass every check. The Lean statement of the integer conjecture is the same, up to comment layout, as the one in Google DeepMind's formal-conjectures. That makes this a strong claim. What it still lacks is a referee and a human account.
+
+Two more things belong here:
+
+- Five days earlier, on 7 December, Levent Alpöge posted on X that he and a colleague had obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta, with Claude. Only Lean statements are public, no proofs. OpenAI's manuscript says its work was done independently of that announcement and claims no priority.
+- Abhishek Saha remarked on X that the OpenAI result treats algebraic integers, so it is more general than abc as normally stated.
+
+</Level>
+
+<Level id="tech">
+
+## Statement and variants
+
+For coprime positive integers $a + b = c$ and $r = \operatorname{rad}(abc)$:
+
+- (Finiteness) for every $\varepsilon > 0$ the set of triples with $c > r^{1+\varepsilon}$ is finite.
+- (Constant) $c < K_\varepsilon\, r^{1+\varepsilon}$.
+- (Quality) the triples with $q = \log c / \log r > 1 + \varepsilon$ are finite.
+
+These are the three forms stated in the Lean challenge file. The sharper conjecture asks whether $\limsup q \le 1$. By the Frey–Hellegouarch curve $y^2 = x(x-a)(x+b)$, with discriminant $16(abc)^2$ and multiplicative reduction at the odd primes dividing $abc$, the conductor sees each prime once, which is why a bound of the minimal discriminant by a power of the conductor (Szpiro) is the same kind of statement.
+
+## The classical record
+
+- Mason–Stothers: for coprime polynomials $f + g = h$, not all constant, $\max(\deg f, \deg g, \deg h) \le (\text{number of distinct roots of } fgh) - 1$. Here the exponent is 1 with no loss, which is the model for the integer case.
+- Exponential bounds: $\log c \ll r^{15}$ (Stewart–Tijdeman 1986), $\log c \ll r^{2/3 + \varepsilon}$ (Stewart–Yu 1991), $\log c \ll r^{1/3} (\log r)^3$ (Stewart–Yu 2001), all by linear forms in logarithms. Pasten obtained $\log\log c \ll (\log r)/\log\log r$ for large $r$, as the OpenAI paper records. <SeeIt tab="proved" preset="ladder" />
+- Lower bounds: Stewart–Tijdeman showed infinitely many triples with $c > r \exp(k\sqrt{\log c}/\log\log c)$ for $k < 4$, improved to $6.068$ by van Frankenhuysen. So no bound of the form $c \le K r$ is possible.
+- The data: the highest known qualities are 1.6299 ($2 + 3^{10}\cdot 109 = 23^5$, Reyssat), 1.6260 ($11^2 + 3^2 5^6 7^3 = 2^{21}\cdot 23$, de Weger), 1.6235 ($19\cdot 1307 + 7\cdot 29^2 31^8 = 2^8 3^{22} 5^4$, Browkin and Brzezinski), 1.5808 ($283 + 5^{11} 13^2 = 2^8 3^8 17^3$). <SeeIt tab="anatomy" preset="record" />
+
+## The consequences, conditional on abc
+
+- Mordell (Elkies 1991, via a Belyi map: for a degree-$n$ map branched over $0, 1, \infty$, Riemann–Hurwitz gives $n - (2g-2)$ distinct points above the three values, and for $g \ge 2$ the margin beats any small $\varepsilon$).
+- Roth's theorem (Bombieri), an effective Siegel theorem for integral points (Surroca), the Erdős–Woods conjecture with finitely many exceptions (Langevin), a weak form of Hall's conjecture (Nitaj).
+- Fermat for large exponents; the Fermat–Catalan and Beal conjectures (finiteness); no Siegel zeros for quadratic characters given a uniform number-field abc (Granville–Stark).
+
+## Mochizuki's claim and the dispute
+
+Mochizuki announced a proof in August 2012 through inter-universal Teichmüller theory, four papers published in Publications of the RIMS 57 (2021), 3-723, with Mochizuki the journal's chief editor, who recused himself from handling the submission. In March 2018 Scholze and Stix visited Kyoto and wrote Why abc is still a conjecture, claiming that the argument of Corollary 3.12 of IUT part III has a gap that small modifications will not repair. Mochizuki's reply states that they misunderstood the theory. Wikipedia's neutral summary, as of 2026, is that the mainstream community regards the proof as incomplete. OpenAI's proof is independent of IUT.
+
+## The 2026 claim: what the papers say
+
+OpenAI's manuscript The abc conjecture (2026-12-11) has four results:
+
+- Theorem A (Effective abc): for $N = 1 + \lceil 1/\varepsilon \rceil$ and all coprime $a + b = c$, $c \le \max(\operatorname{tow}_6(10^{15}N),\ \operatorname{rad}(abc)^{1+\varepsilon})$. So $K_\varepsilon = \operatorname{tow}_6(10^{15} N)$ works, and for rational $\varepsilon$ the least $K_\varepsilon$ is computable. <SeeIt tab="proved" preset="tower" />
+- Theorem B (moving binary forms): for fixed $d \ge 1$, $r \ge 3$ and $\eta > 0$, every number field $K$ of degree at most $d$, squarefree binary form $F$ of degree $r$ and point $P$ off its zero divisor, $(r - 2 - \eta)\, h(P) \le N^{(1)}_K(F, P) + C_{d,r,\eta}(1 + h(F) + \delta_K)$, with $\delta_K = \log|\mathrm{Disc}\,K|/[K:\mathbb{Q}]$. With $F = XY(X+Y)$ this is abc over every fixed number field. The constant depends on the field through $d$ and $\delta_K$, and the paper does not claim effective constants here.
+- Theorem C (uniform heights on curves): the same shape with $(2g - 2 + \#D)/N$ in place of $r - 2$.
+- Theorem D (exceptional ranges): the number of dyadic height intervals $[2^{2^j}, 2^{2^{j+1}})$ holding a triple with $\log\operatorname{rad}(abc) \le (1-\eta)\log c$ is at most $\exp\exp\exp(C/\eta)$ with $C = 10^{12}$. The count alone cannot rule out a triple in a very distant interval; the effective Vojta inequality of the companion manuscript does that.
+
+The method rests on the effective truncated Vojta inequality of the second manuscript of the family, specialised to the line marked at $0, 1, \infty$ (the paper's Appendix A there). I did not read that manuscript, nor any proof past the introduction.
+
+The exponent is nearly sharp: exponent 1 with a fixed constant fails (the table in the second tab), and for $1 + (2^m - 1) = 2^m$ one has $\operatorname{rad}(abc) \le 2c$.
+
+## What the Lean formalization covers
+
+Per the scope note (docs/383.md) and the Comparator files: integer abc in the three forms (ClassicalABC), an explicit cutoff with the least multiplier attained below it and computed by primitive recursive functions for rational $\varepsilon$ (EffectiveABC), abc over every number field and a higher-dimensional version (SharpHigherABC), and a four-term exceptional-locus statement (MinimalFourTermException). The scope note lists no Comparator statement for Theorem D, and the explicit threshold in Lean is its own `cutoff`, not the paper's $\operatorname{tow}_6(10^{15}N)$ in that form.
+
+## Independent checks
+
+Andrew Sutherland's replay (math.mit.edu/~drew/abc, last updated 2026-12-12 21:39 UTC, checks run with Claude Code), at openai/math commit 0a7d702ba75d with Lean v4.34.1:
+
+- 1,189 modules, 248,201 lines of Lean on top of Mathlib; the sandboxed build had 0 errors. His ERH page counts 927 of these modules as further modules beyond those of the family 384 proof.
+- Every module accepted by Lean's kernel replay (leanchecker) and by lean4lean.
+- `#print axioms`: 11 of 11 theorems depend on exactly `propext`, `Classical.choice`, `Quot.sound`.
+- ClassicalABC, EffectiveABC and SharpHigherABC: every check passes, including lake comparator, standalone Comparator, nanoda, con-leche and con-ron.
+- MinimalFourTermException: lake comparator and the standalone Comparator reject it ("Const does not match between challenge and target"), because an auxiliary instance has a different proof term in challenge and solution; eight other checks accept it. Sutherland argues this cannot change what the theorems say.
+- His caveat: the statements checked are those in OpenAI's challenge files, and whether they say what the papers claim is a separate question. I compared the ClassicalABC text with google-deepmind/formal-conjectures: the same, up to comment layout and the namespace. DeepMind's file still tags abc as research open when read on 2026-12-14.
+
+## Alpöge's separate claim
+
+On 2026-12-07 Alpöge wrote on X that a couple of days after his proof of GRH an anonymous-for-now colleague and he obtained, heavily using Claude: abc (over number fields, uniform, optimal to first order, Szpiro, and more), effective Roth (subspace), effective Mordell (Shafarevich), and Vojta. His archive of 41 Lean files states these results; per the tracker's check each ends in `sorry`, so there are no proofs and no date for them. OpenAI's paper cites this announcement and says its work was conducted independently of any knowledge of those proofs. The two claims overlap on abc over number fields; this page's gauge rests on OpenAI's.
+
+## What is not established
+
+- No peer review and no human-readable account that experts have checked.
+- The number-field theorem has a field-dependent constant. Abhishek Saha remarked on X (2026-12-14) that the result treats algebraic integers and is more general than abc for integers; the post is a reply and I could not see the post it answers.
+- Szpiro, effective Roth and Mordell: claimed only by Alpöge, statements only. They are not in OpenAI's Comparator list for this result.
+- No Clay-type prize applies to abc.
+
+</Level>
+
+<Level id="lean">
+
+The radical, quality and the three forms of the conjecture are stated in the Comparator challenge file ClassicalABC.lean of openai/math family 383. The statements below are OpenAI's text, with the definitions of that file.
+
+```lean
+def radical (n : ℕ) : ℕ := n.primeFactors.prod id
+
+noncomputable def quality (a b c : ℕ) : ℝ :=
+  (c : ℝ).log / (radical <| a * b * c : ℝ).log
+
+theorem abc (ε : ℝ) (hε : 0 < ε) :
+    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧
+    a + b = c ∧ (radical <| a * b * c : ℝ)^(1 + ε) < c}.Finite
+```
+
+In the challenge files the proofs are `sorry` by design: the Comparator pattern keeps the statement in a trusted file and the proof in a separate solution that is compiled and compared against it. Google DeepMind's formal-conjectures holds the same statement, tagged `research open`.
+
+## The effective statements
+
+EffectiveABC.lean gives an explicit threshold for every real $\delta > 0$. With $\eta = \delta/(1 + 2\delta)$, the definitions chain: `wittLength η = 2 ^ ⌈64000 / η⌉`, `digitCount η = 2 ^ (wittLength η ^ 50)`, `heightThreshold η = 2 ^ (digitCount η ^ 3)` and `cutoff δ = 3 ^ heightThreshold η`.
+
+```lean
+theorem explicit_abc_bound (δ : ℝ) (hδ : 0 < δ) (a b c : ℕ)
+    (ha : 0 < a) (hb : 0 < b) (hadd : a + b = c) (hcop : Nat.Coprime a b) :
+    (c : ℝ) ≤ (cutoff δ : ℝ) * (radical (a * b * c) : ℝ) ^ (1 + δ)
+
+theorem optimal_multiplier (δ : ℝ) (hδ : 0 < δ) :
+    (cut δ).Finite ∧ 0 < optimum δ ∧ IsLeast (multipliers δ) (optimum δ) ∧
+      IsGreatest (ratio δ '' cut δ) (optimum δ)
+```
+
+For rational $\delta = p/q$, `primrec_maximizers` and `primrec_optimum` give primitive recursive functions that list every triple attaining the least multiplier and compute $K^q$ exactly and $K$ to any precision (`Primrec₂` is Mathlib's predicate for primitive recursive functions of two natural numbers). Nobody can run them: the cutoff is a tower of exponentials.
+
+## Number fields
+
+SharpHigherABC.lean states Theorem B for number fields $F \subseteq E$: for $n \ge 2$, $\varepsilon > 0$ and a bound $b$ on the degree of the field generated by the ratios of the coordinates over $F$, and for every sum $a_0 + \dots + a_n = 0$ with nonzero terms outside an exceptional hypersurface (empty when $n = 2$, the abc case), the height of the tuple is at most $(1+\varepsilon)$ times the logarithmic radical plus the relative ramification, plus a constant times a cost depending on the degree and discriminant of $F$.
+
+## What Sutherland checked
+
+Per his page (math.mit.edu/~drew/abc): the build of 1,189 modules, a kernel replay of each, a lean4lean replay of each, `#print axioms` for 11 theorems (all standard axioms), and for each of the challenges the comparison of the challenge export with the solution export by several independent tools. ClassicalABC, EffectiveABC and SharpHigherABC pass everything; MinimalFourTermException fails lake comparator on an auxiliary instance and passes eight other checks.
+
+In the map below, gray nodes are in Mathlib, blue ones are definitions, green ones are theorems from the Comparator files, and the pink ones mark what is missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>

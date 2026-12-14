@@ -1,0 +1,216 @@
+{
+  "title": "The abc conjecture: problem map",
+  "note": "Map of the Lean statements in openai/math family 383 (read from the Comparator challenge files ClassicalABC, EffectiveABC and SharpHigherABC and the scope note docs/383.md, not the proof files). The proof itself is about 1,189 modules and is not drawn here.",
+  "nodes": [
+    {
+      "id": "pf",
+      "label": "Nat.primeFactors",
+      "kind": "mathlib",
+      "plain": "Mathlib's finite set of the distinct prime divisors of a natural number. The radical is the product of this set.",
+      "ref": "Nat.primeFactors"
+    },
+    {
+      "id": "cop",
+      "label": "Nat.Coprime",
+      "kind": "mathlib",
+      "plain": "Mathlib's predicate that two natural numbers have greatest common divisor 1. The statements ask for a, b and c pairwise coprime, which for a + b = c is the same as a and b coprime.",
+      "ref": "Nat.Coprime"
+    },
+    {
+      "id": "fin",
+      "label": "Set.Finite",
+      "kind": "mathlib",
+      "plain": "Mathlib's predicate that a set is finite. The classical conjecture says that a set of triples is finite.",
+      "ref": "Set.Finite"
+    },
+    {
+      "id": "nf",
+      "label": "NumberField",
+      "kind": "mathlib",
+      "plain": "Mathlib's class for a field that is a finite extension of the rationals. The number-field version of abc is stated for fields of this kind, with NumberField.discr for the discriminant.",
+      "ref": "NumberField"
+    },
+    {
+      "id": "pr",
+      "label": "Primrec₂",
+      "kind": "mathlib",
+      "plain": "Mathlib's predicate that a function of two natural numbers is primitive recursive: computable by a program with only bounded loops. Used to say that the least constant K_ε can be computed.",
+      "ref": "Primrec₂"
+    },
+    {
+      "id": "rad",
+      "label": "radical",
+      "kind": "def",
+      "plain": "The radical of n: the product of its distinct prime factors, so rad(128) = 2 and rad(30) = 30. The same definition appears in OpenAI's files and in Google DeepMind's formal-conjectures.",
+      "lean": "def radical (n : ℕ) : ℕ := n.primeFactors.prod id",
+      "ref": "OAI.NumberTheory.ABC.radical"
+    },
+    {
+      "id": "qual",
+      "label": "quality",
+      "kind": "def",
+      "plain": "The quality q(a, b, c) = log c / log rad(abc), as a real number. A triple has quality above 1 exactly when the radical of abc is smaller than c.",
+      "lean": "noncomputable def quality (a b c : ℕ) : ℝ :=\n  (c : ℝ).log / (radical <| a * b * c : ℝ).log",
+      "ref": "OAI.NumberTheory.ABC.quality"
+    },
+    {
+      "id": "abc",
+      "label": "abc (integers)",
+      "kind": "main",
+      "plain": "The classical conjecture, in the statement of ClassicalABC.lean: for every real ε > 0 only finitely many coprime positive triples a + b = c have rad(abc)^(1+ε) < c. The text of the statement matches the one in Google DeepMind's formal-conjectures (where it is still marked open), apart from comment layout and the namespace. Not peer reviewed; Sutherland's replay accepts it.",
+      "lean": "theorem abc (ε : ℝ) (hε : 0 < ε) :\n    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧\n    a + b = c ∧ (radical <| a * b * c : ℝ)^(1 + ε) < c}.Finite",
+      "ref": "OAI.NumberTheory.ABC.abc"
+    },
+    {
+      "id": "kmul",
+      "label": "constant K_ε",
+      "kind": "theorem",
+      "plain": "The same conjecture as an inequality: there is a constant K depending on ε such that c < K · rad(abc)^(1+ε) for every coprime triple. Also in ClassicalABC.lean.",
+      "ref": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+    },
+    {
+      "id": "qvar",
+      "label": "quality version",
+      "kind": "theorem",
+      "plain": "The same conjecture in terms of quality: for every ε > 0 only finitely many coprime triples have quality above 1 + ε.",
+      "ref": "OAI.NumberTheory.ABC.abc.variants.quality"
+    },
+    {
+      "id": "cut",
+      "label": "cutoff δ",
+      "kind": "def",
+      "plain": "OpenAI's explicit threshold in EffectiveABC.lean: with η = δ/(1+2δ), cutoff δ = 3 raised to heightThreshold η, where heightThreshold η = 2^(digitCount^3), digitCount = 2^(wittLength^50) and wittLength = 2^⌈64000/η⌉. A tower of exponentials, far beyond anything computable in practice.",
+      "lean": "noncomputable def cutoff (δ : ℝ) : ℕ := 3 ^ heightThreshold (eta δ)",
+      "ref": "OAI.NumberTheory.ABC.Effective.cutoff"
+    },
+    {
+      "id": "expl",
+      "label": "explicit abc bound",
+      "kind": "theorem",
+      "plain": "For every real δ > 0 and every coprime triple a + b = c: c ≤ cutoff δ · rad(abc)^(1+δ). An explicit, computable constant. The paper's Theorem A gives the threshold in a different form, tow₆(10^15·N); the Lean statement uses the cutoff above.",
+      "lean": "theorem explicit_abc_bound (δ : ℝ) (hδ : 0 < δ) (a b c : ℕ)\n    (ha : 0 < a) (hb : 0 < b) (hadd : a + b = c) (hcop : Nat.Coprime a b) :\n    (c : ℝ) ≤ (cutoff δ : ℝ) * (radical (a * b * c) : ℝ) ^ (1 + δ)",
+      "ref": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound"
+    },
+    {
+      "id": "opt",
+      "label": "least multiplier",
+      "kind": "theorem",
+      "plain": "The set of triples with c below the cutoff is finite, and the least valid constant is the largest ratio c / rad(abc)^(1+δ) among them, so it is attained by an actual triple.",
+      "ref": "OAI.NumberTheory.ABC.Effective.optimal_multiplier"
+    },
+    {
+      "id": "prm",
+      "label": "primitive recursive",
+      "kind": "theorem",
+      "plain": "For rational δ = p/q, primitive recursive functions compute the cutoff, list every triple that attains the least constant, and compute the q-th power of that constant exactly and the constant itself to any precision. Nobody can run it in practice because the cutoff is astronomically large.",
+      "ref": "OAI.NumberTheory.ABC.Effective.primrec_maximizers"
+    },
+    {
+      "id": "shr",
+      "label": "abc over number fields",
+      "kind": "theorem",
+      "plain": "The Lean statement of SharpHigherABC.lean (Theorem B of the paper): for number fields F ⊆ E, sums a_0 + ... + a_n = 0 of elements of E whose ratios generate a field of bounded degree over F, the height of the tuple is at most (1+ε) times the logarithmic radical plus the relative ramification, plus a constant times a cost that depends on the degree and discriminant of F. The case of three terms is abc over number fields.",
+      "ref": "OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc"
+    },
+    {
+      "id": "four",
+      "label": "four-term exception",
+      "kind": "theorem",
+      "plain": "MinimalFourTermException.lean: for four terms the smallest closed exceptional set is computable. Sutherland reports that this one challenge is rejected by lake comparator because of a proof term of an auxiliary instance, while eight other checks accept it; the integer statements and SharpHigherABC pass every check."
+    },
+    {
+      "id": "szp",
+      "label": "Szpiro, Roth, Mordell",
+      "kind": "gap",
+      "plain": "Szpiro's conjecture and effective Roth and Mordell are claimed by Alpöge on X (2026-12-07). Only his statements are public (41 Lean files ending in sorry); none of them is in OpenAI's Comparator list for abc."
+    },
+    {
+      "id": "rev",
+      "label": "Peer review",
+      "kind": "gap",
+      "plain": "Missing: a refereed paper and a human-readable account that experts have checked. Lean checks that the proof is valid for the stated theorem, not that the statement means what the paper says; for the integer statement the text matches the formal-conjectures one."
+    }
+  ],
+  "edges": [
+    {
+      "from": "pf",
+      "to": "rad"
+    },
+    {
+      "from": "rad",
+      "to": "qual"
+    },
+    {
+      "from": "rad",
+      "to": "abc"
+    },
+    {
+      "from": "cop",
+      "to": "abc"
+    },
+    {
+      "from": "fin",
+      "to": "abc"
+    },
+    {
+      "from": "abc",
+      "to": "kmul"
+    },
+    {
+      "from": "qual",
+      "to": "qvar"
+    },
+    {
+      "from": "abc",
+      "to": "qvar"
+    },
+    {
+      "from": "rad",
+      "to": "cut"
+    },
+    {
+      "from": "cut",
+      "to": "expl"
+    },
+    {
+      "from": "cop",
+      "to": "expl"
+    },
+    {
+      "from": "expl",
+      "to": "opt"
+    },
+    {
+      "from": "opt",
+      "to": "prm"
+    },
+    {
+      "from": "pr",
+      "to": "prm"
+    },
+    {
+      "from": "nf",
+      "to": "shr"
+    },
+    {
+      "from": "nf",
+      "to": "four"
+    },
+    {
+      "from": "kmul",
+      "to": "szp"
+    },
+    {
+      "from": "shr",
+      "to": "szp"
+    },
+    {
+      "from": "abc",
+      "to": "rev"
+    },
+    {
+      "from": "shr",
+      "to": "rev"
+    }
+  ]
+}
