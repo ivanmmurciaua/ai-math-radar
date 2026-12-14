@@ -8,9 +8,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17488",
     "title": "Learning from Modular Bits with an Application to Post-Quantum Encryption",
-    "summary": "A single observation of $cx\\bmod p$ at a known nonzero input $x$ reveals the multiplier $c$ by division in the prime field $\\mathbb F_p$. Suppose we observe products at many inputs, but each observation reveals only one bit, always in the same prescribed position. Can we find a multiplier consistent with all the observed bits? The problem deciding whether such a multiplier exists is called…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Takhanov proves that recovering a multiplier from one fixed bit of many modular products is NP-hard under randomized reductions, and builds a new public-key scheme whose security reduces to worst-case GapSVP. A new construction, not an attack on LWE or ML-KEM.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a73d2fdadeae",
@@ -21,35 +21,31 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17581",
     "title": "Global unique solvability of the inhomogeneous Navier-Stokes-Vlasov-Fokker-Planck equations with bounded density",
-    "summary": "In this paper, we investigate the three-dimensional inhomogeneous incompressible Navier-Stokes-Vlasov-Fokker-Planck (NS-VFP) system with initial density $\\rho_0$ bounded above and bounded away from zero, allowing for discontinuities and large density variations. We establish the global existence and uniqueness of strong solutions around a global Maxwellian, provided that the initial velocity…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global strong solutions near equilibrium for a coupled fluid–kinetic model (Navier–Stokes with Vlasov–Fokker–Planck particles). Standard small-data well-posedness; says nothing about the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "789e8d285cec",
     "date": "2026-12-14",
-    "problems": [
-      "lattices"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17642",
     "title": "Cryptographic Characterization of Randomness Certification",
-    "summary": "Certifying randomness from a single quantum device requires a computational assumption: a classical device with unbounded computation can fix its coins in advance and pass every test that an honest quantum device passes. Existing protocols each rely on a specific assumption, such as the hardness of learning with errors, a conjecture about random circuits, or an idealized oracle. We ask which…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Characterizes which computational assumptions suffice to certify randomness from one quantum device; LWE appears only as one of several existing assumptions. No attack on lattice cryptography.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7bf343a59ca2",
     "date": "2026-12-14",
-    "problems": [
-      "unique-games"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17749",
     "title": "Approximability and Inapproximability of Minimum Cost Homomorphism",
-    "summary": "We investigate the approximability of the minimum-cost homomorphism problem to a fixed target graph $H$, denoted MinHOM($H$). For bipartite targets, we show that MinHOM($H$) admits a polynomial-time constant-factor approximation if $H$ is a co-circular-arc bigraph. For other bipartite targets, the problem is known to be inapproximable unless $\\mathrm{P}=\\mathrm{NP}$. We characterize…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Approximation algorithms and hardness for minimum-cost graph homomorphism to a fixed bipartite target. A classification result for one problem family, not about the Unique Games Conjecture itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5ee6df772684",
@@ -60,22 +56,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17764",
     "title": "Computing Dirichlet's primes: from Dirichlet's GRH to $N^{o(1)}$",
-    "summary": "Given an integer $N \\geqslant 2$ of binary bit-length $M := \\lfloor \\log_2 N \\rfloor + 1$ and an integer $1 \\leqslant k < N$ coprime to $N$, we study deterministic multitape Turing machine (MTM) algorithms for computing Dirichlet's least prime $p(N, k) \\equiv k \\pmod N$; as a classical baseline under the Generalized Riemann Hypothesis for Dirichlet $L$-functions (Dirichlet GRH), we analyze a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Analyses deterministic algorithms for finding the least prime in an arithmetic progression, with Dirichlet GRH as the classical baseline. An algorithms paper; it uses GRH rather than adding to it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "734416d77552",
     "date": "2026-12-14",
-    "problems": [
-      "ecdlp"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17780",
     "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
-    "summary": "Over the past few years, post-quantum cryptography has moved from a research agenda into a standardization reality, and the discussion has shifted from whether migration is necessary to how deployed systems will absorb it. Because the replacement signatures are larger by orders of magnitude, migrating TLS authentication is widely assumed to be expensive. But where does that expense actually fall,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An empirical measurement of where post-quantum signature overhead falls in TLS 1.3 handshakes (the arXiv copy of ePrint 2026/3300). Engineering for migration; no cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b05ad5c05c78",
@@ -86,22 +80,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17783",
     "title": "Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy",
-    "summary": "The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious candidate can even alter the statement it is checked against. Recently, Lean 4.35.0 added an outer validation layer (lake…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Bajpai and Rheinbach present QED_LEAF, a release gate for Lean 4 that guards the theorem statement, pins tool versions and allows only approved axioms; the Lean RH formalization (70,418 modules) passed it in 8 h 39 min, with the lean4lean and replay checks skipped as too slow at that size. Mild extra assurance for the RH page, not a full independent re-check.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3ab69da96534",
     "date": "2026-12-14",
-    "problems": [
-      "p-vs-np"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17939",
     "title": "An EPTAS for Comparing Clusterings with Prescribed Cluster Sizes",
-    "summary": "The number of pairs of points on which two clusterings disagree, the distance behind the Rand index, is determined by their contingency table. We study its minimum over all contingency tables with prescribed cluster sizes: the distance between two clusterings of which only the size profiles are known, and equivalently the edit distance between two unlabelled disjoint unions of cliques. The…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An EPTAS for the distance between clusterings with prescribed cluster sizes. Unrelated to P vs NP beyond ordinary NP-hardness context.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7d395b9e6f0d",
@@ -112,9 +104,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18061",
     "title": "A Computer-Assisted Existence Proof of Three-Dimensional Traveling Waves in Circular Hagen-Poiseuille Pipe Flow",
-    "summary": "We prove existence and local uniqueness (at fixed Re_P and phase condition) of five isolated smooth, non-laminar, strictly three-dimensional traveling waves of the unforced incompressible Navier-Stokes equations in a unit-radius Hagen-Poiseuille pipe at Re_P in {2048, 2112, 2176, 2240, 2304} (bulk Re_m in [1641.6, 1899.9]), exact wavenumber alpha = 39/16, and shift-reflect symmetry G = <R_3, S>…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A computer-assisted proof that five 3D traveling waves exist in pipe flow at specific Reynolds numbers. Rigorous numerics on exact Navier–Stokes solutions, but nothing on blow-up or global regularity.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5ebaf1809d16",
@@ -125,9 +117,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18132",
     "title": "Global well-posedness of classical solutions to the vacuum free boundary problem of the 3D degenerate compressible Navier-Stokes equations",
-    "summary": "In this paper, we establish the global-in-time well-posedness of classical solutions to the vacuum free boundary problem for the three-dimensional barotropic compressible Navier-Stokes equations with density-dependent viscosities proportional to $\\rho^\\delta$ ($\\delta>1$). The initial density $\\rho_0$ is sufficiently small, and the initial velocity $u_0$ is close to a velocity field generated by…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Global well-posedness for a vacuum free-boundary problem of compressible Navier–Stokes with density-dependent viscosity, for small data. Not the incompressible Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ccf9e6be139b",
@@ -138,22 +130,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18307",
     "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
-    "summary": "Commonly deployed elliptic curve signature schemes require a unique per-signature ephemeral secret, called a nonce, that must remain unpredictable to an attacker. Revealing or reusing a nonce directly exposes the private key, while partially predictable nonces or nonces with fixed bits can enable key recovery from only a few signatures. Standards warn of these dangers and prescribe randomness,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A scan of more than 10 billion ECDSA, Schnorr and EdDSA signatures found biased or reused nonces and recovered 410,566 private keys (about $6.6M, mostly 678 Bitcoin Taproot keys). An implementation failure (bad randomness), not progress on the discrete log problem itself.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5fb62b349df2",
     "date": "2026-12-14",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18666",
     "title": "Symmetries of non-local magic in the XY spin chain",
-    "summary": "Entanglement and magic are complementary quantum resources whose interplay can be characterized through non-local magic, the magic that cannot be removed by any local change of basis. Here we investigate the ground state of the XY spin chain using two measures of non-local magic: the min-relative entropy based on stabilizer fidelity and the stabilizer R\\'enyi entropy restricted to local fermionic…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A quantum-information study of non-local magic in the XY spin chain. Matched a keyword by accident.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e29ff9a1c01a",
@@ -164,22 +154,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18792",
     "title": "Study GRH via pNB (S'il vous pla\\^it)",
-    "summary": "First, we make a probabilistic generalization (pNB) of the Nyman-Beurling criterion for the Riemann hypothesis as flexible as possible, with random dilations and random targets. Second, we extend an original strategy of Balazard (2006) to the pNB framework, and ask whether a random model can make it work unconditionally.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A probabilistic generalisation of the Nyman–Beurling criterion and a question about whether a random model can make it work. An exploratory note; RH is already proved in Lean.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "21ac64247a5a",
     "date": "2026-12-14",
-    "problems": [
-      "twin-primes"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.17568",
     "title": "Gilbreath's conjecture for a sieved random set: Granville's model",
-    "summary": "Chase, Hunter and Tao proved that the analogue of Gilbreath's conjecture holds almost surely when the normalized prime gaps are replaced by independent geometric random variables (Cram\\'er's model), and left aside Granville's refinement of that model, in which integers with a small prime factor are discarded before the random selection. In Granville's model the gaps are neither independent nor…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shows a Gilbreath-type property holds almost surely in Granville's random model of the primes. A random-model result about iterated prime gaps, not about twin primes.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "77495f97c87a",
@@ -190,9 +178,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.18066",
     "title": "Gleaner: A Searchable Catalogue of What a Large AI-Written Proof Leaves Behind",
-    "summary": "Artificial intelligence (AI) systems can now produce mathematical proofs millions of lines long, consuming substantial computational resources and energy. When the knowledge generated along the way remains inaccessible, future research risks wasting energy by repeating work that has already been done. The proof of the Riemann Hypothesis released in November 2026, written as code that the program…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Shen, Shi and Gan catalogue more than 81,000 of the roughly 825,000 theorems in the 17.4-million-line Lean proof of the Riemann Hypothesis so others can search and reuse them. Useful tooling; it neither questions nor adds to the proof.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b00a1001104b",
@@ -203,22 +191,20 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2401.11589",
     "title": "Uniform bounds for the density in Artin's conjecture on primitive roots",
-    "summary": "We consider Artin's conjecture on primitive roots over a number field $K$, studying the reductions of an algebraic number $\\alpha\\in K^\\times$. Under the Generalised Riemann Hypothesis, there is a density $\\mathrm{dens}(\\alpha)$ counting the proportion of the primes of $K$ for which $\\alpha$ is a primitive root. This density $\\mathrm{dens}(\\alpha)$ is a rational multiple of an Artin constant…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Uniform bounds for the density in Artin's primitive root conjecture over number fields, under GRH (a revised 2024 preprint). Uses GRH; nothing new for the RH page.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bb259c8d3d15",
     "date": "2026-12-14",
-    "problems": [
-      "riemann"
-    ],
+    "problems": [],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2602.17007",
     "title": "The Parabolic Mellin Transform: Dirichlet Series and Functional Equations",
-    "summary": "We study Hankel's loop integral for the Mellin transform on the parabolas $C_\\sigma=\\{(\\sigma+it)^2:t\\in\\mathbb{R}\\}$, $\\sigma>0$, which we call the Parabolic Mellin Transform. For the Gaussian kernel it is Bourguet's integral for the reciprocal Gamma function. For kernels that are Laplace transforms of measures, the transform is a Gamma factor times a Mellin transform of the measure, which…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A Mellin transform along parabolas and the functional equations it yields for Dirichlet series. Analytic machinery, no bearing on the zeros.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6cc2e1b611ea",
@@ -229,9 +215,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.03386",
     "title": "Mathematical study of a new Navier-Stokes-alpha model with nonlinear filter equation - Regularity theory and refined time asymptotics",
-    "summary": "This article is devoted to the mathematical analysis of a new Navier--Stokes-$\\alpha$ model involving a nonlinear filter equation. The resulting model is governed by a doubly nonlinear parabolic--elliptic coupled system. In our previous work [M.~F.~Cortez and O.~Jarr\\'in, \\emph{Mathematical study of a new Navier--Stokes-alpha model with nonlinear filter equation -- Part I}, J. Math. Fluid Mech.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Regularity and long-time behaviour of a Navier–Stokes-alpha model with a nonlinear filter. A regularised model, not the Clay problem.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ed2b8b4fec61",
@@ -242,9 +228,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2610.15291",
     "title": "Amplified moments and a refinement of the quasi-Riemann hypothesis",
-    "summary": "Recently, OpenAI announced a uniform $7/8$ zero-free half-plane for finite-order Hecke $L$-functions over $\\mathbb{Q}(\\sqrt{-3})$, together with its transfer to Dirichlet $L$-functions. Assuming the analytic inputs of that work, we improve the boundary from $7/8=0.875$ to $8748867/10000000=0.8748867$ for the same families. The improvement combines a relaxed direct estimate with an amplified first…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Sang, Zhou and He (v3, 2026-12-11) improve OpenAI's 7/8 zero-free half-plane for Hecke L-functions over Q(√-3) to 0.8748867, assuming that work's analytic inputs. Manuscript only, and superseded in importance by the Lean proof of RH and GRH.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "210dc4155f51",
@@ -290,15 +276,15 @@
     "id": "13fa339b7d5d",
     "date": "2026-12-13",
     "problems": [
-      "twin-primes",
-      "goldbach"
+      "goldbach",
+      "twin-primes"
     ],
     "source": "inbox",
     "url": "https://github.com/primitiveprime/TwinGoldFqt",
     "title": "GitHub - primitiveprime/TwinGoldFqt",
-    "summary": "From Grok's X scan, post checked (Jared Duker Lichtman, Stanford, 2026-12-13): \"a 6-page proof [of] the Goldbach and twin prime conjectures over F_q[t]\" (polynomial rings over finite fields, not the integers), a short new route to the 2022 Sawin–Shusterman result according to the scan, developed with GPT. Function-field analogue: context for both pages, no gauge move. SERIOUS (repo linked by the author); check the repo and whether a paper is out.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Jared Duker Lichtman posted (on X, 2026-12-13) a short alternative proof of the twin prime and Goldbach conjectures over F_q[t], developed with GPT; the repository holds a 6-page PDF and no Lean. The polynomial-ring analogue was already proved by Sawin and Shusterman, and nothing transfers to the integers, so no gauge move.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "e66dba8944dd",
@@ -310,9 +296,9 @@
     "source": "x",
     "url": "https://x.com/real_or_random/status/2131880626420629772",
     "title": "Post on X by @real_or_random",
-    "summary": "From Grok's X scan, post checked (Tim Ruffing, cryptographer, 2026-12-12): \"I'm not aware of any indication that the BN254 break is related to the attack disclosed to the US gov. BN254 was broken in public\" (cites ePrint 2026/2831 and the CurveSmash BN254 GT-DLP results): \"a different story happening at the same time\". Expert reaction, level C: evidence against linking BN254 to the labs' undisclosed finding (relevant to the ECDLP and pairings watchFor entries).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Cryptographer Tim Ruffing says (2026-12-12) he sees no sign that the public BN254 break (ePrint 2026/2831, CurveSmash results) is related to the attack the labs disclosed to the US government: \"a different story\". Expert opinion (level C); added as evidence to the BN254 entries on the ECDLP and pairings pages. The X post could not be opened by the agent; the text is the owner's quote.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "ebe8456d88c8",
@@ -321,9 +307,9 @@
     "source": "inbox",
     "url": "https://fourweekmba.com/ai-deepmind-paper-claims-proof-of-a-42-year-old-prediction/",
     "title": "Checking your browser...",
-    "summary": "From Grok's X scan (post by @mossyish checked: photo only): Google DeepMind's Carlo Pagano, with an internal Gemini 4 agent system, claims a proof of the Cohen–Lenstra 5-torsion conjecture (average 5-torsion in class groups of imaginary quadratic fields is 2), a 191-page preprint dated 2026-12-03, plus a 3-torsion second-moment bound; Lean 4 formalization said to be pushed, with zero custom axioms. I found no primary repository or arXiv id (secondary coverage only); find the DeepMind source before rating. Not watched; candidate for the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Secondary coverage says Carlo Pagano (Google DeepMind) claims the Cohen–Lenstra 5-torsion average with a 191-page paper in the google-deepmind/superhuman repository (2026-12-03), Lean said to come later. No primary source could be opened and it is not a watched problem; kept for the owner to decide on the watch list.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1c8d97410374",
@@ -373,9 +359,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3344",
     "title": "FastPOKÉ-4D: Efficient and Secure Public-Key Encryption via Four-Dimensional Isogenies",
-    "summary": "POKÉ, introduced by Basso and Maino at Eurocrypt 2025, is one of the fastest isogeny-based public-key encryption protocols based on a SIDH-like structure and higher-dimensional representations. Basso and Maino also suggested a four-dimensional variant, POKÉ-4D, which has recently attracted attention because of its distinctive security properties. In particular, Moriya observed that the extraction…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "FastPOKÉ-4D, a faster variant of the four-dimensional isogeny encryption scheme POKÉ-4D. A construction, not an attack (the ePrint page refused our client; rated from the abstract opening).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c215e1f459fd",
@@ -386,9 +372,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3346",
     "title": "Gordias: A Verifiable Delay Function from Richelot Isogeny Chains",
-    "summary": "A verifiable delay function (VDF) [Boneh et al., CRYPTO 2018] takes a given number of sequential steps to evaluate, and the outcome can be efficiently verified without any secret information. A natural way to achieve this is via some succinct proof of the evaluation. [De Feo et al., ASIACRYPT 2019] remove the proof by choosing a function whose correctness is an algebraic identity on elliptic…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Gordias, a verifiable delay function built on chains of Richelot (genus-2) isogenies. A new construction; no impact on isogeny security.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a4e75907bd25",
@@ -399,9 +385,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3342",
     "title": "Bounded Gaps Between Primes: An Upper Bound of 168",
-    "summary": "Let $p_n$ be the $n$th prime and set $H_1:=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$. Zhang [Zha14] proved $H_1<7\\times 10^7$. Polymath8a [Pol14a] proved $H_1\\le4680$. Maynard [May15] proved $H_1\\le600$. Polymath8b [Pol14b] proved $H_1\\le246$. Stadlmann [Sta26] proved $H_1\\le240$. Song and Yue [SY26a] proved $H_1\\le236$. Axiom [CHL+26] reported $H_1\\le212$. OpenAI [Ope26] reported $H_1\\le186$. Sharifi…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Claims that infinitely many prime gaps are at most 168, below OpenAI's 186 and Song and Yue's 176; IACR's news listing attributes it to Song and Yue. Manuscript only, and the same sieve route that cannot reach 2, so no gauge move; added to the twin primes timeline.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "dbdd6e1ebb44",
@@ -460,9 +446,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3334",
     "title": "Credential-Authorized Transparency Dictionaries from Native ECDSA P-384 Folding",
-    "summary": "Transparency dictionaries publish security-critical bindings, usually from identifiers to public keys. Messaging services, for example, use them to advertise the end-to-end encryption public keys bound to user phone numbers. Recent constructions succinctly prove lookup correctness and consistency across dictionary states. Yet a malicious operator can bind an identifier to a key of its choice,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Transparency dictionaries with native ECDSA P-384 verification inside a folding proof system. A construction using P-384, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "68ec58aac220",
@@ -761,15 +747,26 @@
   {
     "id": "926fb317b86e",
     "date": "2026-12-11",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3311",
     "title": "Efficient Publicly Verifiable Multi-Exponentiation for Outsourcing Cryptographic Computation to Untrusted Helpers",
-    "summary": "Multi-exponentiation over finite cyclic group elements is a fundamental operation in many cryptographic systems based on the discrete logarithm setting. It underpins a wide range of applications, including commitments (e.g., Pedersen commitments), digital signatures (e.g., BBS signatures), zero-knowledge proofs (e.g., Bulletproofs), and anonymous credential systems. However, computing…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A publicly verifiable way to outsource multi-exponentiation to untrusted helpers. Efficiency work, no cryptanalysis of pairings.",
+    "signal": "noise",
+    "addedBy": "claude"
+  },
+  {
+    "id": "0b256c1f1149",
+    "date": "2026-12-10",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions",
+    "title": "Cointelegraph, citing the NYT: Anthropic's elliptic-curve attack could cost hundreds of millions to billions",
+    "summary": "Press relaying the New York Times: at a meeting with internet companies and agencies, Anthropic researchers reportedly put the cost of their elliptic-curve attack at hundreds of millions to billions of dollars, with no quantum computer needed; no curve named. Level D; added as evidence to the ECDLP \"faster than square root\" entry. Missed by the tracker; found on 2026-12-14.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "aef6b3cb951b",
@@ -1065,15 +1062,13 @@
   {
     "id": "28f5fbe9626b",
     "date": "2026-12-10",
-    "problems": [
-      "ecdlp"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3300",
     "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
-    "summary": "Over the past few years, post-quantum cryptography has moved from a research agenda into a standardization reality, and the discussion has shifted from whether migration is necessary to how deployed systems will absorb it. Because the replacement signatures are larger by orders of magnitude, migrating TLS authentication is widely assumed to be expensive. But where does that expense actually fall,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An empirical measurement of where post-quantum signature overhead falls in TLS 1.3 handshakes. Engineering for migration; no cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3fe6fad14f5f",
@@ -1084,9 +1079,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3293",
     "title": "SQIsignTriangle: Isogeny-based Signatures via Modular Degree Challenges",
-    "summary": "SQIsign is a prominent signature scheme in isogeny-based cryptography. We propose a variant, SQIsignTriangle, in which the verifier's challenge specifies a prime divisor of the degree of the response isogeny from the public-key curve to the commitment curve. Our response algorithm takes a connecting quaternion ideal and the challenge prime $c$ as input. It searches for an equivalent ideal of norm…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "SQIsignTriangle, a SQIsign variant whose challenge is a prime dividing the response isogeny's degree. A new signature design, not an attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9e3e05c57ffe",
