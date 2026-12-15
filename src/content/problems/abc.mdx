@@ -6,8 +6,8 @@ area: "Number theory / Diophantine"
 status: claimed
 verification: lean-verified
 breakRisk: 90
-riskNote: "Claimed 2026-12-12: OpenAI's Lean proof of abc passes Sutherland's independent replay and its statement matches DeepMind's. No peer review, no readable account, and DeepMind's file still says open."
-riskDetail: "OpenAI's family 383 (2026-12-12) claims the abc conjecture over the integers with an explicit constant, and over every number field. I label it lean-verified for the integer statement and keep the status at claimed, with the gauge at the 90 cap. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code) built the 1,189 modules of the abc proof, replayed every module with Lean's kernel and with lean4lean, and ran Comparator and several other checkers on the challenge files; ClassicalABC, EffectiveABC and SharpHigherABC pass every check, and all 11 theorems depend only on propext, Classical.choice and Quot.sound. I also compared the text of the ClassicalABC statement with google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ABC.lean): apart from comment layout and the namespace it is the same, so it is the standard statement. Why not 100: nobody has refereed the manuscript, there is no human-readable account that experts have checked, DeepMind's file still marks abc as research open when I read it on 2026-12-14, and Sutherland notes that the checks do not settle whether the statements say what the papers claim (I did the integer case by comparison). The fourth challenge of the family, MinimalFourTermException, fails lake comparator on an auxiliary proof term while eight other checks accept it; it is outside the abc statements. The number-field theorem is the Lean statement sharp_higher_abc, which passes; its constant depends on the field through degree and discriminant. Separately, Alpöge announced on X on 2026-12-07 results on abc, Szpiro, effective Roth and Mordell, and Vojta, obtained with Claude; only Lean statements ending in sorry are public, so I treat it as a separate, unverified claim. Mochizuki's inter-universal Teichmüller theory, published in 2021, is disputed and plays no role in the gauge."
+riskNote: "Updated 2026-12-15: two independent Lean proofs of abc (OpenAI 12 Dec, Alpöge 14 Dec) pass Sutherland's replays. Still no referee, no readable account, and DeepMind's file says open, so 90."
+riskDetail: "OpenAI's family 383 (2026-12-12) claims the abc conjecture over the integers with an explicit constant, and over every number field. I label it lean-verified for the integer statement and keep the status at claimed, with the gauge at the 90 cap. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code) built the 1,189 modules of the abc proof, replayed every module with Lean's kernel and with lean4lean, and ran Comparator and several other checkers on the challenge files; ClassicalABC, EffectiveABC and SharpHigherABC pass every check, and all 11 theorems depend only on propext, Classical.choice and Quot.sound. I also compared the text of the ClassicalABC statement with google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ABC.lean): apart from comment layout and the namespace it is the same, so it is the standard statement. Why not 100: nobody has refereed the manuscript, there is no human-readable account that experts have checked, DeepMind's file still marks abc as research open when I read it on 2026-12-14, and Sutherland notes that the checks do not settle whether the statements say what the papers claim (I did the integer case by comparison). The fourth challenge of the family, MinimalFourTermException, fails lake comparator on an auxiliary proof term while eight other checks accept it; it is outside the abc statements. The number-field theorem is the Lean statement sharp_higher_abc, which passes; its constant depends on the field through degree and discriminant. Separately, Alpöge announced on X on 2026-12-07 results on abc, Szpiro, effective Roth and Mordell, and Vojta, obtained with Claude; only Lean statements ending in sorry are public, so I treated it as a separate, unverified claim. Update 2026-12-15: Sutherland's page math.mit.edu/~drew/alpoge-anon-claude (last updated 2026-12-14) reports that Alpöge sent him Lean proofs of all 41 statements on 2026-12-12 (15 projects, 100,327 modules) and that all 41 pass every finished check (Lean's kernel, lean4lean, nanoda, con-leche, Comparator; only the three standard axioms; some checkers hit resource limits without rejecting). Among them are AbcInequalityFields, AbcInequalityRationals, AbcInequalityRelative, Szpiro, effective Roth and effective Mordell. That is a second, independent Lean route to abc, which raises the number-field and Szpiro variants. It does not move the page gauge: the 90 is held by the watchFor entry, which waits for formal-conjectures, a certifying body or a refereed account, and none has arrived; Alpöge's statements have no manuscript and I have not compared them with DeepMind's ABC.lean. Mochizuki's inter-universal Teichmüller theory, published in 2021, is disputed and plays no role in the gauge."
 watchFor:
   - inference: "OpenAI's integer abc is accepted by the community as a proof of the classical conjecture"
     label: "DeepMind marks abc solved"
@@ -26,6 +26,11 @@ watchFor:
         url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
         stance: "against"
         level: "B"
+      - text: "Sutherland: Alpöge's Lean proofs of all 41 statements, abc over Q and number fields included, pass every finished check (2026-12-14). A second, independent route; no manuscript."
+        url: "https://math.mit.edu/~drew/alpoge-anon-claude/"
+        stance: "for"
+        level: "A"
+        indirect: true
     awaiting: "formal-conjectures marks abc solved with a proof link, or the Lean FRO and Mathlib Initiative certify it, or a refereed account appears"
     then: "Gauge to 100 and status to solved"
     variants: ["abc over the integers"]
@@ -43,16 +48,16 @@ variants:
     usedIn: "SharpHigherABC.lean (sharp_higher_abc), Theorem B of the paper"
     security: "constant depends on degree and discriminant"
     status: "claimed"
-    risk: 85
-    note: "Passes Sutherland's checks. Not in formal-conjectures; I did not audit the statement against an outside source."
+    risk: 90
+    note: "Two independent Lean proofs pass Sutherland's checks: OpenAI's sharp_higher_abc and Alpöge's AbcInequalityFields (2026-12-14). Not in formal-conjectures; statements not audited by me."
     source: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SharpHigherABC.lean"
   - name: "Szpiro, effective Roth and Mordell"
     usedIn: "Alpöge's X post of 2026-12-07"
-    security: "statements only"
+    security: "Lean proofs, replayed; no manuscript"
     status: "claimed"
-    risk: 50
-    note: "Only Lean statements ending in sorry are public; OpenAI's Comparator list does not include these."
-    source: "https://x.com/__alpoge__/status/2130080183470411888"
+    risk: 80
+    note: "Statements posted 2026-12-07; Sutherland verified the Lean proofs on 2026-12-14 (Szpiro, effective Roth, effective Mordell all pass). No paper, statements not audited against the literature."
+    source: "https://math.mit.edu/~drew/alpoge-anon-claude/"
   - name: "Mochizuki's IUT proof"
     usedIn: "Publ. RIMS 57 (2021)"
     security: "published, disputed"
@@ -88,6 +93,10 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
   - label: "Alpöge on X, 2026-12-07: abc over number fields, Szpiro, effective Roth and Mordell, Vojta, with Claude"
     url: "https://x.com/__alpoge__/status/2130080183470411888"
+  - label: "Andrew Sutherland (MIT), Verification of the Alpöge–Anonymous–Claude Lean proofs (41 statements, 2026-12-14)"
+    url: "https://math.mit.edu/~drew/alpoge-anon-claude/"
+  - label: "Scientific American (Joseph Howlett, 2026-12-14), Anthropic's game-changing math results verified by independent mathematician"
+    url: "https://www.scientificamerican.com/article/anthropics-game-changing-math-results-verified-by-independent-mathematician/"
   - label: "Alpöge's 41 Lean statements (archive), described by Rubinstein and others"
     url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/"
   - label: "Abhishek Saha on X, 2026-12-14: the result treats algebraic integers, so it is more general"
@@ -127,6 +136,8 @@ timeline:
     text: "OpenAI adds family 383 to openai/math: three manuscripts, with a Lean formalization, proving abc with an explicit constant over the integers, abc over every number field, an effective truncated Vojta inequality, and effective Zilber–Pink. Andrew Sutherland posts a replay the same day: the abc challenges ClassicalABC, EffectiveABC and SharpHigherABC pass every check."
   - date: "2026-12-14"
     text: "Abhishek Saha remarks on X that the result covers algebraic integers, so it is more general than abc as normally stated for integers. DeepMind's formal-conjectures still lists abc as open."
+  - date: "2026-12-14"
+    text: "Andrew Sutherland reports that the Lean proofs of all 41 of Alpöge's statements, sent to him on 12 December, pass every finished check, among them abc over the rationals and over number fields, Szpiro and effective Mordell. A second, independent Lean route to abc; no manuscript yet."
 tags: ["abc conjecture", "radical", "Szpiro", "Diophantine", "Mochizuki", "Lean 4"]
 ---
 import AbcViz from '../../components/viz/AbcViz.tsx';
@@ -193,7 +204,7 @@ The proof is formalized in Lean. Andrew Sutherland (MIT) rebuilt it the same day
 
 Two more things belong here:
 
-- Five days earlier, on 7 December, Levent Alpöge posted on X that he and a colleague had obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta, with Claude. Only Lean statements are public, no proofs. OpenAI's manuscript says its work was done independently of that announcement and claims no priority.
+- Five days earlier, on 7 December, Levent Alpöge posted on X that he and a colleague had obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta, with Claude, posting only Lean statements. On 14 December Andrew Sutherland reported that the Lean proofs Alpöge sent him for all 41 statements pass every finished check. So there are now two independent Lean proofs of abc; Alpöge's has no paper yet, and Sutherland leaves open whether the statements say what is intended. OpenAI's manuscript says its work was done independently of Alpöge's announcement and claims no priority.
 - Abhishek Saha remarked on X that the OpenAI result treats algebraic integers, so it is more general than abc as normally stated.
 
 </Level>
@@ -257,13 +268,15 @@ Andrew Sutherland's replay (math.mit.edu/~drew/abc, last updated 2026-12-12 21:3
 
 ## Alpöge's separate claim
 
-On 2026-12-07 Alpöge wrote on X that a couple of days after his proof of GRH an anonymous-for-now colleague and he obtained, heavily using Claude: abc (over number fields, uniform, optimal to first order, Szpiro, and more), effective Roth (subspace), effective Mordell (Shafarevich), and Vojta. His archive of 41 Lean files states these results; per the tracker's check each ends in `sorry`, so there are no proofs and no date for them. OpenAI's paper cites this announcement and says its work was conducted independently of any knowledge of those proofs. The two claims overlap on abc over number fields; this page's gauge rests on OpenAI's.
+On 2026-12-07 Alpöge wrote on X that a couple of days after his proof of GRH an anonymous-for-now colleague and he obtained, heavily using Claude: abc (over number fields, uniform, optimal to first order, Szpiro, and more), effective Roth (subspace), effective Mordell (Shafarevich), and Vojta. His archive of 41 Lean files states these results; per the tracker's check each ends in `sorry`, so at first there were no proofs and no date for them. OpenAI's paper cites this announcement and says its work was conducted independently of any knowledge of those proofs.
+
+Update, 2026-12-14: Andrew Sutherland's page "Verification of the Alpöge–Anonymous–Claude Lean proofs" (math.mit.edu/~drew/alpoge-anon-claude, last updated 2026-12-14 16:28 UTC) reports that Alpöge sent him 15 Lean projects on 12 December (100,327 modules, 14,577,554 lines on top of Mathlib) and that all 41 published statements are proved: "41 of 41 statements pass every check that has finished, none fails a check". The checks are Lean's kernel and lean4lean on the whole closure, plus the paranoid kernel, nanoda, con-leche, con-ron and `lake comparator` per target; some checkers reached step, recursion or stack limits on some targets without rejecting them, and the targets use only `propext`, `Classical.choice` and `Quot.sound`. The abc targets are AbcInequalityFields, AbcInequalityRationals and AbcInequalityRelative. Sutherland's caveat is the same as for OpenAI: whether the statements say what is intended is not settled by the checks. There is no manuscript yet, and I have not compared Alpöge's statements with DeepMind's ABC.lean. The two claims overlap on abc over number fields; the page gauge still rests on OpenAI's, whose integer statement I did compare.
 
 ## What is not established
 
 - No peer review and no human-readable account that experts have checked.
 - The number-field theorem has a field-dependent constant. Abhishek Saha remarked on X (2026-12-14) that the result treats algebraic integers and is more general than abc for integers; the post is a reply and I could not see the post it answers.
-- Szpiro, effective Roth and Mordell: claimed only by Alpöge, statements only. They are not in OpenAI's Comparator list for this result.
+- Szpiro, effective Roth and Mordell: claimed only by Alpöge; Lean proofs replayed by Sutherland (2026-12-14), but no paper and no audit of the statements. They are not in OpenAI's Comparator list for this result.
 - No Clay-type prize applies to abc.
 
 </Level>

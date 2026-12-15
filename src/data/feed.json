@@ -1,5 +1,20 @@
 [
   {
+    "id": "984161cfcc6d",
+    "date": "2026-12-14",
+    "problems": [
+      "abc",
+      "arithmetic-2026"
+    ],
+    "source": "web",
+    "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+    "title": "Sutherland (MIT): verification of the Alpöge–Anonymous–Claude Lean proofs (41 statements)",
+    "summary": "Andrew Sutherland reports (page updated 2026-12-14) that Lean proofs of all 41 statements Levent Alpöge posted on 2026-12-07, received 2026-12-12 (15 projects, 100,327 modules, 14.6M lines), pass every finished check (Lean's kernel, lean4lean, nanoda, con-leche, Comparator) with only the three standard axioms; some checkers hit resource limits without rejecting anything. The list includes abc over number fields, Szpiro, effective Roth and Mordell, Vojta, Bombieri–Lang, Zilber–Pink and uniform Mordell counts: a second, independent Lean route to many of OpenAI's 2026-12-12 claims. Sutherland says whether the statements mean what is intended is not settled, and there is no manuscript yet.",
+    "signal": "formalization",
+    "riskDelta": 10,
+    "addedBy": "claude"
+  },
+  {
     "id": "8b66cf1432dc",
     "date": "2026-12-14",
     "problems": [

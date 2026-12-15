@@ -5,9 +5,9 @@ kind: famous
 area: "Number theory / arithmetic geometry"
 status: claimed
 verification: lean-partial
-breakRisk: 75
-riskNote: "Claimed by OpenAI, not peer reviewed. Lean states most headlines (not Mumford-Tate or the uniform bound for curves). The only independent replay found covers the abc proof modules, not the statements here."
-riskDetail: "These are lab claims, 2026-12-12 (families 382 and 383 of openai/math). Most headlines have a statement in OpenAI's Lean Comparator files: Schanuel (complex and p-adic), four exponentials, Leopoldt and Gross-Kuz'min, independence of pi and the odd zeta values, Zagier's dimension formula, truncated Vojta, Lang's geometric conjecture, strong Bombieri-Lang, and a computable form of Zilber-Pink. The Mumford-Tate conjecture and the uniform bound for rational points on curves have no Lean statement, so they rest on manuscripts alone. I did not check axioms or sorries of the proof modules of families 382 and 383; the only independent replay I found is Andrew Sutherland's, which built 927 modules of the abc proof (family 383) and replayed them with two checkers, but says that whether the statements match the papers is a separate question. No result was audited by someone outside OpenAI, no referee has read these papers, and the unrelated 2026 results show that Lean statements can drift from the papers (see the Navier-Stokes page). The size of the list, many open problems at once, is a reason to wait for replays rather than to move the number up. So 75 for the group, capped at 85 per result: 80 where Lean states the headline, 70 or less where it states part, and 55 to 65 where there is no Lean statement."
+breakRisk: 80
+riskNote: "Updated 2026-12-15: Sutherland verified Alpöge's independent Lean proofs of Vojta, Bombieri-Lang, Zilber-Pink and uniform Mordell (14 Dec). Two routes now, but no referee and statements unaudited: 80."
+riskDetail: "These are lab claims, 2026-12-12 (families 382 and 383 of openai/math). Most headlines have a statement in OpenAI's Lean Comparator files: Schanuel (complex and p-adic), four exponentials, Leopoldt and Gross-Kuz'min, independence of pi and the odd zeta values, Zagier's dimension formula, truncated Vojta, Lang's geometric conjecture, strong Bombieri-Lang, and a computable form of Zilber-Pink. The Mumford-Tate conjecture and the uniform bound for rational points on curves have no Lean statement, so they rest on manuscripts alone. I did not check axioms or sorries of the proof modules of families 382 and 383; the only independent replay I found is Andrew Sutherland's, which built 927 modules of the abc proof (family 383) and replayed them with two checkers, but says that whether the statements match the papers is a separate question. No result was audited by someone outside OpenAI, no referee has read these papers, and the unrelated 2026 results show that Lean statements can drift from the papers (see the Navier-Stokes page). The size of the list, many open problems at once, is a reason to wait for replays rather than to move the number up. So 75 for the group, capped at 85 per result: 80 where Lean states the headline, 70 or less where it states part, and 55 to 65 where there is no Lean statement. Update 2026-12-15: Andrew Sutherland's page math.mit.edu/~drew/alpoge-anon-claude (last updated 2026-12-14) reports that the Lean proofs Levent Alpöge sent him on 2026-12-12 for the 41 statements he posted on 2026-12-07 (15 projects, 100,327 modules) all pass every finished check (Lean's kernel, lean4lean, nanoda, con-leche, Comparator; only the three standard axioms; some checkers hit resource limits without rejecting). The list includes VojtaConjecture, BombieriLangConjecture, UniformBombieriLang, ZilberPinkConjecture, ZilberPinkHeights, UniformMordellCount, EffectiveFaltings and LangSilvermanConjecture: an independent second route, made without OpenAI's work, to several results on this page, with an outside replay. Raised to 80, and the Vojta, Bombieri-Lang, Zilber-Pink and uniform-bound variants raised. Not higher: Alpöge has no manuscript, I have not compared his statements with OpenAI's or the literature (his VojtaConjecture may be broader or narrower than OpenAI's truncated form), Sutherland says the checks do not settle whether the statements mean what is intended, and nothing is refereed. Leopoldt, the zeta values, Zagier and Mumford-Tate are not among the 41 and do not move."
 year:
   posed: 1966
   solved: 2026
@@ -18,8 +18,8 @@ variants:
     usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
     security: "Lean states it for points of bounded degree, with computable constant"
     status: claimed
-    risk: 80
-    note: "Effective truncated height inequality for points of bounded degree, any dimension. Vojta's full conjecture (unbounded degree) is not claimed."
+    risk: 85
+    note: "Effective truncated inequality for points of bounded degree; full Vojta not claimed. Alpöge's VojtaConjecture passes Sutherland's checks (2026-12-14); scope not compared."
     source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
   - name: "Lang's geometric conjecture"
     usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
@@ -32,22 +32,22 @@ variants:
     usedIn: "Family 383, Vojta's conjecture and strong Bombieri-Lang"
     security: "Lean states finiteness over finitely generated fields"
     status: claimed
-    risk: 80
-    note: "Finitely many rational points off the geometric exceptional locus, and finitely many integral sections."
+    risk: 85
+    note: "Finitely many rational points off the geometric exceptional locus, and finitely many integral sections. Alpöge's BombieriLangConjecture also passes Sutherland's checks (2026-12-14)."
     source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
   - name: "Uniform bound for curves of genus 2 or more"
     usedIn: "Family 383, same paper (consequence through Caporaso, Harris and Mazur)"
     security: "No Lean statement: the scope note says finiteness gives no such bound"
     status: claimed
-    risk: 60
-    note: "A bound on rational points depending on the genus and the number field alone, so not on the Mordell-Weil rank."
+    risk: 75
+    note: "Bound on rational points by genus and field alone, not the rank. No OpenAI Lean statement; Alpöge's UniformMordellCount and UniformBombieriLang pass Sutherland's checks (2026-12-14)."
     source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
   - name: "Effective Zilber-Pink (mixed Shimura)"
     usedIn: "Family 383, Effective Zilber-Pink for mixed Shimura varieties"
     security: "Lean states a computable degree bound and a listing algorithm"
     status: claimed
-    risk: 70
-    note: "Degrees of all optimal subvarieties bounded by a recursive function, which gives Pink's conjecture in this setting."
+    risk: 80
+    note: "Computable degree bound on optimal subvarieties (Pink's conjecture here). Alpöge's ZilberPinkConjecture and ZilberPinkHeights pass Sutherland's checks (2026-12-14)."
     source: "https://github.com/openai/math/blob/main/lean/docs/383.md"
   - name: "Leopoldt and Gross-Kuz'min"
     usedIn: "Family 382, The conjectures of Leopoldt and Gross-Kuz'min"
@@ -126,6 +126,10 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Schanuel.lean"
   - label: "Alpoge on X (2026-12-07): statements-only Lean archive for several of these problems"
     url: "https://x.com/__alpoge__/status/2130080183470411888"
+  - label: "Andrew Sutherland (MIT), Verification of the Alpöge–Anonymous–Claude Lean proofs (41 statements, 2026-12-14)"
+    url: "https://math.mit.edu/~drew/alpoge-anon-claude/"
+  - label: "Scientific American (Joseph Howlett, 2026-12-14), Anthropic's game-changing math results verified by independent mathematician"
+    url: "https://www.scientificamerican.com/article/anthropics-game-changing-math-results-verified-by-independent-mathematician/"
 timeline:
   - date: "1966"
     text: "Schanuel's conjecture is recorded by Lang in his book on transcendental numbers (historical note to Chapter III, as cited in OpenAI's papers); it is the model for most transcendence statements on this page."
@@ -141,6 +145,8 @@ timeline:
     text: "Alpoge announces on X that he and a colleague, using Claude, obtained results on several of these problems, and shares Lean statements without proofs."
   - date: "2026-12-12"
     text: "OpenAI adds twelve manuscripts to openai/math: eight in family 382 (transcendence), three in family 383 (Diophantine problems, including abc) and one in family 384 (extended Riemann hypothesis). Sutherland's replay of family 384 also builds 927 modules of the abc proof."
+  - date: "2026-12-14"
+    text: "Andrew Sutherland reports that Alpöge's Lean proofs of all 41 statements, sent on 12 December, pass every finished check; they include Vojta, Bombieri-Lang, Zilber-Pink and uniform bounds for rational points on curves. A second, independent route, with no manuscript yet."
 tags: ["Vojta", "Bombieri-Lang", "Zilber-Pink", "Leopoldt", "multiple zeta values", "Mumford-Tate", "transcendence", "Lean 4"]
 ---
 import Arithmetic2026Viz from '../../components/viz/Arithmetic2026Viz.tsx';
@@ -169,7 +175,7 @@ Another claim is about a list of famous numbers: pi, zeta(3), zeta(5), and so on
 
 The rest are about how big the numbers in an equation can get, and about the symmetries hidden in shapes defined by polynomial equations.
 
-Careful: these are claims from one company. No mathematician outside OpenAI has refereed the papers. The computer-checked files state most of the headlines, but not all, and the computer only checks that the stated claim follows from the rules, not that the claim says what the paper says it does. <SeeIt tab="map" preset="mt">see it</SeeIt>
+Careful: these are claims from one company. No mathematician outside OpenAI has refereed the papers. On 14 December a mathematician at MIT also checked a separate set of computer proofs, made by Levent Alpöge and a colleague with Claude, that cover several of the same questions; they passed, which makes two independent routes, but there is no paper for that set yet. The computer-checked files state most of the headlines, but not all, and the computer only checks that the stated claim follows from the rules, not that the claim says what the paper says it does. <SeeIt tab="map" preset="mt">see it</SeeIt>
 
 </Level>
 
@@ -246,7 +252,7 @@ For an abelian variety $A$ over a number field $F\subset\mathbb{C}$, $W=H_1(A(\m
 ## Status and caveats
 
 - Lab claims, not peer reviewed, 2026-12-12.
-- Alpöge announced on 2026-12-07 that he and a colleague, with Claude, had results on several of the same problems; the OpenAI work says it was done independently.
+- Alpöge announced on 2026-12-07 that he and a colleague, with Claude, had results on several of the same problems; the OpenAI work says it was done independently. On 2026-12-14 Sutherland reported that Alpöge's Lean proofs of all 41 statements pass every finished check (math.mit.edu/~drew/alpoge-anon-claude), among them VojtaConjecture, BombieriLangConjecture, UniformBombieriLang, ZilberPinkConjecture and UniformMordellCount. No manuscript, and I have not compared these statements with OpenAI's.
 - I did not read the proof modules and did not check axioms and sorries for families 382 and 383.
 - Sutherland's page replays family 384 and builds 927 modules of the abc proof; it states that matching of statements to papers is a separate question.
 
