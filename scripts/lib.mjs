@@ -16,10 +16,23 @@ function authFor(url) {
   return process.env.GITHUB_TOKEN && GITHUB_HOSTS.has(host) ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
 }
 
+const RETRY_WAITS = [2000, 5000, 15000];  // ms before each new attempt
+const retryable = (status) => status === 429 || status >= 500;
+
+/** Fetches text. Dropped connections, 429 and 5xx are retried (one ECONNRESET lost the whole 2026-12-15 run). */
 export async function getText(url, headers = {}) {
-  const r = await fetch(url, { headers: { ...UA, ...authFor(url), ...headers } });
-  if (!r.ok) throw new Error(`HTTP ${r.status} en ${url}`);
-  return r.text();
+  for (let i = 0; ; i++) {
+    let error;
+    try {
+      const r = await fetch(url, { headers: { ...UA, ...authFor(url), ...headers } });
+      if (r.ok) return await r.text();
+      error = new Error(`HTTP ${r.status} en ${url}`);
+      if (!retryable(r.status)) error.final = true;
+    } catch (e) { error = e; }
+    if (error.final || i >= RETRY_WAITS.length) throw error;
+    console.warn(`Retrying ${url}: ${error.cause?.code ?? error.message}`);
+    await new Promise((done) => setTimeout(done, RETRY_WAITS[i]));
+  }
 }
 export const getJSON = async (url) => JSON.parse(await getText(url, { Accept: 'application/vnd.github+json' }));
 
