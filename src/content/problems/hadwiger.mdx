@@ -30,6 +30,8 @@ sources:
     url: "https://mathworld.wolfram.com/HadwigerConjecture.html"
   - label: "Robertson, Seymour and Thomas, Hadwiger's conjecture for K6-free graphs, Combinatorica 13 (1993)"
     url: "https://doi.org/10.1007/BF01202354"
+  - label: "Dvořák, Norin and Turcotte, Every graph with no K_7 minor is 7-colorable (arXiv:2612.22338, abstract read)"
+    url: "https://arxiv.org/abs/2612.22338"
   - label: "Wikipedia: Hadwiger conjecture (graph theory)"
     url: "https://en.wikipedia.org/wiki/Hadwiger_conjecture_(graph_theory)"
   - label: "Mathlib: SimpleGraph.chromaticNumber (Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean)"
@@ -49,6 +51,8 @@ timeline:
     text: "OpenAI posts, in openai/math family 157, manuscripts titled A counterexample to Hadwiger's conjecture, A counterexample to the Colin de Verdière chromatic conjecture and A linear list-coloring bound in terms of the Hadwiger number, with Lean statements."
   - date: "2026-10-10"
     text: "cert-machine rebuilds HadwigerCounterexample and ListHadwiger with Comparator under Lean's kernel and nanoda: CERTIFIED."
+  - date: "2026-12-14"
+    text: "Dvořák, Norin and Turcotte prove that every graph with no K_7 minor is 7-colourable (arXiv:2612.22338, manuscript). The conjecture asks for 6 colours in this case, the first one still open."
 tags: ["graph theory", "graph minors", "chromatic number", "AI-discovered", "Lean 4", "Four Color Theorem"]
 ---
 import HadwigerViz from '../../components/viz/HadwigerViz.tsx';
@@ -105,7 +109,7 @@ Equivalently, $K_t$-minor-free graphs are $(t-1)$-colourable. The statement is m
 
 - $t \le 3$ is easy and $t = 4$ is due to Hadwiger (1943).
 - $t = 5$ is equivalent to the Four Color Theorem (Wagner 1937). Planar graphs have no $K_5$ minor, and every $K_5$-minor-free graph is built from planar graphs and a single small exceptional graph by clique-sums, so the equivalence goes through Wagner's structure theorem.
-- $t = 6$ was proved by Robertson, Seymour and Thomas (1993) using the Four Color Theorem. The case $t = 7$ stayed open.
+- $t = 6$ was proved by Robertson, Seymour and Thomas (1993) using the Four Color Theorem. The case $t = 7$ stayed open, and the 2026 counterexamples, which are very large, do not settle it. In December 2026 Dvořák, Norin and Turcotte proved that graphs with no $K_7$ minor are 7-colourable, one colour more than the conjecture asks (arXiv:2612.22338, manuscript).
 - For general $t$, the known upper bounds on $\chi$ in terms of $h$ were above linear in $h$. I do not quote the exact form, which I did not check in a source.
 
 ## The independence-number-2 regime

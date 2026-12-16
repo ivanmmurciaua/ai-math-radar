@@ -243,7 +243,7 @@ const STEPS: Step[] = [
     name: 'Six manuscripts',
     state: 'yes',
     what: 'Posted by OpenAI in openai/math family 381 on 2026-12-04: Khovanov homology route, monopole route, smooth knotting, Yamabe invariant, infinitely many spheres, connected-sum monoid. Long (the Khovanov paper has about 175 pages).',
-    adds: 'A complete argument that people can read. Nothing here has been checked by anyone but its authors.',
+    adds: 'A complete argument that people can read. The papers themselves have not been refereed.',
   },
   {
     name: 'Lean statement',
@@ -253,20 +253,20 @@ const STEPS: Step[] = [
   },
   {
     name: 'Lean proof',
-    state: 'partly',
-    what: 'OAI/Geometry/SmoothPoincare.lean has no sorry and no new axiom, and neither does anything it imports (2,545 files, found by a text scan, not by compiling). It uses the monopole route, not the Khovanov one. The pull request says Lean and Comparator were not run for it; the repository tells nothing about a later run.',
-    adds: 'A machine-checked proof of the statement above, if it compiles with only the standard axioms. The proof differs from the papers, so the papers\' arguments stay unchecked.',
+    state: 'yes',
+    what: 'OAI/Geometry/SmoothPoincare.lean has no sorry and no new axiom, and neither does anything it imports (2,545 files, found by a text scan, not by compiling). It uses the monopole route, not the Khovanov one. The pull request says Lean and Comparator were not run for it, but outside builds have run since (next step).',
+    adds: 'A machine-checked proof of the statement above, with only the standard axioms. The proof differs from the papers, so the papers\' arguments stay unchecked.',
   },
   {
     name: 'Independent replay',
-    state: 'no',
-    what: 'No cert-machine record for this claim (checked 2026-12-05). Hadwiger had one 17 days after posting.',
-    adds: 'Someone else compiles it under Lean\'s kernel and a second kernel (nanoda). It would rule out a build or axiom problem.',
+    state: 'yes',
+    what: 'Andrew Sutherland (MIT) replayed two separate Lean proofs, OpenAI\'s and one posted by Ciprian Manolescu with Lean code by Levent Alpöge at Anthropic. Comparator accepts both (page of 2026-12-08).',
+    adds: 'Someone else compiles the proof and checks it against the stated theorem, which rules out a build or axiom problem.',
   },
   {
     name: 'Expert review',
     state: 'no',
-    what: 'No topologist or geometer has published an assessment (checked 2026-12-05; only press summaries exist).',
+    what: 'No published review of the papers found (checked 2026-12-16). Manolescu, a topologist, posted the second Lean proof, which is not a review of OpenAI\'s manuscripts.',
     adds: 'Whether the statement says what it should, and whether the papers hold: the 2026-10-07 withdrawal of three Hodge manuscripts is the precedent for caution.',
   },
   {
@@ -294,7 +294,7 @@ function LadderView({ preset }: { preset: Preset }) {
     <div>
       <Says
         see="A staircase of six checks, from reading the papers to formal peer review. Green is done, amber is half done, pink is not done yet."
-        tryThis="Click the Lean proof step, then the expert review step. A computer check is partly there, but no specialist has read the papers yet."
+        tryThis="Click the Lean proof step, then the expert review step. The computer check is done and was repeated by someone else; a published expert reading of the papers is still missing."
       />
       <p style={S.cap}>
         What stands behind the claim today, step by step. Click a step. Green is done, amber is partial, pink is missing.

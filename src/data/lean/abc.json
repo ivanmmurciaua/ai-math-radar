@@ -116,13 +116,13 @@
       "id": "four",
       "label": "four-term exception",
       "kind": "theorem",
-      "plain": "MinimalFourTermException.lean: for four terms the smallest closed exceptional set is computable. Sutherland reports that this one challenge is rejected by lake comparator because of a proof term of an auxiliary instance, while eight other checks accept it; the integer statements and SharpHigherABC pass every check."
+      "plain": "MinimalFourTermException.lean: for four terms the smallest closed exceptional set is computable. Lake comparator first rejected this challenge because of a proof term of an auxiliary instance; after OpenAI edited the challenge file it passes every check in Sutherland's replay (2026-12-15), like the other three."
     },
     {
       "id": "szp",
       "label": "Szpiro, Roth, Mordell",
       "kind": "gap",
-      "plain": "Szpiro's conjecture and effective Roth and Mordell are claimed by Alpöge on X (2026-12-07). Only his statements are public (41 Lean files ending in sorry); none of them is in OpenAI's Comparator list for abc."
+      "plain": "Szpiro's conjecture and effective Roth and Mordell are claimed by Alpöge (2026-12-07). His Lean proofs are public since and pass Sutherland's checks (2026-12-14); none of these results is in OpenAI's Comparator list for abc."
     },
     {
       "id": "rev",

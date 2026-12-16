@@ -1,6 +1,6 @@
 {
   "title": "Smooth 4D Poincaré conjecture: problem map",
-  "note": "Map of openai/math family 381 as I read it on 2026-12-05: the Comparator statement (ComparatorChallenges/SmoothPoincare.lean), the proof file (OAI/Geometry/SmoothPoincare.lean) and OAI/Yamabe/ExoticSphere.lean. I did not compile anything. The edges inside the proof are the route the files take, not extracted proof terms; the 1,922 files of OAI/Yamabe are collapsed into two nodes. Not independently replayed, not peer reviewed.",
+  "note": "Map of openai/math family 381 as I read it on 2026-12-05: the Comparator statement (ComparatorChallenges/SmoothPoincare.lean), the proof file (OAI/Geometry/SmoothPoincare.lean) and OAI/Yamabe/ExoticSphere.lean. I did not compile anything. The edges inside the proof are the route the files take, not extracted proof terms; the 1,922 files of OAI/Yamabe are collapsed into two nodes. Independently replayed by Andrew Sutherland (MIT, page of 2026-12-08); not peer reviewed.",
   "nodes": [
     {
       "id": "charted",
@@ -92,7 +92,7 @@
       "id": "main",
       "label": "smooth_dimension_four_false",
       "kind": "main",
-      "plain": "The smooth Poincaré conjecture fails in dimension four. In ComparatorChallenges/SmoothPoincare.lean the proof is sorry by design: Comparator replaces it with the proof in OAI/Geometry/SmoothPoincare.lean and checks that only propext, Quot.sound and Classical.choice are used. As of 2026-12-05 nobody outside OpenAI has reported running that check, and the pull request says Lean and Comparator were not run for it.",
+      "plain": "The smooth Poincaré conjecture fails in dimension four. In ComparatorChallenges/SmoothPoincare.lean the proof is sorry by design: Comparator replaces it with the proof in OAI/Geometry/SmoothPoincare.lean and checks that only propext, Quot.sound and Classical.choice are used. The pull request says Lean and Comparator were not run for it; Andrew Sutherland (MIT) ran that check since, and it passes (page of 2026-12-08).",
       "lean": "theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4 := by\n  sorry",
       "ref": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false"
     },
@@ -110,9 +110,9 @@
     },
     {
       "id": "review",
-      "label": "Replay and review",
+      "label": "Expert and peer review",
       "kind": "gap",
-      "plain": "No independent replay (cert-machine has no record), no expert assessment and no peer review as of 2026-12-05. If the Lean proof compiles with standard axioms, the main theorem stands whatever the papers say, so replay is the cheapest next check."
+      "plain": "Missing: a published expert reading of the papers and peer review. The replay is done: Andrew Sutherland (MIT) ran Comparator on OpenAI's proof and on a second Lean proof posted by Ciprian Manolescu, and both pass, so the main theorem stands whatever the papers say."
     }
   ],
   "edges": [

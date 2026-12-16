@@ -6,8 +6,8 @@ area: "Number theory / Diophantine"
 status: claimed
 verification: lean-verified
 breakRisk: 90
-riskNote: "Claimed 2026-12-12: OpenAI's Lean proof of abc passes Sutherland's independent replay and its statement matches DeepMind's. No peer review, no readable account, and DeepMind's file still says open."
-riskDetail: "OpenAI's family 383 (2026-12-12) claims the abc conjecture over the integers with an explicit constant, and over every number field. I label it lean-verified for the integer statement and keep the status at claimed, with the gauge at the 90 cap. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code) built the 1,189 modules of the abc proof, replayed every module with Lean's kernel and with lean4lean, and ran Comparator and several other checkers on the challenge files; ClassicalABC, EffectiveABC and SharpHigherABC pass every check, and all 11 theorems depend only on propext, Classical.choice and Quot.sound. I also compared the text of the ClassicalABC statement with google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ABC.lean): apart from comment layout and the namespace it is the same, so it is the standard statement. Why not 100: nobody has refereed the manuscript, there is no human-readable account that experts have checked, DeepMind's file still marks abc as research open when I read it on 2026-12-14, and Sutherland notes that the checks do not settle whether the statements say what the papers claim (I did the integer case by comparison). The fourth challenge of the family, MinimalFourTermException, fails lake comparator on an auxiliary proof term while eight other checks accept it; it is outside the abc statements. The number-field theorem is the Lean statement sharp_higher_abc, which passes; its constant depends on the field through degree and discriminant. Separately, Alpöge announced on X on 2026-12-07 results on abc, Szpiro, effective Roth and Mordell, and Vojta, obtained with Claude; only Lean statements ending in sorry are public, so I treat it as a separate, unverified claim. Mochizuki's inter-universal Teichmüller theory, published in 2021, is disputed and plays no role in the gauge."
+riskNote: "OpenAI's Lean proof of abc passes every check of Sutherland's replay, and a second Lean proof by Alpöge passes too (2026-12-14). No peer review, no readable account, and DeepMind's file still said open on 2026-12-14."
+riskDetail: "OpenAI's family 383 (2026-12-12) claims the abc conjecture over the integers with an explicit constant, and over every number field. I label it lean-verified for the integer statement and keep the status at claimed, with the gauge at the 90 cap. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code) built the 1,189 modules of the abc proof, replayed every module with Lean's kernel and with lean4lean, and ran Comparator and several other checkers on the challenge files; ClassicalABC, EffectiveABC and SharpHigherABC pass every check, and all 11 theorems depend only on propext, Classical.choice and Quot.sound. I also compared the text of the ClassicalABC statement with google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ABC.lean): apart from comment layout and the namespace it is the same, so it is the standard statement. Why not 100: nobody has refereed the manuscript, there is no human-readable account that experts have checked, DeepMind's file still marks abc as research open when I read it on 2026-12-14, and Sutherland notes that the checks do not settle whether the statements say what the papers claim (I did the integer case by comparison). The fourth challenge of the family, MinimalFourTermException, was first rejected by lake comparator because of an auxiliary proof term; OpenAI edited the challenge file and on 2026-12-15 all four challenges pass every check. The number-field theorem is the Lean statement sharp_higher_abc, which passes; its constant depends on the field through degree and discriminant. Separately, Alpöge announced on X on 2026-12-07 results on abc, Szpiro, effective Roth and Mordell, and Vojta, obtained with Claude. Update 2026-12-16, gauge unchanged: those statements now have Lean proofs, which Sutherland checked on 2026-12-14 with no failure, and a compiled bridge shows that Alpöge's integer statement implies the abc statement of formal-conjectures. So there are two Lean proofs of abc; the gauge still waits for the community's acceptance. Mochizuki's inter-universal Teichmüller theory, published in 2021, is disputed and plays no role in the gauge."
 watchFor:
   - inference: "OpenAI's integer abc is accepted by the community as a proof of the classical conjecture"
     label: "DeepMind marks abc solved"
@@ -20,6 +20,10 @@ watchFor:
         level: "A"
       - text: "The ClassicalABC statement matches the one in google-deepmind/formal-conjectures, apart from comments and the namespace."
         url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
+        stance: "for"
+        level: "A"
+      - text: "Alpöge's separate Lean proof of abc passes Sutherland's checks, and a compiled bridge derives the formal-conjectures statement from it (2026-12-14)."
+        url: "https://math.mit.edu/~drew/alpoge-anon-claude/"
         stance: "for"
         level: "A"
       - text: "formal-conjectures still marks abc as research open (read 2026-12-14), and no refereed paper or human-readable account exists."
@@ -47,12 +51,12 @@ variants:
     note: "Passes Sutherland's checks. Not in formal-conjectures; I did not audit the statement against an outside source."
     source: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SharpHigherABC.lean"
   - name: "Szpiro, effective Roth and Mordell"
-    usedIn: "Alpöge's X post of 2026-12-07"
-    security: "statements only"
+    usedIn: "Alpöge's 41 statements (2026-12-07)"
+    security: "Lean proofs replayed at MIT"
     status: "claimed"
-    risk: 50
-    note: "Only Lean statements ending in sorry are public; OpenAI's Comparator list does not include these."
-    source: "https://x.com/__alpoge__/status/2130080183470411888"
+    risk: 85
+    note: "Lean proofs now public; none of the 41 statements fails Sutherland's checks (2026-12-14). Not peer reviewed; statements not audited by us."
+    source: "https://math.mit.edu/~drew/alpoge-anon-claude/"
   - name: "Mochizuki's IUT proof"
     usedIn: "Publ. RIMS 57 (2021)"
     security: "published, disputed"
@@ -84,6 +88,10 @@ sources:
     url: "https://math.mit.edu/~drew/abc/"
   - label: "Andrew Sutherland (MIT), the same replay for family 384 (counts the 927 further modules of the abc proof)"
     url: "https://math.mit.edu/~drew/erh/"
+  - label: "Andrew Sutherland (MIT), checks of the Lean proofs of Alpöge's 41 statements (2026-12-14)"
+    url: "https://math.mit.edu/~drew/alpoge-anon-claude/"
+  - label: "Andrew Sutherland (MIT), Beal's conjecture (openai/math family 385): verification status (2026-12-15)"
+    url: "https://math.mit.edu/~drew/beal/"
   - label: "google-deepmind/formal-conjectures: ABC.lean (abc marked research open)"
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean"
   - label: "Alpöge on X, 2026-12-07: abc over number fields, Szpiro, effective Roth and Mordell, Vojta, with Claude"
@@ -127,6 +135,10 @@ timeline:
     text: "OpenAI adds family 383 to openai/math: three manuscripts, with a Lean formalization, proving abc with an explicit constant over the integers, abc over every number field, an effective truncated Vojta inequality, and effective Zilber–Pink. Andrew Sutherland posts a replay the same day: the abc challenges ClassicalABC, EffectiveABC and SharpHigherABC pass every check."
   - date: "2026-12-14"
     text: "Abhishek Saha remarks on X that the result covers algebraic integers, so it is more general than abc as normally stated for integers. DeepMind's formal-conjectures still lists abc as open."
+  - date: "2026-12-14"
+    text: "Andrew Sutherland (MIT) finishes checking Lean proofs of Alpöge's 41 statements, abc and Szpiro among them: none fails a check. The proofs are now public, so abc has two separate Lean proofs."
+  - date: "2026-12-15"
+    text: "Sutherland's page shows every check of OpenAI's abc family passing, including the four-term challenge first rejected. He also replays OpenAI's Lean proof of Beal's conjecture, a neighbour of abc posted the day before (family 385)."
 tags: ["abc conjecture", "radical", "Szpiro", "Diophantine", "Mochizuki", "Lean 4"]
 ---
 import AbcViz from '../../components/viz/AbcViz.tsx';
@@ -193,7 +205,7 @@ The proof is formalized in Lean. Andrew Sutherland (MIT) rebuilt it the same day
 
 Two more things belong here:
 
-- Five days earlier, on 7 December, Levent Alpöge posted on X that he and a colleague had obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta, with Claude. Only Lean statements are public, no proofs. OpenAI's manuscript says its work was done independently of that announcement and claims no priority.
+- Five days earlier, on 7 December, Levent Alpöge posted on X that he and a colleague had obtained abc over number fields, Szpiro, effective Roth and Mordell, and Vojta, with Claude. At first only Lean statements were public; the Lean proofs followed, and Sutherland checked them on 14 December with no failure. OpenAI's manuscript says its work was done independently of that announcement and claims no priority.
 - Abhishek Saha remarked on X that the OpenAI result treats algebraic integers, so it is more general than abc as normally stated.
 
 </Level>
@@ -221,7 +233,7 @@ These are the three forms stated in the Lean challenge file. The sharper conject
 
 - Mordell (Elkies 1991, via a Belyi map: for a degree-$n$ map branched over $0, 1, \infty$, Riemann–Hurwitz gives $n - (2g-2)$ distinct points above the three values, and for $g \ge 2$ the margin beats any small $\varepsilon$).
 - Roth's theorem (Bombieri), an effective Siegel theorem for integral points (Surroca), the Erdős–Woods conjecture with finitely many exceptions (Langevin), a weak form of Hall's conjecture (Nitaj).
-- Fermat for large exponents; the Fermat–Catalan and Beal conjectures (finiteness); no Siegel zeros for quadratic characters given a uniform number-field abc (Granville–Stark).
+- Fermat for large exponents; the Fermat–Catalan and Beal conjectures (finiteness; OpenAI claims Beal in full since 14 December 2026, family 385, with a Lean proof that Sutherland replayed); no Siegel zeros for quadratic characters given a uniform number-field abc (Granville–Stark).
 
 ## Mochizuki's claim and the dispute
 
@@ -246,24 +258,24 @@ Per the scope note (docs/383.md) and the Comparator files: integer abc in the th
 
 ## Independent checks
 
-Andrew Sutherland's replay (math.mit.edu/~drew/abc, last updated 2026-12-12 21:39 UTC, checks run with Claude Code), at openai/math commit 0a7d702ba75d with Lean v4.34.1:
+Andrew Sutherland's replay (math.mit.edu/~drew/abc, checks run with Claude Code). The figures below are from the version of 2026-12-12, at openai/math commit 0a7d702ba75d with Lean v4.34.1; the version of 2026-12-15, at commit d8a83e95f278, reports that everything passes:
 
 - 1,189 modules, 248,201 lines of Lean on top of Mathlib; the sandboxed build had 0 errors. His ERH page counts 927 of these modules as further modules beyond those of the family 384 proof.
 - Every module accepted by Lean's kernel replay (leanchecker) and by lean4lean.
 - `#print axioms`: 11 of 11 theorems depend on exactly `propext`, `Classical.choice`, `Quot.sound`.
 - ClassicalABC, EffectiveABC and SharpHigherABC: every check passes, including lake comparator, standalone Comparator, nanoda, con-leche and con-ron.
-- MinimalFourTermException: lake comparator and the standalone Comparator reject it ("Const does not match between challenge and target"), because an auxiliary instance has a different proof term in challenge and solution; eight other checks accept it. Sutherland argues this cannot change what the theorems say.
+- MinimalFourTermException: on 2026-12-12 lake comparator and the standalone Comparator rejected it ("Const does not match between challenge and target"), because an auxiliary instance had a different proof term in challenge and solution. OpenAI then edited the challenge file, and on 2026-12-15 it passes every check.
 - His caveat: the statements checked are those in OpenAI's challenge files, and whether they say what the papers claim is a separate question. I compared the ClassicalABC text with google-deepmind/formal-conjectures: the same, up to comment layout and the namespace. DeepMind's file still tags abc as research open when read on 2026-12-14.
 
 ## Alpöge's separate claim
 
-On 2026-12-07 Alpöge wrote on X that a couple of days after his proof of GRH an anonymous-for-now colleague and he obtained, heavily using Claude: abc (over number fields, uniform, optimal to first order, Szpiro, and more), effective Roth (subspace), effective Mordell (Shafarevich), and Vojta. His archive of 41 Lean files states these results; per the tracker's check each ends in `sorry`, so there are no proofs and no date for them. OpenAI's paper cites this announcement and says its work was conducted independently of any knowledge of those proofs. The two claims overlap on abc over number fields; this page's gauge rests on OpenAI's.
+On 2026-12-07 Alpöge wrote on X that a couple of days after his proof of GRH an anonymous-for-now colleague and he obtained, heavily using Claude: abc (over number fields, uniform, optimal to first order, Szpiro, and more), effective Roth (subspace), effective Mordell (Shafarevich), and Vojta. His first archive of 41 Lean files only stated these results, each ending in `sorry`. The proofs followed: Sutherland received 15 Lean projects on 2026-12-12, posted their source and checked them by 2026-12-14. All 41 statements are proved and none fails a check; on 15 of them some checker hit a resource limit. A compiled bridge file derives the abc statement of formal-conjectures from Alpöge's integer statement. OpenAI's paper cites this announcement and says its work was conducted independently of any knowledge of those proofs. The two claims overlap on abc over number fields; this page's gauge rests on OpenAI's.
 
 ## What is not established
 
 - No peer review and no human-readable account that experts have checked.
 - The number-field theorem has a field-dependent constant. Abhishek Saha remarked on X (2026-12-14) that the result treats algebraic integers and is more general than abc for integers; the post is a reply and I could not see the post it answers.
-- Szpiro, effective Roth and Mordell: claimed only by Alpöge, statements only. They are not in OpenAI's Comparator list for this result.
+- Szpiro, effective Roth and Mordell: claimed only by Alpöge, with Lean proofs that pass Sutherland's checks; I did not audit those statements. They are not in OpenAI's Comparator list for this result.
 - No Clay-type prize applies to abc.
 
 </Level>
@@ -307,7 +319,7 @@ SharpHigherABC.lean states Theorem B for number fields $F \subseteq E$: for $n \
 
 ## What Sutherland checked
 
-Per his page (math.mit.edu/~drew/abc): the build of 1,189 modules, a kernel replay of each, a lean4lean replay of each, `#print axioms` for 11 theorems (all standard axioms), and for each of the challenges the comparison of the challenge export with the solution export by several independent tools. ClassicalABC, EffectiveABC and SharpHigherABC pass everything; MinimalFourTermException fails lake comparator on an auxiliary instance and passes eight other checks.
+Per his page (math.mit.edu/~drew/abc): the build of 1,189 modules, a kernel replay of each, a lean4lean replay of each, `#print axioms` for 11 theorems (all standard axioms), and for each of the challenges the comparison of the challenge export with the solution export by several independent tools. All four pass everything in the version of 2026-12-15; MinimalFourTermException was first rejected by lake comparator on an auxiliary instance, and passes since OpenAI edited the challenge file.
 
 In the map below, gray nodes are in Mathlib, blue ones are definitions, green ones are theorems from the Comparator files, and the pink ones mark what is missing. Click a node to see its explanation.
 
