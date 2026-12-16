@@ -128,6 +128,450 @@
     "addedBy": "claude"
   },
   {
+    "id": "2f3b7b2a5c99",
+    "date": "2026-12-16",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "inbox",
+    "url": "https://hexagonmath.org/2612.02490v1",
+    "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+    "summary": "From Grok's X scan (post by Yu Yu, 2026-12-15), page and GitHub releases read: Kaiyi Zhang (Tsinghua) claims a deterministic classical algorithm for discrete logs on arbitrary elliptic curves over F_q in worst-case L_q[1/2, sqrt(12)], \"the first publicly described classical approach\" to L[1/2] for general ECDLP (elliptic nets, theta functions, Gaussian sums over lattices). Lean 4 proves only the existence of an L_q[1/2, c] algorithm for an unspecified constant c (release kzoacn/math ec-dlog-lean-v1, 2026-12-15; nanoda and con-leche checked the statements per the author); the sqrt(12) bound is a different algorithm with no end-to-end formal proof (release ec-dlog-sqrt12-v1). Provenance: \"primarily AI-generated\" with OpenAI Codex, and \"no part of the work has been both checked and understood by a human\". SERIOUS: add to the ECDLP page (timeline, the classical-advance watchFor) next to ePrint 2026/3020; asymptotic only, see the reactions below before any gauge move.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "c75f48c3cdbd",
+    "date": "2026-12-16",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/paulmillr/status/2132986578179956918",
+    "title": "Post on X by @paulmillr",
+    "summary": "From Grok's X scan, post checked (Paul Miller, cryptographer, 2026-12-15): verified the main Lean proof (ec-dlog-lean-v1) and \"it seems real\", but it does not break real systems today: the sqrt(12) leading term is about 2^151 for secp256k1, above Pollard rho's 2^128. Per Grok's summary (not in the part of the post we could read), he adds that the constant may improve (sqrt(6), about 2^107 with the GLV speed-up on j = 0 curves such as secp256k1). Expert reaction, level C.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "3b61f61d9530",
+    "date": "2026-12-16",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/real_or_random/status/2133116620079788205",
+    "title": "Post on X by @real_or_random",
+    "summary": "From Grok's X scan, post checked (Tim Ruffing, cryptographer, 2026-12-16, from a \"quick LLM read\"): 2^151 (2^107 with GLV) is only the leading term; the proof's own bounds at 256 bits give time above 2^2000 and memory above 2^1400, so Pollard rho at 2^128 stays the best attack on 256-bit curves. Expert reaction, level C, evidence against a practical threat.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "4b2444961867",
+    "date": "2026-12-16",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/TheBlueMatt/status/2133011040644571405",
+    "title": "Post on X by @TheBlueMatt",
+    "summary": "From Grok's X scan, post checked (Matt Corallo, Bitcoin Core, 2026-12-16): calls it the first publicly known sub-exponential attack on ECDLP, \"not a concern directly\" for 256-bit curves but a substantial theoretical weakness in elliptic-curve cryptography: the curves would have exploitable structure, not only generic-group hardness. Reaction, level D.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "bc3195628164",
+    "date": "2026-12-16",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "inbox",
+    "url": "https://eprint.iacr.org/2026/3187",
+    "title": "A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm",
+    "summary": "Found through the Zhang preprint's references, abstract read: Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk, \"A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm\": expected time 2^O(b/(log b)^(1/4)) on b-bit prime fields, index calculus encoded as Boolean tensor networks contracted with OpenAI's algorithm; the abstract says the crossover with Pollard rho lies far beyond practical sizes. Missed by the tracker (not in the feed): add to the ECDLP page beside 2026/3020.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "ea24319a6bd2",
+    "date": "2026-12-16",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23182",
+    "title": "Optimal Parenting is Hard",
+    "summary": "Despite millennia of successful biological reproduction, the daily execution of child-rearing remains notoriously fraught and highly resistant to optimization. Society frequently attributes parental burnout and daily perceived failures in parenting tasks to psychological shortcomings, a lack of patience, or organizational failure. In this paper, we propose a mathematically rigorous defense of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f9dbae7e3a77",
+    "date": "2026-12-16",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23228",
+    "title": "Tautological ring of the strata of differentials in genus one",
+    "summary": "In this paper, we prove that the tautological ring of the (compactified) stratum of abelian differentials in genus one surjects (via the cycle class morphism) onto the subring of the cohomology ring consisting of the Hodge classes (i.e. the cohomology classes of the Hodge type (p, p)). The subring of Hodge classes is thus spanned by the classes of the components of the boundary strata. Regarding…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5d985d90c197",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23380",
+    "title": "Regularization of axisymmetric Navier-Stokes flows by swirl noise",
+    "summary": "Global regularity for the three-dimensional axisymmetric Navier--Stokes equations is classical without swirl and remains open with swirl. We study these equations with multiplicative It\\^o noise driven by a single Brownian motion and acting only on the swirl. For arbitrary axisymmetric divergence-free initial data in $\\mathrm{H}^2(\\mathbb{R}^3)$, we prove that linear noise yields global solutions…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a25dcc2b14ad",
+    "date": "2026-12-16",
+    "problems": [
+      "abc"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23435",
+    "title": "Density of Minimal Integral Mahler Measures in Even Degree Number Fields",
+    "summary": "Let $M(\\mathcal{O}_K)$ be the minimal integral Mahler measure of the number field $K$ of discriminant $D_K$. For every even $d>2$ we show that assuming the ABC conjecture, there are infinitely many number fields $K$ of degree $d$ such that $\\log M(\\mathcal{O}_K)/\\log|D_K|$ realizes a dense subset of the interval $[2/(3d-2), 1/d]$. This density result is the first of its kind, except for a result…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bf16ffec4a4b",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23519",
+    "title": "Finite-time Blowup of Navier-Stokes with Gevrey Forcing",
+    "summary": "We construct a finite-time blowup solution of the three-dimensional incompressible Navier-Stokes equations with a compactly supported force of Gevrey class in space and time. The solution has zero initial data and finite energy and develops a Type II singularity at $(t,x)=(1,0)$. All derivatives of the force vanish at the singularity. This strengthens the result of OpenAI for smooth forcing.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6fee874f7926",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23606",
+    "title": "A maximal trace estimate and Hardy inequality in cylindrical geometry",
+    "summary": "The classical Hardy inequality bounds a radially weighted $L^p$ norm of a function in terms of its radial derivative, and at the critical radial power the weight requires a logarithmic correction. We show that this correction can be weakened for gradients in cylindrical geometry under the assumption that the scalar has vanishing first angular moment on each sphere transverse to the axis. For…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "12d6de84b32b",
+    "date": "2026-12-16",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23644",
+    "title": "Tight and Improved Approximations for Parity-Constrained Weighted k-Center and k-Supplier",
+    "summary": "In the parity-constrained weighted k-center problem, every vertex of a metric space has a nonnegative weight and a parity requirement (odd, even, or none); we must open centers of total weight at most a budget k and assign every vertex to an open center so that each open center receives a number of vertices of the required parity, minimizing the maximum assignment distance. The best known ratio…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a2fdd1ca75de",
+    "date": "2026-12-16",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.23661",
+    "title": "Sharp Regularity Thresholds for Determining the Winding Number from Fourier Moduli",
+    "summary": "We determine when equality of the indexed Fourier moduli of two circle-valued maps forces equality of their winding numbers. For H\\\"{o}lder exponents $0<\\beta\\le\\alpha\\le 1$, equal Fourier moduli imply equal winding numbers for every pair precisely when $2\\alpha+\\beta>1$. At each point of the critical line $2\\alpha+\\beta=1$, we construct $f\\in C^{0,\\alpha}$ and $g\\in C^{0,\\beta}$ with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e258b2f79115",
+    "date": "2026-12-16",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24346",
+    "title": "Maintaining Temporal Edge Covers",
+    "summary": "An edge cover on a (static) graph is a collection of edges such that each vertex in the graph is incident to at least one edge in this set. In this paper, we generalise the edge cover problem to temporal graphs, introducing the \\emph{temporal edge cover sequence problem}. In this problem, we ask for a sequence of edge covers for a temporal graph, with the $t^{th}$ edge cover covering the $t^{th}$…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8ee60d5f0dbd",
+    "date": "2026-12-16",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24357",
+    "title": "Absolutely Exotic Stein Domains and the Smooth Four-Dimensional Poincar\\'e Conjecture",
+    "summary": "Every smooth homotopy four-sphere can be obtained by cutting $S^4$ along an integral homology three-sphere and regluing by a free involution. We choose the two pieces to be $P$ and $-Q$, where $P$ and $Q$ are homeomorphic contractible Stein domains which are nondiffeomorphic in either orientation. More generally, given $S^4=\\Sigma_0,\\Sigma_1,\\ldots,\\Sigma_{m-1}$, we realize these spheres in the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "025f9bd8a99e",
+    "date": "2026-12-16",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24403",
+    "title": "Solving Linear Programs in Truly Matrix Multiplication Time",
+    "summary": "We show how to solve linear programs of the form $\\min_{Ax= b,x\\ge0}c^\\top x$ with $n$ variables and at most $n$ constraints to accuracy $\\epsilon$ in $n^{\\omega+o(1)}\\log(1/\\epsilon)$ expected time, where $\\omega$ is the exponent of matrix multiplication. In particular, if $\\omega=2$, our algorithm runs in time $n^{2+o(1)}\\log(1/\\epsilon)$. In contrast, the running time of the previously fastest…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "abbcaf28c73d",
+    "date": "2026-12-16",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24544",
+    "title": "Treewidth versus Hadwiger number: Forbidden ordered patterns",
+    "summary": "In a hereditary graph class $\\mathcal{G}$, the treewidth of a graph in $\\mathcal{G}$ is bounded by a non-decreasing function of the size of a largest clique minor of the graph if and only if the class~$\\mathcal{G}$ excludes some planar graph as an induced minor. Campbell et al. (arXiv 2024) conjectured that such a bounding function can always be chosen to be linear. They also initiated the study…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d16a0e7d8eaa",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24546",
+    "title": "Global approximate controllability for the Navier-Stokes equations with finite-dimensional localized forces",
+    "summary": "The aim of this work is to prove the small-time global approximate controllability of the incompressible Navier-Stokes equations on the torus $\\mathbb{T}^d$ with $d=2,3$ by means of forces that are supported in an arbitrary nonempty open set and take values in a finite-dimensional space of time-independent profiles. Our result gives a positive answer on the torus to a problem raised by Agrachev…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e0148980401d",
+    "date": "2026-12-16",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24615",
+    "title": "Loop model on random planar stuffed quadrangulations",
+    "summary": "We study the rigid $O(n)$ loop model on planar stuffed quadrangulations, where, besides the usual quadrangular faces, cylindrical cells with two boundaries of length two are allowed, acting as bridges between planar blocks arranged in a tree-like fashion. We show that the generating functions of this model follow from those of the usual rigid loop model, solved by Borot, Bouttier and Guitter,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "06dfaeb71813",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24672",
+    "title": "Vanishing forces and vortex concentration in the three-dimensional Navier-Stokes Equations",
+    "summary": "The aim of the present article is to determine when circulation persists as the external force vanishes and when the forced velocities converge to the unforced flow from the same initial datum. For the three-dimensional Navier-Stokes equations on $\\mathbb{R}^3$, we consider forces tending to zero in $L^{10/7}$ and bounded in $L^{5/3}$ in space and time. If the unforced flow remains regular, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "55743bb0f50c",
+    "date": "2026-12-16",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24799",
+    "title": "Surfaces associated to zeros of Dirichlet $L$-functions",
+    "summary": "Montgomery established results concerning pair correlation of zeros of the Riemann zeta function. Subsequent works of Rudnick--Sarnak on higher level correlations and Katz--Sarnak on symmetry types of families of $L$-functions revealed striking connections between the spacing statistics of zeros of $L$-functions and the distribution of eigenvalues from random matrix theory. Motivated by these…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6d4160ea0fac",
+    "date": "2026-12-16",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24886",
+    "title": "On the sum of a prime and a square-free number coprime to integers with at most five prime factors",
+    "summary": "Representing an integer as a prime plus a square-free number is a provable relaxation of Goldbach's conjecture which can be sharpened by requiring the square-free summand to be coprime to a fixed integer $k$. We prove, for any odd $k > 1$ with at most five prime factors, that every $n\\geq 108$ is a sum of a prime and a square-free number coprime to $k$. We also prove the corresponding result for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4f934f90f752",
+    "date": "2026-12-16",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24927",
+    "title": "Dispersion for the wave equation outside a general strictly convex obstacle in R^3 - with Dirichlet or Neumann boundary conditions",
+    "summary": "We consider the wave equation outside a smooth strictly convex obstacle in dimension three. The Strichartz estimates of Smith and Sogge for the Dirichlet problem left open the question of pointwise decay in this setting. We prove the frequency-localized estimate uniformly in the source and observation points and for all times. We also obtain the free-space dispersive estimate for the Neumann…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d8eac3ae3ea9",
+    "date": "2026-12-16",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24935",
+    "title": "Inapproximability of minmax regret optimization problems with interval costs",
+    "summary": "Many polynomially solvable optimization problems become strongly NP-hard under the minmax regret criterion with interval costs. Nevertheless, they admit a simple 2-approximation algorithm based on the midpoint scenario. In this paper, we establish approximation lower bounds for three fundamental minmax regret optimization problems. Assuming the Unique Games Conjecture, we show that the minmax…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8ac5969e8520",
+    "date": "2026-12-16",
+    "problems": [
+      "riemann",
+      "goldbach",
+      "twin-primes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24952",
+    "title": "Arithmetic means and Dedekind zeta functions, I",
+    "summary": "The Generalized Local--Global Averaging Conjecture compares the mean of a product of divisor sums over the first $X$ integers with its Haar mean over the profinite integers. We prove that the conjectured error $O_\\varepsilon(X^{-1/2+\\varepsilon})$ in the open right half-plane transfers to every Taylor coefficient at zero. For the weight $\\prod_{p\\mid f(n)}(1-p^{-s})$, the estimate on a single…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "46b22c3a546b",
+    "date": "2026-12-16",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25138",
+    "title": "Classical Verification of Quantum Computation without Structure",
+    "summary": "We show that a public random oracle alone suffices for classical verification of quantum computation. An untrusted quantum prover sends a single classical string that anyone can check. To our knowledge, prior single-prover protocols with a classical verifier and no quantum setup rely on structured assumptions such as learning with errors, or primitives such as homomorphic encryption and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "59afedd7378c",
+    "date": "2026-12-16",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24912",
+    "title": "Computing thin flows in dynamic equilibria via linear exchange markets",
+    "summary": "In the fluid queueing model of dynamic traffic, an equilibrium (where each user's chosen route is quickest, given the queueing delays induced by the overall flow) evolves in a sequence of linear phases. In each phase, the direction of the equilibrium is the solution of a thin flow with resetting, so computing equilibria reduces to repeatedly computing thin flows. This note describes a strongly…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "483d32f3e57e",
+    "date": "2026-12-16",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2203.12157",
+    "title": "Refined applications of Kato's Euler systems for modular forms",
+    "summary": "We discuss refined applications of Kato's Euler systems for modular forms of higher weight at good primes (with more emphasis on the non-ordinary ones) beyond the one-sided divisibility of the main conjecture and the finiteness of Selmer groups. These include a proof of the Mazur--Tate conjecture on Fitting ideals of Selmer groups over $p$-cyclotomic extensions and a new interpretation of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "aac21f7f5105",
+    "date": "2026-12-16",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.03347",
+    "title": "Multiple Gauss sums",
+    "summary": "A multiple Gauss sum is a complete multiple exponential sum twisted by Dirichlet characters. We prove a new bound for multiple Gauss sums and, as an application, improve previous results in the Birch--Goldbach problem. Let $F_1, \\ldots, F_R \\in \\mathbb{Z}[x_1, \\ldots, x_s]$ be forms with differing degrees, with $D$ being the highest degree, and let $\\boldsymbol{F} = (F_1, \\ldots, F_R)$ be…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "65cfb36ef5b2",
+    "date": "2026-12-16",
+    "problems": [
+      "schanuel"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.08643",
+    "title": "Can a natural function take only prime values? The supernatural primes conjecture",
+    "summary": "Can a strictly increasing formula in n using addition, multiplication and powers produce only primes? We conjectured in 2013 that it cannot [C. R. Acad. Bulgare Sci. 78 (2025)] and called it the supernatural primes conjecture. In this text, we experiment on this conjecture with Fable 5.2, are unable to solve it, and decide it is time to record partial and foundational results on natural functions…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "da39bc204cc1",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.20060",
+    "title": "Stability of admissible solutions for coexisting phase transitions for one-dimensional compressible van der Waals fluids",
+    "summary": "In this paper, we investigate the dynamic stability of certain steady-state solutions to the periodic boundary value problem for compressible isentropic Navier-Stokes system under the van der Waals equation of state in one space dimension. These steady-state solutions correspond to the admissible solutions describing two-phase coexisting phase transitions, where the integral average of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7f115165111a",
+    "date": "2026-12-16",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.11383",
+    "title": "Nonlinear Stability of Planar Shock Waves for the Navier-Stokes-Fourier Equations in R^3",
+    "summary": "We prove the nonlinear stability of small planar viscous shocks for the full Navier--Stokes--Fourier equations in $\\mathbb{R}^3$ without assuming spectral stability. For a small perturbation of the conserved quantities in $H^3\\cap\\dot{H}^{-1}$, the unique global strong solution tends to the prescribed shock without a shift, even if the perturbation has nonzero mass on normal lines. In the moving…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fc5fc48d59a8",
+    "date": "2026-12-16",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.14622",
+    "title": "The integral Lawson cycle map for one-cycles on rational connected varieties",
+    "summary": "For smooth projective complex varieties separably rationally connected in codimension one, the Lawson cycle map for one-cycles is known to be an isomorphism over $\\mathbb{Q}$. We prove that it is an isomorphism over $\\mathbb{Z}$ in every degree $k\\geq2$.We lift Lawson classes to families of holomorphic maps from nodal curves and deform topological fillings relative to their prescribed boundaries.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "33307fdcb9ec",
+    "date": "2026-12-16",
+    "problems": [
+      "beal"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjectures/Wikipedia/BealConjecture.lean#L53",
+    "title": "formal-conjectures marks beal_conjecture.variants.eleven_eleven_five_residual as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement beal_conjecture.variants.eleven_eleven_five_residual (Wikipedia/BealConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000059",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
     "id": "e5291ff75ccb",
     "date": "2026-12-15",
     "problems": [],
