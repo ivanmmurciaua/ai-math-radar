@@ -1,0 +1,403 @@
+{
+  "title": "Beal's conjecture: problem map",
+  "note": "Map of the top of OpenAI's Lean proof in openai/math family 385, read from the Comparator challenge files Beal.lean and FermatLastTheorem.lean and from the proof files Main.lean, GCD.lean, FermatLastTheorem.lean, Signatures.lean, SmallSignatures.lean and ReducedPowers.lean under lean/OAI/NumberTheory/Beal. The height machinery behind the spectral inequality is most of the 925 modules and is drawn as one node. Pink nodes are results of the family that Lean does not cover.",
+  "nodes": [
+    {
+      "id": "gcd",
+      "label": "Finset.gcd",
+      "kind": "mathlib",
+      "plain": "Mathlib's greatest common divisor of a finite set, here of the three bases {A, B, C}. Beal asks for it to be greater than 1, which is the same as a common prime factor.",
+      "ref": "Finset.gcd"
+    },
+    {
+      "id": "flt",
+      "label": "FermatLastTheorem",
+      "kind": "mathlib",
+      "plain": "Mathlib's statement of Fermat's Last Theorem: for every n ≥ 3, no nonzero natural numbers a, b, c satisfy a^n + b^n = c^n. The Fermat challenge uses this definition unchanged.",
+      "lean": "def FermatLastTheorem : Prop := ∀ n ≥ 3, FermatLastTheoremFor n",
+      "ref": "FermatLastTheorem"
+    },
+    {
+      "id": "cop",
+      "label": "reduce to coprime bases",
+      "kind": "mathlib",
+      "plain": "Mathlib's lemma that Fermat for an exponent follows from Fermat for coprime bases with that exponent: divide a, b, c by their gcd.",
+      "ref": "fermatLastTheoremWith_of_fermatLastTheoremWith_coprime"
+    },
+    {
+      "id": "flt3",
+      "label": "Fermat for n = 3",
+      "kind": "mathlib",
+      "plain": "Mathlib's proof of Fermat's Last Theorem for cubes. The Lean proof of Beal uses it for the exponents (3, 3, 3).",
+      "ref": "fermatLastTheoremThree"
+    },
+    {
+      "id": "flt4",
+      "label": "Fermat for n = 4",
+      "kind": "mathlib",
+      "plain": "Mathlib's proof of Fermat's Last Theorem for fourth powers, used for the exponents (4, 4, 4).",
+      "ref": "fermatLastTheoremFour"
+    },
+    {
+      "id": "f42",
+      "label": "not_fermat_42",
+      "kind": "mathlib",
+      "plain": "Mathlib's theorem that a^4 + b^4 = c^2 has no solution with a, b nonzero. The Eisenstein descent for (3, 3, 4) ends with it.",
+      "lean": "theorem not_fermat_42 {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 4 ≠ c ^ 2",
+      "ref": "not_fermat_42"
+    },
+    {
+      "id": "ps",
+      "label": "PrimitiveSum",
+      "kind": "def",
+      "plain": "Three positive, pairwise coprime natural numbers, one of which is the sum of the other two. A counterexample to Beal with no common prime gives a primitive sum of three powers.",
+      "ref": "OAI.NumberTheory.Beal.PrimitiveSum"
+    },
+    {
+      "id": "red",
+      "label": "ReducedExponent",
+      "kind": "def",
+      "plain": "An exponent that is an odd prime or 4. Every exponent at least 3 is divisible by one of these, and a^x is then a power of a^(x/i), so it suffices to treat reduced exponents.",
+      "lean": "def ReducedExponent (i : ℕ) : Prop := 3 ≤ i ∧ (i.Prime ∨ i = 4)",
+      "ref": "OAI.NumberTheory.Beal.ReducedExponent"
+    },
+    {
+      "id": "exc",
+      "label": "Exclude i j k",
+      "kind": "def",
+      "plain": "No primitive sum of an i-th, a j-th and a k-th power, in any order. The proof shows Exclude for every sorted triple of reduced exponents.",
+      "lean": "def Exclude (i j k : ℕ) : Prop :=\n  ∀ ⦃a b c : ℕ⦄, ¬PrimitiveSum (a^i) (b^j) (c^k)",
+      "ref": "OAI.NumberTheory.Beal.Exclude"
+    },
+    {
+      "id": "spec",
+      "label": "spectral inequality",
+      "kind": "theorem",
+      "plain": "The height inequality from arithmetic tensor geometry, the bulk of the formalization. It bounds how closely algebraic points can approach targets at many primes at once. Drawn as one node; it stands for hundreds of modules.",
+      "ref": "OAI.NumberTheory.Beal.Spectral.inequality"
+    },
+    {
+      "id": "lb",
+      "label": "local bridge",
+      "kind": "theorem",
+      "plain": "The local estimates that connect the spectral inequality to the cyclic covers used for Beal.",
+      "ref": "OAI.NumberTheory.Beal.Cyclic.localBridge"
+    },
+    {
+      "id": "glob",
+      "label": "global height bound",
+      "kind": "theorem",
+      "plain": "Combines the spectral inequality and the local bridge into a global bound, over a number field containing all the points involved.",
+      "ref": "OAI.NumberTheory.Beal.Cyclic.global_of_spectral"
+    },
+    {
+      "id": "rat",
+      "label": "rational bounds",
+      "kind": "theorem",
+      "plain": "Height bounds for rational points, derived from the global bound.",
+      "ref": "OAI.NumberTheory.Beal.Cyclic.rationalBounds"
+    },
+    {
+      "id": "d6",
+      "label": "degree-six bound",
+      "kind": "theorem",
+      "plain": "Height bound on the cover of degree six of the projective line, derived from the global bound.",
+      "ref": "OAI.NumberTheory.Beal.Cyclic.degreeSix_of_global"
+    },
+    {
+      "id": "d12",
+      "label": "degree-twelve bound",
+      "kind": "theorem",
+      "plain": "Height bound on the cover of degree twelve, derived from the global bound.",
+      "ref": "OAI.NumberTheory.Beal.Cyclic.degreeTwelve_of_global"
+    },
+    {
+      "id": "pair",
+      "label": "bulk signatures",
+      "kind": "theorem",
+      "plain": "Excludes every sorted reduced signature (i, j, k) with smallest exponent at least 4 or middle exponent at least 5. The (4, 4, 4) case uses Mathlib's Fermat for n = 4.",
+      "ref": "OAI.NumberTheory.Beal.Pair.exclude"
+    },
+    {
+      "id": "x33",
+      "label": "(3, 3, p), p ≥ 5",
+      "kind": "theorem",
+      "plain": "Two cubes never add up to a p-th power with coprime bases, for primes p ≥ 5: the height bound plus a sieve.",
+      "ref": "OAI.NumberTheory.Beal.exclude33k"
+    },
+    {
+      "id": "x345",
+      "label": "(3, 4, 5)",
+      "kind": "theorem",
+      "plain": "Excludes the signature (3, 4, 5) by a descent and a search. The paper cites Siksek and Stoll for this case; the Lean proof has its own argument.",
+      "ref": "OAI.NumberTheory.Beal.Edwards.exclude345"
+    },
+    {
+      "id": "k347",
+      "label": "U⁴ + V³ = Z⁷ up to 2²⁴⁰",
+      "kind": "lemma",
+      "plain": "No primitive solution of U^4 + V^3 = Z^7 in nonzero signed integers with height at most 2^240, by a sieve checked in Lean. A finite exclusion that the (3, 4, p) argument needs.",
+      "ref": "OAI.NumberTheory.Beal.Klein.finite347"
+    },
+    {
+      "id": "x34",
+      "label": "(3, 4, p), p ≥ 7",
+      "kind": "theorem",
+      "plain": "Excludes the signatures (3, 4, p) for primes p ≥ 7, from the height bounds and the finite exclusion for (4, 3, 7).",
+      "ref": "OAI.NumberTheory.Beal.Mordell.exclude34"
+    },
+    {
+      "id": "x333",
+      "label": "(3, 3, 3)",
+      "kind": "theorem",
+      "plain": "Fermat for cubes, from Mathlib, in all orders of the terms.",
+      "ref": "OAI.NumberTheory.Beal.exclude333"
+    },
+    {
+      "id": "e334",
+      "label": "x³ + y³ ≠ z⁴",
+      "kind": "lemma",
+      "plain": "Two coprime signed cubes never add up to a positive fourth power: a descent in the Eisenstein integers Z[ζ₃] that ends with Mathlib's not_fermat_42.",
+      "ref": "OAI.NumberTheory.Beal.Eisenstein.no_334"
+    },
+    {
+      "id": "x334",
+      "label": "(3, 3, 4)",
+      "kind": "theorem",
+      "plain": "The signature (3, 3, 4) in all orders, from the Eisenstein descent.",
+      "ref": "OAI.NumberTheory.Beal.exclude334"
+    },
+    {
+      "id": "qc",
+      "label": "x⁴ ± y⁴ ≠ z³",
+      "kind": "lemma",
+      "plain": "A sum or difference of two coprime fourth powers is never a cube: classical descent (QuarticCube.plus for the sum, QuarticCube.minus for the difference).",
+      "ref": "OAI.NumberTheory.Beal.QuarticCube.plus"
+    },
+    {
+      "id": "x344",
+      "label": "(3, 4, 4)",
+      "kind": "theorem",
+      "plain": "The signature (3, 4, 4) in all orders, from the quartic-cube descents.",
+      "ref": "OAI.NumberTheory.Beal.exclude344"
+    },
+    {
+      "id": "sorted",
+      "label": "reduce to sorted signatures",
+      "kind": "lemma",
+      "plain": "If every sorted triple of reduced exponents is excluded, Beal follows: a counterexample without a common prime gives a primitive sum, each exponent is shrunk to a reduced one, and the terms are put in order.",
+      "ref": "OAI.NumberTheory.Beal.conjecture_of_sorted_exclusions"
+    },
+    {
+      "id": "fam",
+      "label": "signature split",
+      "kind": "theorem",
+      "plain": "Beal follows from four families of exclusions (bulk, (3,3,p), (3,4,5), (3,4,p)); the cases (3,3,3), (3,3,4) and (3,4,4) are closed here.",
+      "ref": "OAI.NumberTheory.Beal.conjecture_of_signature_families"
+    },
+    {
+      "id": "conj",
+      "label": "Beal (common prime)",
+      "kind": "theorem",
+      "plain": "The proof's own form of Beal: if a^x + b^y = c^z with positive a, b, c and x, y, z at least 3, some prime divides a, b and c.",
+      "lean": "theorem conjecture :\n  ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c →\n    3 ≤ x → 3 ≤ y → 3 ≤ z →\n    a ^ x + b ^ y = c ^ z →\n    ∃ p : ℕ, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+      "ref": "OAI.NumberTheory.Beal.conjecture"
+    },
+    {
+      "id": "beal",
+      "label": "Beal (gcd form)",
+      "kind": "main",
+      "plain": "The Comparator statement, word for word the one in google-deepmind/formal-conjectures (still tagged research open there): for nonzero bases and exponents above 2, A^x + B^y = C^z forces gcd(A, B, C) > 1. Replayed by Sutherland (MIT) with every check passing. Not peer reviewed.",
+      "lean": "def bealConjecture : Prop := ∀ {A B C x y z : ℕ},\n    A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →\n    A^x + B^y = C^z → 1 < Finset.gcd {A, B, C} id\n\ntheorem beal_conjecture : bealConjecture",
+      "ref": "BealConjecture.beal_conjecture"
+    },
+    {
+      "id": "fermat",
+      "label": "Fermat's Last Theorem",
+      "kind": "theorem",
+      "plain": "Fermat's Last Theorem, Mathlib's statement, deduced from Beal with equal exponents after reducing to coprime bases. Already a theorem since Wiles (1995); this is a new route, checked in Lean and replayed by Sutherland.",
+      "lean": "theorem fermatLastTheorem : FermatLastTheorem",
+      "ref": "OAI.NumberTheory.Beal.fermatLastTheorem"
+    },
+    {
+      "id": "emw",
+      "label": "Erdős–Mollin–Walsh",
+      "kind": "gap",
+      "plain": "No three consecutive powerful integers, and more generally steps d ≥ 3 in powerful progressions. Claimed in the second manuscript of the family; OpenAI's scope note says the formalization does not cover it. formal-conjectures erdos_364 is research open. Its proof uses the papers' height inequalities, not the Lean development, so it has no edge here."
+    },
+    {
+      "id": "nl",
+      "label": "Nagell–Ljunggren, Catalan over ℚ",
+      "kind": "gap",
+      "plain": "Repunit perfect powers (only 121, 400, 343) and the signed rational Catalan equation (only 9 − 8 = 1). Claimed in the Beal manuscript; the Catalan part combines Beal with the square cases. Not formalized."
+    },
+    {
+      "id": "rev",
+      "label": "Peer review",
+      "kind": "gap",
+      "plain": "Missing: a refereed paper and a human account of the Lean proof, which differs from the paper's proof. Lean checks that the proof is valid for the stated theorem; the statement matches formal-conjectures."
+    }
+  ],
+  "edges": [
+    {
+      "from": "spec",
+      "to": "glob"
+    },
+    {
+      "from": "lb",
+      "to": "glob"
+    },
+    {
+      "from": "glob",
+      "to": "rat"
+    },
+    {
+      "from": "glob",
+      "to": "d6"
+    },
+    {
+      "from": "glob",
+      "to": "d12"
+    },
+    {
+      "from": "glob",
+      "to": "x33"
+    },
+    {
+      "from": "rat",
+      "to": "pair"
+    },
+    {
+      "from": "d6",
+      "to": "pair"
+    },
+    {
+      "from": "d12",
+      "to": "pair"
+    },
+    {
+      "from": "flt4",
+      "to": "pair"
+    },
+    {
+      "from": "d6",
+      "to": "x345"
+    },
+    {
+      "from": "d12",
+      "to": "x345"
+    },
+    {
+      "from": "rat",
+      "to": "x34"
+    },
+    {
+      "from": "d6",
+      "to": "x34"
+    },
+    {
+      "from": "d12",
+      "to": "x34"
+    },
+    {
+      "from": "k347",
+      "to": "x34"
+    },
+    {
+      "from": "ps",
+      "to": "exc"
+    },
+    {
+      "from": "exc",
+      "to": "sorted"
+    },
+    {
+      "from": "red",
+      "to": "sorted"
+    },
+    {
+      "from": "flt3",
+      "to": "x333"
+    },
+    {
+      "from": "f42",
+      "to": "e334"
+    },
+    {
+      "from": "e334",
+      "to": "x334"
+    },
+    {
+      "from": "qc",
+      "to": "x344"
+    },
+    {
+      "from": "flt3",
+      "to": "qc"
+    },
+    {
+      "from": "sorted",
+      "to": "fam"
+    },
+    {
+      "from": "x333",
+      "to": "fam"
+    },
+    {
+      "from": "x334",
+      "to": "fam"
+    },
+    {
+      "from": "x344",
+      "to": "fam"
+    },
+    {
+      "from": "fam",
+      "to": "conj"
+    },
+    {
+      "from": "pair",
+      "to": "conj"
+    },
+    {
+      "from": "x33",
+      "to": "conj"
+    },
+    {
+      "from": "x345",
+      "to": "conj"
+    },
+    {
+      "from": "x34",
+      "to": "conj"
+    },
+    {
+      "from": "conj",
+      "to": "beal"
+    },
+    {
+      "from": "gcd",
+      "to": "beal"
+    },
+    {
+      "from": "beal",
+      "to": "fermat"
+    },
+    {
+      "from": "flt",
+      "to": "fermat"
+    },
+    {
+      "from": "cop",
+      "to": "fermat"
+    },
+    {
+      "from": "beal",
+      "to": "rev"
+    },
+    {
+      "from": "beal",
+      "to": "nl"
+    }
+  ]
+}

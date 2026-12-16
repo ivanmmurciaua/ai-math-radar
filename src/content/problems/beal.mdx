@@ -1,0 +1,378 @@
+---
+title: "Beal's conjecture"
+short: "Add two perfect powers, all exponents at least 3, and land on a third power: must the three bases share a prime? Fermat's Last Theorem is the case of equal exponents. On 14 December 2026 OpenAI posted a Lean proof, and an MIT replay accepted it."
+kind: famous
+area: "Number theory / Diophantine"
+status: claimed
+verification: lean-verified
+breakRisk: 90
+riskNote: "OpenAI's Lean proof of Beal (family 385) passes every check of Sutherland's MIT replay, and its statement is word for word the formal-conjectures one. No peer review, the Lean proof differs from the paper, and DeepMind still says open."
+riskDetail: "OpenAI's family 385 (2026-12-14) claims Beal's conjecture in full, and Fermat's Last Theorem as the case of equal exponents. I label it lean-verified and keep the status at claimed, with the gauge at the 90 cap for a replayed, audited Lean proof that nobody has refereed. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code; page last updated 2026-12-15) built the 925 modules (176,218 lines of Lean) behind the two challenges at openai/math commit d8a83e95f278, replayed every module with Lean's kernel and with lean4lean, and ran lake comparator, the standalone Comparator, nanoda, con-leche, con-ron and Lean's paranoid kernel on the exports: every check passes, and both theorems depend only on propext, Classical.choice and Quot.sound. The statement checked is the challenge file Beal.lean, and Sutherland reports that it has the same text as the declaration in google-deepmind/formal-conjectures (he compared the source text, he did not compile one against the other). I compared the two files myself on 2026-12-16: the definition bealConjecture and the theorem beal_conjecture are identical, so the statement is the standard one. Why not 100: there is no referee and no human-readable account experts have checked; OpenAI's scope note says the Lean proof differs from the proof in the paper, so the 45-page manuscript is not what was machine-checked; the Lean proof relies on large finite computations carried out by Lean's kernel (Sutherland's first export run exhausted the memory of a 192-core machine and had to be restarted one checker at a time); and formal-conjectures still tags beal_conjecture as research open when read on 2026-12-16. Sutherland also notes that his checks do not settle whether the statements say what the papers claim; for Beal the comparison with formal-conjectures covers that. Fermat's Last Theorem was already a theorem (Wiles, Taylor–Wiles 1995), so the new Lean proof of it does not move anything here. The Erdős–Mollin–Walsh result of the same family is manuscript only: the Lean formalization does not cover it, so it sits as a variant capped below 85."
+watchFor:
+  - inference: "OpenAI's Lean proof of Beal is accepted by the community as a proof of the conjecture"
+    label: "Beal accepted"
+    waitShort: "formal-conjectures: solved"
+    to: 100
+    because:
+      - text: "Sutherland's replay (2026-12-15): Beal and FermatLastTheorem pass every check, 925 of 925 modules replayed by two kernels, standard axioms only."
+        url: "https://math.mit.edu/~drew/beal/"
+        stance: "for"
+        level: "A"
+      - text: "The Beal.lean challenge has the same text as BealConjecture.lean in google-deepmind/formal-conjectures (Sutherland's comparison, and ours on 2026-12-16)."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
+        stance: "for"
+        level: "A"
+      - text: "formal-conjectures still tags beal_conjecture as research open (read 2026-12-16), and no refereed paper or expert account exists."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
+        stance: "against"
+        level: "B"
+      - text: "OpenAI's scope note: the Lean proof differs from the proof in the first paper, so the manuscript's argument is not the one machine-checked."
+        url: "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        stance: "against"
+        level: "B"
+    awaiting: "formal-conjectures marks Beal solved with a proof link, or a certifying body or the AMS prize committee accepts it, or a refereed account appears"
+    then: "Gauge to 100 and status to solved"
+    variants: ["Beal's conjecture (gcd form)"]
+    variantTo:
+      "Beal's conjecture (gcd form)": 100
+  - inference: "The Erdős–Mollin–Walsh proof is as solid as the Beal one"
+    label: "Erdős–Mollin–Walsh in Lean"
+    waitShort: "a replayed Lean proof"
+    to: 90
+    because:
+      - text: "The 187-page manuscript proves no three consecutive powerful integers, finishing steps one and two by a computer-assisted search in ideal lattices."
+        url: "https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf"
+        stance: "for"
+        level: "A"
+      - text: "OpenAI's scope note: the formalization does not cover the main results of the other three papers, so this one has no Lean proof."
+        url: "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        stance: "against"
+        level: "B"
+    awaiting: "A Lean proof of the statement of Erdős problem 364 in formal-conjectures, replayed independently, or a refereed version of the paper"
+    then: "Erdős–Mollin–Walsh variant to 90; the page gauge stays at 90"
+    variants: ["Erdős–Mollin–Walsh (no three consecutive powerful)"]
+    variantTo:
+      "Erdős–Mollin–Walsh (no three consecutive powerful)": 90
+variants:
+  - name: "Beal's conjecture (gcd form)"
+    usedIn: "Beal.lean (BealConjecture.beal_conjecture, openai/math family 385)"
+    security: "statement identical to formal-conjectures"
+    status: "claimed"
+    risk: 90
+    note: "Lean proof replayed by Sutherland, all checks pass. Not peer reviewed; the Lean proof differs from the paper; formal-conjectures still open."
+    source: "https://math.mit.edu/~drew/beal/"
+  - name: "Erdős–Mollin–Walsh (no three consecutive powerful)"
+    usedIn: "Second manuscript of family 385; Erdős problem 364 in formal-conjectures"
+    security: "manuscript, computer-assisted"
+    status: "claimed"
+    risk: 70
+    note: "Manuscript only: not in OpenAI's Lean scope, no replay, not refereed. formal-conjectures erdos_364 is research open."
+    source: "https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf"
+  - name: "Nagell–Ljunggren and signed rational Catalan"
+    usedIn: "Sections 8 and 9 of the Beal manuscript"
+    security: "manuscript"
+    status: "claimed"
+    risk: 70
+    note: "Repunit perfect powers are only 121, 400, 343; signed rational Catalan only 9 − 8 = 1. Manuscript only, not in the Lean scope."
+    source: "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+  - name: "Fermat–Catalan finiteness"
+    usedIn: "Follows from family 383's abc (with ε = 1/42), as the Beal paper's introduction shows"
+    security: "a tower-sized bound"
+    status: "claimed"
+    risk: 85
+    note: "Not claimed as a theorem of family 385 and not in Lean; a classical deduction from OpenAI's abc, which sits at 90 on its own page."
+    source: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean"
+year:
+  posed: 1993
+  solved: 2026
+solvers: ["OpenAI (internal model)"]
+leanGraph: beal
+sources:
+  - label: "openai/math, CONTENTS.md: family 385, Beal's conjecture and powerful progressions"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-385"
+  - label: "openai/math, history.md (entry of 2026-12-14)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "openai/math, lean/docs/385.md (scope of the Lean formalization)"
+    url: "https://github.com/openai/math/blob/main/lean/docs/385.md"
+  - label: "OpenAI, Beal's conjecture and primes of order three (manuscript, 2026-12-14)"
+    url: "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+  - label: "OpenAI, The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions (manuscript, 2026-12-14)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf"
+  - label: "OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry (manuscript, 2026-12-14)"
+    url: "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf"
+  - label: "OpenAI, Absolute spectral height inequalities on the projective line (manuscript, 2026-12-14)"
+    url: "https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf"
+  - label: "openai/math, Beal.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Beal.lean"
+  - label: "openai/math, FermatLastTheorem.lean (comparator statement)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/FermatLastTheorem.lean"
+  - label: "openai/math, OAI/NumberTheory/Beal/Main.lean (the Lean proof's top theorem)"
+    url: "https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Main.lean"
+  - label: "Andrew Sutherland (MIT), Beal's conjecture and Fermat's Last Theorem: verification status (2026-12-15)"
+    url: "https://math.mit.edu/~drew/beal/"
+  - label: "google-deepmind/formal-conjectures: BealConjecture.lean (Beal marked research open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
+  - label: "google-deepmind/formal-conjectures: Erdős problem 364 (no three consecutive powerful numbers, research open)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/364.lean"
+  - label: "google-deepmind/formal-conjectures: FermatCatalanConjecture.lean"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean"
+  - label: "Mathlib: NumberTheory/FLT/Basic.lean (the definition FermatLastTheorem)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/FLT/Basic.lean"
+  - label: "American Mathematical Society: the Beal Prize"
+    url: "https://www.ams.org/profession/prizes-awards/ams-supported/beal-prize"
+  - label: "Wikipedia: Beal conjecture"
+    url: "https://en.wikipedia.org/wiki/Beal_conjecture"
+  - label: "Wikipedia: Fermat–Catalan conjecture (the ten known solutions)"
+    url: "https://en.wikipedia.org/wiki/Fermat%E2%80%93Catalan_conjecture"
+timeline:
+  - date: "1986"
+    text: "Mollin and Walsh propose that no three consecutive integers are powerful, independently of Erdős, who had conjectured the same."
+  - date: "1993"
+    text: "Andrew Beal, a banker and amateur mathematician, formulates the conjecture (Mauldin dates it to the summer of 1993). Beukers attributes the same conjecture to Tijdeman and Zagier in 1994."
+  - date: "1995"
+    text: "Wiles, with Taylor–Wiles, proves Fermat's Last Theorem, the case of equal exponents. Darmon and Granville prove that each fixed exponent triple with 1/i + 1/j + 1/k < 1 has only finitely many coprime solutions, using Faltings's theorem."
+  - date: "1997"
+    text: "R. Daniel Mauldin announces the conjecture and Beal's prize in the Notices of the AMS. The prize is for a refereed proof or a counterexample and has been raised several times."
+  - date: "2007"
+    text: "Poonen, Schaefer and Stoll find all primitive solutions of x² + y³ = z⁷. Later work excludes (3,4,5) (Siksek–Stoll) and two cubes adding to a k-th power for k up to 10⁹ (Chen–Siksek)."
+  - date: "2026-12-10"
+    text: "formal-conjectures adds a solved Lean variant for the residual case of x¹¹ + y¹¹ = z⁵; the main Beal statement stays research open."
+  - date: "2026-12-14"
+    text: "OpenAI adds family 385 to openai/math: four manuscripts claiming Beal's conjecture (with a new proof of Fermat's Last Theorem), the Erdős–Mollin–Walsh conjecture, the positive Nagell–Ljunggren equation and the signed rational Catalan equation, with a Lean proof of Beal and of Fermat."
+  - date: "2026-12-15"
+    text: "Andrew Sutherland (MIT) replays the Lean proof: 925 modules, every check passes for Beal and for Fermat's Last Theorem, standard axioms only, and the Beal statement matches formal-conjectures."
+  - date: "2026-12-16"
+    text: "google-deepmind/formal-conjectures still tags Beal and Erdős problem 364 as research open."
+tags: ["Beal conjecture", "Fermat's Last Theorem", "Fermat–Catalan", "powerful numbers", "Erdős–Mollin–Walsh", "Diophantine", "Lean 4"]
+---
+import BealViz from '../../components/viz/BealViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
+import { url as siteUrl } from '../../components/url';
+import graph from '../../data/lean/beal.json';
+
+<div id="viz">
+<BealViz client:visible />
+</div>
+
+<Levels>
+
+<Level id="eli5">
+
+A perfect power is a number you get by multiplying one number by itself again and again: 2 × 2 × 2 = 8 is "2 to the power 3", written $2^3$.
+
+Sometimes two perfect powers add up to a third one. Here is one: $2^3 + 2^3 = 2^4$, because 8 + 8 = 16. Here is another: $3^3 + 6^3 = 3^5$, because 27 + 216 = 243. <SeeIt tab="search" preset="classic" />
+
+Look at the numbers being raised to a power, the bases. In the first example they are 2, 2 and 2. In the second they are 3, 6 and 3, and all three can be divided by 3. That is not luck. In 1993 a banker who loved puzzles, Andrew Beal, noticed that every time he found such a sum with all the powers at least 3, the three bases shared a prime number they could all be divided by. He guessed that this is always true, and he put up a prize for anyone who could prove it or find a sum where it fails.
+
+The famous Fermat's Last Theorem is the special case where all three powers are the same: $a^n + b^n = c^n$ has no answer at all for n at least 3. It took more than 350 years, until Andrew Wiles, to prove that. Beal's guess is bigger, so it was harder.
+
+Why "at least 3"? With a square allowed, the rule breaks: $2^5 + 7^2 = 3^4$, that is 32 + 49 = 81, and 2, 7 and 3 share nothing. <SeeIt tab="search" preset="fermat-catalan" /> Squares are too common to obey the rule.
+
+A cousin of this problem is about powerful numbers: numbers where every prime appears at least twice, like 8 = 2 × 2 × 2 or 9 = 3 × 3. 8 and 9 sit next to each other. So do 288 and 289. But nobody has ever found three powerful numbers in a row, and Erdős, Mollin and Walsh guessed you never will. <SeeIt tab="powerful" preset="pairs" />
+
+On 14 December 2026 OpenAI posted proofs of both guesses. The Beal proof is written in Lean, a computer language that checks every step, and a mathematician at MIT, Andrew Sutherland, ran several checkers on it: they all said yes. The proof about powerful numbers is only on paper so far. Nobody has refereed either one yet. So: a machine-checked claim, very strong, not yet read and accepted by people. <SeeIt tab="ladder" preset="lean" />
+
+</Level>
+
+<Level id="eli18">
+
+## The statement
+
+Beal's conjecture: if $x^i + y^j = z^k$ with $x, y, z$ positive integers and $i, j, k \ge 3$, then $x$, $y$ and $z$ have a common prime factor.
+
+Equivalently, there is no primitive solution, one where the bases are pairwise coprime. A prime dividing two of the three terms divides the third, so "some common prime" and "not pairwise coprime" are the same thing here.
+
+Solutions with a common factor are easy to make. <SeeIt tab="search" preset="classic" /> Doubling works: $2^n + 2^n = 2^{n+1}$, so $2^3 + 2^3 = 2^4$. Scaling a small identity works too: $1 + 8 = 9$ multiplied by $27$ gives $3^3 + 6^3 = 3^5$. And $7^3 + 7^4 = 7^3 \cdot 8 = 14^3$. The search on this page, with bases up to 100 and exponents from 3 to 8, finds 47 solutions, and every one has a common prime.
+
+## Why Fermat's Last Theorem is inside it
+
+Set $i = j = k = n$. If $a^n + b^n = c^n$ had a solution, dividing by $\gcd(a, b, c)^n$ would give one with coprime bases, which Beal forbids. So Beal implies Fermat's Last Theorem for every $n \ge 3$, which Wiles (with Taylor–Wiles) proved in 1995. That is also how the Lean file for Fermat in this family works: Mathlib's reduction to coprime bases, then Beal.
+
+## Why the exponent 3 matters
+
+With exponent 2 allowed, coprime solutions exist: Catalan's $1 + 2^3 = 3^2$, and $2^5 + 7^2 = 3^4$, $7^3 + 13^2 = 2^9$, $2^7 + 17^3 = 71^2$, $3^5 + 11^4 = 122^2$. <SeeIt tab="search" preset="fermat-catalan" /> They all have $1/i + 1/j + 1/k < 1$, the "hyperbolic" range. The Fermat–Catalan conjecture says that across all hyperbolic exponent triples there are only finitely many coprime solutions, counted by their values $(x^i, y^j, z^k)$; Wikipedia lists ten known ones (as of 2024), each with an exponent 2. In Beal's range every exponent triple is hyperbolic except $(3, 3, 3)$, which is Fermat for cubes.
+
+Darmon and Granville (1995) proved that each fixed hyperbolic exponent triple has only finitely many coprime solutions. The uniform statement needs more.
+
+## The link with abc
+
+The <a href={siteUrl('/problems/abc')}>abc conjecture</a> implies the Fermat–Catalan conjecture: finitely many coprime solutions over all hyperbolic exponents together. So abc would leave only finitely many possible counterexamples to Beal, but it cannot rule them out by itself. OpenAI's Beal paper makes this explicit with its own abc claim of 12 December (family 383, $\varepsilon = 1/42$): every primitive hyperbolic solution has $z^k \le \max(\operatorname{rad}(xyz)^{43/42},\ \operatorname{tow}_6(43 \cdot 10^{15}))$, and since $\operatorname{rad}(xyz) \le M^{41/42}$ the first term is smaller than $z^k$, so $z^k$ is below a tower of six exponentials. The paper notes that this bound is far beyond any search and that its proof of Beal does not use it.
+
+## Powerful numbers and Erdős–Mollin–Walsh
+
+A positive integer is powerful if every prime factor appears at least twice: 1, 4, 8, 9, 16, 25, 27, 32, 36, … Every powerful number is $r^2 s^3$ with $s$ squarefree. Consecutive powerful pairs are infinite: the Pell equation $u^2 - 8v^2 = 1$ gives $8v^2$ and $u^2$, so (8, 9), (288, 289), (9800, 9801), and others exist too, like Golomb's (12167, 12168) $= (23^3,\ 2^3 3^2 13^2)$. <SeeIt tab="powerful" preset="pairs" /> No three in a row has ever been found. Erdős conjectured that three cannot occur, and Mollin and Walsh proposed the same in 1986. Four in a row is easy to exclude: one of four consecutive numbers is 2 mod 4, divisible by 2 but not by 4.
+
+OpenAI's second manuscript claims more: if $n - d$, $n$, $n + d$ are all powerful with $n > d > 0$, then $d \ge 3$. Steps 1 and 2 are impossible. <SeeIt tab="powerful" preset="step1" /> Below two million, this page's search finds the smallest step of such a progression to be 24, with 1, 25, 49. <SeeIt tab="powerful" preset="step24" />
+
+## What happened on 14 December 2026
+
+OpenAI added family 385 to its openai/math repository: four manuscripts, building on the "arithmetic tensor geometry" of its 11 December papers.
+
+- Beal's conjecture and primes of order three (45 pages): Beal's conjecture, a new proof of Fermat's Last Theorem, the Nagell–Ljunggren equation (the only repunits $(x^n - 1)/(x - 1)$ that are perfect powers are 121, 400, 343) and the signed Catalan equation over the rationals (only $9 - 8 = 1$).
+- The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions (187 pages).
+- Two technical papers on the height inequalities used by both.
+
+The Lean formalization proves Beal and Fermat's Last Theorem, and nothing else of the family. Andrew Sutherland at MIT rebuilt it and ran a battery of independent checkers; all pass. The Lean statement of Beal is, word for word, the one in Google DeepMind's formal-conjectures, which still marks it as open. <SeeIt tab="ladder" preset="fc" />
+
+## The prize
+
+Andrew Beal has offered a prize since 1997, announced by R. Daniel Mauldin in the Notices of the AMS, for a refereed proof or a counterexample; per Wikipedia, the American Mathematical Society holds it in trust. The amount has been raised several times; we could not read the AMS prize page to confirm the current figure, so we do not give one. A Lean proof posted on GitHub is not a refereed publication, so the prize is not a question yet.
+
+</Level>
+
+<Level id="tech">
+
+## Statements
+
+- Beal: $x^i + y^j = z^k$, $x, y, z \in \mathbb{Z}_{>0}$, $i, j, k \ge 3$ $\Rightarrow$ $\gcd(x, y, z) > 1$.
+- Fermat–Catalan: the set of coprime value triples $(x^i, y^j, z^k)$ with $x^i + y^j = z^k$ and $1/i + 1/j + 1/k < 1$ is finite. Known solutions: $1 + 2^3 = 3^2$, $2^5 + 7^2 = 3^4$, $7^3 + 13^2 = 2^9$, $2^7 + 17^3 = 71^2$, $3^5 + 11^4 = 122^2$ and five large ones, such as $17^7 + 76271^3 = 21063928^2$ (ten in all on Wikipedia's list, as of 2024; each has an exponent 2, and this page checked all ten with exact arithmetic).
+- Erdős–Mollin–Walsh: no $n$ with $n$, $n+1$, $n+2$ all powerful.
+
+Beal fails over the Gaussian integers: $(-2+i)^3 + (-2-i)^3 = (1+i)^4$, since both sides equal $-4$ (an example recorded on Wikipedia).
+
+## The classical record
+
+Signature by signature (from the introduction of the Beal manuscript): Darmon–Granville finiteness for each hyperbolic signature (via Faltings); $(2,3,7)$ solved by Poonen, Schaefer and Stoll; $(3,4,5)$ excluded by Siksek and Stoll; the families $(3,3,2n)$ and $(4,2n,3)$ by Bennett, Chen, Dahmen and Yazdani; two cubes $x^3 + y^3 = z^k$ excluded for $3 \le k \le 10^9$ (Kraus, Bruin, Dahmen; Chen–Siksek), for primes $k \ge 17$ with $k \equiv 2 \pmod 3$ (Freitas), and for every $k \ge 3$ in a 2026 preprint of Jaswal. Searches for primitive solutions reached $z^k$ below $2^{80}$ to $2^{113}$ depending on the least exponent (Sikora), and $2^{100}$ for a survey of Ratcliffe and Grechuk.
+
+## The claim: the Beal manuscript
+
+Call $T_1 + T_2 + T_3 = 0$ a primitive sum if the terms are pairwise coprime nonzero integers. An integer is $r$-full if every prime in it has order at least $r$. With $M = \max |T_i|$ and $P(T)$ the product of the primes $p \ge 5$ with $v_p(T) = 3$, Theorem 1.2 (primes of order three) claims, for every primitive sum of 3-full integers,
+
+$$M < 2^{65} P(T_i T_j)^{37500/5027}\ (i \ne j), \qquad M < 2^{42} P(T_1 T_2 T_3)^{17550000/4362877},$$
+
+and $M < 2^{57}$ if two of the terms have every prime other than 3 to order at least four. So if at most one of $i, j, k$ is 3, a counterexample has two 4-full terms and $z^k < 2^{57}$, and Lemma 2.1 rules those out by an exhaustive search (23,299 powers with exponent at least 4 below $2^{57}$, 546,773 values with the cubes, 271,433,350 pairs, no primitive hit). For two cubes, $x^3 + y^3$ factors over the Eisenstein integers $\mathbb{Z}[\zeta_3]$ into three linear factors that can be made to sum to zero; Theorem 1.3 bounds every primitive sum of 4-full Eisenstein integers by $M < 2^{55}$, giving $k \le 38$, and the paper finishes with descent for $k = 3$, Bruin's computer-assisted results for $k = 4, 5$, and a trace argument with congruences for primes $k \ge 7$.
+
+The method, as far as the abstract and introduction say: the fibres above $-B/C$ of two fixed covers of the projective line, of degrees six and twelve, turn divisibility into proximity to the six vertices of the hexagon $U^6 = 1$; the absolute spectral height inequality of the fourth manuscript bounds the sum of these local approximations by the mean height plus a constant, using "linear tests" at a frequency $z > 0$, with an extra gain at the primes 2 and 3; each prime $p \ge 5$ of order exactly three costs $O(\log p)$, which yields $H = O(1 + \log P(BC))$ with $H = \log M$. I did not read past the introductions, and the two technical manuscripts only at the level of their abstracts.
+
+## The claim: Erdős–Mollin–Walsh
+
+Theorem 1.1 of the second manuscript: if $n - d$, $n$, $n + d$ are powerful with $n > d > 0$, then $d \ge 3$. Theorem 1.2: $d > n^{\beta}/52$ with $\beta = 1 - 3/\sqrt{10} \approx 0.051$, and for every $N \ge 2$, $P(N-1)P(N)P(N+1) > N^{\chi}/1173$ with $\chi = 5/3 - \sqrt{5/2} \approx 0.086$, where here $P(m)$ is the product of the primes dividing $m$ exactly once. The proof bounds the center with a degree-twelve cover ($z^6 - z^{-6} = 2ix$), a "first-order lift" that detects primes of multiplicity one in the neighbours, and a product formula over frequency intervals; the cases $d = 1, 2$ are finished by a computer-assisted search in pairs of ideal lattices (46 and 15 distinct pairs in the searched ranges). The paper mentions that Mian and Siddique verified in Lean that no consecutive triple has largest member at most $10^{14}$. Conditional on abc, Chan had $d \gg_\varepsilon n^{1/2-\varepsilon}$; the new bound is unconditional with a much smaller exponent. Granville showed that the conjecture implies infinitely many non-Wieferich primes to base 2; the paper derives an explicit count of non-Wieferich primes from its weighted inequality.
+
+## What the Lean formalization covers
+
+Per OpenAI's scope note (lean/docs/385.md): Lean proves Beal's conjecture with a common prime divisor, deduces the gcd form of the Comparator challenge, and deduces Fermat's Last Theorem by reducing to coprime bases. The Lean proof of Beal differs from the proof in the first paper, and the formalization does not cover the main results of the other three papers: no Erdős–Mollin–Walsh, no Nagell–Ljunggren, no Catalan over the rationals.
+
+Reading the top files of the proof (OAI/NumberTheory/Beal/Main.lean and Signatures.lean): every exponent at least 3 is divisible by 4 or an odd prime, so it suffices to exclude primitive sums for "reduced" exponents (odd primes and 4) in sorted order. The proof splits these into families:
+
+- smallest exponent at least 4, or middle exponent at least 5: Pair.exclude, from height bounds on the degree-six and degree-twelve covers (with Mathlib's Fermat for $n = 4$ for $(4,4,4)$);
+- $(3,3,p)$ for primes $p \ge 5$: exclude33k, from the height bound and a sieve;
+- $(3,4,5)$: Edwards.exclude345, by descent and a search;
+- $(3,4,p)$ for primes $p \ge 7$: Mordell.exclude34, which uses Klein.finite347, a finite exclusion of $U^4 + V^3 = Z^7$ up to height $2^{240}$;
+- $(3,3,3)$ from Mathlib's fermatLastTheoremThree, $(3,3,4)$ by an Eisenstein descent that uses Mathlib's not_fermat_42, and $(3,4,4)$ by a descent for $x^4 \pm y^4 = z^3$.
+
+So the Lean proof does not lean on the published computer-assisted results the paper cites (Bruin for two cubes and $k = 4, 5$): it proves those cases itself. The header of Main.lean says that the original computations used Python, NumPy and SymPy and that Lean checks the finite computations. Sutherland's page adds that the proof relies on large finite computations carried out by the kernel; his source scan of the 925 modules counts 0 sorry, 0 native_decide and 24 uses of decide +kernel.
+
+## Independent check
+
+Andrew Sutherland (MIT, checks run with Claude Code), math.mit.edu/~drew/beal, last updated 2026-12-15 15:21 UTC, at openai/math commit d8a83e95f278, Lean v4.34.1, Mathlib d13f23b7:
+
+- 925 modules and 176,218 lines of Lean on top of Mathlib and nothing else; sandboxed build with no network, 0 errors; the proof's Mathlib is byte-identical to a pristine copy; OpenAI's challenge files compile against the pristine Mathlib with only the two intended sorry warnings.
+- `#print axioms`: both theorems depend on exactly `propext`, `Classical.choice`, `Quot.sound`.
+- Every module accepted by Lean's kernel replay and by lean4lean (925 of 925 each).
+- For Beal and for FermatLastTheorem: con-leche and con-ron comparisons, con-leche, con-ron, nanoda (although OpenAI's configuration disables nanoda), Lean's default and paranoid kernels on the solution export, lake comparator with four external kernels, and the standalone Comparator with OpenAI's own configuration: every check passes. The bundled lean4lean could not read exports of Lean v4.34; the per-module lean4lean replay stands in for it.
+- The solution exports are about 1.3 GB each. The first run of the export checks, all at once, exhausted the memory of the 192-core machine; the checks were restarted one checker at a time, and the published results are from that second run.
+- His caveats: the statements checked are those in OpenAI's challenge files, and whether they say what the papers claim is a separate question; for Beal, the statement and every definition it uses have the same text as formal-conjectures (at commit dafc97c4), compared as source text, not compiled one against the other. Fermat's Last Theorem is deduced from Beal in one short module, so the two share all their mathematical content.
+
+## What is not established
+
+- No peer review, and no human-readable account of the Lean proof, which is not the paper's proof.
+- Erdős–Mollin–Walsh, Nagell–Ljunggren and rational Catalan are manuscript only.
+- The Beal Prize requires a refereed publication.
+
+</Level>
+
+<Level id="lean">
+
+The Comparator challenge Beal.lean (openai/math family 385) is the formal-conjectures statement, kept in the namespace `BealConjecture`. The proof is `sorry` by design: Comparator checks a separate solution module against this trusted file.
+
+```lean
+namespace BealConjecture
+
+def bealConjecture : Prop := ∀ {A B C x y z : ℕ},
+    A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →
+    A^x + B^y = C^z → 1 < Finset.gcd {A, B, C} id
+
+theorem beal_conjecture : bealConjecture := by
+  sorry
+
+end BealConjecture
+```
+
+`Finset.gcd {A, B, C} id` is the gcd of the three bases; asking it to exceed 1 is asking for a common prime. In google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BealConjecture.lean) the same two declarations carry the attribute `@[category research open, AMS 11]`.
+
+The Fermat challenge uses Mathlib's own statement, so there is nothing to audit beyond Mathlib:
+
+```lean
+-- Mathlib/NumberTheory/FLT/Basic.lean
+def FermatLastTheoremWith (R : Type*) [Semiring R] (n : ℕ) : Prop :=
+  ∀ a b c : R, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ n + b ^ n ≠ c ^ n
+def FermatLastTheoremFor (n : ℕ) : Prop := FermatLastTheoremWith ℕ n
+def FermatLastTheorem : Prop := ∀ n ≥ 3, FermatLastTheoremFor n
+
+-- ComparatorChallenges/FermatLastTheorem.lean
+namespace OAI.NumberTheory.Beal
+theorem fermatLastTheorem : FermatLastTheorem := by
+  sorry
+end OAI.NumberTheory.Beal
+```
+
+## The proof's top level
+
+The theorem the proof actually builds (OAI/NumberTheory/Beal/Main.lean) gives a common prime, and the gcd form follows in GCD.lean:
+
+```lean
+theorem conjecture :
+  ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c →
+    3 ≤ x → 3 ≤ y → 3 ≤ z →
+    a ^ x + b ^ y = c ^ z →
+    ∃ p : ℕ, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c := by
+  have height := global_of_spectral @Spectral.inequality localBridge
+  have rationalHeightBound := rationalBounds height
+  have degreeSixBound := degreeSix_of_global height
+  have degreeTwelveBound := Cyclic.degreeTwelve_of_global height
+  exact conjecture_of_signature_families
+    (Pair.exclude rationalHeightBound degreeSixBound degreeTwelveBound)
+    (exclude33k height)
+    (Edwards.exclude345 degreeSixBound degreeTwelveBound)
+    (Mordell.exclude34 rationalHeightBound degreeSixBound degreeTwelveBound Klein.finite347)
+```
+
+The case split rests on two definitions from ReducedPowers.lean:
+
+```lean
+/-- Primitive solutions excluded at signature `(i,j,k)` in all orders. -/
+def Exclude (i j k : ℕ) : Prop :=
+  ∀ ⦃a b c : ℕ⦄, ¬PrimitiveSum (a^i) (b^j) (c^k)
+
+/-- An exponent is reduced if it is an odd prime or four. -/
+def ReducedExponent (i : ℕ) : Prop := 3 ≤ i ∧ (i.Prime ∨ i = 4)
+```
+
+Here `PrimitiveSum a b c` says that $a, b, c$ are positive, pairwise coprime, and one of them is the sum of the other two. `conjecture_of_signature_families` (Signatures.lean) takes four families of exclusions, for `i ≥ 4 ∨ j ≥ 5`, `(3,3,p)` with $p \ge 5$ prime, `(3,4,5)` and `(3,4,p)` with $p \ge 7$ prime, and closes `(3,3,3)`, `(3,3,4)` and `(3,4,4)` itself in SmallSignatures.lean. The height machinery behind `Spectral.inequality` is the bulk of the 925 modules and is not drawn below.
+
+Fermat's Last Theorem then takes three lines, through Mathlib's `fermatLastTheoremWith_of_fermatLastTheoremWith_coprime`:
+
+```lean
+theorem fermatLastTheorem : FermatLastTheorem := by
+  intro n hn
+  apply fermatLastTheoremWith_of_fermatLastTheoremWith_coprime
+  intro a b c ha hb hc hg heq
+  have h := BealConjecture.beal_conjecture ha hb hc hn hn hn heq
+  rw [hg] at h
+  exact lt_irrefl 1 h
+```
+
+## What Sutherland checked
+
+Per math.mit.edu/~drew/beal: a sandboxed build of 925 modules, a kernel replay and a lean4lean replay of each, `#print axioms` for both theorems (standard axioms only), and for both challenges the comparison of challenge and solution by Comparator, lake comparator, con-leche, con-ron, nanoda and Lean's paranoid kernel. Everything passes.
+
+In the map below, gray nodes are in Mathlib, blue ones are definitions, green ones are theorems of the proof, the star is the Comparator statement, and pink marks what Lean does not cover. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>
