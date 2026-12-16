@@ -5,13 +5,13 @@
       "track": "prime",
       "bits": 36,
       "effective": 18,
-      "solves": 1886
+      "solves": 1890
     },
     "ecdlp-52": {
       "track": "prime",
       "bits": 52,
       "effective": 26,
-      "solves": 675
+      "solves": 678
     },
     "ecdlp-64": {
       "track": "prime",
@@ -125,13 +125,13 @@
       "track": "pairing",
       "bits": 36,
       "effective": 18,
-      "solves": 178
+      "solves": 179
     },
     "ss-52": {
       "track": "pairing",
       "bits": 52,
       "effective": 26,
-      "solves": 148
+      "solves": 149
     },
     "ss-68": {
       "track": "pairing",
@@ -155,7 +155,7 @@
       "track": "pairing",
       "bits": 222,
       "effective": 46,
-      "solves": 4
+      "solves": 5
     },
     "bn-96": {
       "track": "pairing",
