@@ -655,5 +655,24 @@
       "uniform mordell"
     ],
     "arxiv": "ti:\"Zilber-Pink\" OR ti:Leopoldt OR ti:Vojta"
+  },
+  "beal": {
+    "title": "Beal's conjecture",
+    "short": "Beal",
+    "match": [
+      "beal conjecture",
+      "beal's conjecture",
+      "beal’s conjecture",
+      "fermat–catalan",
+      "fermat-catalan",
+      "erdős–mollin–walsh",
+      "erdos-mollin-walsh",
+      "powerful numbers"
+    ],
+    "arxiv": "ti:\"Beal\"",
+    "formalConjectures": [
+      "FormalConjectures/Wikipedia/BealConjecture.lean",
+      "FormalConjectures/ErdosProblems/364.lean"
+    ]
   }
 }

@@ -61,12 +61,13 @@
     "id": "6139a0d69354",
     "date": "2026-12-16",
     "problems": [
-      "abc"
+      "abc",
+      "beal"
     ],
     "source": "web",
     "url": "https://math.mit.edu/~drew/beal/",
     "title": "Sutherland (MIT): OpenAI's Lean proof of Beal's conjecture replayed",
-    "summary": "OpenAI's Lean proof of Beal's conjecture (family 385), and of Fermat's Last Theorem as a consequence, passes every check run by Andrew Sutherland (MIT, 2026-12-15): 925 modules, standard axioms only, and a statement with the same text as DeepMind's formal-conjectures. The Lean argument differs from the paper's, and nobody has refereed the paper. Beal is not on the watch list; it is tagged to abc as a neighbour.",
+    "summary": "OpenAI's Lean proof of Beal's conjecture (family 385), and of Fermat's Last Theorem as a consequence, passes every check run by Andrew Sutherland (MIT, 2026-12-15): 925 modules, standard axioms only, and a statement with the same text as DeepMind's formal-conjectures. The Lean argument differs from the paper's, and nobody has refereed the paper.",
     "signal": "formalization",
     "addedBy": "claude",
     "riskDelta": 0
@@ -102,7 +103,9 @@
   {
     "id": "4f33e2790807",
     "date": "2026-12-16",
-    "problems": [],
+    "problems": [
+      "beal"
+    ],
     "source": "openai-math",
     "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-385",
     "title": "New family 385: Beal’s conjecture and powerful progressions",
