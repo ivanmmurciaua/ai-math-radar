@@ -1,33 +1,29 @@
 ---
 title: "Schanuel's conjecture"
-short: "Take numbers that are not rationally related, and look at them together with their exponentials: Schanuel's conjecture says that many of them must be algebraically independent. It would settle whether e and π are independent, and whether e + π is even irrational. In December 2026 OpenAI claimed a proof, with Lean statements, not yet independently replayed or peer reviewed."
+short: "Take numbers that are not rationally related, and look at them together with their exponentials: Schanuel's conjecture says that many of them must be algebraically independent. It would settle whether e and π are independent, and whether e + π is even irrational. In December 2026 OpenAI claimed a proof in Lean, since replayed at MIT but not peer reviewed."
 kind: famous
 area: "Number theory / transcendence"
 status: claimed
 verification: lean-partial
-breakRisk: 80
-riskNote: "OpenAI (family 382, 2026-12-12) claims a proof over the complex numbers and the p-adics, with Lean statements for the headline. No independent replay, no peer review; decidability of exp over the reals is only in the paper."
-riskDetail: "On 2026-12-12 OpenAI posted the manuscript Schanuel's conjecture (dated 2026-12-09) in family 382 of openai/math, with Lean statements for the complex conjecture, the p-adic one, the four exponentials conjecture, and the algebraic independence of e and π. The Lean scope note says that Lean proves Schanuel's conjecture over C and on the p-adic disk of convergence, and that the Comparator statements do not cover the papers' general tensor bounds, the adelic comparison, the monodromy theorem or the Mumford–Tate conjecture, nor the decidability of the real exponential field. I read the challenge statement in Schanuel.lean: it is the standard statement with the Mathlib notions of transcendence degree and rational independence, so it is not a toy version. I did not read the proof files, and I did not run Lean or list the axioms myself. Independent check: Andrew Sutherland's page of 2026-12-12 replayed family 384 and, in the same run, 927 modules of the abc proof (family 383); it says nothing about family 382, and our cert-machine snapshot has no Schanuel entry. So there is no independent replay yet. That is why I keep the verification at lean-partial and the gauge at 80, below the 85 cap: the claim settles a famous open problem of about sixty years, from one lab, and its proof method (arithmetic tensor geometry, developed with AI) is new. What would move the number is an independent replay with an audit of the statement (up to 90), or a flaw in the Lean statement or the papers (down)."
+breakRisk: 90
+riskNote: "Raised to 90 on 2026-12-16: Sutherland (MIT) replayed OpenAI's Lean proof (family 382) and every check on the statement passes. No peer review; decidability of exp over the reals is only in the paper."
+riskDetail: "Raised from 80 to 90 on 2026-12-16, the move this page announced for an independent replay. Andrew Sutherland (MIT, checks run with Claude Code) built openai/math at commit 0a7d702ba75d with Lean v4.34.1 and checked nine challenges of family 382, Schanuel among them: the sandboxed build has no errors, Comparator answers 'Your solution is okay!', nanoda, con-leche, con-ron and Lean's own kernels accept the Schanuel proof, and all 14 theorems depend only on propext, Classical.choice and Quot.sound. The copy of his page I read is stamped 2026-12-12 22:01 UTC and still marks one extra run as running, a fresh replay of the whole library with Lean's kernel; the same replay with lean4lean had passed. I keep the verification at lean-partial until that run ends and someone outside audits the statements: his page says that whether they say what the papers claim is a separate question. I read the challenge statement in Schanuel.lean: it is the standard statement with the Mathlib notions of transcendence degree and rational independence, so it is not a toy version. Background: on 2026-12-12 OpenAI posted the manuscript Schanuel's conjecture (dated 2026-12-09) in family 382, with Lean statements for the complex conjecture, the p-adic one, the four exponentials conjecture, and the algebraic independence of e and π. The Lean scope note says the statements do not cover the papers' general tensor bounds, the adelic comparison, the monodromy theorem or the Mumford–Tate conjecture, nor the decidability of the real exponential field. Our cert-machine snapshot has no Schanuel entry. What would move the number now is acceptance by the community (up), or a flaw in the Lean statement or the papers (down)."
 watchFor:
-  - inference: "OpenAI's Lean proof of Schanuel's conjecture compiles, with standard axioms, when someone else builds it."
-    label: "Independent Lean replay"
-    waitShort: "a replay of family 382"
-    to: 90
+  - inference: "OpenAI's Lean proof is accepted by the community as a proof of Schanuel's conjecture."
+    label: "Accepted as solved"
+    waitShort: "formal-conjectures: solved"
+    to: 100
     because:
-      - text: "OpenAI's Lean scope note says Lean proves the complex and p-adic Schanuel statements, with comparator challenge files."
-        url: "https://github.com/openai/math/blob/main/lean/docs/382.md"
+      - text: "Sutherland (MIT) replayed the Schanuel challenge: Comparator, nanoda, con-leche, con-ron and Lean's kernels accept it, with standard axioms only (page of 2026-12-12)."
+        url: "https://math.mit.edu/~drew/schanuel/"
         stance: for
-        level: B
-      - text: "Sutherland replayed family 384 (1,081 modules) and 927 modules of the abc proof with kernel and lean4lean checks; the same pipeline would apply to 382, but his page does not list it."
-        url: "https://math.mit.edu/~drew/erh/"
-        stance: for
-        level: B
-        indirect: true
-      - text: "No replay of family 382 found in our cert-machine snapshot or on Sutherland's page."
+        level: A
+      - text: "The whole-library replay with Lean's kernel was still marked running on the copy read on 2026-12-16, and the page leaves open whether the statements say what the papers claim."
+        url: "https://math.mit.edu/~drew/schanuel/"
         stance: against
-        level: C
-    awaiting: "A replay of the Schanuel challenge by cert-machine, Sutherland or another independent party, plus an audit that the statement says what it should."
-    then: "Gauge to 90 and verification stays lean-partial until the statements are audited."
+        level: B
+    awaiting: "formal-conjectures marks Schanuel's conjecture solved with a proof link, or the Lean FRO and Mathlib Initiative certify it, or a refereed account appears."
+    then: "Gauge to 100, status to solved and verification to lean-verified."
   - inference: "The Lean statement or the manuscripts have a gap, and the claim shrinks to a weaker result."
     label: "Gap in statement or paper"
     waitShort: "an expert report of a flaw"
@@ -66,8 +62,10 @@ sources:
     url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/FourExponentials.lean"
   - label: "openai/math, ComparatorChallenges (all statement files)"
     url: "https://github.com/openai/math/tree/main/lean/ComparatorChallenges"
-  - label: "Sutherland (MIT), Verification of OpenAI's Lean proofs of 12 December 2026 (covers family 384 and abc modules, not 382)"
-    url: "https://math.mit.edu/~drew/erh/"
+  - label: "Sutherland (MIT), verification status of the Schanuel challenges of family 382 (page stamped 2026-12-12, read 2026-12-16)"
+    url: "https://math.mit.edu/~drew/schanuel/"
+  - label: "Sutherland (MIT), the same for p-adic Schanuel, Leopoldt and the zeta values (page stamped 2026-12-12)"
+    url: "https://math.mit.edu/~drew/leopoldt/"
   - label: "google-deepmind/formal-conjectures, Wikipedia/Schanuel.lean (research open)"
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Schanuel.lean"
   - label: "google-deepmind/formal-conjectures, Wikipedia/TarskiExponentialFunctionProblem.lean (open; Macintyre–Wilkie solved)"
@@ -98,7 +96,7 @@ timeline:
   - date: "2026-03"
     text: "Berarducci and Gallinaro (arXiv:2603.08365) give an axiomatisation of the real exponential field assuming Schanuel's conjecture and recover the Macintyre–Wilkie decidability result."
   - date: "2026-12-12"
-    text: "OpenAI adds family 382 to openai/math: manuscripts claiming Schanuel's conjecture over the complex numbers (dated 2026-12-09) and the p-adic analogue for every prime, with the four exponentials conjecture, the algebraic independence of e and π, the odd zeta values and Zagier's dimension formula in the same family, and Lean comparator statements. Not peer reviewed, and no independent replay of this family is known to us."
+    text: "OpenAI adds family 382 to openai/math: manuscripts claiming Schanuel's conjecture over the complex numbers (dated 2026-12-09) and the p-adic analogue for every prime, with the four exponentials conjecture, the algebraic independence of e and π, the odd zeta values and Zagier's dimension formula in the same family, and Lean comparator statements. Not peer reviewed. The same day Andrew Sutherland (MIT) replays the Schanuel challenges: every per-statement check passes, with standard axioms only."
 tags: ["transcendence", "Schanuel", "four exponentials", "e and pi", "Tarski", "Lean 4"]
 ---
 import SchanuelViz from '../../components/viz/SchanuelViz.tsx';
@@ -123,7 +121,7 @@ Schanuel's conjecture is a guess about how numbers and their exponentials behave
 
 If the guess is true, a lot follows at once: e and π are independent, so e + π and e × π cannot be fractions, and many other strange numbers like e to the power e are transcendental too. <SeeIt tab="fourexp" preset="log23" /> It would also let a computer decide any true or false question you can write using adding, multiplying and the exponential function on real numbers, a question a famous logician, Tarski, asked long ago. <SeeIt tab="tarski" preset="tangent" />
 
-For about sixty years it was a guess. In December 2026 OpenAI posted a paper saying it is true, and a computer-checked version in Lean of the main statement. Other mathematicians have not yet checked it, and nobody outside OpenAI has re-run the Lean proof that we know of. So this is a big claim, and not a confirmed fact.
+For about sixty years it was a guess. In December 2026 OpenAI posted a paper saying it is true, and a computer-checked version in Lean of the main statement. A mathematician at MIT, Andrew Sutherland, ran the computer check again on his own and it passed. What is missing is experts reading and refereeing the paper. So this is a very strong claim, not yet an accepted fact.
 </Level>
 
 <Level id="eli18">
@@ -149,7 +147,7 @@ What Schanuel would imply:
 
 OpenAI's claim (family 382 of openai/math, posted 2026-12-12): a proof of the complex conjecture, written as $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(z,e^z) \ge \operatorname{rk}_{\mathbb{Q}} z$ for every tuple $z$, and of its $p$-adic analogue for every prime $p$ on the disk of convergence of the $p$-adic exponential. The manuscript says the method writes $z$ as the integral of $du/u$ along a path from $1$ to $e^z$ and uses arithmetic estimates for periods, from a theory of "arithmetic tensor geometry" developed with AI. The same family also claims: the algebraic independence of $\pi,\zeta(3),\zeta(5),\dots$ and Zagier's dimension formula for multiple zeta values (the overview page of the 2026 arithmetic results covers these in detail), the Mumford–Tate conjecture for abelian varieties, and the conjectures of Leopoldt and Gross–Kuz'min.
 
-Status: a lab claim. The Lean statements are comparator challenges that Lean proves; I read the statements, not the proofs. No independent replay of this family and no peer review are known.
+Status: a lab claim. The Lean statements are comparator challenges that Lean proves; I read the statements, not the proofs. Andrew Sutherland (MIT) replayed the Schanuel challenges independently and every per-statement check passes. No peer review is known.
 </Level>
 
 <Level id="tech">
@@ -187,7 +185,7 @@ Family 382 also claims the algebraic independence of $\pi,\zeta(3),\zeta(5),\dot
 
 ## Where the claim could fail
 
-The method is new and was developed with AI; the manuscripts build on several others of the same family. The comparator statements are the standard ones, which is the best protection against a statement mismatch, but I have not audited the proof files, and nobody independent has replayed this family.
+The method is new and was developed with AI; the manuscripts build on several others of the same family. The comparator statements are the standard ones, which is the best protection against a statement mismatch, and Sutherland's replay shows the proofs match them, but I have not audited the proof files.
 </Level>
 
 <Level id="lean">
@@ -211,7 +209,7 @@ What the scope note says Lean covers:
 
 What it does not cover, in the note's own words: the papers' general tensor bounds, the adelic comparison of Hodge filtrations, the monodromy theorem for period relations, the Mumford–Tate conjecture, the decidability of the real exponential field, Gross's leading-term formula and the local dimension formula for the $p$-adic exponential graph. So the decidability of Tarski's problem is claimed in the paper through the Macintyre–Wilkie theorem, not in Lean. DeepMind's formal-conjectures states Macintyre–Wilkie as solved (its Lean proof is a `sorry`) and Tarski's question as open.
 
-Independent check: none found. Sutherland's page of 2026-12-12 covers family 384 and 927 modules of the abc proof (family 383), with Lean kernel and lean4lean replays, and does not mention family 382. Our cert-machine snapshot has no Schanuel entry. I did not compile anything or list axioms myself.
+Independent check: Andrew Sutherland (MIT) has a page for this family, stamped 2026-12-12. The Schanuel solution with its imports is 5,984 modules; the build has no errors, Comparator accepts all nine challenge files on the page, and for Schanuel so do nanoda, con-leche, con-ron and Lean's default and paranoid kernels. All 14 theorems use only the three standard axioms. A whole-library replay with lean4lean passed; the one with Lean's kernel was still running on the copy I read. The p-adic statements are on a separate page of his, where every per-statement check listed passes and the whole-library replays were also still running. Our cert-machine snapshot has no Schanuel entry. I did not compile anything or list axioms myself.
 
 The map below shows the Mathlib notions the statement uses (gray), the Lean challenge statements (green), and what is outside Lean or unchecked (pink).
 

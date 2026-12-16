@@ -68,6 +68,8 @@ sources:
     url: "https://eprint.iacr.org/2026/1491"
   - label: "Dong and Guo, Breaking Optimized HQC: The First Cache-Timing Full Decryption Oracle Key-Recovery Attack in Post-Quantum Cryptography (ePrint 2026/693, CRYPTO 2026, abstract read)"
     url: "https://eprint.iacr.org/2026/693"
+  - label: "MiniMax, MiniMax-M4: Scaling Model Intelligence Under Compute Constraints (arXiv:2612.11484, section on automated cryptanalysis, read through a summary)"
+    url: "https://arxiv.org/abs/2612.11484"
   - label: "PostQuantum.com, Classic McEliece Distinguisher Is Not a Break (2026-08-10, secondary commentary)"
     url: "https://postquantum.com/security-pqc/mceliece-quasipolynomial-distinguisher/"
   - label: "NIST IR 8545, Status Report on the Fourth Round of the NIST PQC Standardization Process (March 2025)"
@@ -107,6 +109,8 @@ timeline:
     text: "More McEliece key-recovery lines appear on ePrint: Briaud et al. (2026/1232, ASIACRYPT 2026), Hemmert (2026/1339), Vedenev (2026/1747, contested by Apon, 2026/1810) and GPU-accelerated challenge solving (2026/2993). None is claimed as a break of a standard Classic McEliece parameter set. Two HQC implementation attacks also appear (2026/693, CRYPTO 2026; 2026/1491)."
   - date: "2026-10"
     text: "An IETF draft notes that FIPS 207, the planned HQC standard, has not been published, not even as an initial public draft."
+  - date: "2026-12-07"
+    text: "MiniMax reports (arXiv:2612.11484) that an internal AI model solved 94 public TII McEliece challenge instances, 55 of them for the first time. These are challenge sizes; the report says no standardized or production cryptography is affected."
 tags: ["post-quantum", "McEliece", "Classic McEliece", "HQC", "Goppa codes", "syndrome decoding", "KEM"]
 ---
 import CodeBasedViz from '../../components/viz/CodeBasedViz.tsx';

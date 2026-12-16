@@ -83,6 +83,8 @@ timeline:
     text: "OpenAI adds family 384 to openai/math: the extended Riemann hypothesis for Dedekind zeta functions of every number field (paper dated 2026-12-11), which contains RH as the case K = Q, with a Lean formalization. Its paper says the method is very different from Alpöge's."
   - date: "2026-12-12"
     text: "Andrew Sutherland (MIT, checks run with Claude Code) replays family 384: 1,081 modules built in a sandbox, the challenge files compiled against a pristine Mathlib, standard axioms only, and the Lean kernel and lean4lean accept every module. All checks pass; whether the statements say what the paper claims is left as a separate question."
+  - date: "2026-12-14"
+    text: "Sutherland reports that the Lean proofs Alpöge sent him for the 41 statements posted on 7 December pass every finished check; the list includes ExtendedRiemannHypothesis, DedekindConjecture and ArtinHolomorphy, a further Lean route alongside OpenAI's family 384 (math.mit.edu/~drew/alpoge-anon-claude). No manuscript yet; whether the statements mean what is intended is left open."
 tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
 ---
 import RiemannViz from '../../components/viz/RiemannViz.tsx';

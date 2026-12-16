@@ -135,7 +135,7 @@
       "id": "review",
       "label": "Peer review and audit of statements",
       "kind": "gap",
-      "plain": "Missing: refereed confirmation of any of these results, and an audit that each Lean statement says what the paper claims. The only independent replay found is Sutherland’s of the abc proof modules (927 modules), and his page says that whether the statements match the papers is a separate question."
+      "plain": "Missing: refereed confirmation of any of these results, and an audit that each Lean statement says what the paper claims. The Lean proofs were replayed by Andrew Sutherland (MIT) with no failing check, some long runs being unfinished; his pages say that whether the statements match the papers is a separate question."
     },
     {
       "id": "main",

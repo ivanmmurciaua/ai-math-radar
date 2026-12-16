@@ -598,8 +598,8 @@
     ],
     "arxiv": "ti:\"exotic\" AND ti:\"sphere\"",
     "status": "claimed",
-    "verification": "lean-partial",
-    "note": "Claimed false by OpenAI on 2026-12-04 (openai/math family 381, six manuscripts, exotic 4-spheres via Khovanov homology and nonabelian monopoles); a sorry-free Lean proof of the headline statement is published, by a route different from the papers, but nobody has reported compiling it (the PR that added it says Lean and Comparator were not run); not peer reviewed, not independently replayed, no expert reaction yet.",
+    "verification": "lean-verified",
+    "note": "Claimed false by OpenAI on 2026-12-04 (openai/math family 381, six manuscripts, exotic 4-spheres via Khovanov homology and nonabelian monopoles); a sorry-free Lean proof of the headline statement is published, by a route different from the papers. Andrew Sutherland (MIT) replayed it, and a second Lean proof posted by Ciprian Manolescu, under Comparator (https://math.mit.edu/~drew/exotic4sphere/, 2026-12-08); not peer reviewed.",
     "formalConjectures": [
       "FormalConjectures/Millennium/Poincare.lean"
     ]

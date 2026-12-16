@@ -41,34 +41,34 @@ const NODES: MapNode[] = [
     lines: 'The monodromy theorem for period relations is not stated in the Comparator files.', check: 'None found.',
     says: 'A statement about which algebraic relations among periods are forced by monodromy.' },
   { id: 'schanuel', label: "Schanuel's conjecture", x: 200, y: 22, family: 382, lean: 'full',
-    lines: 'Complex and p-adic Schanuel are stated in Schanuel.lean and PadicSchanuel.lean.', check: 'None found for this family.',
+    lines: 'Complex and p-adic Schanuel are stated in Schanuel.lean and PadicSchanuel.lean.', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'If z1..zn are linearly independent over the rationals, at least n of the 2n numbers zi and exp(zi) are algebraically independent.', page: '/problems/schanuel' },
   { id: 'epi', label: 'e and pi independent', x: 392, y: 22, family: 382, derived: true, lean: 'full',
-    lines: 'AlgebraicIndependenceEPi.lean.', check: 'None found for this family.',
+    lines: 'AlgebraicIndependenceEPi.lean.', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'A consequence named in the Lean scope note: e and pi are algebraically independent.' },
   { id: 'four', label: 'Four exponentials', x: 584, y: 22, family: 382, derived: true, lean: 'full',
-    lines: 'FourExponentials.lean (complex), ComplexFourExponentials.lean (strong), PadicLogarithms.lean (p-adic).', check: 'None found for this family.',
+    lines: 'FourExponentials.lean (complex), ComplexFourExponentials.lean (strong), PadicLogarithms.lean (p-adic).', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'A consequence named in the announcement: the complex four exponentials conjecture follows from Schanuel.', page: '/problems/schanuel' },
   { id: 'leo', label: 'Leopoldt and Gross-Kuz’min', x: 200, y: 82, family: 382, lean: 'full',
-    lines: 'Leopoldt rank formula and the Gross-Kuz’min local norm statement in PadicLogarithms.lean. Gross’s leading-term formula is not stated.', check: 'None found for this family.',
+    lines: 'Leopoldt rank formula and the Gross-Kuz’min local norm statement in PadicLogarithms.lean. Gross’s leading-term formula is not stated.', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'Proves the weak p-adic Schanuel conjecture (p-adic logarithms of algebraic numbers) and deduces both regulator rank formulas for every number field and prime.' },
   { id: 'padic', label: 'p-adic Schanuel', x: 392, y: 82, family: 382, lean: 'full',
-    lines: 'PadicSchanuel.lean: the bound on the transcendence degree and the rank of the exponential differentials.', check: 'None found for this family.',
+    lines: 'PadicSchanuel.lean: the bound on the transcendence degree and the rank of the exponential differentials.', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'The full p-adic Schanuel conjecture on the disc of convergence of the exponential. Its proof uses the weak case proved in the Leopoldt paper.' },
   { id: 'odd', label: 'Odd zeta values, Zagier', x: 200, y: 142, family: 382, lean: 'full',
-    lines: 'HoffmanBasis.lean (independence, basis over Q and the algebraic numbers) and ZagierMZV.lean (dimension formula over Q).', check: 'None found for this family.',
+    lines: 'HoffmanBasis.lean (independence, basis over Q and the algebraic numbers) and ZagierMZV.lean (dimension formula over Q).', check: 'Sutherland (MIT) replayed it: no check fails, and some whole-library runs were unfinished on the copy read (stamped 2026-12-12).',
     says: 'Pi, zeta(3), zeta(5), ... are algebraically independent, and the multiple zeta values indexed by words in 2 and 3 are a basis, which gives Zagier’s dimension formula.' },
   { id: 'mt', label: 'Mumford-Tate (abelian)', x: 200, y: 202, family: 382, lean: 'none',
     lines: 'Not stated in the Comparator files (the scope note excludes it).', check: 'None found.',
     says: 'Galois and Hodge symmetry groups agree for abelian varieties over number fields at every prime, and for 1-motives over finitely generated fields. Manuscript only.', page: '/problems/hodge' },
   { id: 'vojta', label: 'Vojta, Bombieri-Lang', x: 200, y: 282, family: 383, lean: 'part',
-    lines: 'Truncated Vojta (bounded degree), effective versions, Lang’s geometric conjecture and strong Bombieri-Lang are stated. The bound for curves in terms of genus and field alone is not.', check: 'Sutherland replayed 927 modules of the abc proof, not these statements.',
+    lines: 'Truncated Vojta (bounded degree), effective versions, Lang’s geometric conjecture and strong Bombieri-Lang are stated. The bound for curves in terms of genus and field alone is not.', check: 'Sutherland (MIT): every check passes (2026-12-15). A second Lean proof by Alpöge was checked too.',
     says: 'An effective form of Vojta’s truncated height inequality, Lang’s geometric conjecture and strong Bombieri-Lang over finitely generated fields of characteristic zero.' },
   { id: 'abc', label: 'The abc conjecture', x: 392, y: 282, family: 383, lean: 'full',
-    lines: 'ClassicalABC.lean and EffectiveABC.lean: explicit bound, computable best constant, abc over number fields.', check: 'Sutherland (MIT) built 927 modules of the abc proof and replayed them with leanchecker and lean4lean. He says the statements are a separate question.',
+    lines: 'ClassicalABC.lean and EffectiveABC.lean: explicit bound, computable best constant, abc over number fields.', check: 'Sutherland (MIT): every check passes (2026-12-15). He says the meaning of the statements is a separate question.',
     says: 'For every epsilon there is an explicit K with c below K rad(abc)^(1+epsilon). The Vojta paper obtains effective abc on the line with three marked points.', page: '/problems/abc' },
   { id: 'zp', label: 'Effective Zilber-Pink', x: 200, y: 342, family: 383, lean: 'part',
-    lines: 'A computable bound on the degrees of optimal subvarieties and an algorithm listing them (EffectiveZilberPink.lean).', check: 'None found.',
+    lines: 'A computable bound on the degrees of optimal subvarieties and an algorithm listing them (EffectiveZilberPink.lean).', check: 'Sutherland (MIT): every finished check passes, one long run left (2026-12-15).',
     says: 'For mixed Shimura varieties, the points of a subvariety lying on special subvarieties of too-large codimension sit in a proper closed subset whose degree is bounded recursively.' },
   { id: 'erh', label: 'Extended Riemann hypothesis', x: 200, y: 402, family: 384, lean: 'full',
     lines: 'ExtendedRiemannHypothesis.lean, 1,081 modules, 5 theorems checked against the axiom list.', check: 'Sutherland (MIT): every check passes, including kernel replays by two independent checkers. He stresses the statements are not audited by this.',
@@ -103,7 +103,7 @@ function MapView({ preset }: { preset: ShowPreset }) {
     <div>
       <Says
         see="The twelve manuscripts OpenAI posted on 2026-12-12 (rectangles) and a few results that follow from them (rounded). Colour is how much of the headline OpenAI's Lean files state. Arrows mean that the second result uses or follows from the first."
-        tryThis="Click a result. Pink ones have no Lean statement at all, and only the extended Riemann hypothesis has an independent replay of the whole proof."
+        tryThis="Click a result. Pink ones have no Lean statement at all. The others were replayed at MIT with no failure, though some long runs were unfinished."
       />
       <svg viewBox="0 0 760 450" style={S.svg} role="img" aria-label="Map of the twelve manuscripts of 2026-12-12 with their Lean coverage">
         <defs>

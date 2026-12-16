@@ -484,7 +484,7 @@ function ProvedView({ found, N, preset }: ProvedProps) {
         <div style={cell('claimed')}><b style={S.num}>Claimed, Lean, replayed.</b> abc over the integers with an explicit K_ε (OpenAI, family 383, 2026-12-12). Sutherland’s replay of the integer statements passes every check. Not peer reviewed.</div>
         <div style={cell('claimed')}><b style={S.num}>Claimed, Lean, replayed.</b> abc over every number field (OpenAI, same family): the constant depends on the field through its degree and discriminant. Not peer reviewed.</div>
         <div style={cell('disputed')}><b style={S.num}>Disputed.</b> Mochizuki’s inter-universal Teichmüller theory (2012, published 2021 in PRIMS); Scholze and Stix (2018) point to a gap in one corollary.</div>
-        <div style={cell('open')}><b style={S.num}>Not in OpenAI’s Lean statements.</b> Szpiro’s conjecture, effective Roth and Mordell: claimed by Alpöge on X (2026-12-07), who published only Lean statements, no proofs.</div>
+        <div style={cell('open')}><b style={S.num}>Not in OpenAI’s Lean statements.</b> Szpiro’s conjecture, effective Roth and Mordell: claimed by Alpöge (2026-12-07). His Lean proofs, public since, pass the checks Sutherland ran (2026-12-14). Not peer reviewed.</div>
       </div>
     </div>
   );
