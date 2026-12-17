@@ -1,5 +1,291 @@
 [
   {
+    "id": "cbf1ea3176dc",
+    "date": "2026-12-17",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25347",
+    "title": "Decidability of the Skolem Problem from Vojta's Conjecture",
+    "summary": "We prove that the Skolem problem is decidable for rational linear recurrences. More precisely, we compute the entire zero set as a finite set and finitely many arithmetic progressions. After a finite prefix, we split the indices into residue classes. If the recurrence vanishes identically on a class, that class contributes an arithmetic progression of zeros. On each remaining class, we use an…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "60bcdca98e6c",
+    "date": "2026-12-17",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25424",
+    "title": "Auditing Backdoors in Quantum Learning Models with Queries and State Copies",
+    "summary": "Quantum learning models will for some time be trained by the few providers that own quantum hardware, and a buyer cannot see how a model was trained. We ask when a buyer can detect a planted backdoor, either by querying the model or by measuring copies of the quantum state that the model uses. We find that the answer depends on the phases of the delivered state, which the model itself never uses.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9a844bc23183",
+    "date": "2026-12-17",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25448",
+    "title": "An 83-vertex triangulation of the OpenAI Lean Exotic 4-sphere",
+    "summary": "We construct an ordinary simplicial triangulation of the OpenAI Lean Exotic 4-sphere, the smooth four-manifold specified by the pinned Lean development of OpenAI, and provide a recorded PL simplification to 83 vertices and 3,372 four-simplices. The resulting f-vector is $(83,1929,6906,8430,3372)$. A common marked specification describes two products of pairs of pants, their six seam maps and two…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "91ca4f9fe512",
+    "date": "2026-12-17",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25550",
+    "title": "Field Convergence and Multilinear Statistics of the Zeros of the Riemann Zeta-Function",
+    "summary": "We study the asymptotic behavior of the random field $h\\longmapsto \\Im\\log\\zeta\\left(\\tfrac12+it+i\\Delta_T h\\right), \\qquad t\\sim\\mathrm{Unif}[T,2T], $ as $T\\to\\infty$, where $0<\\Delta_T\\leq1$ and $\\Delta_T\\log T\\to\\infty$. At the macroscopic scale $\\Delta_T=1$, this random field, after being properly weighted, converges in every negative Sobolev space to a random field with a log-correlated…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f182adc09bb0",
+    "date": "2026-12-17",
+    "problems": [
+      "twin-primes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25640",
+    "title": "On the Proof of the Twin Prime Conjecture",
+    "summary": "We establish a unified sieve-theoretic, spectral, and cohomological framework for the Twin Prime Conjecture discharging the equidistribution barrier unconditionally at fixed shift $2h=2$ and resolving both barriers across almost all shifts in one Chen--M\\\"obius architecture. Pairing Chen's double sieve at $(z,y)=(x^{1/9},x^{37/100})$ with $\\frac{1}{2}(1-\\mu(p+2))$ and coupling…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9e5873c304bf",
+    "date": "2026-12-17",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25953",
+    "title": "Farey discrepancy, Gaussian smoothing, and sparse sampling of the zeta-zero boundary",
+    "summary": "Let $\\Theta$ denote the supremum of the real parts of the nontrivial zeros of the Riemann zeta function. We construct a signed contour expression for a Gaussian-smoothed Farey arithmetic sum and obtain an unconditional reconstruction error of order $(\\log X)^{-K-1/2}$ for any fixed $K\\ge1$. A holomorphic quadrature theorem shows that its negative part has exact growth exponent $\\Theta-1/2$ even…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bf2c5591bb7f",
+    "date": "2026-12-17",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26286",
+    "title": "Global Well-Posedness for the Degenerate Compressible Navier-Stokes Equations with Large Data of Spherical Symmetry",
+    "summary": "We study the Cauchy problem for the barotropic compressible Navier-Stokes equations with degenerate viscosity coefficients as in the shallow water equations in spatial dimensions $n=2,3$. When vacuum occurs, the momentum equations degenerate in both time evolution and spatial dissipation, making it difficult to maintain the smoothing mechanism and propagate regularity of the fluid velocity…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2a5f0ad7bc3d",
+    "date": "2026-12-17",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26363",
+    "title": "Extreme values of the Riemann zeta function near zeros",
+    "summary": "Under the Generalised Riemann hypothesis, we show that the Riemann zeta function can attain extreme values very close to its zeros. The proof is self-contained except for classical results, and in particular we make use of the Landau--Gonek formula and an analogous twisted version of this formula. A special case of this latter formula also appears in recent work of Durkan, Hughes, and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "933d6cda7a96",
+    "date": "2026-12-17",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26575",
+    "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
+    "summary": "The transition to post-quantum cryptography has moved from standardization to deployment, and hardware accelerators for the NIST standards FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) are now becoming available. To resist side-channel analysis, these designs usually adopt the masking countermeasure, which splits every sensitive value into shares so that no single share depends on the secret. In…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "984b9bfd890c",
+    "date": "2026-12-17",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26683",
+    "title": "Efficient Quantum Time Evolution of Burgers' and Navier-Stokes Equations via Tensor Networks",
+    "summary": "Simulating the nonlinear, non-unitary convection of fluid flow on quantum hardware is fundamentally hindered by exponential state preparation costs and the incompatibility of convective advection with unitary quantum mechanics. We propose an end-to-end quantum algorithmic framework for the incompressible Navier-Stokes equations that addresses these bottlenecks, and we also validate many of its…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c8bec2f7c533",
+    "date": "2026-12-17",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26769",
+    "title": "Rethinking $\\mathsf{r}\\text{-}\\mathsf{PKP}$: a New Formulation for the Relaxed Permuted Kernel Problem",
+    "summary": "The Permuted Kernel Problem (PKP) asks, on input three matrices $\\boldsymbol{H}, \\boldsymbol{X}, \\boldsymbol{Y}$, to find a permutation matrix $\\boldsymbol{P}$ such that $\\boldsymbol{H} \\boldsymbol{P} \\boldsymbol{X} = \\boldsymbol{Y}$. It underlies several post-quantum signature schemes, most notably PERK, a former candidate in the second round of NIST's additional call for digital signatures. To…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5406e61c7161",
+    "date": "2026-12-17",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.27184",
+    "title": "A Subexponential-Time Algorithm for the Traveling Salesperson Problem",
+    "summary": "We give a randomized algorithm that takes as input a directed graph $G$ on $n$ vertices with integer edge weights given in binary, and finds with constant probability a minimum weight Hamiltonian cycle of $G$ in $O^*(2^{o(n)})$ time. The main new ingredient is a reduction from a weighted version of a sparse Boolean Constraint Satisfaction Problem to its corresponding unweighted version, for which…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9c5a558ac7af",
+    "date": "2026-12-17",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.25760",
+    "title": "Spurious Long-Time Statistics at Vanishing Courant Number Despite Finite-Time Convergence and Uniform-in-Time $L^2$ Bounds",
+    "summary": "We construct a numerical scheme for which the computed time average of a fixed resolved observable converges to an incorrect value under simultaneous grid refinement and observation-time doubling. The example is a splitting approximation of a forced advection--diffusion equation with a globally exponentially attracting equilibrium. The scheme converges on every fixed time interval, possesses an…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e24d4b3f520b",
+    "date": "2026-12-17",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26368",
+    "title": "Stochastic Evolution Equations in an Invariant Subspace: An Integrated Semigroup Approach",
+    "summary": "We study a class of semilinear stochastic evolution equations governed by non-densely defined operators and motivated by transport--diffusion models with boundary noise. We develop a stochastic integrated semigroup approach in a general UMD Banach space framework and prove existence, uniqueness and regularity results for mild solutions under assumptions adapted to non-densely defined operators.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "79f7f60f9724",
+    "date": "2026-12-17",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.26634",
+    "title": "Concave Degree Sequence Optimization",
+    "summary": "The degree sequence optimization problem is to find a subgraph of a given graph minimizing the sum over all vertices of a given function at that vertex evaluated at the subgraph degree of that vertex. The problem is NP-hard even when each function is either convex or concave, but strongly polynomial time solvable when all functions are convex. Here we show it is strongly polynomial time solvable…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "65e189a80b16",
+    "date": "2026-12-17",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2002.10637",
+    "title": "Sparsity-promoting algorithms for the discovery of informative Koopman invariant subspaces",
+    "summary": "Koopman decomposition is a non-linear generalization of eigen-decomposition, and is being increasingly utilized in the analysis of spatio-temporal dynamics. Well-known techniques such as the dynamic mode decomposition (DMD) and its linear variants provide approximations to the Koopman operator, and have been applied extensively in many fluid dynamic problems. Despite being endowed with a richer…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f9972706d71c",
+    "date": "2026-12-17",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2411.15848",
+    "title": "Classifying Logical Gates in Quantum Codes via Cohomology Operations and Symmetry",
+    "summary": "We systematically construct and classify fault-tolerant logical gates implemented by constant-depth circuits for quantum codes using cohomology operations and symmetry. These logical gates are obtained from unitary operators given by symmetry-protected topological responses, which correspond to generators of group cohomology and can be expressed explicitly on the lattice using cohomology…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "766b49051b98",
+    "date": "2026-12-17",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2512.03217",
+    "title": "Generalized Yang-Mills theory: Interpolating between SDYM and YM",
+    "summary": "We construct a generalized Yang-Mills (GYM) theory with two real couplings, interpolating continuously between the Self-Dual Yang-Mills (SDYM) limit (also called Chalmers-Siegel theory) and physical Yang-Mills theory. The kinetic coupling $\\epsilon$ controls local fluctuations and anti-instanton weight, while the topological coupling $g$ controls the instanton weight. Both couplings are…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "393d02120bfb",
+    "date": "2026-12-17",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.01638",
+    "title": "Existence of weak solutions of the surface Beris-Edwards model",
+    "summary": "We prove the existence of weak solutions to the surface Beris-Edwards model for nematic liquid crystals posed on a $d$-dimensional ($d \\in \\{2,3\\}$) closed hypersurface of class $C^2$. This thermodynamically consistent model, recently introduced by Bouck, Nochetto and Yushutin (2024), couples the incompressible tangent Navier-Stokes equations with a kinematic equation for the Q-tensor field that…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "65ccc5049b79",
+    "date": "2026-12-17",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.07842",
+    "title": "Domination and Coverage Problems under Vulnerability Constraints",
+    "summary": "In various domination and coverage problems, certain vertices or edges should not be dominated/covered and are designated as vulnerable. Motivated by this, we define the $k$-Vertex Maximum Domination Ratio with Vulnerable Vertices $(k\\textit{-}Max \\ \\mathit{DRVV})$ problem, which extends the budgeted dominating set problem to include vulnerability constraints. We propose an approximation…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "be4258983c45",
+    "date": "2026-12-17",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2609.38085",
+    "title": "Learning quantum symmetries",
+    "summary": "Quantum algorithms are powerful tools for finding symmetries of classical objects, most famously through Shor's algorithm and the Hidden Subgroup Problem (HSP). In this work, we study quantum algorithms for learning symmetries of \\emph{quantum} objects. Existing work in this area centres on the recently introduced State Hidden Subgroup Problem (StateHSP), a quantum generalisation of HSP in which…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bc95c8ac7f4b",
+    "date": "2026-12-17",
+    "problems": [
+      "beal"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/f38734212fbfaf2eb2fdfc0f8cee4e0d889fce30/FormalConjectures/Wikipedia/BealConjecture.lean#L68",
+    "title": "formal-conjectures marks beal_conjecture.variants.seventeen_seventeen_five as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement beal_conjecture.variants.seventeen_seventeen_five (Wikipedia/BealConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000016",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
     "id": "165ae5661f7f",
     "date": "2026-12-16",
     "problems": [
@@ -1686,6 +1972,47 @@
     "summary": "Claims that infinitely many prime gaps are at most 168, below OpenAI's 186 and Song and Yue's 176; IACR's news listing attributes it to Song and Yue. Manuscript only, and the same sieve route that cannot reach 2, so no gauge move; added to the twin primes timeline.",
     "signal": "progress",
     "addedBy": "claude"
+  },
+  {
+    "id": "70e379c57996",
+    "date": "2026-12-13",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3353",
+    "title": "Pairing-Based Non-Interactive VOLE, Revisited",
+    "summary": "We study non-interactive vector oblivious linear evaluation (VOLE) with chosen inputs and sublinear communication in the CRS model. The sender chooses a vector $\\vec{x}\\in\\mathbb{Z}_M^n$ and the receiver chooses a scalar $y\\in\\mathbb{Z}_M$. The parties simultaneously exchange one message each and locally obtain additive shares of $\\vec{x}y$ while keeping their inputs private. Abram, Roy, and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "590ec4987fd5",
+    "date": "2026-12-13",
+    "problems": [
+      "factoring-rsa",
+      "code-based",
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3352",
+    "title": "Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards",
+    "summary": "Hybrid constructions are usually described as secure \"if any component is\". That reading assumes the components fail independently. Inside the standards they do not. SHA-2 sits inside Ed25519 and SLH-DSA-SHA2. Keccak sits inside ML-DSA, SLH-DSA-SHAKE, ML-KEM, HQC and the SHA3-256 combiners of X-Wing and the composite KEMs. A deployment adds more shared parts: one library behind both halves, and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "026e98c7fc57",
+    "date": "2026-12-13",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3350",
+    "title": "Chosen-Ciphertext Secure Flexible Broadcast Encryption",
+    "summary": "Flexible broadcast encryption (FBE) lets users generate their own key pairs and post them in a public-key directory, and lets anyone encrypt to an arbitrary set of public keys with a short ciphertext. Existing constructions of FBE, including the generic compiler of Garg, Lu, Waters, and Wu (CCS'23) from distributed broadcast encryption (DBE), achieve only chosen-plaintext security. We study…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "dbdd6e1ebb44",
