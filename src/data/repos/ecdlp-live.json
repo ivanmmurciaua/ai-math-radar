@@ -29,7 +29,7 @@
       "track": "prime",
       "bits": 96,
       "effective": 48,
-      "solves": 18
+      "solves": 19
     },
     "eccp-109": {
       "track": "prime",
@@ -161,7 +161,7 @@
       "track": "pairing",
       "bits": 96,
       "effective": 47,
-      "solves": 9
+      "solves": 10
     },
     "ss-256": {
       "track": "pairing",
