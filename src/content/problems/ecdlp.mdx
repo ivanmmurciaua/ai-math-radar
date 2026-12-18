@@ -68,7 +68,23 @@ watchFor:
         level: A
         stance: against
         url: "https://eprint.iacr.org/2026/3145"
-    awaiting: "the attack in a paper or an official statement"
+      - text: "Zhang (Tsinghua, 2026-12-15): deterministic L_q[1/2, sqrt(12)] algorithm for every curve; Lean proves an L_q[1/2, c] algorithm exists for some c; AI-written, not yet checked by a human"
+        level: A
+        indirect: true
+        url: "https://hexagonmath.org/2612.02490v1"
+      - text: "ePrint 2026/3187 (Akshima, Kiltz et al.): expected 2^O(b/(log b)^(1/4)) via tensor-network index calculus; crossover with Pollard rho far beyond practical sizes"
+        level: A
+        indirect: true
+        url: "https://eprint.iacr.org/2026/3187"
+      - text: "Paul Miller: Zhang's main Lean proof seems real, but the leading term alone is about 2^151 for secp256k1, above Pollard rho's 2^128"
+        level: C
+        stance: against
+        url: "https://x.com/paulmillr/status/2132986578179956918"
+      - text: "Tim Ruffing: at 256 bits the preprint's own bounds give time above 2^2000 and memory above 2^1400; Pollard rho stays best"
+        level: C
+        stance: against
+        url: "https://x.com/real_or_random/status/2133116620079788205"
+    awaiting: "an attack in a paper or an official statement that beats Pollard rho on 256-bit curves (asymptotic sub-exponential bounds alone do not count)"
     then: "curves of 256 bits or less to 85; P-384 to 60"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)", "P-384 (secp384r1)"]
     variantTo: {"P-256 (secp256r1)": 85, "secp256k1": 85, "Curve25519 (X25519, Ed25519)": 85, "P-384 (secp384r1)": 60}
@@ -293,6 +309,8 @@ timeline:
     text: "Anthropic and OpenAI confirm weaknesses, found by unreleased models, in the mathematics of some internet cryptography; no algorithm named, NIST post-quantum standards not affected."
   - date: "2026-12-06"
     text: "The Ethereum Foundation declares the pairing curve BN254 insecure against classical attackers (see the pairings page)."
+  - date: "2026-12-15"
+    text: "Two sub-exponential classical algorithms for the general elliptic-curve discrete log are posted: Zhang's L_q[1/2, sqrt(12)] claim, with a Lean proof that some L_q[1/2, c] algorithm exists, and ePrint 2026/3187 by Akshima, Kiltz and co-authors. Both are asymptotic; experts put them far above Pollard rho at 256 bits, so no deployed curve is affected."
 tags: ["ECDLP", "elliptic curves", "secp256k1", "Shor", "post-quantum", "Pollard rho", "Mathlib"]
 ---
 import EcdlpViz from '../../components/viz/EcdlpViz.tsx';
