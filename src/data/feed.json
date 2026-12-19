@@ -1,5 +1,19 @@
 [
   {
+    "id": "371810a6f756",
+    "date": "2026-12-19",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/3637",
+    "title": "ecdlp.live: BLS12-184 broken for the first time (new pairing frontier, about 61 effective bits)",
+    "summary": "BLS12-184 (124-bit, about 61 effective bits, ~2⁶¹ ops) first broken on ecdlp.live by hellkama_eu on 2026-12-19; proof bundle verifiable offline. Not yet rated.",
+    "signal": "progress",
+    "addedBy": "action"
+  },
+  {
     "id": "0aaef5ad48fe",
     "date": "2026-12-18",
     "problems": [
@@ -408,6 +422,28 @@
     "summary": "From Grok's X scan, post checked (Antonio Sanso, Ethereum Foundation, 2026-12-17; only the start of the long post is readable): the EF group of elliptic-curve cryptanalysts working with unreleased frontier models reports results after Zhang's preprint of 2026-12-16. Per Grok's summary (not seen in the readable part): a classical L[1/2, 2] algorithm built on Zhang's idea, matching a bound Eike Kiltz found independently with GPT-6.3 Astra, still galactic (about 2^391, crossover with Pollard rho near 2,104-bit curves), improvements for low-discriminant curves, Lean statement to follow. Check the full post or an EF write-up before citing numbers; level C (named expert, asymptotic result).",
     "signal": "discussion",
     "addedBy": "user"
+  },
+  {
+    "id": "f30fe491c080",
+    "date": "2026-12-18",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-deepmind/formal-papers-2027",
+    "title": "New repository google-deepmind/formal-papers-2027: Standalone Lean 4 formalizations of mathematical and computer science works from 2027, built on PaperLib",
+    "summary": "Created 2026-12-18. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7ce5239169bd",
+    "date": "2026-12-18",
+    "problems": [],
+    "source": "google-blog",
+    "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+    "title": "Mathematical proof discovery with Gemini",
+    "summary": "Post on research.google. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "cbf1ea3176dc",
