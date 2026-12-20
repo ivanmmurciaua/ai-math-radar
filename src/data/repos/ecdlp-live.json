@@ -1,35 +1,35 @@
 {
-  "fetched": "2026-12-19",
+  "fetched": "2026-12-20",
   "curves": {
     "ecdlp-36": {
       "track": "prime",
       "bits": 36,
       "effective": 18,
-      "solves": 1928
+      "solves": 1937
     },
     "ecdlp-52": {
       "track": "prime",
       "bits": 52,
       "effective": 26,
-      "solves": 703
+      "solves": 713
     },
     "ecdlp-64": {
       "track": "prime",
       "bits": 64,
       "effective": 32,
-      "solves": 250
+      "solves": 261
     },
     "ecdlp-80": {
       "track": "prime",
       "bits": 80,
       "effective": 40,
-      "solves": 138
+      "solves": 144
     },
     "ecdlp-96": {
       "track": "prime",
       "bits": 96,
       "effective": 48,
-      "solves": 19
+      "solves": 20
     },
     "eccp-109": {
       "track": "prime",
@@ -125,37 +125,49 @@
       "track": "pairing",
       "bits": 36,
       "effective": 18,
-      "solves": 198
+      "solves": 204
     },
     "ss-52": {
       "track": "pairing",
       "bits": 52,
       "effective": 26,
-      "solves": 169
+      "solves": 176
     },
     "ss-68": {
       "track": "pairing",
       "bits": 60,
       "effective": 30,
-      "solves": 22
+      "solves": 25
     },
     "ss-128": {
       "track": "pairing",
       "bits": 126,
       "effective": 34,
-      "solves": 74
+      "solves": 78
+    },
+    "char3-97": {
+      "track": "pairing",
+      "bits": 151,
+      "effective": 40,
+      "solves": 3
     },
     "ss-192": {
       "track": "pairing",
       "bits": 190,
       "effective": 42,
-      "solves": 41
+      "solves": 43
+    },
+    "char3-163": {
+      "track": "pairing",
+      "bits": 259,
+      "effective": 44,
+      "solves": 3
     },
     "ss-224": {
       "track": "pairing",
       "bits": 222,
       "effective": 46,
-      "solves": 9
+      "solves": 10
     },
     "bn-96": {
       "track": "pairing",
@@ -173,7 +185,7 @@
       "track": "pairing",
       "bits": 126,
       "effective": 52,
-      "solves": 34
+      "solves": 36
     },
     "mnt6-124": {
       "track": "pairing",

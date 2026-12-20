@@ -1,5 +1,47 @@
 [
   {
+    "id": "3beff228a566",
+    "date": "2026-12-20",
+    "problems": [
+      "riemann",
+      "bsd"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-386",
+    "title": "New family 386: The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups",
+    "summary": "For every elliptic curve over ℚ, the rank of the group of rational points equals the order of vanishing of its L-function at 1. This resolves the Birch and Swinnerton-Dyer conjecture in its Millennium Prize formulation. The Riemann hypothesis holds for these curves and all their symmetric powers.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "8176328d3597",
+    "date": "2026-12-20",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/3685",
+    "title": "ecdlp.live: Char3-97 broken for the first time",
+    "summary": "Char3-97 (151-bit, about 40 effective bits, ~2⁴⁰ QPA) first broken on ecdlp.live by grittygrease on 2026-12-20; proof bundle verifiable offline. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "60aba5701ece",
+    "date": "2026-12-20",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/3703",
+    "title": "ecdlp.live: Char3-163 broken for the first time",
+    "summary": "Char3-163 (259-bit, about 44 effective bits, ~2⁴⁴ QPA) first broken on ecdlp.live by grittygrease on 2026-12-20; proof bundle verifiable offline. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "371810a6f756",
     "date": "2026-12-19",
     "problems": [
@@ -11,6 +53,20 @@
     "title": "ecdlp.live: BLS12-184 broken for the first time (new pairing frontier, about 61 effective bits)",
     "summary": "BLS12-184 (124-bit, about 61 effective bits, ~2⁶¹ ops) first broken on ecdlp.live by hellkama_eu on 2026-12-19; proof bundle verifiable offline. Not yet rated.",
     "signal": "progress",
+    "addedBy": "action"
+  },
+  {
+    "id": "fbe2fee9eafd",
+    "date": "2026-12-19",
+    "problems": [
+      "riemann",
+      "bsd"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "title": "openai/math · New Results Added",
+    "summary": "*The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups* (family 386). Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ, the Riemann hypothesis for these curves and their symmetric powers, and finiteness of Tate–Shafarevich groups for abelian varieties over number fields. The rank result over ℚ leaves the leading coefficient undetermined in gen",
+    "signal": "breakthrough",
     "addedBy": "action"
   },
   {
@@ -2030,6 +2086,45 @@
     "addedBy": "claude"
   },
   {
+    "id": "11382c23fd40",
+    "date": "2026-12-15",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3387",
+    "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
+    "summary": "MPC-in-the-head (MPCitH), introduced by Ishai, Kushilevitz, Ostrovsky and Sahai (STOC '07), is a central paradigm for efficient zero-knowledge proofs. Katz, Kolesnikov, and Wang (CCS '18) extended the paradigm to support preprocessing for Boolean circuits, significantly improving its concrete efficiency in the Boolean domain. In this work we extend MPCitH with preprocessing beyond the Boolean…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "811bd0a38f6d",
+    "date": "2026-12-15",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3384",
+    "title": "Measuring the Cost of Quantum-Resistant Key Establishment: ML-KEM-512 Compared with RSA-2048 and X25519",
+    "summary": "Standardized as FIPS 203, ML-KEM is NIST's replacement for RSA and elliptic-curve key establishment, which a large quantum computer running Shor's algorithm would break. Engineers planning a migration need measured costs, not only asymptotics. We benchmark ML-KEM-512 (derived from CRYSTALS-Kyber) against RSA-2048 with OAEP and X25519, using liboqs 0.16.0 for ML-KEM and OpenSSL 3.5.5 for the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "30847b6dbfc1",
+    "date": "2026-12-15",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3383",
+    "title": "Broadcast Encryption from Plain Learning with Errors",
+    "summary": "A long-standing open problem in lattice-based cryptography is constructing broadcast encryption from the plain learning with errors (LWE) assumption. In this work, we give the first such scheme from LWE. To encrypt to a set of users $S$, ciphertexts in our scheme have size $\\sqrt{|S|} \\cdot \\mathsf{poly}(\\lambda)$, where $\\lambda$ is the security parameter. In fact, we achieve the more general…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "8b66cf1432dc",
     "date": "2026-12-14",
     "problems": [
@@ -2271,6 +2366,34 @@
     "title": "openai/math · New Results Added",
     "summary": "*Beal’s conjecture and powerful progressions* (family 385). Four manuscripts develop arithmetic tensor geometry further to study sums of perfect powers and gaps between powerful integers. They prove Beal’s conjecture, giving a new proof of Fermat’s Last Theorem, and settle the Erdős–Mollin–Walsh conjecture on three consecutive powerful integers. The applications include the positive Nagell–Ljunggr",
     "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "4e2bffe84101",
+    "date": "2026-12-14",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3374",
+    "title": "Short Threshold Structure-Preserving Signatures for General Messages and Their Application to Issuer-Hiding Authentication",
+    "summary": "Structure-preserving signatures (SPS) enable efficient zero-knowledge proofs of signature possession and are widely used in anonymous credentials. Threshold SPS distribute signing authority while retaining this property. However, existing constructions trade off signature size against the generality of the message space. The first threshold SPS scheme, by Crites et al. (Asiacrypt 2023), produces…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d0bac5193adb",
+    "date": "2026-12-14",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3372",
+    "title": "Coterie: Hidden-Target Broadcast",
+    "summary": "Coterie is a broadcast key-encapsulation scheme in which a member may address exactly the subtrees containing its leaf. An inner product counts mismatched prefix bits, so its zeroes select the recipients. A Fiat–Shamir proof binds the hidden prefix to the sender’s membership key while preserving anonymity among eligible senders. The sender can bind its encrypted message to that proof, and attach…",
+    "signal": "discussion",
     "addedBy": "action"
   },
   {
