@@ -23,9 +23,9 @@
     "source": "web",
     "url": "https://ecdlp.live/proof/3685",
     "title": "ecdlp.live: Char3-97 broken for the first time",
-    "summary": "Char3-97 (151-bit, about 40 effective bits, ~2⁴⁰ QPA) first broken on ecdlp.live by grittygrease on 2026-12-20; proof bundle verifiable offline. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Char3-97, a characteristic-3 pairing curve with about 40 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). Small-characteristic pairings have been known to be weak for years; this is far below the pairing frontier (BLS12-184, about 61 bits, 2026-12-19).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "60aba5701ece",
@@ -37,9 +37,9 @@
     "source": "web",
     "url": "https://ecdlp.live/proof/3703",
     "title": "ecdlp.live: Char3-163 broken for the first time",
-    "summary": "Char3-163 (259-bit, about 44 effective bits, ~2⁴⁴ QPA) first broken on ecdlp.live by grittygrease on 2026-12-20; proof bundle verifiable offline. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Char3-163, a characteristic-3 pairing curve with about 44 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). A fill-in below the pairing frontier (BLS12-184, about 61 bits); says nothing new about deployed curves.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "371810a6f756",
@@ -461,10 +461,11 @@
     ],
     "source": "inbox",
     "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
-    "title": "Just a moment...",
-    "summary": "From Grok's X scan (CoinDesk post of 2026-12-17 checked; The Block article per search summaries): Ethereum Foundation researcher Justin Drake said at a webinar on 2026-12-16 that a seven-person EF team found an unpublished attack on elliptic-curve cryptography, \"much more devastating\" than Zhang's published L[1/2] result; the team is assessing consequences before publishing. He urged institutions holding over 1 billion USD of client assets with exposed public keys to move funds, said smaller holders need not act right away, and repeated that Tornado Cash users (BN254) should withdraw quickly. No curve named, no technical detail; the webinar recording was not found, so this is press relaying a named foundation researcher (level D until the EF publishes, B if it does). SERIOUS: add to the ECDLP watchFor entries on 256-bit curves and on BN254.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Justin Drake (Ethereum Foundation): an unpublished elliptic-curve attack \"much more devastating\" than Zhang's",
+    "summary": "At a webinar on 2026-12-16, EF researcher Justin Drake said a seven-person EF team found an unpublished attack on elliptic-curve cryptography, much worse than Zhang's L[1/2] result, and urged institutions with over 1 billion USD of client assets behind exposed public keys to move funds; Tornado Cash (BN254) users should withdraw quickly. No curve or detail public; known only through press (The Block, CoinDesk).",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "7519c78c3c80",
@@ -474,10 +475,11 @@
     ],
     "source": "x",
     "url": "https://x.com/asanso/status/2133564920021020885",
-    "title": "Post on X by @asanso",
-    "summary": "From Grok's X scan, post checked (Antonio Sanso, Ethereum Foundation, 2026-12-17; only the start of the long post is readable): the EF group of elliptic-curve cryptanalysts working with unreleased frontier models reports results after Zhang's preprint of 2026-12-16. Per Grok's summary (not seen in the readable part): a classical L[1/2, 2] algorithm built on Zhang's idea, matching a bound Eike Kiltz found independently with GPT-6.3 Astra, still galactic (about 2^391, crossover with Pollard rho near 2,104-bit curves), improvements for low-discriminant curves, Lean statement to follow. Check the full post or an EF write-up before citing numbers; level C (named expert, asymptotic result).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Antonio Sanso (Ethereum Foundation): an L[1/2, 2] algorithm for elliptic-curve discrete logs",
+    "summary": "Antonio Sanso reports that the EF's group of elliptic-curve cryptanalysts working with frontier models improved Zhang's idea to an L[1/2, 2] algorithm, matching a bound Eike Kiltz found independently. Per the X scan (only the start of the post is readable): still galactic, around 2^391 at 256 bits, with a Lean statement to follow.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f30fe491c080",
@@ -486,9 +488,9 @@
     "source": "github",
     "url": "https://github.com/google-deepmind/formal-papers-2027",
     "title": "New repository google-deepmind/formal-papers-2027: Standalone Lean 4 formalizations of mathematical and computer science works from 2027, built on PaperLib",
-    "summary": "Created 2026-12-18. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "google-deepmind/formal-papers-2027: a container for Lean formalizations of papers from 2027, built on DeepMind's PaperLib; created empty, with no result yet.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7ce5239169bd",
@@ -497,9 +499,9 @@
     "source": "google-blog",
     "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
     "title": "Mathematical proof discovery with Gemini",
-    "summary": "Post on research.google. Not yet rated.",
+    "summary": "Google Research post of 2026-12-18 on proof discovery with Gemini. The page renders by JavaScript and its RSS item has no text, so it was not read; left unrated for a manual read.",
     "signal": "discussion",
-    "addedBy": "action"
+    "addedBy": "claude"
   },
   {
     "id": "cbf1ea3176dc",
@@ -2095,8 +2097,8 @@
     "url": "https://eprint.iacr.org/2026/3387",
     "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
     "summary": "MPC-in-the-head (MPCitH), introduced by Ishai, Kushilevitz, Ostrovsky and Sahai (STOC '07), is a central paradigm for efficient zero-knowledge proofs. Katz, Kolesnikov, and Wang (CCS '18) extended the paradigm to support preprocessing for Boolean circuits, significantly improving its concrete efficiency in the Boolean domain. In this work we extend MPCitH with preprocessing beyond the Boolean…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "811bd0a38f6d",
@@ -2108,8 +2110,8 @@
     "url": "https://eprint.iacr.org/2026/3384",
     "title": "Measuring the Cost of Quantum-Resistant Key Establishment: ML-KEM-512 Compared with RSA-2048 and X25519",
     "summary": "Standardized as FIPS 203, ML-KEM is NIST's replacement for RSA and elliptic-curve key establishment, which a large quantum computer running Shor's algorithm would break. Engineers planning a migration need measured costs, not only asymptotics. We benchmark ML-KEM-512 (derived from CRYSTALS-Kyber) against RSA-2048 with OAEP and X25519, using liboqs 0.16.0 for ML-KEM and OpenSSL 3.5.5 for the…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "30847b6dbfc1",
@@ -2121,8 +2123,8 @@
     "url": "https://eprint.iacr.org/2026/3383",
     "title": "Broadcast Encryption from Plain Learning with Errors",
     "summary": "A long-standing open problem in lattice-based cryptography is constructing broadcast encryption from the plain learning with errors (LWE) assumption. In this work, we give the first such scheme from LWE. To encrypt to a set of users $S$, ciphertexts in our scheme have size $\\sqrt{|S|} \\cdot \\mathsf{poly}(\\lambda)$, where $\\lambda$ is the security parameter. In fact, we achieve the more general…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "8b66cf1432dc",
@@ -2379,8 +2381,8 @@
     "url": "https://eprint.iacr.org/2026/3374",
     "title": "Short Threshold Structure-Preserving Signatures for General Messages and Their Application to Issuer-Hiding Authentication",
     "summary": "Structure-preserving signatures (SPS) enable efficient zero-knowledge proofs of signature possession and are widely used in anonymous credentials. Threshold SPS distribute signing authority while retaining this property. However, existing constructions trade off signature size against the generality of the message space. The first threshold SPS scheme, by Crites et al. (Asiacrypt 2023), produces…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d0bac5193adb",
@@ -2393,8 +2395,8 @@
     "url": "https://eprint.iacr.org/2026/3372",
     "title": "Coterie: Hidden-Target Broadcast",
     "summary": "Coterie is a broadcast key-encapsulation scheme in which a member may address exactly the subtrees containing its leaf. An inner product counts mismatched prefix bits, so its zeroes select the recipients. A Fiat–Shamir proof binds the hidden prefix to the sender’s membership key while preserving anonymity among eligible senders. The sender can bind its encrypted message to that proof, and attach…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "210dc4155f51",
@@ -4786,6 +4788,20 @@
     "title": "New repository google-research/symmetric-q-stability-lean: Lean 4 formalization of Yu's symmetric q-stability conjecture for q ∈ [1/2, 9] (arXiv:2612.11578)",
     "summary": "New google-research repository with the Lean 4 proof of Yu's symmetric q-stability conjecture for q in [1/2, 9] (Javanmard, Mirrokni, Woodruff; arXiv:2612.11578), including the balanced Courtade–Kumar inequality. Same result as the inbox entry; not a watched problem.",
     "signal": "formalization",
+    "addedBy": "claude"
+  },
+  {
+    "id": "91bd585cf664",
+    "date": "2026-12-04",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+    "title": "Microsoft Edge will stop trusting P-256 CA keys by 2027-03-15",
+    "summary": "Microsoft says Edge (and WebView2 apps) will stop trusting certificates that chain to an ECDSA P-256 CA key by 2027-03-15, citing the NSA advisory of 2026-12-02, and recommends CNSA 1.0 CAs, moving site keys off P-256 and turning on X25519MLKEM768. Same date as Chrome; no break named. Missed by the tracker, found on 2026-12-20.",
+    "signal": "progress",
+    "riskDelta": 0,
     "addedBy": "claude"
   },
   {

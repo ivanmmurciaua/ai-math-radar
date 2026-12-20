@@ -69,9 +69,9 @@
     "tier": 5,
     "order": 4,
     "symbol": "L(E, 1)",
-    "status": "partial",
-    "verification": "manuscript",
-    "note": "openai/math family 2: full BSD formula when some Selmer corank is ≤ 1. Manuscript only.",
+    "status": "claimed",
+    "verification": "lean-verified",
+    "note": "openai/math family 386 (2026-12-19): rank = order of vanishing for every curve over Q (Wiles's Clay statement), Lean proof replayed by Sutherland (MIT), statement identical to formal-conjectures. Not refereed; full formula open.",
     "formalConjectures": [
       "FormalConjectures/Millennium/BSD.lean"
     ]

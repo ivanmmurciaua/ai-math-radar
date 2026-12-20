@@ -1,18 +1,141 @@
 ---
 title: "Birch and Swinnerton-Dyer Conjecture"
-short: "Does an elliptic curve have infinitely many rational points exactly when its L-function vanishes at 1? Known when the zero is simple or absent. In 2026 OpenAI claims the full formula for curves of low Selmer corank, as a manuscript with no Lean."
+short: "Does an elliptic curve have infinitely many rational points exactly when its L-function vanishes at 1? On 19 December 2026 OpenAI posted a Lean proof that rank equals the order of vanishing for every curve over Q, and an MIT replay accepted it. The full leading-coefficient formula stays open."
 kind: millennium
 area: "Number theory / elliptic curves"
-status: partial
-verification: manuscript
-breakRisk: 35
-riskNote: "Updated 2026-12-04: open in general. OpenAI's unreviewed manuscripts claim the full formula for Selmer corank 0 or 1 (no Lean); rank 2 and above has no method. 35 because much may be done if they hold."
-riskDetail: "Updated 2026-12-04. The general conjecture is open and nothing in the 2026 results settles it. What exists is a claimed partial result: on 6 and 7 October 2026 OpenAI posted manuscripts proving the full Birch and Swinnerton-Dyer leading-term formula for every elliptic curve over Q whose full q-power Selmer group has corank 0 or 1 at some prime, including finiteness of the Tate-Shafarevich group (openai/math family 2; no Lean statement, lean is null in the repository snapshot). The repository describes its contents as raw research data, with some results possibly having issues, and no peer review. I checked whether the 7 October withdrawals touched BSD: they listed three Hodge-related manuscripts (a sign error in Weil classes); the BSD paper was only revised, to remove an obsolete citation to a removed supporting manuscript. Independent uptake counts for something: Colliot-Thélène and Skorobogatov (arXiv 2612.02859, abstract read) make Hasse-principle results unconditional by using the OpenAI claim, which suggests experts take it seriously, but it is still not a verification. Corank 0 or 1 forces rank 0 or 1, the cases already known classically (Gross-Zagier, Kolyvagin) for curves with a simple zero or none, so what is new is the exact formula and the extension beyond what was provable; curves of rank 2 or more stay untouched, and that is where the Millennium problem is hard. Two unrelated 2026 arXiv papers also move special cases: the full formula for CM curves of analytic rank one (Wan, Xiang, Xu; abstract read) and the p-part of Darmon's refined Heegner-point formula (Castella, Sano; abstract read). I picked 35 because a large part of the problem may be done if the manuscripts hold, yet the Clay statement covers all curves and rank 2 and above has no method. I also checked google-deepmind/formal-conjectures (weakBSD and strongBSD, both open, proved by sorry), openai/math (family 2 and the Goldfeld family 6) and anthropics/formal-math (nothing on BSD). No independent replay exists."
+status: claimed
+verification: lean-verified
+breakRisk: 90
+riskNote: "Updated 2026-12-20: OpenAI's Lean proof that rank = order of vanishing for every curve over Q (family 386, Wiles's Clay statement) passes all 48 checks of Sutherland's MIT replay. Not refereed; the full formula stays open."
+riskDetail: "Updated 2026-12-20. OpenAI's family 386 (released 2026-12-19) claims the rank part of BSD for every elliptic curve over Q: rank E(Q) equals the order of vanishing of L(E, s) at s = 1. I label it lean-verified, keep the status at claimed, and set the gauge at 90, the cap this site uses for a replayed, audited Lean proof that nobody has refereed (as for Beal and abc). Why this is the headline: Wiles's official Clay description states the Millennium problem as exactly this, L(C, s) = c(s - 1)^r + ... with c different from 0 and r the rank, and puts the leading-coefficient formula with Sha, the regulator and the local factors in Remark 1 as a refined version. So OpenAI's phrase 'resolves BSD in its Millennium Prize formulation' matches the text of Wiles's description; whether Clay itself would treat it as solved is a separate question that only Clay can answer, under its own rules, which I did not check. Why lean-verified: Andrew Sutherland (MIT, with Claude Code; page updated 2026-12-20 06:33 UTC) exported the proofs of the five comparator challenges at openai/math commit 25d68c071b48 (19,775 modules, about 2.3 million code lines) and rechecked them on isolated machines with comparator, two --compare checks and four more kernels (Lean paranoid, nanoda, con-leche, con-ron): 48 of 48 checks pass, with only propext, Classical.choice and Quot.sound. He also extracted the Riemann hypothesis for elliptic curves from the BSD proof as a sixth challenge, which passes too. The statement: Sutherland reports that the BSD challenge is word for word the theorem WeierstrassCurve.Affine.Rat.weakBSD of google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean at its latest change, 2026-12-15), with the same WeakBSD and HasMeromorphicContinuation; he compared source texts and did not compile formal-conjectures. I compared the two files myself on 2026-12-20 and agree: the two definitions and the theorem match, and the L-series is Mathlib's WeierstrassCurve.LSeries (all Euler factors, minimal models). Omitting finitely many Euler factors, as Wiles does, does not change the order at s = 1. Why not 100: there is no referee and no expert account of the 896-page manuscript; the manuscript builds on other unrefereed OpenAI preprints (the October Selmer converse, the extended Riemann hypothesis for Dedekind zeta functions, arithmetic tensor geometry), although the Lean proof is checked from Mathlib up and does not depend on them being refereed; and formal-conjectures still tags weakBSD over Q as research open (read 2026-12-20). What stays open: the leading-coefficient formula over Q in general. OpenAI's history says the rank result leaves it undetermined, and its October manuscripts (family 2, no Lean) give the formula only when some Selmer corank is 0 or 1. Finiteness of Sha for every curve over Q, which that formula needs, is now in Lean (ShaFiniteness, replayed), and Sha is claimed finite for every abelian variety over a number field (ShaAV, replayed). Over global function fields the full formula for abelian varieties is in Lean and replayed (FunctionFieldBSD), but that is the function-field analogue, not the Clay problem. The Riemann hypothesis for the symmetric powers is manuscript only."
+watchFor:
+  - inference: "OpenAI's Lean proof of the rank part of BSD over Q is accepted as a proof of the Clay statement"
+    label: "Rank part accepted"
+    waitShort: "formal-conjectures: solved"
+    to: 100
+    because:
+      - text: "Sutherland's MIT replay (2026-12-20): Five challenges plus an extracted elliptic RH pass 48 of 48 checks (comparator, two compare checks, four kernels), standard axioms only."
+        url: "https://math.mit.edu/~drew/openai-bsd/"
+        stance: "for"
+        level: "A"
+      - text: "BSD.lean is word for word formal-conjectures' Rat.weakBSD (Sutherland's comparison, and ours on 2026-12-20); Wiles's Clay text states exactly this rank equality."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
+        stance: "for"
+        level: "A"
+      - text: "formal-conjectures still tags weakBSD over Q as research open (read 2026-12-20), and no refereed paper or expert account of the 896-page manuscript exists."
+        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
+        stance: "against"
+        level: "B"
+    awaiting: "formal-conjectures marks Rat.weakBSD solved with a proof link, or the Clay Institute or another certifying body accepts it, or a refereed account appears"
+    then: "Gauge to 100 and status to solved; the full-formula variant stays where it is"
+    variants: ["Rank part over Q (Clay statement)"]
+    variantTo:
+      "Rank part over Q (Clay statement)": 100
+  - inference: "The leading-coefficient formula over Q will follow for every curve, now that rank and Sha finiteness are in Lean"
+    label: "Full formula over Q"
+    waitShort: "a proof of StrongBSD over Q"
+    to: 90
+    because:
+      - text: "OpenAI's history (2026-12-19): the rank result over Q leaves the leading coefficient undetermined in general."
+        url: "https://github.com/openai/math/blob/main/history.md"
+        stance: "against"
+        level: "B"
+      - text: "Sha is finite for every curve over Q in Lean (ShaFiniteness, replayed), one ingredient of the formula."
+        url: "https://math.mit.edu/~drew/openai-bsd/"
+        stance: "for"
+        level: "A"
+      - text: "Family 2 (October 2026, manuscript, no Lean) claims the full formula when some Selmer corank is 0 or 1, which now means rank 0 or 1."
+        url: "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
+        stance: "for"
+        level: "A"
+        indirect: true
+    awaiting: "A proof of StrongBSD over Q for every curve, ideally in Lean against formal-conjectures' Rat.strongBSD and replayed independently"
+    then: "Full-formula variant to 90; the page gauge stays at 90 until the rank part is accepted"
+    variants: ["Full formula over Q, every curve"]
+    variantTo:
+      "Full formula over Q, every curve": 90
+  - inference: "The Lean statement turns out weaker than the Clay statement, through a wrong definition behind Mathlib's L-series"
+    label: "Statement flaw"
+    waitShort: "a flaw in the statement"
+    to: 60
+    because:
+      - text: "Sutherland unfolds the statement to Mathlib notions only (WeierstrassCurve.LSeries, Meromorphic, meromorphicOrderAt, Module.finrank) and prints it fully elaborated."
+        url: "https://math.mit.edu/~drew/openai-bsd/"
+        stance: "against"
+        level: "A"
+      - text: "Mathlib's local polynomial uses minimal models and the usual factors at good, split, nonsplit and additive reduction, as in OpenAI's paper."
+        url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean"
+        stance: "against"
+        level: "A"
+    awaiting: "An expert or a Mathlib issue showing that WeierstrassCurve.LSeries or another constant in the statement does not mean what BSD needs"
+    then: "Rank variant and page gauge to 60, verification back to partly in Lean"
+    variants: ["Rank part over Q (Clay statement)"]
+    variantTo:
+      "Rank part over Q (Clay statement)": 60
+variants:
+  - name: "Rank part over Q (Clay statement)"
+    usedIn: "BSD.lean (WeierstrassCurve.Affine.Rat.weakBSD, openai/math family 386)"
+    security: "statement identical to formal-conjectures"
+    status: "claimed"
+    risk: 90
+    note: "Lean proof replayed by Sutherland, 48 of 48 checks pass, standard axioms. Not refereed; formal-conjectures still open. This is Wiles's statement of the prize problem."
+    source: "https://math.mit.edu/~drew/openai-bsd/"
+  - name: "Sha finite for every curve over Q"
+    usedIn: "ShaFiniteness.lean (WeierstrassCurve.Affine.Rat.finite_tateShafarevich)"
+    security: "Lean, replayed"
+    status: "claimed"
+    risk: 90
+    note: "Part of the refined conjecture, conjectured by Tate and Shafarevich. Lean proof replayed by Sutherland. Before 2026 proved for analytic rank 0 or 1, and for many curves on average."
+    source: "https://math.mit.edu/~drew/openai-bsd/"
+  - name: "Full formula, Selmer corank 0 or 1"
+    usedIn: "openai/math family 2 (October 2026)"
+    security: "manuscript"
+    status: "claimed"
+    risk: 70
+    note: "The leading-coefficient formula when some q-power Selmer group has corank 0 or 1. Manuscripts only, no Lean; Colliot-Thélène and Skorobogatov build on it."
+    source: "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
+  - name: "Full formula over Q, every curve"
+    usedIn: "Rat.strongBSD in formal-conjectures; Remark 1 of Wiles's Clay description"
+    security: "open"
+    status: "open"
+    risk: 40
+    note: "Not claimed. OpenAI says the rank result leaves the leading coefficient undetermined in general. Rank and Sha finiteness, two ingredients, are now in Lean."
+    source: "https://github.com/openai/math/blob/main/history.md"
+  - name: "Abelian varieties over function fields"
+    usedIn: "FunctionFieldBSD.lean (Comparator.birch_swinnerton_dyer)"
+    security: "Lean, replayed"
+    status: "claimed"
+    risk: 90
+    note: "Full formula and finite Sha over global function fields, from the Tate conjecture for divisors. The analogue, not the Clay problem. Statement written by OpenAI, not in formal-conjectures."
+    source: "https://math.mit.edu/~drew/openai-bsd/"
 year:
   posed: 1965
-solvers: []
+  solved: 2026
+solvers: ["OpenAI (internal model)"]
 leanGraph: bsd
 sources:
+  - label: "Andrew Wiles, The Birch and Swinnerton-Dyer Conjecture (the official Clay problem description, PDF): the prize problem is the rank statement; the leading-coefficient formula is Remark 1"
+    url: "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf"
+  - label: "openai/math, family 386 (2026-12-19): The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-386"
+  - label: "openai/math history, December 19, 2026 entry (the rank result leaves the leading coefficient undetermined in general)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+  - label: "OpenAI, On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q (19 December 2026, 896 pages; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+  - label: "OpenAI, Finiteness of Tate–Shafarevich groups of abelian varieties over number fields (19 December 2026; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+  - label: "OpenAI, The Riemann hypothesis for elliptic curves over Q and their symmetric powers (19 December 2026; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+  - label: "OpenAI, The Tate conjecture for divisors in positive characteristic (19 December 2026; abstract and introduction read)"
+    url: "https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+  - label: "openai/math, lean/docs/386.md: scope of the Lean formalization of family 386"
+    url: "https://github.com/openai/math/blob/main/lean/docs/386.md"
+  - label: "openai/math, ComparatorChallenges/BSD.lean (the weak BSD statement over Q)"
+    url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BSD.lean"
+  - label: "Andrew Sutherland (MIT), Lean exports of OpenAI's proofs of weak BSD and related results (updated 2026-12-20 06:33 UTC; 48 of 48 checks pass)"
+    url: "https://math.mit.edu/~drew/openai-bsd/"
+  - label: "Mathlib: the L-function of a Weierstrass curve (Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean)"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean"
   - label: "Clay Mathematics Institute: Birch and Swinnerton-Dyer Conjecture (Millennium Prize Problem; its official description is by Andrew Wiles)"
     url: "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
   - label: "Wikipedia: Birch and Swinnerton-Dyer conjecture (statement with the leading-coefficient formula; history; Coates-Wiles 1977, Gross-Zagier 1986, Kolyvagin 1989, modularity 2001)"
@@ -37,7 +160,7 @@ sources:
     url: "https://arxiv.org/abs/2611.29641"
   - label: "Castella and Sano, On the equivariant Heegner point main conjecture and refined conjectures of Birch-Swinnerton-Dyer type, arXiv:2611.34704 (25 November 2026, abstract read)"
     url: "https://arxiv.org/abs/2611.34704"
-  - label: "formal-conjectures: BSD.lean (WeakBSD, StrongBSD, bsdQuotient; weakBSD and strongBSD are research open)"
+  - label: "formal-conjectures: BSD.lean (WeakBSD, StrongBSD, bsdQuotient; weakBSD and strongBSD still research open when read on 2026-12-20, last changed 2026-12-15)"
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
   - label: "LMFDB: elliptic curve 37.a1 (rank 1, a_p, generator)"
     url: "https://www.lmfdb.org/EllipticCurve/Q/37/a/1"
@@ -82,13 +205,20 @@ timeline:
     text: "Castella and Sano prove the p-part of Darmon's refined Heegner-point formula for good ordinary split primes (arXiv:2611.34704); a refined statement of BSD type, not BSD itself."
   - date: "2026-12-01"
     text: "Colliot-Thélène and Skorobogatov submit a paper that treats the OpenAI proof of BSD for Selmer corank at most 1 as input and makes Hasse-principle results for Kummer and quartic del Pezzo surfaces unconditional (arXiv:2612.02859)."
-tags: ["BSD", "elliptic curves", "L-functions", "Selmer groups", "Tate-Shafarevich", "Millennium Prize", "Lean 4", "openai/math"]
+  - date: "2026-12-15"
+    text: "formal-conjectures makes the Mordell-Weil finite-generation instance an explicit argument of bsdQuotient and StrongBSD; the weak BSD statement is unchanged."
+  - date: "2026-12-19"
+    text: "OpenAI posts family 386: four manuscripts claiming the rank part of BSD for every elliptic curve over Q, finite Sha for every abelian variety over a number field, the Riemann hypothesis for elliptic curves over Q and their symmetric powers, and the Tate conjecture for divisors in positive characteristic, with the full BSD formula over global function fields. Lean proofs of five comparator challenges come with it; the symmetric powers are not formalized."
+  - date: "2026-12-20"
+    text: "Andrew Sutherland (MIT) replays the five challenges and an extracted elliptic Riemann hypothesis: 48 of 48 checks pass, standard axioms only, 19,775 modules. The BSD statement is word for word formal-conjectures' Rat.weakBSD, which is still tagged research open."
+tags: ["BSD", "elliptic curves", "L-functions", "Selmer groups", "Tate-Shafarevich", "Tate conjecture", "Millennium Prize", "Lean 4", "openai/math", "independent replay"]
 ---
 import BsdViz from '../../components/viz/BsdViz.tsx';
 import LeanGraph from '../../components/LeanGraph.tsx';
 import Levels from '../../components/Levels.astro';
 import Level from '../../components/Level.astro';
 import SeeIt from '../../components/SeeIt.astro';
+import { url as siteUrl } from '../../components/url';
 import graph from '../../data/lean/bsd.json';
 
 <div id="viz">
@@ -107,7 +237,9 @@ Birch and Swinnerton-Dyer tried something different in the 1960s. For every smal
 
 The conjecture says this is no accident. A single number built from all those prime counts, evaluated at one special place, tells you exactly how many independent rational points the curve has, and even more details.
 
-It is known to hold when the answer is 0 or 1. <SeeIt tab="known" preset="rank1" /> Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD. In October 2026 OpenAI posted papers claiming a big new case. They are raw research that experts are only starting to check, and curves with two or more independent points are still not covered. <SeeIt tab="known" preset="open" />
+Since the 1980s it was known to hold when the answer is 0 or 1. <SeeIt tab="known" preset="rank1" /> Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD.
+
+In December 2026 OpenAI posted what it says is a proof that the number always matches the count of independent points, for every such curve, and a computer proof checker (Lean) accepted it. A mathematician at MIT re-ran the checker on separate machines and every check passed. <SeeIt tab="known" preset="open" /> That is a very strong sign, but no human expert has yet read and refereed the 896-page paper, so we still call it a claim. The "even more details" part, an exact formula for the size of the first nonzero piece, is proved only for some curves. <SeeIt tab="known" preset="formula">see what is left</SeeIt>
 
 </Level>
 
@@ -140,7 +272,9 @@ $$\prod_{p \le X} \frac{N_p}{p} \sim C \, (\log X)^r.$$
 
 That is the plot in the first tab: against $\log\log X$ the logarithm of the product is a line of slope about $r$. <SeeIt tab="count" preset="rank3" /> The precise asymptotic is conditional, and convergence is slow, so the fitted slope is only a rough match to the rank.
 
-What is known. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, nothing is known, for any single curve, in the sources I read. <SeeIt tab="known" preset="open" />
+What was known before December 2026. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, no single curve was known to satisfy it.
+
+What changed. On 19 December 2026 OpenAI posted a claimed proof of the rank part for every curve over $\mathbb{Q}$ (openai/math family 386), with a Lean proof of exactly the formal-conjectures statement. On 20 December Andrew Sutherland (MIT) rechecked it with comparator, two comparison checks and four more independent kernels: every check passed. <SeeIt tab="known" preset="open" /> Which part is the prize problem? Wiles's official Clay description states the Millennium problem as the rank part: $L(E, s) = c(s-1)^r + \dots$ with $c \ne 0$ and $r$ the rank. The leading-coefficient formula is his "Remark 1", a refined version. That refined version is still open in general: OpenAI says its rank result leaves the leading coefficient undetermined, and its October manuscripts give it only when some Selmer corank is 0 or 1. <SeeIt tab="known" preset="formula" /> No referee has read the 896-page manuscript yet, so this site lists the claim as Lean verified but not settled.
 
 </Level>
 
@@ -154,9 +288,9 @@ BSD, rank part: $r = r_{an}$. BSD, formula part: $\text{Ш}(E/\mathbb{Q})$ is fi
 
 $$\frac{L^{(r)}(E, 1)}{r!} = \frac{\#\text{Ш}(E) \, \Omega_E \, R_E \prod_{p \mid N} c_p}{(\#E(\mathbb{Q})_{\text{tors}})^2}.$$
 
-The group Ш measures the failure of a local-to-global principle for torsors of $E$; its finiteness is not known for any curve of rank at least 2 in the sources I read. The Clay problem (Wiles) states the conjecture over $\mathbb{Q}$, with the rank part as the headline.
+The group Ш measures the failure of a local-to-global principle for torsors of $E$; before December 2026 its finiteness was not known for any curve of rank at least 2 in the sources I read. Wiles's official Clay description states the prize problem as the rank part only ("The Taylor expansion of $L(C, s)$ at $s = 1$ has the form $c(s-1)^r + \dots$ with $c \ne 0$ and $r = \operatorname{rank}$"), for the incomplete L-series that omits the Euler factors at $p \mid 2\Delta$; those factors are nonzero at $s = 1$, so the order is the same. The leading-coefficient formula is his Remark 1 ("a refined version"), with the hope that a proof "would also yield a proof of the finiteness of Ш".
 
-## Selmer groups, the tool behind the 2026 claim
+## Selmer groups, the tool behind the October 2026 claim
 
 For a prime $q$, the $q^\infty$-Selmer group $\mathrm{Sel}_{q^\infty}(E/\mathbb{Q})$ sits in an exact sequence
 
@@ -168,9 +302,24 @@ Its $\mathbb{Z}_q$-corank is at least the rank $r$, with equality exactly when $
 
 - Rank 0 and rank 1 for analytic rank 0 or 1: Gross-Zagier (1986), Kolyvagin (1989), plus modularity (Breuil, Conrad, Diamond, Taylor 2001). These give $r = r_{an}$ and finite Ш in those cases (per Wikipedia).
 - Averages: Bhargava and Shankar (2010) show that the average size of the 3-Selmer group is 4, so the average rank is below 1.17, and a positive proportion of curves have analytic rank 0 and satisfy BSD (with Skinner-Urban). Bhargava, Skinner and Zhang (2014) show that more than 66% of curves, ordered by height, satisfy the rank conjecture.
-- Rank 2 and above: no proof for any single curve in the sources I read. Numerical checks, such as the rank 2 curve 389a and the rank 3 curve 5077a used above, are strong evidence, not proof.
+- Rank 2 and above: before December 2026, no proof for any single curve in the sources I read. Numerical checks, such as the rank 2 curve 389a and the rank 3 curve 5077a used above, are strong evidence, not proof.
 
-## The 2026 claims and their verification level
+## December 2026: the rank part for every curve (family 386)
+
+On 19 December 2026 OpenAI posted four manuscripts (openai/math family 386) with Lean proofs of five comparator challenges:
+
+- On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb{Q}$ (896 pages). Theorem 1.1: for every $E/\mathbb{Q}$, $\operatorname{rank} E(\mathbb{Q}) = \operatorname{ord}_{s=1} L(E, s)$. It proves the two inequalities separately: $m$ independent points force $c_j = 0$ for $j < m$ ("vanishing from points"), and vanishing to order $m$ produces $m$ independent points ("points from vanishing"). The introduction describes the method as recovering the multiplicity of the zero from arithmetic intersections, modelled on sections of elliptic surfaces over function fields. It says plainly: "We do not determine $c_{r_{alg}}$ in general."
+- Finiteness of Tate–Shafarevich groups of abelian varieties over number fields: Ш$(A/k)$ is finite for every abelian variety over every number field. Its introduction says it uses the arithmetic tensor product formula and the theorem on the zeros of Dedekind zeta functions (OpenAI's family 384; see the <a href={siteUrl('/problems/riemann')}>Riemann page</a>), and no information about the L-function of $A$.
+- The Riemann hypothesis for elliptic curves over $\mathbb{Q}$ and their symmetric powers: every zero of $\Lambda(E, s) = (\sqrt N/2\pi)^s \Gamma(s) L(E, s)$ has real part 1, and for every $m \ge 1$ the completed L-function of $\mathrm{Sym}^m E$ has its zeros on $\operatorname{Re} s = (m+1)/2$. This is a Riemann hypothesis for a different family of L-functions from $\zeta$; the <a href={siteUrl('/problems/riemann')}>Riemann page</a> covers $\zeta$ and Dedekind zeta functions.
+- The Tate conjecture for divisors in positive characteristic: for smooth proper varieties over finitely generated fields of characteristic $p$, integrally at every invertible prime over finite fields. It deduces finiteness of Ш and the full BSD formula, leading coefficient included, for every abelian variety over a global function field, in Tate's formulation.
+
+What the Lean covers (lean/docs/386.md and the challenge files): the rank equality over $\mathbb{Q}$ (`WeierstrassCurve.Affine.Rat.weakBSD`); finite Ш for every curve over $\mathbb{Q}$ (`WeierstrassCurve.Affine.Rat.finite_tateShafarevich`) and for every abelian variety over a number field (`SAV.AbVar.finite_tateShafarevich`), with, per the scope note, Lean also proving that the $p$-primary Selmer corank equals the rank for each $p$; the full BSD formula over global function fields (`OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer`); and the Tate conjecture for divisors only in dimension at most 2 over finite fields, with $\mathbb{Q}_\ell$ and $\mathbb{Z}_\ell$ coefficients (`Comparator.tate_divisors_surface` and `..._integral`). The elliptic Riemann hypothesis is proved inside the rank argument but is not one of the five challenges. Not in Lean: the symmetric powers $m \ge 2$, and the Tate conjecture in higher dimension or over infinite finitely generated fields.
+
+Independent replay. Andrew Sutherland (MIT, with Claude Code; page updated 2026-12-20 06:33 UTC) exported the proofs at openai/math commit 25d68c071b48 (19,775 modules, about 2.3 million code lines on top of Mathlib) and checked each export on an isolated machine that never saw the sources: comparator, `con-leche --compare`, `con-ron --compare`, and four more kernels (Lean paranoid, nanoda, con-leche, con-ron). All 48 checks pass with only `propext`, `Classical.choice` and `Quot.sound`. He also extracted the elliptic Riemann hypothesis from the BSD proof (`OAI.NumberTheory.EllipticRank.arithmetic`) as a sixth challenge, and it passes too. He reports that the BSD challenge is word for word `Rat.weakBSD` of google-deepmind/formal-conjectures; I compared the two files on 2026-12-20 and agree.
+
+Verification level: Lean verified, status claimed. The statement is the standard one and the proof is kernel-checked and replayed, but no referee has read the manuscripts, the manuscript itself builds on other unrefereed OpenAI preprints (the Selmer converse of October, the Dedekind zeta result, arithmetic tensor geometry), and formal-conjectures still tags `weakBSD` as research open. The side results whose statements OpenAI wrote itself (Sha for abelian varieties, function-field BSD, Tate for surfaces) are replayed against those statements; I did not audit those statements against the literature.
+
+## October 2026: the full formula in low Selmer corank (family 2)
 
 Manuscripts in openai/math, family 2, dated 6 and 7 October 2026:
 
@@ -185,7 +334,9 @@ Two other papers of November 2026 (abstracts read): Wan, Xiang and Xu claim the 
 
 ## What stays open
 
-If the manuscripts hold, BSD is proved for curves of Selmer corank 0 or 1 at some prime, which forces rank 0 or 1. The conjecture for curves of rank 2 or more, where Selmer corank is at least 2 at every prime, is untouched: no method is known there in the sources I read. The Millennium problem asks for all curves.
+- The leading-coefficient formula over $\mathbb{Q}$ for every curve (formal-conjectures' `Rat.strongBSD`). OpenAI's history entry says the rank result "leaves the leading coefficient undetermined in general". With rank equality and finite Ш now in Lean, the formula is still a separate statement about the exact value of $L^{(r)}(E,1)/r!$. If the October manuscripts hold, it is known when some Selmer corank is 0 or 1, which (with finite Ш) means rank 0 or 1. For curves of rank 2 or more, no claim covers it.
+- BSD over number fields other than $\mathbb{Q}$, and for abelian varieties over number fields, beyond the finiteness of Ш: family 386 does not claim it.
+- Acceptance. Kernel checking settles that the Lean proof proves the Lean statement; it does not replace a human account of why it works. No referee report or expert write-up exists yet.
 
 </Level>
 
@@ -193,31 +344,51 @@ If the manuscripts hold, BSD is proved for curves of Selmer corank 0 or 1 at som
 
 ## What Mathlib has
 
-Mathlib has the basics of elliptic curves in Weierstrass form: the structure `WeierstrassCurve`, the typeclass `WeierstrassCurve.IsElliptic`, the invariants and the discriminant, and the chord-and-tangent group law on the points over a field (`WeierstrassCurve.Affine.Point` with an `AddCommGroup` instance). It also has `NumberField.discr`, `Module.finrank`, and `meromorphicOrderAt` with `meromorphicTrailingCoeffAt` for orders and leading coefficients of meromorphic functions. It does not have the L-function of an elliptic curve, the Tate-Shafarevich group, Tamagawa numbers, canonical heights and regulator, or the Mordell-Weil theorem, as far as I checked.
+Mathlib has elliptic curves in Weierstrass form: the structure `WeierstrassCurve`, the typeclass `WeierstrassCurve.IsElliptic`, the invariants and the discriminant, and the chord-and-tangent group law on the points over a field (`WeierstrassCurve.Affine.Point` with an `AddCommGroup` instance). It now also has the L-function of a Weierstrass curve over a number field (Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean): `WeierstrassCurve.localPolynomial` (from a minimal model: $1 - aT + qT^2$ at good reduction, $1 - T$ split multiplicative, $1 + T$ nonsplit, $1$ additive), the Euler product `WeierstrassCurve.LFunction` and its Dirichlet series `WeierstrassCurve.LSeries`. For orders and leading coefficients there are `meromorphicOrderAt` and `meromorphicTrailingCoeffAt`.
 
 ## What formal-conjectures states
 
-The file FormalConjectures/Millennium/BSD.lean defines, for an elliptic curve `E` over a number field `K`:
+The file FormalConjectures/Millennium/BSD.lean (last changed 2026-12-15) defines, for an elliptic curve `E` over a number field `K`:
 
 ```lean
 def WeakBSD : Prop :=
   ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧
     meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
 
-def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,
+def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,
   HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
     Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
 ```
 
-where `bsdQuotient` is the period times the regulator times the size of Ш times the Tamagawa product, divided by the square root of the absolute discriminant of the field times the square of the torsion order (following Dokchitser and Dokchitser). The theorems `weakBSD` and `strongBSD`, over a number field and specialised to $\mathbb{Q}$, are marked `research open` and proved by `sorry`. The existence of a meromorphic continuation of the L-series is asserted inside the statement and not assumed. The period, regulator, Tamagawa product and Ш are defined in the repository's support library, not in Mathlib. The Mordell-Weil theorem is used as a local instance: in that repository its Lean proof is itself a `sorry` (with a link to a separate formalization), so the rank in the statement is meaningful only given that fact.
+where `HasMeromorphicContinuation E L` says that `L` is meromorphic on ℂ and equals `E.LSeries` for $\operatorname{Re} s > 3/2$, and `bsdQuotient` is the period times the regulator times the size of Ш times the Tamagawa product, divided by the square root of the absolute discriminant of the field times the square of the torsion order (following Dokchitser and Dokchitser). The theorems `weakBSD` and `strongBSD`, over a number field and specialised to $\mathbb{Q}$, are still marked `research open` and proved by `sorry` (read 2026-12-20). The continuation is asserted inside the statement, not assumed. Since 2026-12-15 the Mordell-Weil finite generation is an explicit argument of `bsdQuotient` and `StrongBSD`; `WeakBSD` does not need it.
+
+## What OpenAI proved in Lean (family 386)
+
+The challenge ComparatorChallenges/BSD.lean is formal-conjectures' file with everything but weak BSD removed and `HasMeromorphicContinuation` copied in, so that it imports only Mathlib. Its theorem is
+
+```lean
+theorem WeierstrassCurve.Affine.Rat.weakBSD (E : Affine ℚ) [E.IsElliptic] :
+    NumberField.WeakBSD E
+```
+
+Sutherland unfolds the two definitions and Lean accepts, by `rfl`, that the statement is: for every elliptic curve `E` over ℚ there is a meromorphic `L : ℂ → ℂ` equal to `WeierstrassCurve.LSeries E s` for $\operatorname{Re} s > 3/2$ with `meromorphicOrderAt L 1 = Module.finrank ℤ E.Point`. Only Mathlib constants remain. The order does not depend on which continuation is taken, and `Module.finrank ℤ E.Point` is the rank because $E(\mathbb{Q})$ is finitely generated (Mordell-Weil; `finrank` would be 0 for a module that is not, so the statement means the rank given that theorem).
+
+The other challenges, with their theorem names as in the files:
+
+- ShaFiniteness.lean: `WeierstrassCurve.Affine.Rat.finite_tateShafarevich`, with Ш defined in the file as the classes in the first continuous Galois cohomology of the geometric points that vanish at every place (copied from Mathlib work by Edison Xie and David Kurniadi Angdinata, per the file's header).
+- ShaAV.lean: `SAV.AbVar.finite_tateShafarevich`, for an abelian variety written as a proper, geometrically integral group scheme over a number field (the structure `SAV.AbVar` is defined in the file).
+- FunctionFieldBSD.lean: `OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer`, the rank identity, finite Ш and the leading coefficient for every abelian variety over a global function field. Its objects (`Picard`, `Curve`, `AV`, `Neron`, `Restrictions`, `formula`) are interfaces written in the file, and the theorem starts with `∃ (P : Picard) (T : AllPrimes)`; formal-conjectures has no function-field BSD to compare it with.
+- TateDivisorsSurface.lean: `Comparator.tate_divisors_surface` and `Comparator.tate_divisors_surface_integral`, the cycle class map onto the Frobenius invariants in $H^2(\bar X, \mathbb{Q}_\ell(1))$ and $H^2(\bar X, \mathbb{Z}_\ell(1))$ for smooth projective schemes of dimension at most 2 over a finite field.
+
+All five, and the elliptic Riemann hypothesis that Sutherland extracted from the BSD proof (`OAI.NumberTheory.EllipticRank.arithmetic`, whose statement includes, for every curve, that every zero of every completion $\Lambda$ of the Hasse-Weil L-function has real part 1), pass every check of his replay. His page says that the BSD proof alone imports 14,694 modules beyond Mathlib, and that nine of its modules were compiled to native code during the build as the repository's lakefile asks; the exports contain only their declarations, which the kernels rechecked.
 
 ## What is not formalised
 
-openai/math family 2 has no Lean statement or proof (`lean` is null in the repository snapshot), so the 2026 BSD claim is outside any proof assistant. Compare the Hodge claim, which does have a Lean formalization. A future formal statement would have to prove `StrongBSD` for the curves with Selmer corank 0 or 1, which would also need Selmer groups, Iwasawa-theoretic main conjectures and modularity in Lean, none of which exist in Mathlib today. No cert-machine replay exists either.
+The leading-coefficient formula over ℚ: formal-conjectures' `Rat.strongBSD` is still `sorry` and family 386 does not claim it. The October family 2 claims (the formula in Selmer corank 0 or 1) have no Lean. The symmetric powers in the Riemann hypothesis paper and the Tate conjecture beyond surfaces over finite fields are outside OpenAI's Lean scope.
 
 ## How to read the graph
 
-Gray nodes are in Mathlib. Blue nodes are definitions in formal-conjectures or its support library. The yellow star is the full statement `StrongBSD`. The pink octagons are not proved in Lean: the low-corank claim exists only as a manuscript, and the general problem is open. Click a node for an explanation.
+Gray nodes are in Mathlib. Blue nodes are definitions in formal-conjectures, its support library or the challenge files. The yellow star is `Rat.weakBSD`, the Clay statement, proved in Lean by OpenAI; green nodes are its companions in family 386, all replayed by Sutherland. The pink octagons are not proved in Lean: the full formula over ℚ, the October low-corank claim, and peer review. Click a node for an explanation.
 
 <LeanGraph client:visible data={graph} />
 
