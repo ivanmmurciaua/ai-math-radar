@@ -429,9 +429,10 @@ function PointsView({ preset: req }: { preset: Preset }) {
 
 /* ───────────── what is proved ───────────── */
 
-type Tone = 'known' | 'claimed' | 'open';
+type Tone = 'known' | 'lean' | 'claimed' | 'open';
 const TONE: Record<Tone, { c: string; t: string }> = {
   known: { c: '#3fb27f', t: 'Known (peer reviewed, classical)' },
+  lean: { c: '#5aa9e6', t: 'Claimed 2026, Lean proof replayed (not refereed)' },
   claimed: { c: '#e0b04a', t: 'Claimed 2026 (manuscript only)' },
   open: { c: '#e5736b', t: 'Open' },
 };
@@ -440,29 +441,36 @@ const ROWS: { label: string; cells: [Cell, Cell] }[] = [
   {
     label: 'Analytic rank 0 (L(E, 1) ≠ 0)',
     cells: [
-      { tone: 'known', head: 'rank = 0', text: 'Kolyvagin (1989), with modularity of all elliptic curves over Q (Breuil et al. 2001): L(E, 1) ≠ 0 implies rank 0.' },
-      { tone: 'known', head: 'formula, many curves, not all', text: 'Bhargava–Shankar with Skinner–Urban: a positive proportion of curves have analytic rank 0 and satisfy BSD (abstract read). Bhargava–Skinner–Zhang: more than 66% satisfy the rank conjecture. A formula proof for every rank 0 curve was not available before the 2026 claim; I did not check the exact hypotheses of the older results.' },
+      { tone: 'known', head: 'rank = 0', text: 'Kolyvagin (1989), with modularity of all elliptic curves over Q (Breuil et al. 2001): L(E, 1) ≠ 0 implies rank 0 and finite Ш.' },
+      { tone: 'known', head: 'formula, many curves, not all', text: 'Bhargava–Shankar with Skinner–Urban: a positive proportion of curves have analytic rank 0 and satisfy BSD (abstract read). For every curve of Selmer corank 0 at some prime, the OpenAI manuscripts of October 2026 (family 2) claim the full formula; no Lean, not refereed. I did not check the exact hypotheses of the older results.' },
     ],
   },
   {
     label: 'Analytic rank 1 (simple zero at s = 1)',
     cells: [
       { tone: 'known', head: 'rank = 1', text: 'Gross–Zagier (1986) gives a point of infinite order; Kolyvagin (1989) gives rank exactly 1 and finite Ш.' },
-      { tone: 'claimed', head: 'full formula', text: 'Wan–Xiang–Xu (2026-11-22, CM curves, abstract read). For all curves with Selmer corank 1, OpenAI manuscript (2026-10-07), unchecked.' },
-    ],
-  },
-  {
-    label: 'Selmer corank 0 or 1 at some prime',
-    cells: [
-      { tone: 'claimed', head: 'rank = analytic rank = corank', text: 'OpenAI manuscripts (2026-10): equality of ranks and finite Ш whenever some q-power Selmer group has corank 0 or 1. Manuscript only, no Lean.' },
-      { tone: 'claimed', head: 'full formula, all primes', text: 'The main claim of openai/math family 2, with no extra hypotheses. Not independently confirmed; Colliot-Thélène and Skorobogatov build on it.' },
+      { tone: 'claimed', head: 'full formula', text: 'Wan–Xiang–Xu (2026-11-22, CM curves, abstract read). For all curves with Selmer corank 1, the OpenAI manuscripts of October 2026 (family 2); no Lean, not refereed.' },
     ],
   },
   {
     label: 'Rank 2 or higher',
     cells: [
-      { tone: 'open', head: 'rank = order of vanishing', text: 'Open. The sources I read list proofs only for ranks 0 and 1; no curve of analytic rank 2 or more is known to satisfy it. Numerical checks (as for 389a) are evidence, not proof.' },
-      { tone: 'open', head: 'formula', text: 'Open. No proof for rank 2 or more; finiteness of Ш is part of the statement.' },
+      { tone: 'lean', head: 'rank = order of vanishing', text: 'OpenAI family 386 (2026-12-19) claims rank = order of vanishing for every curve over Q, with a Lean proof of exactly the formal-conjectures statement Rat.weakBSD. Andrew Sutherland (MIT, 2026-12-20) rechecked it with comparator, two comparison checks and four more kernels: 48 of 48 checks pass, standard axioms only. No referee yet; formal-conjectures still tags it research open. Before December 2026 no curve of analytic rank 2 or more was known to satisfy it.' },
+      { tone: 'open', head: 'formula', text: 'Open. OpenAI says its rank result leaves the leading coefficient undetermined in general. Finiteness of Ш, one ingredient, is now claimed with a replayed Lean proof (see the next row), but the exact value of the first nonzero coefficient is not.' },
+    ],
+  },
+  {
+    label: 'Every curve over Q',
+    cells: [
+      { tone: 'lean', head: 'rank part (the Clay statement)', text: 'This is the Millennium problem as Wiles states it for Clay: L(E, s) = c(s − 1)^r + … with c ≠ 0 and r the rank. Claimed by OpenAI with a replayed Lean proof (family 386). Finiteness of Ш for every curve also has a replayed Lean proof (ShaFiniteness), and for every abelian variety over a number field (ShaAV, replayed).' },
+      { tone: 'open', head: 'leading coefficient (Remark 1)', text: 'Open in general. Wiles lists it as a refined version in Remark 1. formal-conjectures states it as Rat.strongBSD, still sorry.' },
+    ],
+  },
+  {
+    label: 'Function fields (the analogue)',
+    cells: [
+      { tone: 'lean', head: 'rank = order of vanishing', text: 'For every abelian variety over a global function field, from OpenAI’s Tate conjecture for divisors (family 386), proved in Lean and replayed. Not the Clay problem.' },
+      { tone: 'lean', head: 'full formula', text: 'The leading coefficient and finite Ш as well, in Tate’s formulation, in the same Lean theorem (FunctionFieldBSD), replayed. Statement written by OpenAI; there is no formal-conjectures version to compare it with.' },
     ],
   },
 ];
@@ -475,13 +483,14 @@ function KnownView({ preset: req }: { preset: Preset }) {
     if (!req || req.tab !== 'known') return;
     if (req.name === 'rank1') setSel('Analytic rank 1 (simple zero at s = 1)-0');
     if (req.name === 'open') setSel('Rank 2 or higher-0');
-    if (req.name === 'claimed') setSel('Selmer corank 0 or 1 at some prime-1');
+    if (req.name === 'formula') setSel('Every curve over Q-1');
+    if (req.name === 'claimed') setSel('Analytic rank 1 (simple zero at s = 1)-1');
   }, [req]);
   return (
     <div>
       <Says
-        see="A scoreboard of what is known. Green cells are proved, amber cells are new claims nobody has fully checked, red cells are still open."
-        tryThis="Click the green cell for curves with one independent point, then the red cell for two or more. The gap between them is why the prize is still open."
+        see="A scoreboard of what is known. Green cells are proved and refereed, blue cells are 2026 claims with a Lean proof that an independent replay accepted, amber cells are manuscripts only, red cells are still open."
+        tryThis="Click the green cell for curves with one independent point, then the blue cell for two or more: that is the December 2026 claim. Then click the red formula cell: the exact leading coefficient is what is still missing."
       />
       <div style={S.stats}>
         {(Object.keys(TONE) as Tone[]).map((t) => (
@@ -511,7 +520,7 @@ function KnownView({ preset: req }: { preset: Preset }) {
           </div>
         ))}
       </div>
-      <p style={S.cap}>Click a cell for details. The rows overlap on purpose: the 2026 claim is organised by Selmer corank, not by rank, and corank 0 or 1 forces rank 0 or 1. Even if it is right, it says nothing about curves whose Selmer groups all have corank 2 or more. Nothing here is a statement about the Clay problem for every curve.</p>
+      <p style={S.cap}>Click a cell for details. The rows overlap on purpose: the October 2026 claim is organised by Selmer corank (0 or 1 forces rank 0 or 1), the December claim covers every curve over Q at once. Blue means a machine-checked proof of a standard statement, independently replayed, that no referee has read yet; this site keeps such claims at 90, not 100.</p>
     </div>
   );
 }

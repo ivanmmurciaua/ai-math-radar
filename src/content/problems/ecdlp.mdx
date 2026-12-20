@@ -34,6 +34,13 @@ watchFor:
         level: B
         indirect: true
         url: "https://blog.cloudflare.com/pq-your-domain/"
+      - text: "Microsoft Edge will also stop trusting P-256 CA keys by 2027-03-15, citing the NSA advisory; no break named (2026-12-04)"
+        level: B
+        indirect: true
+        url: "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+      - text: "Justin Drake (EF), per press: an unpublished EF attack on elliptic curves, much worse than Zhang's; institutions with exposed keys should move funds. No curve named (2026-12-16)"
+        level: D
+        url: "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926"
     awaiting: "a primary source naming P-256 or secp256k1, or a published method against 256-bit curves"
     then: "P-256 and secp256k1 to 85; page to 85"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)"]
@@ -311,6 +318,8 @@ timeline:
     text: "The Ethereum Foundation declares the pairing curve BN254 insecure against classical attackers (see the pairings page)."
   - date: "2026-12-15"
     text: "Two sub-exponential classical algorithms for the general elliptic-curve discrete log are posted: Zhang's L_q[1/2, sqrt(12)] claim, with a Lean proof that some L_q[1/2, c] algorithm exists, and ePrint 2026/3187 by Akshima, Kiltz and co-authors. Both are asymptotic; experts put them far above Pollard rho at 256 bits, so no deployed curve is affected."
+  - date: "2026-12-16"
+    text: "Justin Drake of the Ethereum Foundation says, at a webinar reported by the press, that an EF team found an unpublished attack on elliptic curves much worse than Zhang's, and urges institutions with exposed public keys to move funds. No curve, method or paper is public."
 tags: ["ECDLP", "elliptic curves", "secp256k1", "Shor", "post-quantum", "Pollard rho", "Mathlib"]
 ---
 import EcdlpViz from '../../components/viz/EcdlpViz.tsx';

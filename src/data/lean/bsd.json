@@ -1,6 +1,6 @@
 {
   "title": "Birch and Swinnerton-Dyer: problem map",
-  "note": "Map of the statement in google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean, read 2026-12-04) and of what the 2026 OpenAI claim does and does not have in Lean. The OpenAI BSD manuscripts (openai/math family 2) have no Lean formalization. Both formal statements are open (sorry). Not an extracted Lean project.",
+  "note": "Map of the statements in google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean, read 2026-12-20) and in openai/math's ComparatorChallenges for family 386 (commit 25d68c071b48), with Mathlib's L-function of a Weierstrass curve. Green nodes and the star are proved in OpenAI's Lean and replayed by Andrew Sutherland (MIT, 2026-12-20, 48 of 48 checks); formal-conjectures still marks weakBSD and strongBSD research open. Not an extracted Lean project: OpenAI's internal lemmas are not shown.",
   "nodes": [
     {
       "id": "weier",
@@ -48,21 +48,29 @@
       "id": "mw",
       "label": "Mordell-Weil theorem",
       "kind": "def",
-      "plain": "E(K) is a finitely generated abelian group. In formal-conjectures it is stated as mordell_weil and marked solved, but its Lean proof is a sorry in that repository, with a link to a separate formalization by Michael Stoll. BSD is stated with this fact as a local instance, so the rank is a natural number.",
+      "plain": "E(K) is a finitely generated abelian group. formal-conjectures states it as mordell_weil (its Lean proof there is a sorry, with a link to a separate formalization by Michael Stoll). Since 2026-12-15 StrongBSD takes finite generation as an explicit argument; WeakBSD uses Module.finrank directly, which is the rank because Mordell-Weil is a theorem.",
       "ref": "EllipticCurveRank.mordell_weil (formal-conjectures)"
     },
     {
       "id": "lseries",
-      "label": "L-series and Hasse-Weil continuation",
+      "label": "WeierstrassCurve.LSeries",
+      "kind": "mathlib",
+      "plain": "Mathlib's Hasse-Weil L-series of a Weierstrass curve over a number field: the Euler product over all primes of 1/f_p(Np^-s), with f_p = 1 - a_p T + Np T^2 at good reduction (a minimal model), 1 - T split multiplicative, 1 + T nonsplit, 1 additive. Wiles's Clay statement omits the factors at p dividing 2Δ; they are nonzero at s = 1, so the order there is the same.",
+      "ref": "WeierstrassCurve.LSeries"
+    },
+    {
+      "id": "contn",
+      "label": "HasMeromorphicContinuation",
       "kind": "def",
-      "plain": "The Dirichlet series built from the numbers a_p, and the claim that it extends to a meromorphic function on the plane (HasMeromorphicContinuation). The existence of that extension is itself a sorry in formal-conjectures, although for curves over Q it is known (modularity). WeakBSD asserts it instead of assuming it.",
+      "plain": "L is meromorphic on all of ℂ and equals E.LSeries for Re s > 3/2, where the Euler product converges absolutely. Defined in formal-conjectures (Wikipedia/HasseWeil.lean) and copied word for word into OpenAI's BSD.lean challenge. WeakBSD asserts that such an L exists, it does not assume it.",
+      "lean": "def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=\n  Meromorphic L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s",
       "ref": "HasseWeil.HasMeromorphicContinuation"
     },
     {
       "id": "invariants",
       "label": "period, regulator, Tamagawa, Sha",
       "kind": "def",
-      "plain": "The definitions of the quantities in the leading coefficient: the real period, the regulator from canonical heights, the product of Tamagawa numbers, and the Tate-Shafarevich group. They are written in the formal-conjectures support library, not in Mathlib.",
+      "plain": "The quantities in the leading coefficient: the real period, the regulator from canonical heights, the product of Tamagawa numbers, and the Tate-Shafarevich group. Written in the formal-conjectures support library, not in Mathlib. OpenAI's ShaFiniteness challenge defines Ш by Galois cohomology in the same way (classes vanishing at every place).",
       "ref": "period, Point.regulator, tamagawaProduct, tateShafarevich (formal-conjectures)"
     },
     {
@@ -76,49 +84,195 @@
       "id": "weak",
       "label": "WeakBSD",
       "kind": "def",
-      "plain": "There is a meromorphic continuation L of the L-series whose order at s = 1 equals the rank of E(K). Over Q this is the statement of the Clay problem's first half. The theorem weakBSD, for every elliptic curve over a number field and also for Q, is marked research open and proved by sorry.",
+      "plain": "There is a meromorphic continuation L of the L-series whose order at s = 1 equals the rank of E(K). Over Q this is exactly the statement of the Clay problem in Wiles's official description. OpenAI's challenge BSD.lean has this definition word for word.",
       "lean": "def WeakBSD : Prop :=\n  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧\n    meromorphicOrderAt L 1 = Module.finrank ℤ E.Point",
       "ref": "WeierstrassCurve.Affine.NumberField.WeakBSD"
     },
     {
       "id": "strong",
       "label": "StrongBSD",
-      "kind": "main",
-      "plain": "The full conjecture: the continuation has order the rank at s = 1, Sha is finite and the leading coefficient equals bsdQuotient. This is the statement the 2026 OpenAI manuscripts claim to prove for curves over Q with a Selmer group of corank 0 or 1. There is no Lean proof of that claim, and the formal-conjectures theorem is still sorry.",
-      "lean": "def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,\n  HasMeromorphicContinuation E L ∧\n  meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧\n  Finite E.tateShafarevich ∧\n  meromorphicTrailingCoeffAt L 1 = bsdQuotient E",
+      "kind": "def",
+      "plain": "The full conjecture: the continuation has order the rank at s = 1, Ш is finite and the leading coefficient equals bsdQuotient. Since 2026-12-15 it takes the Mordell-Weil finite generation as an explicit instance argument.",
+      "lean": "def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,\n  HasMeromorphicContinuation E L ∧\n  meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧\n  Finite E.tateShafarevich ∧\n  meromorphicTrailingCoeffAt L 1 = bsdQuotient E",
       "ref": "WeierstrassCurve.Affine.NumberField.StrongBSD"
+    },
+    {
+      "id": "weakq",
+      "label": "Rat.weakBSD (proved)",
+      "kind": "main",
+      "plain": "For every elliptic curve over Q, rank = order of vanishing of L(E, s) at s = 1, with the meromorphic continuation. Proved in Lean by OpenAI (family 386, 2026-12-19); Sutherland's MIT replay (2026-12-20) passes comparator and five kernels, standard axioms only, and the statement is word for word formal-conjectures' Rat.weakBSD, which is still tagged research open there. Not peer reviewed.",
+      "lean": "theorem WeierstrassCurve.Affine.Rat.weakBSD (E : Affine ℚ) [E.IsElliptic] :\n    NumberField.WeakBSD E",
+      "ref": "WeierstrassCurve.Affine.Rat.weakBSD"
+    },
+    {
+      "id": "erh",
+      "label": "Elliptic RH (inside the proof)",
+      "kind": "theorem",
+      "plain": "Every zero of the completed L-function Λ(E, s) of an elliptic curve over Q has real part 1. Proved in Lean as part of the rank argument, in OAI.NumberTheory.EllipticRank.arithmetic, together with rank ≤ order of vanishing. Not one of OpenAI's five challenges; Sutherland extracted it as a sixth and it passes every check. The symmetric powers are not formalized.",
+      "ref": "OAI.NumberTheory.EllipticRank.arithmetic"
+    },
+    {
+      "id": "sha",
+      "label": "Rat.finite_tateShafarevich",
+      "kind": "theorem",
+      "plain": "Ш of every elliptic curve over Q is finite, with Ш defined as Galois cohomology classes of the geometric points that vanish at every place. Proved in Lean by OpenAI (ShaFiniteness.lean) and replayed by Sutherland. One of the ingredients of StrongBSD over Q.",
+      "lean": "theorem finite_tateShafarevich (E : Affine ℚ) [E.IsElliptic] : Finite E.tateShafarevich",
+      "ref": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+    },
+    {
+      "id": "shaav",
+      "label": "Ш finite for abelian varieties",
+      "kind": "theorem",
+      "plain": "Ш of every abelian variety over a number field is finite (ShaAV.lean). The abelian variety is a proper, geometrically integral group scheme, a structure defined in the challenge file. Proved in Lean by OpenAI and replayed by Sutherland; the paper uses the zeros of Dedekind zeta functions (family 384). A separate Lean module from the elliptic-curve case, so it has no edge here.",
+      "ref": "SAV.AbVar.finite_tateShafarevich"
+    },
+    {
+      "id": "ff",
+      "label": "Function-field BSD (full formula)",
+      "kind": "theorem",
+      "plain": "For every abelian variety over a global function field: finite Ш, rank = order of vanishing at s = 1, and the leading coefficient equals the predicted formula. Deduced from the Tate conjecture for divisors on surfaces over finite fields. Proved in Lean (FunctionFieldBSD.lean) and replayed; the objects are interfaces written in the challenge file, with no formal-conjectures statement to compare. The analogue, not the Clay problem.",
+      "ref": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer"
+    },
+    {
+      "id": "tate",
+      "label": "Tate for divisors on surfaces",
+      "kind": "theorem",
+      "plain": "For smooth projective schemes of dimension at most 2 over a finite field, divisor classes span the Frobenius invariants in H^2(X̄, Q_ℓ(1)) and H^2(X̄, Z_ℓ(1)). Proved in Lean and replayed. The paper's general case (any dimension, finitely generated fields) is outside the Lean scope.",
+      "ref": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface"
+    },
+    {
+      "id": "strongq",
+      "label": "Rat.strongBSD (open)",
+      "kind": "gap",
+      "plain": "The leading-coefficient formula for every elliptic curve over Q. Still sorry in formal-conjectures. Family 386 does not claim it: OpenAI says the rank result leaves the leading coefficient undetermined in general. Rank equality and finite Ш, two of its parts, are now in Lean.",
+      "ref": "WeierstrassCurve.Affine.Rat.strongBSD"
     },
     {
       "id": "lowcork",
       "label": "Low Selmer corank (OpenAI, 2026)",
       "kind": "gap",
-      "plain": "The claim of openai/math family 2: the full formula for curves over Q whose q-power Selmer group has corank 0 or 1 at some prime. Manuscripts only, no Lean statement, unchecked. It would prove StrongBSD for those curves only.",
+      "plain": "The claim of openai/math family 2 (October 2026): the full formula for curves over Q whose q-power Selmer group has corank 0 or 1 at some prime, which forces rank 0 or 1. Manuscripts only, no Lean statement. It would prove StrongBSD for those curves only.",
       "ref": "no Lean statement"
     },
     {
-      "id": "highrank",
-      "label": "All curves, rank 2 and up",
+      "id": "rev",
+      "label": "Peer review",
       "kind": "gap",
-      "plain": "The theorems weakBSD and strongBSD for every curve. Open, and nothing in the 2026 claims reaches curves of Selmer corank 2 or more.",
-      "ref": "open"
+      "plain": "Missing: a refereed paper or expert account of the 896-page manuscript. Lean checks that the proof is valid for the stated theorem, and the statement matches formal-conjectures; it does not explain the proof to humans."
     }
   ],
   "edges": [
-    {"from": "weier", "to": "isell"},
-    {"from": "weier", "to": "point"},
-    {"from": "isell", "to": "invariants"},
-    {"from": "point", "to": "mw"},
-    {"from": "mw", "to": "finrank"},
-    {"from": "weier", "to": "lseries"},
-    {"from": "lseries", "to": "weak"},
-    {"from": "merom", "to": "weak"},
-    {"from": "finrank", "to": "weak"},
-    {"from": "discr", "to": "quot"},
-    {"from": "invariants", "to": "quot"},
-    {"from": "weak", "to": "strong"},
-    {"from": "quot", "to": "strong"},
-    {"from": "merom", "to": "strong"},
-    {"from": "strong", "to": "lowcork"},
-    {"from": "strong", "to": "highrank"}
+    {
+      "from": "weier",
+      "to": "isell"
+    },
+    {
+      "from": "weier",
+      "to": "point"
+    },
+    {
+      "from": "isell",
+      "to": "invariants"
+    },
+    {
+      "from": "point",
+      "to": "mw"
+    },
+    {
+      "from": "mw",
+      "to": "finrank"
+    },
+    {
+      "from": "weier",
+      "to": "lseries"
+    },
+    {
+      "from": "lseries",
+      "to": "contn"
+    },
+    {
+      "from": "contn",
+      "to": "weak"
+    },
+    {
+      "from": "merom",
+      "to": "contn"
+    },
+    {
+      "from": "merom",
+      "to": "weak"
+    },
+    {
+      "from": "finrank",
+      "to": "weak"
+    },
+    {
+      "from": "discr",
+      "to": "quot"
+    },
+    {
+      "from": "invariants",
+      "to": "quot"
+    },
+    {
+      "from": "mw",
+      "to": "quot"
+    },
+    {
+      "from": "weak",
+      "to": "strong"
+    },
+    {
+      "from": "quot",
+      "to": "strong"
+    },
+    {
+      "from": "weak",
+      "to": "weakq"
+    },
+    {
+      "from": "isell",
+      "to": "weakq"
+    },
+    {
+      "from": "lseries",
+      "to": "erh"
+    },
+    {
+      "from": "erh",
+      "to": "weakq"
+    },
+    {
+      "from": "invariants",
+      "to": "sha"
+    },
+    {
+      "from": "isell",
+      "to": "sha"
+    },
+    {
+      "from": "tate",
+      "to": "ff"
+    },
+    {
+      "from": "strong",
+      "to": "strongq"
+    },
+    {
+      "from": "weakq",
+      "to": "strongq"
+    },
+    {
+      "from": "sha",
+      "to": "strongq"
+    },
+    {
+      "from": "strongq",
+      "to": "lowcork"
+    },
+    {
+      "from": "weakq",
+      "to": "rev"
+    }
   ]
 }
