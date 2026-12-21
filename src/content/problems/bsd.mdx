@@ -221,6 +221,12 @@ import SeeIt from '../../components/SeeIt.astro';
 import { url as siteUrl } from '../../components/url';
 import graph from '../../data/lean/bsd.json';
 
+<div style="border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1rem; margin: 0 0 1.5rem;">
+
+**Does this break Bitcoin?** No. BSD is about elliptic curves over the rational numbers; the cryptography in Bitcoin, Ethereum or HTTPS uses elliptic curves over finite fields, and its security rests on the discrete logarithm problem there. A proof of BSD says nothing about finding private keys. For the real risks to those curves, see the <a href={siteUrl('/problems/ecdlp')}>elliptic-curve discrete log page</a>.
+
+</div>
+
 <div id="viz">
 <BsdViz client:visible />
 </div>
