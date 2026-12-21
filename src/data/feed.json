@@ -7,10 +7,11 @@
     ],
     "source": "inbox",
     "url": "https://github.com/Roasbeef/libp521",
-    "title": "GitHub - Roasbeef/libp521",
-    "summary": "Found while checking an X thread (2026-12-20), README read: Olaoluwa Osuntokun (Lightning Labs) posts an experimental Go library for NIST P-521 with draft Bitcoin protocols on it (BIP 340-style Schnorr with 131-byte signatures, MuSig2, adaptor signatures, BIP 32-style HD), with Lean proofs of the field, scalar and group identities and bounded security games; created 2026-12-11, \"Experimental. Do not use real keys.\" Context for the P-521 variant: Bitcoin developers are drafting a move from secp256k1 to P-521 after December's elliptic-curve warnings. No gauge move.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Roasbeef/libp521: draft Bitcoin protocols on P-521",
+    "summary": "Olaoluwa Osuntokun (Lightning Labs) publishes an experimental Go library for NIST P-521 with draft Bitcoin protocols on it (Schnorr with 131-byte signatures, MuSig2, adaptor signatures, HD keys) and Lean proofs of the arithmetic and bounded security games. Context: Bitcoin developers are preparing a move off 256-bit curves; not a break and no gauge move.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "aa3929234c81",
@@ -20,10 +21,11 @@
     ],
     "source": "inbox",
     "url": "https://github.com/abhay/secp521r1",
-    "title": "GitHub - abhay/secp521r1",
-    "summary": "Found with the item above, README read: a Lean 4 specification and verified constant-time C99 library for P-521 (0 sorry, 0 custom axioms per its README), proposed as the base of a \"Bitcoin Cryptography Upgrade\" (P2MR script trees, SHRINCS post-quantum signatures, P-521 leaves); created 2026-12-08. These proofs cover implementation correctness (arithmetic, formulas, encodings); they cannot show the curve has no backdoor. Context for the P-521 variant; no gauge move. Dropped in the same thread: a claim of \"100% confirmed\" NIST curve backdoors with a key-recovery video (no source; not filed).",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "abhay/secp521r1: a verified P-521 library proposed for a Bitcoin upgrade",
+    "summary": "A Lean 4 specification and verified constant-time C99 library for P-521, proposed as the base of a Bitcoin upgrade with post-quantum SHRINCS signatures. Its proofs cover implementation correctness, not the absence of a backdoor. Context for the P-521 variant; no gauge move.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f37a99df6728",
@@ -35,8 +37,8 @@
     "url": "https://arxiv.org/abs/2612.29458",
     "title": "A primality test for numbers of the form $2^sp^nR-1$",
     "summary": "We give a Lucas-type primality criterion for integers $N=FR-1$, where $F=2^s p^n$, $p\\ge 5$ is a prime, $s\\ge 2$, $n\\ge 1$, and $R<6F-5$ is a positive integer coprime to $6p$. We prove that $N$ is prime if and only if there exist integers $x,y$ satisfying $x^2-3y^2\\equiv4\\pmod N$ for which the last term of a Dickson polynomial recurrence vanishes modulo $N$ and the preceding term does not. Our…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "817bad4a0e89",
@@ -47,9 +49,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.29550",
     "title": "A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights",
-    "summary": "Assuming the counting algorithm behind the recent refutation of the Exponential Time Hypothesis (ETH), we give a randomized $2^{o(n)}$-time algorithm for the asymmetric traveling salesman problem with arbitrary real edge costs. The algorithm reads one bit of every edge cost at a time and stores sums of tours, called pools. A single pool can cover exponentially many tours, and a short list of…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A randomized 2^o(n) algorithm for the Travelling Salesperson Problem with arbitrary real weights, assuming the counting algorithm behind the 2026 ETH refutation. Another consequence of that refutation, not a new blow to the hypothesis.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "84ba461cc902",
@@ -61,8 +64,8 @@
     "url": "https://arxiv.org/abs/2612.30569",
     "title": "Truncated summation formulae and lattice points for Dirichlet convolutions of sums of squares and divisor functions",
     "summary": "We study the lattice point problem associated with Dirichlet convolutions of the functions $r_{k}(n)$, the number of representations of $n$ as a sum of $k$ squares, and the divisor function $d(n)$; for instance, $\\sum_{n\\le x}(r_{2}\\ast r_{3})(n)$ counts the integer points satisfying $(x_{1}^{2}+x_{2}^{2})(y_{1}^{2}+y_{2}^{2}+y_{3}^{2})\\le x$. First, we prove a general truncated summation formula…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "18cf598ca893",
@@ -74,8 +77,8 @@
     "url": "https://arxiv.org/abs/2612.30711",
     "title": "Approximation Barriers for Directed Steiner Tree, Santa Claus, and Unrelated Machine Makespan",
     "summary": "We resolve three longstanding questions in approximation algorithms under the Almost-Exponential Time Hypothesis (Almost-ETH). We show that neither Directed Steiner Tree nor the Santa Claus problem with general additive valuations admits a polynomial-time polylogarithmic approximation. We further show that, for every constant $\\epsilon>0$, minimizing makespan on unrelated parallel machines admits…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "bf09a7d95eba",
@@ -87,8 +90,8 @@
     "url": "https://arxiv.org/abs/2612.30809",
     "title": "The Primal Pathwidth ETH",
     "summary": "The recently claimed falsification of the Exponential Time Hypothesis (ETH) has been particularly devastating for parameterized complexity. Taking this lesson to heart, we posit that it is important to not only verify which lower bounds can be recovered from surviving hypotheses, but also to focus on a program that will classify lower bounds into equivalence classes of increasing solidity. In…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "156985872a8d",
@@ -100,8 +103,8 @@
     "url": "https://arxiv.org/abs/2612.30844",
     "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
     "summary": "Migration away from quantum-vulnerable public-key cryptography is planned against published fault-tolerant resource estimates, while hardware demonstrations of small Shor and Grover circuits are reported separately. We report a pre-registered study that measures textbook-scale cryptographic kernels (Grover search, toy-cipher key search, order finding and small discrete logarithms) on two…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "2dd99d90a639",
@@ -113,8 +116,8 @@
     "url": "https://arxiv.org/abs/2612.30874",
     "title": "The 3D full compressible Navier-Stokes equations with vacuum: Nishida-Smoller type large solutions and long-time behavior",
     "summary": "We investigate the Cauchy problem for the three-dimensional (3D) full compressible Navier-Stokes equations with vacuum. When the adiabatic exponent $\\gamma$ approaches one and the far-field density $\\rho_\\infty$ is either vacuum or sufficiently close to vacuum, we establish the global existence and uniqueness of strong solutions with vacuum and arbitrarily large initial total energy or relative…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "783fcea08e92",
@@ -126,8 +129,8 @@
     "url": "https://arxiv.org/abs/2612.31091",
     "title": "Zeta annihilation operator on phase space and the Riemann zeros",
     "summary": "The spectral approach to the Riemann hypothesis, whereby one attempts to establish its validity by proving the reality of the eigenvalues of an operator on Hilbert space, is known as the Hilbert-P\\'olya programme. This programme typically suffers from the problem that once the quantisation condition is imposed, eigenfunctions associated with nontrivial zeros of the zeta function off the critical…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0109c11dedd8",
@@ -139,8 +142,8 @@
     "url": "https://arxiv.org/abs/2612.31130",
     "title": "Self-Encoding Interactive-Handshake Languages on Single-Tape Universal Nondeterministic Machines",
     "summary": "We construct and analyze a parameterized family of self-encoding interactive-handshake languages L^{delta,j}_{eta,K} (and their symmetric differences Delta^{(j)}_{eta,K}) decided by a single-tape universal nondeterministic Turing machine across two architectural regimes (fixed rho=2 and scaling rho(ell)=ell^eta), both with a stationary spin-to-reject target. We prove five unconditional results:…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "145585b0c270",
@@ -152,8 +155,8 @@
     "url": "https://arxiv.org/abs/2612.30816",
     "title": "Two generic constructions for optimal binary linear complementary pairs via Griesmer codes",
     "summary": "Linear complementary pairs (LCPs) of codes have attracted considerable attention in coding theory. Recently, G\\\"uneri constructed an infinite family of optimal binary LCPs from Solomon--Stiffler codes, showing that for every $k\\ge5$ and $d\\ge\\lceil (k-1)/2\\rceil 2^{k-1}$, there exist optimal binary LCPs of length $g_2(k,d)$ with security parameter $d$, where $g_2(k,d)$ denotes the Griesmer bound.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "5b1ed209b5d1",
@@ -165,8 +168,8 @@
     "url": "https://arxiv.org/abs/2612.31233",
     "title": "An Applicability Criterion for Relativistic Fluids: From Multipole Dynamics to Neutrino Decoupling",
     "summary": "The conventional Knudsen number neither distinguishes between relativistic fluid closures nor quantifies their errors, whereas solving the full Boltzmann hierarchy is often unnecessarily expensive. Starting from the linearized Boltzmann equation for massless particles on a flat FLRW background, we construct a quantitative applicability criterion by interleaving angular moments with their time…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "247e4dac1d64",
@@ -178,8 +181,8 @@
     "url": "https://arxiv.org/abs/2612.31331",
     "title": "Non-Existence of Strong Solutions to the 2D Stochastic Navier-Stokes Equations with No-Slip Boundary",
     "summary": "We prove that the two-dimensional stochastic Navier-Stokes equations with Stratonovich transport noise and no-slip boundary condition do not, in general, admit analytically strong solutions. For every non-zero noise coefficient $\\xi\\in W^{2,\\infty}$ which is divergence-free and zero on the boundary, there exist smooth, compactly supported, divergence-free initial conditions from which no local…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "6e13f620bbe7",
@@ -191,8 +194,8 @@
     "url": "https://arxiv.org/abs/2412.12515",
     "title": "Bounds for Moments of Twisted Fourier coefficients of Modular Forms",
     "summary": "We establish upper bounds for shifted moments of modular $L$-functions to a fixed modulus as well as quadratic twists of modular $L$-functions under the generalized Riemann hypothesis. Our results are then used to establish bounds for moments of sums involving with Fourier coefficients of a given modular form twisted by Dirichlet characters.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3e510d3e90e7",
@@ -204,8 +207,8 @@
     "url": "https://arxiv.org/abs/2605.24363",
     "title": "The $\\theta = \\infty$ Conjecture and the Riemann Hypothesis for Automorphic $L$-functions",
     "summary": "The $\\theta=\\infty$ conjecture asserts that the mollified second moments of the Riemann zeta function remain bounded for mollifiers of arbitrary polynomial length. We investigate an analogue of this conjecture for automorphic $L$-functions associated with cuspidal representations of $\\text{GL}_m(\\mathbb{A}_{\\mathbb{Q}})$, exploring its implications for the distribution of their nontrivial zeros.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "68a7f605156d",
@@ -217,8 +220,8 @@
     "url": "https://arxiv.org/abs/2610.17957",
     "title": "A generating function identity for finite and symmetric multiple zeta values via Dougall's bilateral ${}_2H_2$ summation",
     "summary": "We establish a generating function identity for finite and symmetric multiple zeta values. In the symmetric case, we derive the identity from Dougall's bilateral ${}_2H_2$ summation formula by harmonic regularization. In the finite case, we give an independent algebraic proof based on a multiplicative 2-cocycle identity for a truncated hypergeometric series in characteristic $p$. As an…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e0c8b87f35c5",
@@ -230,8 +233,8 @@
     "url": "https://arxiv.org/abs/2610.35517",
     "title": "Existence of a weak solution to the Navier-Stokes equations enjoying the energy equality",
     "summary": "To date, a Leray's weak solution to the Navier-Stokes equations enjoys an energy inequality. We prove the existence of a weak solution that enjoys the energy equality. The existence of the weak solution is achieved as limit of solutions to the mollified Navier-Stokes system (Leray's approach). Since no uniqueness result is known for weak solutions we are not able to claim that any weak solution…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "93b4ce116b38",
@@ -243,8 +246,8 @@
     "url": "https://arxiv.org/abs/2611.21551",
     "title": "Joint Complex Moments of the Riemann Zeta Function and Its Derivative",
     "summary": "We investigate the complex moments of the derivative of the Riemann zeta function through a random Euler product model. More generally, we establish an asymptotic formula for the joint complex moments of the random Euler product and its derivative as $\\sigma\\downarrow1/2$, for $s_1,s_2\\in\\mathbb C$ satisfying $\\operatorname{Re}(s_1+s_2)\\geq0$ and $\\operatorname{Re}(s_2)>-1$. For each fixed…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "a0d56bee9efd",
@@ -256,8 +259,8 @@
     "url": "https://arxiv.org/abs/2611.31116",
     "title": "A Quantum Model from the Riemann-Siegel Formula",
     "summary": "We develop a quantum model based on the exact Riemann-Siegel formula that connects the arithmetic structure of the Riemann zeta function with quantum filtering and destructive interference. Subtracting the singular contribution of the Riemann-Siegel integrals defines an entire regularized zeta function with critical-line reflection symmetry and an extended zero-free region containing the upper…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "af7588422072",
@@ -269,9 +272,9 @@
     "source": "web",
     "url": "https://ecdlp.live/proof/3767",
     "title": "ecdlp.live: CP3-240 broken for the first time",
-    "summary": "CP3-240 (118-bit, about 57 effective bits, ~2⁵⁷ NFS) first broken on ecdlp.live by zkgbo on 2026-12-21; proof bundle verifiable offline. Not yet rated.",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "CP3-240, a pairing curve with about 57 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). A fill-in below the pairing frontier (BLS12-184, about 61 bits, 2026-12-19).",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3beff228a566",
@@ -2409,9 +2412,10 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3399",
     "title": "Beyond the Randomized-Basis: Split-Sieve Attacks on ML-DSA",
-    "summary": "Concrete security analyses of FIPS 204 ML-DSA evaluate $\\ell_2$-BKZ sieving on the underlying $\\mathrm{MSIS}_\\infty$ benchmarks by testing sieve outputs individually ($L = 1$). Because individual testing stalls behind the leading $q$-plateau on ML-DSA-65 and ML-DSA-87, the reference Dilithium analysis models basis re-randomization to remove that plateau from the BKZ output (15 to 38 Core-SVP bits…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "ePrint 2026/3399: Split-Sieve, a multi-vector lattice sieving attack, lowers the classical Core-SVP estimates for ML-DSA strong unforgeability to 165.3 bits (ML-DSA-65) and 235.2 bits (ML-DSA-87), 6.5 and 12.6 bits below the previous record. A cost estimate that trims margins; ML-DSA is not broken.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "8b66cf1432dc",
