@@ -1,5 +1,632 @@
 [
   {
+    "id": "7cde24ccb82c",
+    "date": "2026-12-22",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31375",
+    "title": "Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -the exceptional case of multiplier three",
+    "summary": "One way of understanding the Collatz map is to ask how it differs from maps with similar arithmetic rules. We examine this question through coalescence: the point at which two initially distinct integer trajectories meet. We consider first synchronous meetings for which both trajectories have used the same number of odd steps and the same number of even steps, and ask how many odd steps can…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2c992fb1c5ac",
+    "date": "2026-12-22",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31378",
+    "title": "Resonance and instability in divisor-perturbed Collatz maps: cycles, parity statistics and denominator escape",
+    "summary": "We examine two ways of perturbing the divisor in the shortcut Collatz map. For the integer-valued floor map $F_d(n)=\\lfloor(3^{b(n)}n+b(n))/d\\rfloor$, with $b(n)=n\\bmod2$, we prove that every resonance $d=3^{k/\\ell}$, $0<k<\\ell$, $\\gcd(k,\\ell)=1$, supports positive integer cycles of least period $\\ell$ with arbitrarily large minimum, realising every parity word of that length and weight. Strict…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d4b692af2445",
+    "date": "2026-12-22",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31454",
+    "title": "Balanced varieties via the Lefschetz Standard Conjecture",
+    "summary": "We show that Grothendieck's Lefschetz Standard Conjecture~$B$, the Generalized Hodge Conjecture in coniveau~$1$, and Voevodsky's Nilpotence Conjecture imply the Balancing Conjecture characterizing balanced varieties of weight $\\le w$ by $H^0(X, \\Omega_X^q) = 0$ for $q > w$, removing all classical Hodge Conjecture hypotheses on auxiliary products. As applications, we establish the Balancing…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "41122d6f4c32",
+    "date": "2026-12-22",
+    "problems": [
+      "twin-primes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31565",
+    "title": "On admissible tuples and prime gaps",
+    "summary": "Let $D$ be a set of positive integers containing a difference from every admissible $k$-tuple. For every integer $k\\ge2$, we prove that the least possible lower Banach density of $D$ is $1/Q(k)$, where $Q(k)$ is the largest positive integer $q$ with $\\varphi(q)<k$. This determines the binary extremal density of Granville, Kane, Koukoulopoulos and Lemke Oliver. For each fixed $1\\le\\beta<6/5$ and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "256f800e38c0",
+    "date": "2026-12-22",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31660",
+    "title": "Visible 3-torsion in the Tate-Shafarevich group of a genus 2 Jacobian",
+    "summary": "We give a practical method, based on Mazur's notion of visibility, and the invariant theory of trivectors, to compute non-trivial 3-torsion elements in the Tate-Shafarevich group of a genus 2 Jacobian. We represent these elements as explicit torsors embedded in ${\\mathbb P}^8$ that are counterexamples to the Hasse principle. Along the way, we set up the theory of trivectors using elementary…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "19133115eb8d",
+    "date": "2026-12-22",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31748",
+    "title": "Torsion and complexity of Khovanov homology",
+    "summary": "Motivated by the question of how hard it is to compute Khovanov homology, we develop a technique for realizing abelian groups with presentations of a specific form in a single bidegree of reduced integral Khovanov homology. We construct the link directly from the relations, without first determining the group they present. We use this technique to show that every finitely generated abelian group…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "995619f06fe6",
+    "date": "2026-12-22",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31855",
+    "title": "Hadwiger's Conjecture and Chordal Partitions",
+    "summary": "Norin [arXiv:2612.26943] recently proved that $\\chi(G)\\leqslant 3\\,h(G)-2$ for every non-empty graph $G$, where $\\chi(G)$ is the chromatic number and ${h(G)}$ is the Hadwiger number of $G$. We interpret Norin's proof using chordal partitions, generalise for odd minors, and derive several clustered strengthenings. Here an improper colouring has clustering at most $c$ if each monochromatic…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c3f1d0b327fe",
+    "date": "2026-12-22",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.31954",
+    "title": "On the Hardness of the Nisan-Wigderson Polynomial and of Andreev's Problem",
+    "summary": "The Nisan-Wigderson design polynomial ($NW$) has been extensively used in proving strong lower bounds for various arithmetic circuit classes. Every pair of monomials in $NW$ exhibits low overlap, a structural property that directly connects $NW$ to the celebrated Reed-Solomon codes and has been used crucially in all lower bound results that use $NW$. Given $NW$'s utility, it is natural to ask if…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d5c83da2cf61",
+    "date": "2026-12-22",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32164",
+    "title": "Explicit evaluations of $\\mathbb{p}$-adic finite multiple zeta values with alternating $1$ and $3$",
+    "summary": "The refined Kaneko-Zagier conjecture suggests a correspondence between the classes $\\zeta(k)\\bmod \\pi^2\\mathcal{Z}$ and certain expressions in Bernoulli numbers. Hirose, Murahara, and Saito expressed certain coefficients of $t$-adic symmetric multiple zeta values at indices with alternating $1$ and $3$ as polynomials in Riemann zeta values. The author subsequently proved their conjectural formula…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4b0bad0a7ad6",
+    "date": "2026-12-22",
+    "problems": [
+      "lattices",
+      "isogenies"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32281",
+    "title": "Compact Assumption-Robust Post-Quantum Signatures",
+    "summary": "Combining signatures based on different hardness assumptions reduces dependence on any one of them, but independent composition adds their signature lengths. We introduce quantized-target recovery (QTR), which embeds auxiliary signature material into a lattice signing target. The verifier recovers the embedded bytes and the first response polynomial without either being transmitted. With matching…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b84f5dd50876",
+    "date": "2026-12-22",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32412",
+    "title": "How many stacks? Total acquisition on four planar lattices",
+    "summary": "In the total acquisition game on a graph $G$, every vertex initially carries one token, and the whole stack of a vertex may be moved onto an adjacent non-empty vertex whose stack is at least as high. The total acquisition number $a_t(G)$ is the minimum number of non-empty vertices at the end. We study this game on the four lattices obtained from the regular tilings of the plane and from the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "50614b14f802",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32446",
+    "title": "A machine-checked weighted M\\\"obius bound for the short-divisor Goldbach reduction",
+    "summary": "We formalize in Lean 4 a lower bound for a weighted M\"obius sum in a short-divisor approach to Goldbach's conjecture. For every even integer $n>50{,}000$, set $q(n)=\\lfloor n^{1/4}\\rfloor$ and $D(n)=\\lfloor\\sqrt{\\lfloor n/q(n)\\rfloor}\\rfloor$. We prove $-\\sum_{1\\le d\\le D(n), \\gcd(d,n)=1}\\mu(d)\\log d/\\varphi(d)>1$. For $D<2^{20}$ we use finite arithmetic certificates. For larger cutoffs a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fadd46227aec",
+    "date": "2026-12-22",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32581",
+    "title": "Message-Dependent Decryption Failure and an Equivariant Decoder for HQC-1 under Model 2",
+    "summary": "Under the correlated-hypergeometric Model 2 of HQC v5.1, we certify a separation between fixed-message and average decryption failure for the HQC-1 reference decoder. For a public fixed message the failure probability is at least $1.0463\\times 10^{-38}$. The mean over uniform messages is between $1.7448\\times 10^{-40}$ and $2.2897\\times 10^{-39}$. With the same code and reference Reed-Solomon…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "647d4eab535a",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32735",
+    "title": "A logarithmic secondary term in the first moment of quartic Dirichlet $L$-functions",
+    "summary": "We study the smoothed first moment of $L(1/2,\\chi)$ over primitive quartic Dirichlet characters of odd conductor for which $\\chi^2$ is primitive of the same conductor. Under the generalized Riemann hypothesis for Dirichlet $L$-functions and finite order Hecke $L$-functions over $\\Q(i)$, we obtain a main term of order $Q$ and a secondary term of the form $Q^{3/4}P_\\Phi(\\log Q)$, with error…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4f7f27cfbeef",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32741",
+    "title": "Cancellation in ternary M\\\"obius sums with one small variable",
+    "summary": "For $1\\le H\\le N$, let $S_\\mu(H,N)$ denote the sum of $\\mu(n_1n_2n_3)$ over positive integers satisfying $n_1+n_2+n_3=N$ and $n_3\\le H$. For $H=1$ this gives a variant of Chowla's problem. We prove unconditionally that $S_\\mu(H,N)=o(NH)$ as $N\\to\\infty$ whenever $H/\\log\\log\\log N\\to\\infty$. Under the generalized Riemann hypothesis for Dirichlet $L$-functions, we obtain…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6143df4608b8",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.32912",
+    "title": "The critical zeros of symmetric square $L$-functions on families",
+    "summary": "Let $\\phi$ range over the Hecke--Maass cusp forms for $\\mathrm{SL}_2(\\mathbb{Z})$ with spectral parameter $K \\leq t_\\phi \\leq 2K$. For $K^{1+\\varepsilon} \\leq T \\leq K^{4/3-\\varepsilon}$, we prove that for almost all such $\\phi$, the symmetric square $L$-function $L(s,\\operatorname{sym}^2\\phi)$ has at least one zero $\\rho$ on the critical line with $T \\leq \\Im\\rho \\leq 2T$. The proof uses a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "606d8f2868ee",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33189",
+    "title": "A half-plane bound for spectral zeta zeros on round spheres",
+    "summary": "On the unit circle, $Z_1(s)=2\\zeta(s)$ makes the Riemann hypothesis equivalent to the assertion that every nonreal zero of $Z_1$ has real part at least $1/2$. For the unit round sphere $S^n$ we study $Z_n(s)=\\operatorname{Tr}'(-\\Delta_{S^n})^{-s/2}$, omitting the constant mode. We give a computer-assisted proof that for every integer $n\\ge2$ all nonreal zeros of $Z_n$ satisfy $\\Re s>1/2$. A…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "12e8e69f8cc8",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33218",
+    "title": "A spectral Riemann hypothesis for compact rank-one symmetric spaces",
+    "summary": "On the unit circle the spectral zeta function in the frequency variable is $2\\zeta(s)$. The assertion that every nonreal zero has real part at least $1/2$ is then equivalent to the Riemann hypothesis. We conjecture the same bound for every compact rank-one symmetric space with its standard metric, with strict inequality in dimensions at least two. Write $b(M)$ for the infimum of the real parts of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "809a93fec0c4",
+    "date": "2026-12-22",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33313",
+    "title": "The Anchor-Ternary Gap for the Odd Collatz Map: Weighted Geometric Progressions, Extremal Words, and Return Counts",
+    "summary": "For the odd Collatz map, let $n_0=N$ be a positive odd integer and write $3n_i+1=2^{m_i}n_{i+1}$ with $n_{i+1}$ odd. Set $\\lambda_0=1$, $\\lambda_{i+1}=2^{m_i}\\lambda_i/3$ and $C_i=\\sum_{j<i}\\lambda_j/3$. We interpret $\\lambda_i$ as the sum of the current terms of weighted geometric progressions of ratio $2/3$, and $C_i$ as their cumulative decrease. For $N>1$, let $R(N)$ count crossings from…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a8ad249ff6c4",
+    "date": "2026-12-22",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33376",
+    "title": "On the Impact of Quantum-Safe Authentication for Safety-Critical V2X Communications",
+    "summary": "As connected and autonomous vehicles increasingly rely on 5G New Radio Vehicle-to-Everything (5G NR-V2X) direct sidelink communications for safety applications, transitioning to Post-Quantum Cryptography (PQC) is important to protect vehicular networks against potential future threats posed by quantum computers. However, PQC-based quantum-safe digital signatures introduce additional message…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d6276422183d",
+    "date": "2026-12-22",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33509",
+    "title": "Clique-width is para-NP-complete",
+    "summary": "Clique-width is a well-known graph parameter. In 2009, Fellows, Rosamond, Rotics, and Szeider proved that if k is part of the input, it is NP-complete to decide whether a graph has clique-width at most k. We prove that recognizing graphs of clique-width at most 92 is NP-complete. This rules out an exact FPT or XP algorithm for this problem parameterized by k unless P = NP.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b453ea2f0bee",
+    "date": "2026-12-22",
+    "problems": [
+      "schanuel"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33602",
+    "title": "Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture",
+    "summary": "A continuous-time quantum walk on a graph admits uniform mixing if, at some time, the walk started at a vertex is equally likely to be found at every vertex. Ahmadi, Belk, Tamon and Wendler conjectured that $C_3$ and $C_4$ are the only cycles with this property. We prove two results. First, for every even $n\\ge 6$ and every time $t$, some vertex of $C_n$ has probability differing from $1/n$ by at…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "545cb04d94a8",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33617",
+    "title": "Global Dynamics of One-Dimensional Compressible Navier-Stokes Flows with Degenerate Viscosity and a Physical Vacuum Boundary",
+    "summary": "This paper studies classical solutions to the vacuum free boundary problem for the one-dimensional isentropic compressible Navier--Stokes equations with degenerate viscosity under the physical vacuum condition in the weak dissipation range, where viscous dissipation near the boundary is too weak to control pressure nonlinearities uniformly in the viscosity coefficient $\\epsilon$, while the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7d803bf07ba6",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33704",
+    "title": "Tracing conjecture for Q-analogs of Dirichlet L-functions",
+    "summary": "We study zeros of the $q$-deformed self-dual Dirichlet $L$-functions for a DAHA counterpart of the classical Mellin transform, tracing them from the classical zeros as $q\\to 1$ to the first intersections of the corresponding $q$-trajectories with their adjoints. Considering the increments $\\lfloor2r^*\\rfloor$ for the real parts $r^*$ of the first meetings, we conjecture that they distinguish…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b75e5f67d676",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.33729",
+    "title": "Admissible Phase-Transition Shocks of the van der Waals Euler Equations: Viscosity-Capillarity Kinetic Relations and Noncommuting Singular Limits",
+    "summary": "We study the vanishing viscosity-capillarity limits of phase-transition traveling-wave profiles for the one-dimensional isothermal Navier-Stokes-Korteweg system with subcritical van der Waals pressure. For undercompressive shocks, taking viscosity to zero first and then capillarity yields the sharp-interface step shock, pointwise and in $L^q_{\\mathrm{loc}}$ for every $1\\le q<\\infty$, with an…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a9ea222a8124",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.34573",
+    "title": "Asymptotic Stability of Composite Viscous Shock-Rarefaction Waves under Periodic Perturbations for the Barotropic Navier-Stokes Equations",
+    "summary": "We establish the asymptotic stability of composite waves consisting of a rarefaction wave and a viscous shock for the one-dimensional barotropic Navier-Stokes equations under periodic perturbations at both spatial far-field. For sufficiently small wave strengths and initial perturbations, with the periodic amplitudes controlled by the wave strengths, we prove the existence of a unique global…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fab3faf691a1",
+    "date": "2026-12-22",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35047",
+    "title": "Improved Algorithms for Linear Matroid Intersection",
+    "summary": "Given two $r \\times n$ matrices, the linear matroid intersection problem asks for a maximum set of columns that are linearly independent in both matrices. The fastest known deterministic algorithm for this problem, proposed by Gabow and Xu (1996), runs in $\\mathrm{O}(n r^{(5 - \\omega)/(4 - \\omega)} \\log r)$ time, where $\\omega$ denotes the matrix multiplication exponent. However, despite…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "51e511c2cb9f",
+    "date": "2026-12-22",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35073",
+    "title": "Universal expansions of Hitchin metrics on punctured spheres",
+    "summary": "We study the Hitchin metric on the moduli space of strongly parabolic $\\mathrm{SL}(r,\\mathbb C)$-Higgs bundles on a punctured sphere with full flags. We scale the generic weight vector $\\alpha$ and the Higgs field by the same parameter $t>0$. On the locus with trivial underlying holomorphic bundle, we prove that the Hitchin metric rescaled by $t^{-1}$ extends real analytically to $t=0$ and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e8bc87eef25b",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35154",
+    "title": "On uniqueness and non-uniqueness of weak solutions to the 2D Navier-Stokes equations with finite energy",
+    "summary": "We establish the non-uniqueness of weak solutions to the Navier-Stokes equations in $C([0,T];L^2(\\mathbb{T}^2))$, by introducing a new mechanism called the ``skipping-stone mechanism''. We also prove the uniqueness of stationary weak solutions in $L^2(\\mathbb{T}^2)$.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "06b0d8cecf0e",
+    "date": "2026-12-22",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35392",
+    "title": "EFTs in de Sitter: Limits on Locality and a Path towards Positivity",
+    "summary": "The physical requirements of unitarity and causality place powerful constraints on the space of consistent quantum effective field theories (EFTs). The direct extension of one such class of constraints, positivity bounds, from Minkowski to de Sitter space is challenged by the different notions of decoupling and locality that arise due to the time dependence of the de Sitter background carried by…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6507a5c0bb1d",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35437",
+    "title": "Global Existence and Incompressible Limit of Strong Solutions for Two-Dimensional Full Compressible Navier-Stokes Equations with Large Bulk Viscosity and Large Initial Data",
+    "summary": "In this paper, we study the two-dimensional full compressible Navier-Stokes equations in the periodic domain, a general bounded simply connected domain, and the whole space with non-vacuum far-field density. Allowing the initial density to vanish, we establish the global existence and large-time behavior of strong solutions without any size restrictions on the initial data, provided that the bulk…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "43c71ab4e003",
+    "date": "2026-12-22",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35465",
+    "title": "Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains",
+    "summary": "We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security. For example, while it is imperative…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "248563e422e9",
+    "date": "2026-12-22",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.34243",
+    "title": "Markov Decision Processes Have Exponential Straight Line Complexity",
+    "summary": "We show that the straight line complexity of the linear programming formulation of Markov Decision Processes can be exponentially large if the discount factor is part of the input. Consequently, these problems cannot be solved in strongly polynomial time by directly applying any path following interior point method with a self-concordant barrier. Our construction is a modification of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dd9369b2cd5c",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35303",
+    "title": "Relativistic Navier-Stokes description of heavy-ion collisions",
+    "summary": "We use the causal and well-posed relativistic Navier-Stokes theory of Bemfica, Disconzi, Noronha and Kovtun (BDNK) to describe the quark-gluon plasma produced in Pb-Pb collisions at $\\sqrt{s_NN}=2.76$ TeV. We introduce NASIC, a new code that solves the BDNK equations in 2+1 dimensions, as well as the second-order theory of Denicol, Niemi, Moln\\'ar and Rischke (DNMR) that underlies most current…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "76e1b76356cc",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2112.07920",
+    "title": "Global classical solutions to the three-dimensional isentropic compressible Navier-Stokes equations in the exterior of a rotating obstacle",
+    "summary": "In this paper, we study the three-dimensional isentropic compressible Navier-Stokes equations in the exterior of a rigid obstacle rotating about a fixed axis. We impose Navier slip boundary conditions on the surface of the obstacle and assume vacuum in the far field. In the coordinate frame attached to the obstacle, the equations contain a transport term with a spatially unbounded coefficient,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "752823784eb9",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2502.20569",
+    "title": "Pair correlation for sums of two ordinates of zeros of the Riemann zeta function",
+    "summary": "Assuming the Riemann Hypothesis, we extend Montgomery's pair correlation method to study the distribution of differences between sums $\\gamma_1+\\gamma_2$ of two ordinates of nontrivial zeros of the Riemann zeta function. For the associated pair correlation function we prove that $G_2(\\alpha,T)=\\{\\log T/T^{2\\alpha}+4\\alpha^3/(3T^\\alpha)\\} \\{1+O(1/\\log\\log T)\\}$ uniformly for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "87861479745f",
+    "date": "2026-12-22",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2503.08380",
+    "title": "$t$-adic symmetric multiple zeta values for indices with alternating $1$ and $3$, starting with $1$ and ending with $3$",
+    "summary": "Hirose, Murahara, and Saito proved that some $t$-adic symmetric multiple zeta values, for indices in which $1$ and $3$ appear alternately in succession, can be expressed as polynomials in Riemann zeta values, and conjectured similar formulas. In this paper, we prove the conjectured formula for indices that start with $1$ and end with $3$, showing that they also can be expressed as polynomials in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2dfc279ce5d0",
+    "date": "2026-12-22",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2605.09815",
+    "title": "Towards infinite PCSP: a dichotomy for monochromatic cliques",
+    "summary": "The logic MMSNP is a well-studied fragment of Existential Second-Order logic that, from a computational perspective, captures finite-domain Constraint Satisfaction Problems (CSPs) modulo polynomial-time reductions. At the same time, MMSNP contains many problems that are expressible as $\\omega$-categorical CSPs but not as finite-domain ones. We initiate the study of Promise MMSNP (PMMSNP), a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "31a86e5d1428",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2605.13048",
+    "title": "Exact conservation as selection principle: discrete exterior calculus for the incompressible Navier-Stokes and Euler equations",
+    "summary": "We formulate a new discrete-exterior calculus based discretisation of the incompressible Euler and Navier-Stokes equations that preserves the geometric structure of the continuum, and establish a rigorous convergence and structure theory for a new discretisation. The discretisation operates on prismatic Delaunay-Voronoi meshes over closed Riemannian manifolds. The geometry of Euler and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a2df80d80053",
+    "date": "2026-12-22",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.22561",
+    "title": "Young-lattice diagonals with symmetric polynomials",
+    "summary": "We propose the classical ring of symmetric polynomials as a unifying framework for the asymptotic behavior of the diagonals of Young's lattice, the Assembly Theorem for the integers, and the formula for $e^\\gamma$ in terms of multiple zeta values. We express the generating functions for partition sums and fixed-excess diagonals as elementary generating functions on transformed alphabets. For the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "35af60ad3d0e",
+    "date": "2026-12-22",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.14257",
+    "title": "Bounds for the residue of Dedekind zeta functions under GRH and applications",
+    "summary": "Let $\\kappa_{\\mathbb{K}}$ be the residue at $1$ of the Dedekind zeta function of a number field $\\mathbb{K}$. We prove explicit upper and lower bounds for $\\kappa_{\\mathbb{K}}$ under the Generalized Riemann Hypothesis (GRH). Previous explicit bounds of comparable generality are weaker and require a weak form of Artin's holomorphy conjecture: our bounds improve the constants while assuming only…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ac3ffe3234b0",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.33973",
+    "title": "Norm inflation and swirl dynamics for axisymmetric incompressible fluids",
+    "summary": "We give the first example of a space $X$ such that norm inflation for the 3D Navier-Stokes occurs, yet $L^{\\infty}(0,T; X)$ is a regularity criterion. This is obtained by establishing norm inflation for a wide class of slightly supercritical weighted $\\dot H^{\\frac12}$ spaces, including those with iterated logarithmic weights. Moreover, this clarifies that norm inflation still occurs for spaces…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e48614cbe8e6",
+    "date": "2026-12-22",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.06658",
+    "title": "The determinantal complexity of the 4*4 permanent is 15",
+    "summary": "We prove that Grenet's determinant of size $15$ for the $4\\times4$ permanent over $\\C$ is optimal without any symmetry assumption. Every affine determinantal representation selects a linear space on which all the Hessians must factor through one fixed pairing, with factors linear in the point of evaluation. For Grenet's choice of space, saving one dimension would require a linear factorization…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "796bc3ffd71c",
+    "date": "2026-12-22",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.18378",
+    "title": "Structure makes quantum circuits trainable",
+    "summary": "The scalability of variational quantum algorithms is limited by barren plateaus, where gradients vanish exponentially in system size. This worst-case result raises fundamental questions about the trainability of quantum AI models. We address the question of whether a given quantum circuit induces a barren plateau. We do this using an analytical framework that bounds the gradient variance for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5be9a6e32a7b",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2507.18279",
+    "title": "Data assimilation with the 2D Navier-Stokes equations: Optimal Gaussian asymptotics for the posterior measure",
+    "summary": "A functional Bernstein - von Mises theorem is proved for posterior measures arising in a data assimilation problem with the two-dimensional Navier-Stokes equation where a Gaussian process prior is assigned to the initial condition of the system. The posterior measure, which provides the update in the space of all trajectories arising from a discrete sample of the (deterministic) dynamics, is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "58ecbe361b6e",
+    "date": "2026-12-22",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.26995",
+    "title": "Quantum-Inspired Computational Fluid Dynamics for Transient Turbulent Compressible Flows",
+    "summary": "Quantum-inspired algorithms are an emerging class of algorithms for computational fluid dynamics (CFD) with potentially favourable scaling for large problems compared to classical methods. However, there exists arithmetic limitations when considering compressible flows, which are addressed in this work. This work introduces an end-to-end quantum-inspired computational fluid dynamics (QICFD)…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ed02ebce2937",
+    "date": "2026-12-22",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.24584",
+    "title": "Entire curves on surfaces of general type",
+    "summary": "We prove the Green--Griffiths--Lang conjecture for smooth complex projective surfaces $X$ of general type. We also prove its logarithmic version. The finiteness of rational and elliptic curves follows from the recent work of OpenAI on Vojta's conjecture. The main difficulty is to exclude a Zariski dense entire curve. We lift it successively in the Demailly--Semple tower of $X$ until the lift is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e4c6d003e637",
+    "date": "2026-12-22",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/3829",
+    "title": "ecdlp.live: BN-128 broken for the first time (new pairing frontier, about 64 effective bits)",
+    "summary": "BN-128 (128-bit, about 64 effective bits, 2⁶⁴ ops) first broken on ecdlp.live by hellkama_eu on 2026-12-22; proof bundle verifiable offline. Not yet rated.",
+    "signal": "progress",
+    "addedBy": "action"
+  },
+  {
     "id": "86fafa981339",
     "date": "2026-12-21",
     "problems": [
