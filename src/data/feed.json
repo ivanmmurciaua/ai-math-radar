@@ -357,8 +357,8 @@
     "url": "https://eprint.iacr.org/2026/3482",
     "title": "CoBaLiOn-RS: Code-Based Linkably-Optional Ring Signatures",
     "summary": "Linkable ring signatures (LRS) let a member of a group sign anonymously on the coalition's behalf, while allowing any verifier to detect when two signatures were signed by the same individual. We present an advanced post-quantum LRS based entirely on coding-theoretic assumptions. Replacing the Stern-style zero-knowledge proof from the state-of-the-art code-based LRS of Liu and Wang with a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c6e4ab7ea9fb",
@@ -370,8 +370,8 @@
     "url": "https://eprint.iacr.org/2026/3478",
     "title": "Full-Density SIMD for Homomorphic Secret Sharing",
     "summary": "In lattice-based homomorphic secret sharing, packing by the Chinese remainder theorem (CRT) fills all $N$ slots of a degree-$N$ ring, but coefficients can grow with multiplicative degree. Interval and tensor encodings keep coefficients small at lower density. For power-of-two $N$, we give a two-server public-key scheme with all $N$ slots and a fixed coefficient bound. To multiply a stored vector…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "299fd26343d6",
@@ -383,8 +383,8 @@
     "url": "https://eprint.iacr.org/2026/3477",
     "title": "Binary Jolt: Fast Post-Quantum Proofs for RISC-V over Binary Fields",
     "summary": "Zero-knowledge virtual machines (zkVMs) such as Jolt (EUROCRYPT 2024) prove the execution of RISC-V programs over a large prime field, where integer arithmetic is natural but standard hash functions such as Keccak are expensive to prove. Magnetar (ePrint 2026) instead works over a binary field, where the costs reverse: bitwise operations and standard hashes are cheap to prove, so a post-quantum…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "ed17cde0b541",
@@ -396,8 +396,8 @@
     "url": "https://eprint.iacr.org/2026/3474",
     "title": "Adaptively Secure Attribute-Based Encryption for $\\mathsf{NC}^1$ and General Circuits from Lattices",
     "summary": "Gorbunov, Vaikuntanathan and Wee (STOC 2013) constructed key-policy attribute-based encryption (ABE) for circuits from polynomially hard learning with errors (LWE). Their construction achieves selective security, which requires the adversary to commit to the challenge attribute before seeing the master public key. Adaptive security lets the adversary choose the attribute after seeing decryption…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "0aaef5ad48fe",
@@ -843,8 +843,8 @@
     "url": "https://eprint.iacr.org/2026/3457",
     "title": "Reusable-Input Two-Round MPC with Input-Succinct Communication from LWE",
     "summary": "We study reusable simultaneous-message and succinct secure computation (reusable SMS) in the multiparty setting, where one server holds a long input and each of $n$ clients holds a short input. The parties encode their inputs once and then evaluate many polynomial-size computations over the same inputs, with input communication essentially independent of the server's input length. We make two…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "827b88d8b054",
@@ -856,8 +856,8 @@
     "url": "https://eprint.iacr.org/2026/3454",
     "title": "Private Set Intersection with Instance-Dependent Communication",
     "summary": "Private set intersection (PSI) lets Alice and Bob compute the intersection $A \\cap B$ of their sets without revealing anything else. Communication linear in the set size $n$ is unavoidable in the worst case, but Ghosh and Simkin (CRYPTO '19) showed that it actually only needs to scale with the size $t = |A \\vartriangle B|$ of the symmetric set difference. All known such protocols require…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "498c99e959b8",
@@ -868,9 +868,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3447",
     "title": "Galactic Algorithms Are Formalized Rube Goldberg Machines",
-    "summary": "In late 2026, frontier AI reasoning systems paired with formal proof checkers (Lean 4) broke decades-old theoretical speed barriers in matrix multiplication, integer factoring, quantum lattice reduction, and elliptic-curve cryptography. Yet every one of these headline breakthroughs turned out to be a galactic algorithm: faster on paper as problem size approaches infinity, yet unimaginably slower…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "An essay arguing that the 2026 AI-and-Lean results breaking old speed barriers (matrix multiplication and others) are galactic: correct but useless at real sizes. Commentary, no new result.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cbf1ea3176dc",
