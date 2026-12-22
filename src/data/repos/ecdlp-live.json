@@ -227,7 +227,7 @@
       "track": "pairing",
       "bits": 128,
       "effective": 64,
-      "solves": 0
+      "solves": 1
     },
     "ss-512": {
       "track": "pairing",
