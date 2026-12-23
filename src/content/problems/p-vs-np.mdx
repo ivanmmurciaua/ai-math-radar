@@ -72,6 +72,8 @@ timeline:
     text: "OpenAI releases VP and VNP are different (obtained 2026-11-06); on 2026-11-24 it adds a family of tensor-geometry papers that subsume it. Anthropic publishes a Lean-checked VP ≠ VNP."
   - date: "2026-12-03"
     text: "Koana, Kumabe and Nederlof post arXiv 2612.05927, which refutes the Set Cover Conjecture as a consequence of the ETH-refuting algorithms."
+  - date: "2026-12-22"
+    text: "Anthropic publishes crypto-notes, 222 rough research notes with Lean. Two touch this problem: a language in P that needs n(log n)^c gates for a tiny c (note 000139, refuting the folklore linear-size conjecture) and a SAT time-space bound n^1.9087 with space n^o(1) (note 000163). Not peer reviewed; far from P vs NP."
 tags: ["P vs NP", "NP-complete", "SAT", "Millennium Prize", "complexity", "reductions", "barriers"]
 ---
 import PvsNpViz from '../../components/viz/PvsNpViz.tsx';
@@ -141,11 +143,12 @@ All of these are already on the site, each with its own verification label.
 - VP ≠ VNP is proved over every field (Anthropic's Lean development, not human-checked, not peer reviewed). This is Valiant's algebraic analogue, about arithmetic circuits for the permanent and the Hamiltonian cycle polynomial, where the lower bound is of the form $m^{c(\log m)^{1/3}}$. It says nothing about Boolean circuits or Turing machines. The known relation between the two problems is one-directional and does not go from VP ≠ VNP to P ≠ NP. See the VP vs VNP page.
 - The Set Cover Conjecture is refuted. Koana, Kumabe and Nederlof (arXiv 2612.05927, 3 December 2026, abstract read) give subexponential algorithms for $k$-Set Cover and for directed Hamiltonicity, and say that the results follow from the algorithms that refute ETH. It is a manuscript, not peer reviewed, and again a statement about the exponent of an exponential, not about polynomial time.
 - What openai/math added. The feed tags three openai/math entries with this problem: 2026-10-26 (the ETH manuscript, together with a wave-equation paper), 2026-11-23 (VP and VNP are different, obtained on 6 November) and 2026-11-24 (nine manuscripts in families 379 and 380, including the tensor-geometry papers that subsume the VP and VNP result, and strongly polynomial linear programming). None claims P vs NP.
+- Anthropic's crypto-notes (github.com/anthropics/crypto-notes, public since about 2026-12-22; rough notes, not peer reviewed, Lean with no sorry or axiom by a text search, not replayed by anyone else). Note 000139 claims a language in P that needs more than $n(\log n)^c$ gates for some tiny unspecified $c > 0$, in any depth and with any fan-in-2 gates, which refutes the folklore conjecture that P has linear-size circuits; the previous records were about $3n$ to a little over $4n$. Note 000163 claims that SAT cannot be decided by a deterministic RAM in time $n^{1.9087}$ and space $n^{o(1)}$, beyond Williams' $1.8019$ barrier. Both are real lower bounds in their models, and both are far from what P vs NP needs: superlinear is not superpolynomial, and the note on circuits says itself that a larger bound would need a different problem.
 - A single-author arXiv preprint in the feed claims P = NP via a pedigree-polytope algorithm with a Lean development. The feed summary says its own README lists key external results as Lean axioms and leaves one direction as an axiom, so the Lean check does not certify it. I have not read the paper and treat it as noise, not as a claim.
 
 ## What to take from this
 
-The year 2026 shows that subexponential algorithms for 3-SAT existed, which was not believed, and that a super-polynomial arithmetic circuit lower bound is provable with AI help. That tells us the fine structure inside NP is less rigid than assumed, and also shows that all three barriers are still in force. It does not give a polynomial algorithm for any NP-complete problem and does not give a Boolean circuit lower bound of the kind that would separate P from NP.
+The year 2026 shows that subexponential algorithms for 3-SAT existed, which was not believed, and that a super-polynomial arithmetic circuit lower bound is provable with AI help. That tells us the fine structure inside NP is less rigid than assumed, and also shows that all three barriers are still in force. It does not give a polynomial algorithm for any NP-complete problem and does not give a Boolean circuit lower bound of the kind that would separate P from NP: the best claim, Anthropic's note 000139, is barely superlinear.
 
 ## Verification
 
