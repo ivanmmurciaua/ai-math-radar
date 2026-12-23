@@ -1,5 +1,357 @@
 [
   {
+    "id": "a7183f9ed0d6",
+    "date": "2026-12-23",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35624",
+    "title": "Hadron masses from the lattice bootstrap",
+    "summary": "We show that the spectrum of a lattice gauge theory can be bounded from its Hamiltonian Schwinger-Dyson equations. A hypothetical mass gap implies a positivity condition on vacuum expectation values of commutators; excluding it gives rigorous upper bounds on masses at fixed lattice spacing, in infinite volume, at finite $N$ or directly at $N=\\infty$. The same method estimates decay constants and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3952679d19e9",
+    "date": "2026-12-23",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35922",
+    "title": "Analytic Continuation and Roots of Subset Partition Zeta Functions",
+    "summary": "We study a generalization of the Riemann zeta function obtained by summing over subsets of integer partitions. We provide sufficient conditions for the existence of an analytic continuation for zeta functions over partitions with parts from subsets of positive integers by expressing them in terms of classical Dirichlet series. We also investigate the existence and locations of singularities and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5c9b1a27bf26",
+    "date": "2026-12-23",
+    "problems": [
+      "lattices",
+      "isogenies"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35946",
+    "title": "When Delsarte meets Regev: a quantum algorithm for sampling dual points from Homogeneous spaces",
+    "summary": "Regev's quantum reduction has proved to be a fundamental quantum algorithm in cryptography, but also in quantum computing. This reduction demonstrated that Learning With Errors (LWE) is a problem particularly well-suited to cryptography by identifying its source of hardness and thereby providing strong guarantees regarding its difficulty. Regev's framework has also proved to be useful in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0c169e8582d2",
+    "date": "2026-12-23",
+    "problems": [
+      "schanuel"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36095",
+    "title": "Constrained Cyclic Roots of Prime-Power Length and Uniform Mixing",
+    "summary": "We prove that cyclic-root systems of prime-power length $p^m$ with prescribed coset products have finite fibres, with algebraic coordinates whenever the products are algebraic. More strongly, the coset-product map is proper. Our proof extends Haagerup's limiting argument using balanced separators and universal Fourier sampling. As an application, we show that among circulant graphs of prime-power…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e795b5183715",
+    "date": "2026-12-23",
+    "problems": [
+      "beal"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36182",
+    "title": "Factoring the Dirichlet series of $q$-powerful numbers",
+    "summary": "The $q$-powerful numbers are those positive integers $n$ such that $p|n$ implies $p^q|n$ for all primes $p$. Let $F_q$ be their Dirichlet generating function. As special cases, we have $F_1(s) = \\zeta(s)$ and $F_2(s) = \\zeta(2s) \\cdot \\zeta(3s) / \\zeta(6s)$. Similar products can be written for larger $q$, though with infinitely many terms. This paper analyzes the integer sequences that make up…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8679b320241d",
+    "date": "2026-12-23",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36304",
+    "title": "Semi-Quantum Money from Trapdoor One-Way Permutations",
+    "summary": "The learning with errors (LWE) assumption underlies many quantum cryptographic primitives with classical communication. Recent work has established the post-quantum security of the NOVY statistically hiding commitment scheme (CRYPTO 1992) from trapdoor one-way permutations (TDOWPs). A coherent execution of NOVY provides a form of remote state preparation similar to that used in LWE-based…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a136a2ed54f8",
+    "date": "2026-12-23",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36414",
+    "title": "The distribution of supersingular isogeny classes of abelian varieties over finite fields",
+    "summary": "Let $G_{q,g}$ be the number of $\\mathbb{F}_q$-isogeny classes of simple supersingular abelian varieties of dimension $g$. Starting from exact formulas for $G_{q,g}$ in terms of the fibres of Euler's function $\\varphi$, we study $G_{q,g}$ as a function of $g$. The number of $g\\leq x$ with $G_{q,g}>0$ has the same order of magnitude as the number of values of $\\varphi$ up to $x$, so $G_{q,g}=0$ for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4a4ae624c8ee",
+    "date": "2026-12-23",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36481",
+    "title": "Rational surfaces in fourfolds of bidegree $(2,2)$ and their associated double planes",
+    "summary": "We construct twenty-one unirational families of rational fourfolds of bidegree $(2,2)$ in $\\mathbb{P}^2\\times\\mathbb{P}^3$. The general member of each family contains an explicit rational surface which is a rational section of the quadric surface bundle given by the first projection. The closures of the families are components of codimension three of the Hodge loci of discriminants…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bf1661b4efe9",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36644",
+    "title": "Decay and asymptotic behavior for the two dimensional Navier-Stokes-Schr\\\"odinger map system",
+    "summary": "The Navier-Stokes-Schr\\\"odinger map system describes the interaction between a viscous incompressible fluid and a unit magnetization field through transport and magnetic stress. We study the long time behavior of spin waves and the induced fluid motion in two dimensions. For small, spatially localized perturbations of a constant equilibrium, we prove global well-posedness and scattering of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1292fe82c278",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36893",
+    "title": "A Liouville theorem for stationary axisymmetric Navier-Stokes flows in an unbounded cone with the total Navier-slip boundary condition",
+    "summary": "We consider the stationary Navier-Stokes equations with the total Navier-slip boundary condition in an unbounded cone $D_{\\alpha}=\\{x\\in\\mathbb{R}^3:|z|<r\\tan\\alpha\\}$, where $r=\\sqrt{x_1^2+x_2^2}$ and $0<\\alpha<\\pi/2$. We show that any classical axisymmetric solution, smooth up to the boundary away from the vertex, with finite Dirichlet integral must be trivial provided that the radial velocity…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "068bdef797a7",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36959",
+    "title": "Sharpness of the basic velocity estimate through vorticity for the plane steady Navier--Stokes equations",
+    "summary": "The absence of Sobolev embedding theorems for functions of two variables with a finite Dirichlet integral in an exterior planar domain has been one of the sources of difficulty in the analysis of two-dimensional stationary Navier-Stokes equations. Only recently has this difficulty been successfully overcome: it was discovered that the difference between the mean values of the velocity over two…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "084682b61442",
+    "date": "2026-12-23",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36971",
+    "title": "A polynomial speedup for Word Break",
+    "summary": "Given a string $S$ of length $n$ and a dictionary $D$ of total length $M$, the Word Break problem is to determine whether $S$ is a concatenation of words in $D$. Bringmann, Gr{\\o}nlund, and Larsen [FOCS 2017] gave a deterministic $O(M+n(M\\log M)^{1/3})$-time algorithm for this problem. For integer alphabets, we present a deterministic algorithm that solves Word Break in $O(M+nM^{1/3-\\epsilon})$…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "53ef046ae634",
+    "date": "2026-12-23",
+    "problems": [
+      "unique-games"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.36995",
+    "title": "Polynomial Lower Bounds on Eigenvector Sweeps for Sparsest Cut",
+    "summary": "The sparsest cut problem is a central question in combinatorial optimization. It has important applications, such as circuit design, and has connections to deep developments in theory, like the unique games conjecture. We measure the sparsity of a cut by its conductance. Cheeger's inequality gives lower and upper bounds on the minimum conductance in terms of the second-smallest eigenvalue of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cda00936b2c3",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37024",
+    "title": "Energy identity of weak solutions in the Navier-Stokes equations via the pressure",
+    "summary": "By means of the renormalized method for energy conservation recently introduced by Demmel and Wiedemann in \\cite{[DW]}, we derived the energy conservation class of weak solutions to the Navier-Stokes equations via the pressure, which is an improvement of the famous Shinbrot \\cite{[Shinbrot]} and Beir\\~ao da Veiga-Yang \\cite{[BY]} energy identity class. The weak (1,1) inequality is applied.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "23b054b29626",
+    "date": "2026-12-23",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37055",
+    "title": "Homotopy four-spheres I. Stein splittings and torus surgeries",
+    "summary": "For any finite list of oriented smooth homotopy four-spheres $\\Sigma_1,\\ldots,\\Sigma_r$, there exist pairwise absolutely exotic contractible Stein domains $P,Q_1,\\ldots,Q_r$ with common boundary an irreducible integral homology three-sphere such that $P\\cup_g(-Q_j)\\cong\\Sigma_j$ for every orientation-preserving boundary identification $g$. A contact representative of the longitudinal twist on the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9b4b6ef37240",
+    "date": "2026-12-23",
+    "problems": [
+      "abc"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37200",
+    "title": "The section conjecture for projective Fermat curves over the rational numbers",
+    "summary": "We prove Grothendieck's section conjecture over $\\mathbb Q$ for the projective Fermat curves $X^n+Y^n=Z^n$ of every degree $n\\geq4$. The local section theorems of OpenAI and Mochizuki reduce the problem to recovering a rational point from the local points attached to a section. In prime degree $\\ell\\geq5$, the projective action on the $\\ell$-torsion of the Legendre family extends across the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5f80bc2ac970",
+    "date": "2026-12-23",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37202",
+    "title": "The double ramification hierarchy of the relative projective line and the 2D-Toda hierarchy",
+    "summary": "We consider the infinite-rank partial cohomological field theory associated to the Gromov--Witten theory of the projective line relative to two points, with signed contact orders. We show that its double ramification hierarchy admits a reduction to the 2D-Toda hierarchy. The fields of the reduced hierarchy correspond to the ordinary point class and to insertions of negative contact order at the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "97062bbd6d21",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37325",
+    "title": "On higher integrability and differentiability of solutions to the Navier-Stokes equations under the supercritical regularity",
+    "summary": "In this paper, we present the quantitative higher integrability and differentiability of solutions to the Navier-Stokes equations under the supercritical regularity of the velocity and the gradient of the velocity. The precisely higher integrability of solutions to the Navier-Stokes equations is also derived with supercritical assumptions of the pressure and its gradient. As a by-product, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6196289999d9",
+    "date": "2026-12-23",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37357",
+    "title": "Energy preservation of weak solutions of the compressible isentropic Navier-Stokes equations via the density",
+    "summary": "In the spirit of the renormalized technique for energy conservation recently introduced by Demmel and Wiedemann in [14] and the correspondence between the density in the compressible flow and the pressure in the incompressible fluid mentioned by Sun, Wang and Zhang in [32], we study the energy preservation of weak solutions of the compressible isentropic Navier-Stokes equations involving the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "62b6014f6458",
+    "date": "2026-12-23",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37419",
+    "title": "The sandwiched cyclic sum formula and iterated integrals on loops",
+    "summary": "We introduce the sandwiched cyclic sum formula for multiple zeta values, which generalizes both the cyclic sum formula of Hoffman and Ohno and the derivation relations of Ihara, Kaneko and Zagier for $n\\geq2$. We extend this formula to iterated integrals with arbitrary poles along paths with transverse self-intersections. Each self-intersection gives rise to a correction term expressed as a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "be3d654cb2ec",
+    "date": "2026-12-23",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37606",
+    "title": "Palindromic Dirac Walks: Quantum Circuits for Atoms and Molecules",
+    "summary": "We show that Dirac quantum walks, which evolve spinors on a lattice in discrete steps, can simulate atoms and molecules in three dimensions, including their dynamics and their interaction with classical and quantum light. The key is the order of the operations in one step. We prove that in three dimensions a walk with one mass rotation per step has the structure of the Dirac equation if and only…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "882e1d64a088",
+    "date": "2026-12-23",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37748",
+    "title": "Finding the sink of an acyclic unique sink orientation takes superpolynomial time",
+    "summary": "A unique sink orientation (USO) is an orientation of the edges of the hypercube such that every face has a unique sink. An acyclic USO (AUSO) additionally does not contain directed cycles. Szab\\'o and Welzl (2001) asked whether there is an algorithm that identifies the sink of every USO of dimension $n$ with a number of queries polynomial in $n$, where every query reveals the orientations of all…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "23f3b3451607",
+    "date": "2026-12-23",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37040",
+    "title": "Riemann zeta zeros as 1-d Dirac eigenvalues",
+    "summary": "We construct a nonselfadjoint Dirac operator on the line whose eigenvalues are exactly the zeros of Riemann's $\\xi(\\frac{1}{2}+iz)$, with algebraic multiplicities equal to the orders of the zeros. The operator has analytic coefficients and compact resolvent. Its generalized eigenfunctions are complete in $L^2(\\mathbb{R};\\mathbb{C}^2)$. We further obtain the same spectrum with the same…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6fcd19f2d5f4",
+    "date": "2026-12-23",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37141",
+    "title": "Failing Over to HQC Without Collapsing the Gateway: Deadline Analysis, a Terminator Check and Prepared Secrets",
+    "summary": "Moving a fleet from ML-KEM to its code-based backup, HQC, can push its TLS gateways into metastable failure: devices abandon attempts the gateway keeps computing, and retries sustain the backlog. We measure this on nginx, Apache and bare-metal ARM gateways, model it and test remedies against predictions recorded and hashed before each test; later sessions were also third-party time-stamped. Work…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "202bd1565ba0",
+    "date": "2026-12-23",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.37339",
+    "title": "Ergodicity of the infinite-volume $\\Phi^4_3$ dynamics up to the critical temperature",
+    "summary": "We study the dynamical $\\Phi^4_3$ model in infinite volume up to the critical temperature. At fixed coupling $\\lambda>0$ we define the critical mass $\\mu_c(\\lambda)$ through the susceptibility of the lattice measures, and we consider every mass $\\mu>\\mu_c(\\lambda)$, without any smallness condition on $\\lambda$. In this regime we prove that the dynamics on $\\mathbb{R}^3$ is ergodic and has a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "77c8e851c1c8",
+    "date": "2026-12-23",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2607.22337",
+    "title": "Klein tunneling through an asymmetric barrier: Symmetric transmission and directional under-barrier dynamics",
+    "summary": "We study the scattering of a Dirac particle by a spatially asymmetric electrostatic barrier that is high enough for Klein tunneling. For a smooth barrier the wave tunnels through the mass gap at each edge and propagates on the lower branch through the classically allowed Klein region between the edges. We prove that the transmission and reflection probabilities are the same for incidence from the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5898d17c3a1b",
+    "date": "2026-12-23",
+    "problems": [
+      "abc"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.18897",
+    "title": "New Algebraic Points on Curves II",
+    "summary": "Let $C/\\mathbb{Q}$ be a smooth projective absolutely irreducible curve of genus $\\ge 2$. For a number field $L$, define the set of $L$-new points on $C$ as $C(L)_{\\mathrm{new}}=\\{P \\in C(L) \\; : \\; \\mathbb{Q}(P)=L\\}$; this is the set of points on $C$ defined over $L$, but not over any strictly smaller subfield of $L$. Let $n \\ge 2$. In a recent paper, we conjectured that…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "7cde24ccb82c",
     "date": "2026-12-22",
     "problems": [
@@ -627,6 +979,139 @@
     "addedBy": "action"
   },
   {
+    "id": "c7314fc6547e",
+    "date": "2026-12-22",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3539",
+    "title": "EvolveMul-0: High-Speed Cryptographic Arithmetic across Arm Microarchitectures, An Engineering Report",
+    "summary": "EvolveMul-0 provides AArch64 and Thumb-2 routines for integer and finite-field arithmetic. A large language model rewrites symbolic assembly. SLOTHY handles register allocation and optional scheduling. Timings on each core guide the search. On the Cortex-A76, speedups over the fastest library measured at each of 17 integer widths from 256 to 1,048,576 bits range from 1.48× to 4.80×. Our…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f4d31e2e4e22",
+    "date": "2026-12-22",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3521",
+    "title": "Inert Index-NFS: Single-Field Discrete Logarithms and a Kilobit Trapdoor in $\\mathbb{F}_{p^2}$",
+    "summary": "Two-field Number Field Sieve (NFS) algorithms for discrete logarithms in large-characteristic $\\mathbb{F}_{p^{2\\eta}}$ ($Q = p^{2\\eta}$, $\\frac{2}{3} < \\alpha_p \\le 1$) remain at $L_Q[1/3, (64/9)^{1/3} \\approx 1.9230]$ (GJL) or $1.9019$ (MNFS). Building on the one-sided factoring sieve (https://eprint.iacr.org/2026/3085), Inert Index-NFS removes the second number field by forcing $p$ into the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "57d847e901b0",
+    "date": "2026-12-22",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3547",
+    "title": "EPOQUE: Efficient Witness Encryption for NP from Generalized Affine Determinant Programs Towards a Post-Quantum Era",
+    "summary": "Witness encryption enables encryption of a message with respect to an NP statement, such that decryption is possible given a valid witness for that statement. In this work, we revisit witness encryption based on affine determinant programs (ADPs) following recent attacks against the original ADP and arithmetic ADP (AADP) constructions. These attacks exploit tensor flattenings, which transform…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7564e46f9f1a",
+    "date": "2026-12-22",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3546",
+    "title": "A General Cube-Root Discrete Logarithm Attack on Pairing-Based Cryptography",
+    "summary": "We present an unconditional cube-root ($\\widetilde{O}(r^{1/3})$) algorithm for the plain discrete logarithm problem in prime-order-$r$ finite-field subgroups, and therefore in the target group of any pairing-based cryptosystem, whenever $r - 1$ admits a suitable divisor. Answering an open question of Gallant (2010) on set-orbit distinguishers, our orbit-batching method uses field addition to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "389640ae0689",
+    "date": "2026-12-22",
+    "problems": [
+      "factoring-rsa",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3545",
+    "title": "Optimally Succinct OT from RSA and Pairings, with Applications to Laconic PSI",
+    "summary": "We present group-based protocols for oblivious transfer (OT) and related primitives that minimize communication cost while remaining competitive in terms of local computation. - Chosen-Receiver Batch OT with $O(1)$ Group Elements. We construct the first protocol that realizes $n$ random OTs while communicating only a constant number of RSA group elements, as well as a protocol with the same…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "71d14dd492c1",
+    "date": "2026-12-22",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3534",
+    "title": "Whiteout: Low-Overhead Statistical Zero Knowledge for Lattice-Based Succinct Arguments",
+    "summary": "Lattice-based polynomial commitments have made post-quantum succinct arguments small and fast to verify: the Jolt zkVM compiled with the Akita polynomial commitment (ePrint 2026) proves RISC-V executions of up to $2^{30}$ cycles with proofs of about 100 KB that verify in tens of milliseconds. But these arguments are not zero knowledge, and existing lattice-based zero-knowledge arguments have…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "72f62606f693",
+    "date": "2026-12-22",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3532",
+    "title": "Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments",
+    "summary": "Hardware signatures under the Coalition for Content Provenance and Authenticity (C2PA) standard authenticate photos at capture, but routine edits such as cropping, redaction, grayscale conversion, blurring, and resizing invalidate those signatures. Existing zero-knowledge provenance systems re-prove a camera hash in a large circuit, need gigabytes of camera RAM, or use pre-quantum elliptic…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "00bef5e33121",
+    "date": "2026-12-22",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3528",
+    "title": "Security Margins at Negligible Cost in FHE Bootstrapping with Sparse Secrets",
+    "summary": "Sparse secret keys are widely used in Fully Homomorphic Encryption (FHE) for efficiency. Sparse-secret encapsulation combines the benefits of dense secrets for secure encryption with large moduli and sparse secrets for efficient bootstrapping. However, Hou, Jiang, and Ogilvie (CRYPTO 2026) recently improved attacks on Ring Learning with Errors (RLWE) encryption with sparse secrets by exploiting…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e49d9a05b107",
+    "date": "2026-12-22",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3527",
+    "title": "Clock Glitching based Fault Injection Attack on ML-KEM Key Generation",
+    "summary": "ML-KEM is a cryptographic scheme that can be used to establish a shared secret key over insecure channels. Although designed to resist classical and quantum cryptanalysis, its implementations remain vulnerable to physical attacks. We present a practical clock-glitch fault-injection attack against the key-generation routine on an STM32F303 microcontroller using ChipWhisperer-Lite. By skipping a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a54235214494",
+    "date": "2026-12-22",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3523",
+    "title": "Shannon Rate Seeded Codes from Indistinguishability Obfuscation",
+    "summary": "We study binary error-correcting codes capable of correcting all adversarial error patterns that can be efficiently generated in polynomial time. The goal is to correct a $p<1/4$ fraction of such errors with rate approaching the Shannon capacity $1-H(p)$, where $H$ is the binary entropy function. We consider seeded codes where the encoding and decoding procedures share a public random seed, but…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "86fafa981339",
     "date": "2026-12-21",
     "problems": [
@@ -904,6 +1389,72 @@
     "addedBy": "claude"
   },
   {
+    "id": "1915d8ee9a8a",
+    "date": "2026-12-21",
+    "problems": [
+      "lattices",
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3518",
+    "title": "When Delsarte meets Regev: a quantum algorithm for sampling dual points from Homogeneous spaces",
+    "summary": "Regev's quantum reduction has proved to be a fundamental quantum algorithm in cryptography, but also, more recently, in quantum computing. This reduction demonstrated that Learning With Errors ($\\mathsf{LWE}$) is a problem particularly well-suited to cryptography by identifying its source of hardness and thereby providing strong guarantees regarding its difficulty. Regev's framework has also…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "25ba12a3d96a",
+    "date": "2026-12-21",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3503",
+    "title": "Multi-Input Attribute-Based Encryption from Witness Encryption",
+    "summary": "Witness encryption (WE) and attribute based encryption (ABE) are two of the most fundamental primitives in the domain of encrypted computation. Despite their importance and extensive research, several gaps remain in our understanding of these primitives. Previously, WE has been used to construct single input ABE [STOC:GGSW13] and polynomial input ABE with bounded collusions has been used to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b9f51534df01",
+    "date": "2026-12-21",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3502",
+    "title": "Certified List Decoding for Compact Lattice KEMs",
+    "summary": "Minimizing communication bandwidth $|\\mathsf{pk}|+|\\mathsf{ct}|$ in post-quantum lattice key-encapsulation mechanisms (KEMs) exposes a fundamental tension between aggressive ciphertext compression and provable correctness. Compact NTRU and Ring-LWE constructions induce strong cross-coordinate and cross-layer noise dependencies, so prior sub-1,000-byte schemes rely on average-case or…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d192b9413285",
+    "date": "2026-12-21",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3501",
+    "title": "HASE: Adaptive Erasure Decoding for HARE",
+    "summary": "HARE reduces the public-key and ciphertext sizes of HQC through unbalanced weights, distance-informed erasure decoding, and covering-code compression. The distance-informed erasure decoding method uses the gap between the two smallest Hamming distances from each received block to the inner Reed--Muller codewords to identify unreliable blocks and treats them as erasures for the outer Reed--Solomon…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6e8e061fbb47",
+    "date": "2026-12-21",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3500",
+    "title": "SIGNET: Signed, Sealed, Detached — A Signcryption Suite from Isogenies",
+    "summary": "Signcryption with detachable signatures lets the receiver of an encrypted message extract an ordinary signature of the sender and show it to anyone, while the ciphertext itself reveals neither party. We present SIGNET, a suite of such schemes from isogenies, built on the 4-dimensional variant of SQIsign and on the non-interactive key exchange MIKE. Its central idea is a masked commitment: the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "3beff228a566",
     "date": "2026-12-20",
     "problems": [
@@ -944,6 +1495,32 @@
     "summary": "Char3-163, a characteristic-3 pairing curve with about 44 effective bits, was solved for the first time on ecdlp.live (offline-verifiable proof). A fill-in below the pairing frontier (BLS12-184, about 61 bits); says nothing new about deployed curves.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "4f74028e27a9",
+    "date": "2026-12-20",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3493",
+    "title": "Counting Across Free Layers: Smaller Zero-Sum Partitions for Keccak-f, Ascon-p, Xoodoo and Gaston",
+    "summary": "Zero-sum partitions split the state space of a permutation into cells, fixed in advance, whose inputs and outputs both sum to zero. They are structural distinguishers that reach all 24 rounds of Keccak-$f$[1600]. The Keccak designers nevertheless retained 24 rounds for two main reasons. First, to use a partition, an attacker must query a whole cell, but the security claim of a sponge with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "65490401e757",
+    "date": "2026-12-20",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3491",
+    "title": "Small Cove, Steady Tide: CTIDH on 32-bit RISC-V Microcontrollers",
+    "summary": "Consider the problem of running CTIDH, the constant-time variant of CSIDH, on a low-power 32-bit microcontroller: the group action has to perform wide prime-field arithmetic on a core with few registers, fit its working buffers into a small SRAM, and keep its running time independent of the private key. In this paper we implement all four CTIDH parameter sets on bare-metal 32-bit RISC-V…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "371810a6f756",
