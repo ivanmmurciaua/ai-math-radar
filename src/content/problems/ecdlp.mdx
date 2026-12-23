@@ -91,6 +91,10 @@ watchFor:
         level: C
         stance: against
         url: "https://x.com/real_or_random/status/2133116620079788205"
+      - text: "Botrel, ePrint 2026/3546: cube-root attack, about 2^85 for BLS12-381 vs 2^126, but only on pairing-friendly curves; P-256 and secp256k1 have no usable pairing (2026-12-22; manuscript)"
+        level: A
+        indirect: true
+        url: "https://eprint.iacr.org/2026/3546"
     awaiting: "an attack in a paper or an official statement that beats Pollard rho on 256-bit curves (asymptotic sub-exponential bounds alone do not count)"
     then: "curves of 256 bits or less to 85; P-384 to 60"
     variants: ["P-256 (secp256r1)", "secp256k1", "Curve25519 (X25519, Ed25519)", "P-384 (secp384r1)"]
@@ -180,11 +184,11 @@ variants:
     source: "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
   - name: "BLS12-381"
     usedIn: "Ethereum consensus signatures, KZG blobs (EIP-4844), Zcash"
-    security: "about 126 bits (IETF draft)"
+    security: "about 2^85 by Botrel's cube-root attack on the pairing target group, which also reaches this curve's discrete log through the pairing (ePrint 2026/3546, manuscript); about 126 bits in the IETF draft before it"
     status: open
-    risk: 50
-    note: "Pairing-friendly like BN254 but not named in the warning; Ethereum L1 said not at risk. See the pairings page."
-    source: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/"
+    risk: 85
+    note: "Raised from 50 on 2026-12-23: Botrel's cube-root attack puts it at about 2^85 through the pairing (manuscript, unchecked). See the pairings page."
+    source: "https://eprint.iacr.org/2026/3546"
   - name: "P-256 (secp256r1)"
     usedIn: "TLS and CA certificates, WebAuthn ES256 credentials"
     security: "128-bit classical (256-bit curve)"
@@ -320,6 +324,8 @@ timeline:
     text: "Two sub-exponential classical algorithms for the general elliptic-curve discrete log are posted: Zhang's L_q[1/2, sqrt(12)] claim, with a Lean proof that some L_q[1/2, c] algorithm exists, and ePrint 2026/3187 by Akshima, Kiltz and co-authors. Both are asymptotic; experts put them far above Pollard rho at 256 bits, so no deployed curve is affected."
   - date: "2026-12-16"
     text: "Justin Drake of the Ethereum Foundation says, at a webinar reported by the press, that an EF team found an unpublished attack on elliptic curves much worse than Zhang's, and urges institutions with exposed public keys to move funds. No curve, method or paper is public."
+  - date: "2026-12-22"
+    text: "Botrel (ePrint 2026/3546, manuscript) claims a cube-root discrete-log attack on pairing target groups, about 2^85 for BLS12-381; it reaches pairing-friendly curves only, not P-256 or secp256k1. The BLS12-381 variant is raised from 50 to 85."
 tags: ["ECDLP", "elliptic curves", "secp256k1", "Shor", "post-quantum", "Pollard rho", "Mathlib"]
 ---
 import EcdlpViz from '../../components/viz/EcdlpViz.tsx';

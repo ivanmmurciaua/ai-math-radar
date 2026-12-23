@@ -36,6 +36,9 @@ watchFor:
       - text: "Tim Ruffing on X: no sign the BN254 break is related to the attack disclosed to the US government; BN254 was broken in public (ePrint 2026/2831, CurveSmash) (2026-12-12)"
         level: C
         url: "https://x.com/real_or_random/status/2131880626420629772"
+      - text: "Botrel, ePrint 2026/3546: the cube-root attack covers BN curves too, with an r^(1/4) online phase after r^(1/2) precomputation (2026-12-22; manuscript, not yet checked)"
+        level: A
+        url: "https://eprint.iacr.org/2026/3546"
     awaiting: "the method published and checked"
     then: "BN254 to 100, broken; page to 100"
     variants: ["BN254 (alt_bn128)"]
@@ -55,6 +58,9 @@ watchFor:
         level: C
         url: "https://x.com/VitalikButerin/status/2129619575419617493"
         stance: against
+      - text: "Botrel, ePrint 2026/3546: unconditional cube-root discrete log in pairing target groups; about 2^85 time and storage for BLS12-381, against about 2^126 (2026-12-22; manuscript, not yet checked)"
+        level: A
+        url: "https://eprint.iacr.org/2026/3546"
     awaiting: "a warning naming BLS12-381"
     then: "BLS12-381 to 85"
     variants: ["BLS12-381"]
@@ -69,10 +75,10 @@ variants:
     source: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/"
   - name: "BLS12-381"
     usedIn: "Ethereum consensus signatures, KZG blobs (EIP-4844), Zcash"
-    security: "about 2^120.4 scalar instructions by a fully costed STNFS estimate (Botrel, ePrint 2026/2831; extrapolated, no full run); the IETF draft says about 126 bits"
+    security: "about 2^85 time and storage by Botrel's cube-root attack (ePrint 2026/3546, 2026-12-22, manuscript); before it, about 2^120.4 by costed STNFS (ePrint 2026/2831) and about 126 bits in the IETF draft"
     status: open
-    risk: 50
-    note: "Not named in the Ethereum Foundation warning, but same pairing family and the labs' weaknesses are unnamed; Ethereum L1 said not at risk."
+    risk: 85
+    note: "Raised from 50 on 2026-12-23: a paper names BLS12-381 with a method at about 2^85, what the 'BLS12-381 named' scenario waited for. Unchecked; 2^85 storage is a practical barrier."
     source: "https://arxiv.org/abs/2603.28846"
 year:
   posed: 1993
@@ -148,6 +154,8 @@ timeline:
     text: "Anthropic and OpenAI state that they separately found weaknesses in the mathematics of some internet cryptography (unnamed; NIST post-quantum standards not affected) and reported them to the US government."
   - date: "2026-12-06"
     text: "The Ethereum Foundation warns that BN254 should be treated as insecure, including against classical attackers; Tornado Cash users are told to withdraw calmly. Ethereum L1 is not at risk."
+  - date: "2026-12-22"
+    text: "Gautam Botrel posts ePrint 2026/3546, an unconditional cube-root discrete-log algorithm for pairing target groups: about 2^85 time and storage for BLS12-381 instead of about 2^126, and an r^(1/4) online phase after r^(1/2) precomputation for BLS12, BN and BLS24. A manuscript, not yet checked; BLS12-381 raised from 50 to 85."
 tags: ["pairings", "BLS12-381", "BN254", "BLS signatures", "Groth16", "KZG", "zk-SNARKs", "Weil pairing", "Shor", "post-quantum"]
 ---
 import PairingsViz from '../../components/viz/PairingsViz.tsx';
