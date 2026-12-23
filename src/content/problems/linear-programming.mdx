@@ -70,7 +70,9 @@ timeline:
   - date: "2026-11-24"
     text: "OpenAI posts two manuscripts in openai/math (family 380): a strongly polynomial LP algorithm for arbitrary real data, and a family of simple polytopes with superpolynomial diameter. Lean statements are added for the rational case and for the Hirsch result."
   - date: "2026-12-22"
-    text: "Finding the sink of an acyclic unique sink orientation needs n^Omega(log n) queries (arXiv:2612.37748), answering Szabó and Welzl: one combinatorial route to strongly polynomial LP is closed."
+    text: "Finding the sink of an acyclic unique sink orientation needs n^Omega(log n) queries (arXiv:2612.37748, Baligács, Disser and Mosis), answering Szabó and Welzl: one combinatorial route to strongly polynomial LP is closed. Anthropic's note 000168 in crypto-notes proves the same bound independently, with quantum algorithms and a complete Lean proof."
+  - date: "2026-12-22"
+    text: "Anthropic's crypto-notes note 000219 claims that polyhedra have diameter at most n^O(sqrt(log d)), improving Kalai and Kleitman's 1992 exponent, with a complete Lean proof; existential, no pivot rule, not peer reviewed."
 tags: ["linear programming", "Smale", "simplex", "Hirsch conjecture", "AI-discovered", "Lean 4", "polytopes"]
 ---
 import LinearProgrammingViz from '../../components/viz/LinearProgrammingViz.tsx';
@@ -123,7 +125,7 @@ Smale's 9th problem asks, in the real-number model, whether there is a strongly 
 
 ## The simplex method and the Hirsch question
 
-The simplex method moves along edges. Any such method needs at least as many steps as the graph distance between its start and its optimum. Hirsch conjectured in 1957 that a $d$-polytope with $n$ facets has diameter at most $n - d$. Santos (2012) gave a counterexample of dimension 43 with 86 facets and two vertices at distance at least 44. Kalai and Kleitman (1992) proved a quasi-polynomial upper bound, roughly $n^{O(\log d)}$ (as I recall it; I did not recheck the exact form). The polynomial Hirsch conjecture says the diameter is at most $\mathrm{poly}(n)$.
+The simplex method moves along edges. Any such method needs at least as many steps as the graph distance between its start and its optimum. Hirsch conjectured in 1957 that a $d$-polytope with $n$ facets has diameter at most $n - d$. Santos (2012) gave a counterexample of dimension 43 with 86 facets and two vertices at distance at least 44. Kalai and Kleitman (1992) proved a quasi-polynomial upper bound, roughly $n^{O(\log d)}$ (as I recall it; I did not recheck the exact form). The polynomial Hirsch conjecture says the diameter is at most $\mathrm{poly}(n)$. In December 2026 Anthropic's note 000219 (crypto-notes, rough, not peer reviewed, Lean statement on Mathlib definitions) claims a diameter of at most $n^{O(\sqrt{\log d})}$, the first improvement on the exponent since Kalai and Kleitman; it gives no pivot rule, so it does not by itself give a faster simplex method.
 
 ## The 2026 claims
 
