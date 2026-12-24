@@ -674,5 +674,20 @@
       "FormalConjectures/Wikipedia/BealConjecture.lean",
       "FormalConjectures/ErdosProblems/364.lean"
     ]
+  },
+  "hilbert10-q": {
+    "title": "Hilbert's tenth problem over Q",
+    "short": "Hilbert 10 over Q",
+    "match": [
+      "hilbert's tenth problem",
+      "hilbert’s tenth problem",
+      "hilbert 10",
+      "diophantine in q",
+      "z is diophantine",
+      "mazur's conjecture",
+      "mazur’s conjecture",
+      "diophantine definition of z"
+    ],
+    "arxiv": "ti:\"Hilbert's tenth\""
   }
 }
