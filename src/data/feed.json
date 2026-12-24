@@ -701,6 +701,20 @@
     "addedBy": "claude"
   },
   {
+    "id": "27c7deb875e4",
+    "date": "2026-12-23",
+    "problems": [
+      "sha-256"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.35824",
+    "title": "A Semi-Free-Start Collision for 42-Round SHA-256",
+    "summary": "Jeremy Benisek exhibits a concrete semi-free-start collision for the unmodified SHA-256 compression function reduced to 42 of 64 rounds, found in 335.8 s on one consumer GPU, past the 39-step record of 2024 and a 40-step one of 2026-12-16. Reduced rounds and a freely chosen chaining value only; full SHA-256 is unaffected, with a 22-round margin.",
+    "signal": "progress",
+    "riskDelta": 0,
+    "addedBy": "claude"
+  },
+  {
     "id": "7cde24ccb82c",
     "date": "2026-12-22",
     "problems": [
