@@ -1,0 +1,241 @@
+{
+  "title": "Hilbert's tenth problem over Q: problem map",
+  "note": "Map of the top of the Lean proof in elliotglazer/diophantine-z-q, read from the three challenge files of comparator/, comparator/solution.lean, src/README.md, src/Corollaries/Mazur.lean and src/Corollaries/Hilbert10Q.lean (read 2026-12-24). The 1,434 project modules and the openai/math library are summarized as a few nodes. Pink nodes are what the Lean proof does not cover or what is still missing.",
+  "nodes": [
+    {
+      "id": "cpred",
+      "label": "ComputablePred",
+      "kind": "mathlib",
+      "plain": "Mathlib's notion of a decidable property: a predicate on a coded type is computable if some computable function answers yes or no for every input. The Hilbert 10 challenge says that solvability over Q is not one.",
+      "ref": "ComputablePred"
+    },
+    {
+      "id": "eval",
+      "label": "MvPolynomial.eval₂",
+      "kind": "mathlib",
+      "plain": "Mathlib's evaluation of a polynomial with integer coefficients at a point with rational coordinates. All three challenge statements use it to say that a rational point is a zero.",
+      "ref": "MvPolynomial.eval₂"
+    },
+    {
+      "id": "cc",
+      "label": "ConnectedComponents",
+      "kind": "mathlib",
+      "plain": "Mathlib's space of connected components of a topological space. The Mazur challenge asks whether the closure of the rational points in ℝⁿ has finitely many of them.",
+      "ref": "ConnectedComponents"
+    },
+    {
+      "id": "dioph",
+      "label": "Dioph",
+      "kind": "mathlib",
+      "plain": "Mathlib's definition of a Diophantine set of natural-number tuples. Cameron Freer's DPRM theorem is stated with it: a set is Diophantine exactly when it is recursively enumerable.",
+      "ref": "Dioph"
+    },
+    {
+      "id": "code",
+      "label": "RatCodeSolvable",
+      "kind": "def",
+      "plain": "Defined in the challenge Hilbert10Q.lean: a pair (n, k) names the integer polynomial in n variables with code number k (lists of terms, numbered by Mathlib's Encodable), and the predicate says that this polynomial has a zero in ℚⁿ.",
+      "lean": "def RatCodeSolvable (a : ℕ × ℕ) : Prop :=\n  ∃ x : Fin a.1 → ℚ, eval₂ (Int.castRingHom ℚ) x (decodePolynomial a.1 (decodeCode a.2)) = 0",
+      "ref": "ZInQ.Hilbert10.RatCodeSolvable"
+    },
+    {
+      "id": "mazdef",
+      "label": "MazurConjecture",
+      "kind": "def",
+      "plain": "Defined in the challenge Mazur.lean: for every finite set of polynomials over ℚ, the closure in ℝⁿ of their common rational zeros has finitely many connected components.",
+      "lean": "def MazurConjecture : Prop :=\n  ∀ (n : ℕ) (S : Finset (MvPolynomial (Fin n) ℚ)),\n    Finite (ConnectedComponents (closure (rationalPoints S)))",
+      "ref": "ZInQ.Mazur.MazurConjecture"
+    },
+    {
+      "id": "abc",
+      "label": "effective abc (openai/math)",
+      "kind": "theorem",
+      "plain": "OpenAI's Lean proof of an effective abc theorem (family 383), used at openai/math revision 25d68c07. The project evaluates its cutoff at δ = 1/11: it is 3^T with T = 2^(2^(3·2^41,600,000)). OpenAI's abc challenges were replayed at MIT (see the abc page); not refereed as mathematics.",
+      "ref": "OAI.NumberTheory.ABC.Effective.cutoff"
+    },
+    {
+      "id": "radcom",
+      "label": "BSD.RADCOM.independent",
+      "kind": "theorem",
+      "plain": "From OpenAI's BSD family (386), same revision: if the L-function of an elliptic curve over ℚ vanishes to order at least m at s = 1, the curve has m points independent modulo torsion. The project uses it with m = 1 to get a point of infinite order.",
+      "lean": "theorem independent (E : WeierstrassCurve ℚ) (hE : E.IsElliptic)\n    (L : ℂ → ℂ) (hL : EllipticRank.IsLFunction E L)\n    (m : ℕ) (hm : (m : ℕ∞) ≤ analyticOrderAt L 1) :\n    ∃ P : Fin m → E.toAffine.Point,\n      ∀ v : Fin m → ℤ, IsOfFinAddOrder (∑ i, v i • P i) → v = 0",
+      "ref": "OAI.NumberTheory.BSD.RADCOM.independent"
+    },
+    {
+      "id": "height",
+      "label": "six-contact height bound",
+      "kind": "lemma",
+      "plain": "HeightBound.lean: from the effective abc cutoff, a height estimate for rational points of the projective line in terms of their contact primes, with the explicit multiplier m = 4T.",
+      "ref": "HeightBound"
+    },
+    {
+      "id": "sign",
+      "label": "root number −1",
+      "kind": "lemma",
+      "plain": "ZInQBridge/RootNumber/Sign.lean: for positive squarefree ℓ ≡ 11 (mod 12), the curve y² = x(x − ℓ)(x + 3ℓ) has sign −1 in its functional equation. Uses modularity of one curve, the twisted functional equation, and two calibration curves at ℓ = 959 and 1139.",
+      "ref": "ZInQ.Bridge.rootNumberNegOneCurves"
+    },
+    {
+      "id": "pole",
+      "label": "PoleCompleteness",
+      "kind": "lemma",
+      "plain": "Sign −1 forces the L-function to vanish at s = 1; RADCOM.independent then gives a rational point of infinite order on each curve of the family, and a 2-descent gives the points the construction needs. No Cassels–Tate hypothesis enters.",
+      "ref": "ZInQ.Bridge.poleCompleteness_of_vanishing"
+    },
+    {
+      "id": "gt",
+      "label": "Green–Tao",
+      "kind": "theorem",
+      "plain": "A Lean proof of the Green–Tao theorem (long arithmetic progressions of primes), directed by Vasily Ilin. It feeds the slope representation Mult.slopeRepresentationAP, which the assembly uses to write rationals as sums of slopes with controlled primes."
+    },
+    {
+      "id": "headline",
+      "label": "ℤ is Diophantine in ℚ",
+      "kind": "theorem",
+      "plain": "ZInQ.Headline, proved as ZInQ.Bridge.headline: there is one polynomial P with integer coefficients such that a rational q is an integer exactly when P(q, w) = 0 for some rational w. The bounded challenge adds explicit limits: at most 292,890,231,498 variables, degree and coefficients of tower size.",
+      "ref": "ZInQ.Bridge.headline"
+    },
+    {
+      "id": "bounded",
+      "label": "headline_bounded",
+      "kind": "theorem",
+      "plain": "The first challenge, challenge.lean: ℤ is Diophantine in ℚ by one polynomial within the three limits of ZInQ.Bounds. con-leche accepted it in the run of 2026-12-23; 500,640 declarations are reachable from it.",
+      "ref": "ZInQ.DegreeBound.headline_bounded"
+    },
+    {
+      "id": "mazur",
+      "label": "Mazur's conjecture is false",
+      "kind": "theorem",
+      "plain": "Mazur.lean's theorem. From any Diophantine definition of ℤ: the first coordinate is integer-valued and continuous on the closure of the rational zeros, so it is constant on each component and takes every integer value. Infinitely many components.",
+      "ref": "ZInQ.Mazur.conjecture_false"
+    },
+    {
+      "id": "dprm",
+      "label": "DPRM, H10 over ℤ",
+      "kind": "theorem",
+      "plain": "Cameron Freer's Lean proof of the theorem of Davis, Putnam, Robinson and Matiyasevich and of the undecidability of integer solvability, ported into src/ZInQKernel/Contrib/Hilbert10 (55 modules). Corollaries/Hilbert10Z.lean shows its polynomial codes and the challenge's are many-one equivalent.",
+      "ref": "ZInQ.Hilbert10.integers_undecidable"
+    },
+    {
+      "id": "red",
+      "label": "rationals_of_integers",
+      "kind": "lemma",
+      "plain": "Given the Diophantine definition, a computable map turns an integer equation into a rational one: each integer unknown becomes a rational unknown with its own copy of P. So an algorithm for ℚ would give one for ℤ.",
+      "ref": "ZInQ.Hilbert10.rationals_of_integers"
+    },
+    {
+      "id": "main",
+      "label": "H10 over ℚ: undecidable",
+      "kind": "main",
+      "plain": "The Hilbert 10 challenge: no algorithm decides whether an integer polynomial has a rational zero. Proved as rationals_of_integers applied to integers_undecidable, with only propext, Classical.choice and Quot.sound, per the project's run of 2026-12-23.",
+      "lean": "theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable",
+      "ref": "ZInQ.Hilbert10.rationals_undecidable"
+    },
+    {
+      "id": "quartic",
+      "label": "138-variable quartic",
+      "kind": "gap",
+      "plain": "Theorem V23.10.1 of the manuscript: an explicit quartic in 138 variables (2,252 monomials, coefficients below 2^413) defines ℤ in ℚ. Not in Lean: the project says the Lean proof does not certify it. Manuscript with AI-assisted internal reviews.",
+      "ref": "Theorem V23.10.1"
+    },
+    {
+      "id": "frozen",
+      "label": "frozen target",
+      "kind": "gap",
+      "plain": "The manuscript's original bounds (292,890,231,905 variables, degree below 2↑↑7, coefficients below 2↑↑8) are a separate Lean target, docs/frozen-target, which the README lists as unproved. The Lean bounds are far larger.",
+      "ref": "ZInQ.FrozenTarget"
+    },
+    {
+      "id": "replay",
+      "label": "outside replay and review",
+      "kind": "gap",
+      "plain": "Missing: a replay by someone outside the project, and outside review. The bounded theorem was accepted by a recorded owner decision, not by the project's two-reviewer gate, and has not been reviewed by outside reviewers (src/README.md)."
+    }
+  ],
+  "edges": [
+    {
+      "from": "abc",
+      "to": "height"
+    },
+    {
+      "from": "radcom",
+      "to": "pole"
+    },
+    {
+      "from": "sign",
+      "to": "pole"
+    },
+    {
+      "from": "height",
+      "to": "headline"
+    },
+    {
+      "from": "pole",
+      "to": "headline"
+    },
+    {
+      "from": "gt",
+      "to": "headline"
+    },
+    {
+      "from": "eval",
+      "to": "headline"
+    },
+    {
+      "from": "headline",
+      "to": "bounded"
+    },
+    {
+      "from": "headline",
+      "to": "mazur"
+    },
+    {
+      "from": "mazdef",
+      "to": "mazur"
+    },
+    {
+      "from": "cc",
+      "to": "mazdef"
+    },
+    {
+      "from": "eval",
+      "to": "mazdef"
+    },
+    {
+      "from": "headline",
+      "to": "red"
+    },
+    {
+      "from": "dioph",
+      "to": "dprm"
+    },
+    {
+      "from": "eval",
+      "to": "code"
+    },
+    {
+      "from": "code",
+      "to": "red"
+    },
+    {
+      "from": "red",
+      "to": "main"
+    },
+    {
+      "from": "dprm",
+      "to": "main"
+    },
+    {
+      "from": "cpred",
+      "to": "main"
+    },
+    {
+      "from": "bounded",
+      "to": "frozen"
+    },
+    {
+      "from": "main",
+      "to": "replay"
+    }
+  ]
+}

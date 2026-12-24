@@ -1,0 +1,475 @@
+---
+title: "Hilbert's tenth problem over Q"
+short: "Is there an algorithm that tells, for any polynomial equation with integer coefficients, whether it has a solution in fractions? Over the integers the answer has been no since 1970. In December 2026 a community project posted a Lean proof that the answer over the rationals is no too."
+kind: famous
+area: "Number theory / logic"
+status: claimed
+verification: lean-partial
+breakRisk: 85
+riskNote: "A Lean proof (the project's own run, 2026-12-23) shows ℤ is Diophantine in ℚ, so H10 over ℚ is undecidable: no sorry, standard axioms. No outside replay or referee yet, and it uses OpenAI's unrefereed abc and BSD."
+riskDetail: "The ℤℚ Diophantine Project (elliotglazer/diophantine-z-q) claims, with a Lean proof and no hypotheses, that ℤ is Diophantine in ℚ, that Mazur's conjecture on the topology of rational points is false, and that Hilbert's tenth problem over ℚ has a negative answer. I label it lean-partial and keep the gauge at 85, the cap for a claim with no independent replay. For the claim: the project's Linux run of 2026-12-23 (scripts/lean/results.txt) built 1,434 project modules on Mathlib d13f23b7 and openai/math 25d68c071b48 with no error and no sorry; con-leche from Lean 4.37.0, in verified mode, accepted each of the three challenge files against the solution ('justified by the solution'); #print axioms gives only propext, Classical.choice and Quot.sound for the three theorems and for the two Hilbert 10 lemmas behind them. The 'Admitted … sorryAx' and 'invalid … has another type' lines of the same file are the negative controls of verify.sh with NEGATIVE=1, not failures: for each challenge the checker is given the challenge itself as its own solution (rejected for sorryAx) and a theorem of type True under the same name (rejected for its type), and all six wrong solutions were turned down, as they should be. The mathematics has three written routes: OpenAI's manuscript of 2026-10-06 (openai/math family 004, a negative answer by a Turing reduction, no Lean), Bhargava and Burungale's arXiv preprint of 2026-11-12 (ℤ Diophantine in ℚ, degree at most four), and the project's 887-page Version 23 (a 138-variable quartic). Why not higher: nobody outside the project has replayed the Lean build (Sutherland's MIT page lists no such replay on 2026-12-24, and the export comparison has not been run); the challenge statements were written by the project, and formal-conjectures has no file for either problem to compare them with; the project's README says the bounded theorem was accepted by a recorded owner decision, not by its two-reviewer gate, and has not been reviewed by outside reviewers; and the proof uses OpenAI's Lean proofs of an effective abc theorem and of a rank result for elliptic curves (BSD.RADCOM.independent), which Lean's kernel rechecks but which have not been refereed as mathematics. None of the manuscripts is refereed. Why not lower: the Lean statement of Hilbert 10 over ℚ is short and readable (no algorithm decides whether a coded integer polynomial has a rational zero), the Mazur corollary is a dozen lines from the headline, and the same theorem is claimed independently by Bhargava and Burungale by a human-written route."
+watchFor:
+  - inference: "The project's Lean proof is sound as built: an outside replay will accept the three challenges"
+    label: "Independent replay"
+    waitShort: "an outside replay"
+    to: 90
+    because:
+      - text: "The project's run (2026-12-23): 1,434 modules, no sorry, con-leche accepts all three challenges against the solution, standard axioms only; the six negative controls are rejected."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/scripts/lean/results.txt"
+        stance: "for"
+        level: "A"
+      - text: "The bounded theorem was accepted by a recorded owner decision, not by the two-reviewer gate, and has not been reviewed by outside reviewers (src/README.md)."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/src/README.md"
+        stance: "against"
+        level: "B"
+      - text: "No replay of this project on Andrew Sutherland's MIT page (read 2026-12-24), which lists replays for abc, Beal, BSD and the Riemann results."
+        url: "https://math.mit.edu/~drew/"
+        stance: "against"
+        level: "B"
+    awaiting: "Someone outside the project (for example Sutherland at MIT, or cert-machine) rebuilds the proof and accepts the three challenges with standard axioms"
+    then: "Gauge to 90 and verification to lean-verified"
+    variants: ["Hilbert's tenth problem over ℚ (negative answer)", "ℤ is Diophantine in ℚ", "Mazur's conjecture is false"]
+    variantTo:
+      "Hilbert's tenth problem over ℚ (negative answer)": 90
+      "ℤ is Diophantine in ℚ": 90
+      "Mazur's conjecture is false": 90
+  - inference: "The negative answer over ℚ will be accepted by experts as a theorem"
+    label: "Accepted as solved"
+    waitShort: "expert acceptance"
+    to: 100
+    because:
+      - text: "Bhargava and Burungale, arXiv:2611.16130 (v2, 2026-11-19): ℤ is Diophantine in ℚ by a polynomial of degree at most four. A separate, human-written route; not refereed."
+        url: "https://arxiv.org/abs/2611.16130"
+        stance: "for"
+        level: "A"
+      - text: "OpenAI's manuscript (openai/math family 004, 2026-10-06) claims the negative answer by a different reduction, through finite tests. Manuscript only."
+        url: "https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf"
+        stance: "for"
+        level: "A"
+        indirect: true
+      - text: "google-deepmind/formal-conjectures has no file for Hilbert's tenth problem over ℚ or Mazur's conjecture (read 2026-12-24), so no outside statement to mark solved."
+        url: "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/HilbertProblems"
+        stance: "against"
+        level: "B"
+    awaiting: "A refereed account (for example Bhargava–Burungale accepted by a journal), a public expert endorsement, or formal-conjectures adding the statement and marking it solved"
+    then: "Gauge to 100 and status to solved"
+    variants: ["Hilbert's tenth problem over ℚ (negative answer)", "ℤ is Diophantine in ℚ", "Mazur's conjecture is false"]
+    variantTo:
+      "Hilbert's tenth problem over ℚ (negative answer)": 100
+      "ℤ is Diophantine in ℚ": 100
+      "Mazur's conjecture is false": 100
+  - inference: "A challenge file may state something weaker than the classical problem"
+    label: "Statement problem found"
+    waitShort: "a statement audit"
+    to: 60
+    because:
+      - text: "The three challenge statements were written by the project; there is no independent formal statement to compare them with."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/README.md"
+        stance: "for"
+        level: "B"
+      - text: "Hilbert10Q.lean is short: integer polynomials coded by Mathlib's Encodable, a zero in ℚⁿ, and ComputablePred from Mathlib; ComparatorTest.lean checks the definitions on examples."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/Hilbert10Q.lean"
+        stance: "against"
+        level: "A"
+    awaiting: "An outside audit showing that Hilbert10Q.lean or Mazur.lean says less than the classical statement"
+    then: "Gauge down to 60 until a corrected statement is proved"
+  - inference: "The explicit 138-variable quartic of Version 23 is correct"
+    label: "138-variable quartic"
+    waitShort: "a review of V23"
+    to: 85
+    because:
+      - text: "The Version 23 checker reconstructs all 116 residuals, the 2,252 monomials and the endpoint inequalities; the finite checks pass."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/research/version23/DEPENDENCIES.md"
+        stance: "for"
+        level: "A"
+      - text: "Not in Lean (the README says so), and the project's own audit says the local arguments, descent and weak approximation still require mathematical review."
+        url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/research/version23/ARITHMETIC-AUDIT.md"
+        stance: "against"
+        level: "B"
+    awaiting: "An outside review of Theorem V23.10.1, or a Lean proof that this polynomial defines ℤ in ℚ"
+    then: "The 138-variable variant to 85; the page gauge stays at 85"
+    variants: ["Explicit 138-variable quartic (Version 23)"]
+    variantTo:
+      "Explicit 138-variable quartic (Version 23)": 85
+variants:
+  - name: "Hilbert's tenth problem over ℚ (negative answer)"
+    usedIn: "comparator/Hilbert10Q.lean, ZInQ.Hilbert10.rationals_undecidable"
+    security: "Lean, project's own run"
+    status: "claimed"
+    risk: 85
+    note: "No algorithm decides whether an integer polynomial has a rational zero. Lean via ℤ Diophantine in ℚ plus Freer's DPRM proof; no outside replay, not refereed."
+    source: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/Hilbert10Q.lean"
+  - name: "ℤ is Diophantine in ℚ"
+    usedIn: "comparator/challenge.lean, ZInQ.DegreeBound.headline_bounded"
+    security: "Lean, project's own run"
+    status: "claimed"
+    risk: 85
+    note: "One integer polynomial whose rational zeros project onto ℤ, with at most 292,890,231,498 variables. Also claimed by Bhargava and Burungale (preprint)."
+    source: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/challenge.lean"
+  - name: "Mazur's conjecture is false"
+    usedIn: "comparator/Mazur.lean, ZInQ.Mazur.conjecture_false"
+    security: "Lean, project's own run"
+    status: "claimed"
+    risk: 85
+    note: "A short Lean deduction from the headline: the first coordinate is a continuous map onto ℤ on the closure of the rational zeros. As strong as the headline."
+    source: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/Mazur.lean"
+  - name: "Explicit 138-variable quartic (Version 23)"
+    usedIn: "Theorem V23.10.1 of the manuscript"
+    security: "manuscript, finite checks"
+    status: "claimed"
+    risk: 70
+    note: "2,252 monomials, coefficients below 2^413. Not certified by the Lean proof; internal, AI-assisted reviews only; no outside review."
+    source: "https://github.com/elliotglazer/diophantine-z-q/blob/main/manuscripts/quartic_v23.pdf"
+year:
+  posed: 1970
+  solved: 2026
+solvers: ["ℤℚ Diophantine Project (Elliot Glazer, Jose Brox, Jack McCarthy and contributors, with AI models)", "Manjul Bhargava and Ashay Burungale (preprint)", "OpenAI (manuscript)"]
+leanGraph: hilbert10-q
+sources:
+  - label: "elliotglazer/diophantine-z-q: Z is Diophantine in Q (the ℤℚ Diophantine Project, README)"
+    url: "https://github.com/elliotglazer/diophantine-z-q"
+  - label: "Z is Diophantine in Q, Version 23 (manuscript, 887 pages, 2026-12-21)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/manuscripts/quartic_v23.pdf"
+  - label: "Version 23 proof map (DEPENDENCIES.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/research/version23/DEPENDENCIES.md"
+  - label: "Version 23 source audit (ARITHMETIC-AUDIT.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/research/version23/ARITHMETIC-AUDIT.md"
+  - label: "Version 23 corrections (CORRECTIONS.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/research/version23/CORRECTIONS.md"
+  - label: "Comparator challenges and solution (comparator/README.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/README.md"
+  - label: "Hilbert10Q.lean (challenge statement)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/Hilbert10Q.lean"
+  - label: "Mazur.lean (challenge statement)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/Mazur.lean"
+  - label: "challenge.lean (bounded statement)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/comparator/challenge.lean"
+  - label: "The Lean proof: how it fits together (src/README.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/src/README.md"
+  - label: "Building and checking the Lean proof (scripts/lean/README.md)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/scripts/lean/README.md"
+  - label: "Last Linux run of the checks (scripts/lean/results.txt, 2026-12-23)"
+    url: "https://github.com/elliotglazer/diophantine-z-q/blob/main/scripts/lean/results.txt"
+  - label: "Deicyde/diophantine-z-q (Jack McCarthy's Lean fork)"
+    url: "https://github.com/Deicyde/diophantine-z-q"
+  - label: "cameronfreer/hilbert10 (Lean proof of the DPRM theorem)"
+    url: "https://github.com/cameronfreer/hilbert10"
+  - label: "openai/math at 25d68c071b48, the revision the proof imports"
+    url: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2"
+  - label: "openai/math, OAI/NumberTheory/ABC/Effective/Main.lean (effective abc, at that revision)"
+    url: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective/Main.lean"
+  - label: "openai/math, OAI/NumberTheory/BSD/RADCOM.lean (BSD.RADCOM.independent, at that revision)"
+    url: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM.lean"
+  - label: "OpenAI, Hilbert's tenth problem over the rational numbers (manuscript, 2026-10-06, family 004)"
+    url: "https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf"
+  - label: "openai/math, CONTENTS.md (family 004)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md"
+  - label: "M. Bhargava and A. Burungale, A Diophantine definition of Z in Q, arXiv:2611.16130"
+    url: "https://arxiv.org/abs/2611.16130"
+  - label: "J. Koenigsmann, Defining Z in Q, Annals of Mathematics 183 (2016)"
+    url: "https://doi.org/10.4007/annals.2016.183.1.2"
+  - label: "B. Poonen, Characterizing integers among rational numbers with a universal-existential formula, Amer. J. Math. 131 (2009)"
+    url: "https://doi.org/10.1353/ajm.0.0057"
+  - label: "B. Poonen, Hilbert's tenth problem and Mazur's conjecture for large subrings of Q, JAMS 16 (2003)"
+    url: "https://doi.org/10.1090/S0894-0347-03-00433-8"
+  - label: "Andrew Sutherland (MIT), home page (lists his replays; none for this project on 2026-12-24)"
+    url: "https://math.mit.edu/~drew/"
+  - label: "google-deepmind/formal-conjectures: HilbertProblems folder (no Hilbert 10 file)"
+    url: "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/HilbertProblems"
+  - label: "Wikipedia: Hilbert's tenth problem"
+    url: "https://en.wikipedia.org/wiki/Hilbert%27s_tenth_problem"
+timeline:
+  - date: "1900"
+    text: "Hilbert's tenth problem asks for a process deciding whether a polynomial equation with integer coefficients has an integer solution."
+  - date: "1949"
+    text: "Julia Robinson defines ℤ in ℚ by a first-order formula with universal and existential quantifiers, so the full first-order theory of ℚ is undecidable."
+  - date: "1970"
+    text: "Matiyasevich completes the work of Davis, Putnam and Robinson (1961): every recursively enumerable set is Diophantine, so the answer over ℤ is negative. The question over ℚ becomes the natural open problem."
+  - date: "1995"
+    text: "Mazur's update on the topology of rational points restates his conjecture that the closure of the rational points of a variety in its real points has finitely many components, which would rule out a Diophantine definition of ℤ in ℚ."
+  - date: "2003"
+    text: "Poonen proves Hilbert's tenth problem undecidable for subrings of ℚ obtained by inverting a set of primes of density one."
+  - date: "2009"
+    text: "Poonen defines ℤ in ℚ with two universal quantifiers followed by seven existential ones."
+  - date: "2016"
+    text: "Koenigsmann gives a universal definition of ℤ in ℚ: the non-integers form a Diophantine set."
+  - date: "2026-10-06"
+    text: "OpenAI adds family 004 to openai/math: a manuscript claiming a negative answer to Hilbert's tenth problem over ℚ by a reduction through finite tests, with no Lean proof."
+  - date: "2026-10-11"
+    text: "Sohail Farhangi with ChatGPT 6 writes a conditional Diophantine definition of ℤ in ℚ from four arithmetic inputs (kept in the project's archive)."
+  - date: "2026-11-04"
+    text: "Elliot Glazer creates elliotglazer/diophantine-z-q for the November manuscript, Z is Diophantine in Q; Jack McCarthy's Lean fork follows on 2026-11-06."
+  - date: "2026-11-12"
+    text: "Manjul Bhargava and Ashay Burungale post arXiv:2611.16130, A Diophantine definition of Z in Q: a polynomial of degree at most four (v2 on 2026-11-19)."
+  - date: "2026-11-28"
+    text: "Version 22 of the project's manuscript: an explicit quartic in 175 variables."
+  - date: "2026-12-21"
+    text: "Version 23: an explicit quartic in 138 variables, with 2,252 monomials and coefficients below 2^413 (released 2026-12-22)."
+  - date: "2026-12-22"
+    text: "Pull request 185 merges the Lean proof that ℤ is Diophantine in ℚ with explicit bounds; the same day the Hilbert 10 over ℚ theorem is stated with no hypothesis."
+  - date: "2026-12-23"
+    text: "The project's Linux run: con-leche accepts the three challenges (bounded statement, Mazur, Hilbert 10 over ℚ). Per the owner's Grok X scan (post not checked), Jack McCarthy and Elliot Glazer announce it on X."
+tags: ["Hilbert's tenth problem", "Diophantine", "Mazur's conjecture", "rational points", "elliptic curves", "undecidability", "Lean 4"]
+---
+import Hilbert10QViz from '../../components/viz/Hilbert10QViz.tsx';
+import LeanGraph from '../../components/LeanGraph.tsx';
+import Levels from '../../components/Levels.astro';
+import Level from '../../components/Level.astro';
+import SeeIt from '../../components/SeeIt.astro';
+import { url as siteUrl } from '../../components/url';
+import graph from '../../data/lean/hilbert10-q.json';
+
+<div id="viz">
+<Hilbert10QViz client:visible />
+</div>
+
+<Levels>
+
+<Level id="eli5">
+
+Here is an equation: $x^2 + y^2 = 1$. Can you find numbers that make it true? With whole numbers, yes: $x = 1, y = 0$. With fractions, there are many more: $x = 3/5, y = 4/5$ works too, because $9/25 + 16/25 = 1$.
+
+Some equations only work with fractions. $2x = 1$ needs $x = 1/2$; no whole number does it. Some work with neither: $x^2 = 2$ has no answer among fractions at all.
+
+In 1900 David Hilbert asked a famous question: is there a recipe, a step-by-step method a machine could follow, that looks at any equation like these (with whole-number coefficients) and tells you whether it has a solution in whole numbers? In 1970, after decades of work by Martin Davis, Hilary Putnam, Julia Robinson and finally Yuri Matiyasevich, the answer came: no. No such recipe can exist. <SeeIt tab="history" preset="z" />
+
+That left a second question. What if the solutions may be fractions? Searching is easy: list all fractions and try them, and if a solution exists you will find it one day. The trouble is the equations with no solution: the search never ends, and you never know when to stop.
+
+The 2026 answer is: no recipe exists for fractions either. The trick is to build one special equation that works as an "integer detector": put any fraction $q$ into it, and it has a fractional solution exactly when $q$ is a whole number. With such a detector, any whole-number puzzle turns into a fraction puzzle, so a recipe for fractions would also be a recipe for whole numbers, and that one is impossible.
+
+How can an equation about fractions know about whole numbers? The secret is in special curves called elliptic curves. On some of them, the fraction points come in a single chain: $P$, $2P$, $3P$, $4P$, … Every point has a whole-number "position" in the chain, and that number leaves fingerprints in the fractions. <SeeIt tab="points" preset="divides" />
+
+A community project led by Elliot Glazer wrote the detector down: the newest version has 138 unknowns. Its Lean version, a proof written in a language a computer checks step by step, says there is no recipe, and the project's own computer run says the proof is complete. Nobody outside the project has repeated that check yet, and no expert journal has accepted it. So: a computer-checked claim, not yet confirmed by others. <SeeIt tab="ladder" preset="lean" />
+
+</Level>
+
+<Level id="eli18">
+
+## The question
+
+Hilbert's tenth problem over a ring $R$ asks for an algorithm that takes a polynomial $f(x_1, \dots, x_n)$ with integer coefficients, any number of variables, and decides whether $f$ has a zero in $R^n$.
+
+For $R = \mathbb{Z}$, the answer is negative (Matiyasevich 1970, completing Davis, Putnam and Robinson 1961): every recursively enumerable set of integers is Diophantine, that is, the set of values of a parameter for which some polynomial equation has integer solutions. Since some recursively enumerable sets are undecidable (the halting problem), integer solvability is undecidable.
+
+For $R = \mathbb{Q}$, the question was open before 2026. It is a different problem: rational solutions are far more plentiful. $x^2 + y^2 = 1$ has four integer solutions but infinitely many rational ones, such as $(3/5, 4/5)$ and $(5/13, 12/13)$. And clearing denominators turns a rational solution into an integer solution of a homogeneous equation, which is a different question from the original one.
+
+## What "Diophantine" means
+
+A set $S \subseteq \mathbb{Q}$ is Diophantine in $\mathbb{Q}$ if there is a polynomial $P(q, w_1, \dots, w_m)$ with integer coefficients such that
+
+$$q \in S \iff \exists\, w \in \mathbb{Q}^m,\ P(q, w) = 0.$$
+
+Some sets are easy. The non-negative rationals are Diophantine: by Lagrange's four-square theorem, $q \ge 0$ exactly when $q = a^2 + b^2 + c^2 + d^2$ for rationals $a, b, c, d$ (write $q = mn/n^2$ and split $mn$ into four squares; for example $7/3 = (4/3)^2 + (2/3)^2 + (1/3)^2 + 0^2$). The integers are the hard case.
+
+## Why ℤ Diophantine in ℚ settles the question
+
+Suppose $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$ via $P$. Given an integer equation $f(x_1, \dots, x_n) = 0$, consider over $\mathbb{Q}$ the single equation
+
+$$f(x_1, \dots, x_n)^2 + \sum_{i=1}^n P(x_i, w^{(i)})^2 = 0.$$
+
+Over $\mathbb{Q}$ a sum of squares vanishes only if every term does, so this has a rational solution exactly when $f$ has an integer one. The map from $f$ to the new polynomial is computable, so a decision procedure for $\mathbb{Q}$ would give one for $\mathbb{Z}$, which does not exist. The Lean proof does exactly this (the lemma `rationals_of_integers`).
+
+## Poonen, Koenigsmann, and the obstruction
+
+Partial results came from logic and from elliptic curves. <SeeIt tab="history" preset="poonen" /> Julia Robinson (1949) defined $\mathbb{Z}$ in $\mathbb{Q}$ with both kinds of quantifier. Poonen (2009) needed only two universal quantifiers followed by seven existential ones; Koenigsmann (2016) found a purely universal definition, so the complement $\mathbb{Q} \setminus \mathbb{Z}$ is Diophantine. <SeeIt tab="history" preset="koenigsmann" /> Poonen (2003) proved undecidability for large subrings $\mathbb{Z}[S^{-1}]$ of $\mathbb{Q}$, with $S$ a set of primes of density one. None of these gives the purely existential definition the question needs.
+
+In the other direction stood a conjecture of Barry Mazur: for a variety $V$ over $\mathbb{Q}$, the closure of $V(\mathbb{Q})$ in $V(\mathbb{R})$ has finitely many connected components. <SeeIt tab="history" preset="mazur" /> Mazur observed that this rules out a Diophantine definition of $\mathbb{Z}$ in $\mathbb{Q}$. The reason is short: if the rational zeros of $P$ project onto $\mathbb{Z}$, the first coordinate takes integer values on the rational zeros and, since $\mathbb{Z}$ is closed in $\mathbb{R}$, on their closure. A continuous integer-valued function is constant on each connected component, and it takes every integer value, so there are infinitely many components. So the 2026 claim also refutes Mazur's conjecture.
+
+## Elliptic curves: points that count
+
+On an elliptic curve of rank one, the rational points are (up to finitely many torsion points) the multiples $nP$ of one point. The index $n$ is an integer, and arithmetic of $n$ shows up in the denominators of $nP$: on $y^2 + y = x^3 - x$ with $P = (0,0)$, the prime 2 divides the denominator of $nP$ exactly when 5 divides $n$, and 7 divides it exactly when 9 divides $n$. <SeeIt tab="points" preset="seven" /> The strategy of reading integers off such points goes back to Thanases Pheidas and was used by Poonen; all three 2026 routes build on it, with new height bounds that control every rational point at once.
+
+## What happened in 2026
+
+- 6 October: OpenAI's 62-page manuscript (openai/math family 004) claims the negative answer by a different reduction: an integer equation has a solution exactly when every test in an effectively generated sequence of finite tests succeeds, each test a finite set of rational-solvability questions. It does not produce a Diophantine definition of $\mathbb{Z}$, and it has no Lean proof. <SeeIt tab="history" preset="oai" />
+- 12 November: Manjul Bhargava and Ashay Burungale post arXiv:2611.16130, a proof that $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$ by a polynomial of degree at most four. Their abstract says it is inspired by OpenAI's approach but does not rely on OpenAI's announced 2-converse or 2-adic Fontaine–Mazur results. <SeeIt tab="history" preset="bb" />
+- November to December: the ℤℚ Diophantine Project, a community effort maintained by Elliot Glazer with many contributors and AI models (ChatGPT, Gemini 4 Carbon, Claude and others, as its credits record), shrinks an explicit defining quartic from thousands of variables (4,973 in Version 4) to 138, and builds a Lean proof.
+
+## The 138-variable quartic
+
+Version 23 (21 December, 887 pages) gives the record: a quartic in 138 variables, the input $q$ and 137 rational witnesses, with 2,252 nonzero monomials and every coefficient below $2^{413}$. It is the sum of the squares of 116 quadratic polynomials, so it vanishes exactly when all 116 do, and a rational $q$ is an integer exactly when the 116 equations have a common rational solution with first coordinate $q$. Written out in decimal, it is 53,652 bytes. The manuscript also shows that degree four is the minimum for a single defining polynomial. Jose Brox with ChatGPT led this construction. It is a manuscript result: the Lean proof does not certify this polynomial.
+
+## The Lean proof
+
+The Lean project proves three statements, each in a short challenge file that imports only Mathlib: $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$ by one polynomial within explicit (astronomical) bounds, Mazur's conjecture is false, and Hilbert's tenth problem over $\mathbb{Q}$ has a negative answer. <SeeIt tab="ladder" preset="statements" /> The Lean polynomial is not the 138-variable quartic: it has up to 292,890,231,498 variables and a degree of tower size, because the proof follows a qualitative construction and only tracks its bounds.
+
+It is not standalone. It imports the openai/math library at revision 25d68c071b48 and uses OpenAI's Lean proofs of an effective <a href={siteUrl('/problems/abc')}>abc theorem</a> and of rank and modularity results for elliptic curves from OpenAI's <a href={siteUrl('/problems/bsd')}>Birch and Swinnerton-Dyer</a> family. Lean's kernel rechecks those proofs as part of the build, so they are not unchecked assumptions, but as mathematics they are 2026 claims nobody has refereed. The undecidability over $\mathbb{Z}$ comes from Cameron Freer's Lean proof of the DPRM theorem.
+
+The project's own run of 23 December says every check passes. Nobody outside the project has repeated it yet. <SeeIt tab="ladder" preset="replay" />
+
+</Level>
+
+<Level id="tech">
+
+## Statements
+
+- $\mathrm{HTP}(\mathbb{Q})$: the set of $f \in \mathbb{Z}[x_1, \dots, x_n]$, $n$ part of the input, with a zero in $\mathbb{Q}^n$. Claim: not computable. It is computably enumerable (search all rational points); OpenAI's Corollary 7.1 claims it has Turing degree $0'$, and the Version 23 abstract that it is many-one equivalent to the halting set.
+- $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$: there is $P \in \mathbb{Z}[q, w_1, \dots, w_m]$ with $q \in \mathbb{Z} \iff \exists w \in \mathbb{Q}^m\ P(q, w) = 0$. Degree four is necessary and sufficient (Version 23; Bhargava–Burungale also give degree at most four).
+- Mazur's conjecture (topology of rational points): for every variety $V/\mathbb{Q}$, $\overline{V(\mathbb{Q})} \subseteq V(\mathbb{R})$ has finitely many connected components. Claimed false. The Lean statement quantifies over affine algebraic sets $V(S)$ for finite $S \subseteq \mathbb{Q}[x_1, \dots, x_n]$; since an algebraic set is a finite union of varieties and a finite union of closed sets with finitely many components has finitely many components, the two forms are equivalent.
+
+## Before 2026
+
+- Robinson (1949): $\mathbb{Z}$ is first-order definable in $(\mathbb{Q}, +, \cdot)$, so $\mathrm{Th}(\mathbb{Q})$ is undecidable.
+- Poonen (2009): a $\forall^2\exists^7$ definition. Koenigsmann (2016): a $\forall$ definition, equivalently $\mathbb{Q} \setminus \mathbb{Z}$ is Diophantine; this also gives undecidability of the $\forall\exists$ theory.
+- Poonen (2003): disjoint recursive sets of primes $T_1, T_2$ of density zero such that positive-integer arithmetic has a Diophantine model in $\mathbb{Z}[S^{-1}]$ whenever $S \supseteq T_1$, $S \cap T_2 = \emptyset$; taking $S$ the complement of $T_2$ gives density one. The construction uses multiples of a point on a rank-one curve whose real coordinates approximate integers.
+- Cornelissen–Zahidi (2000): Mazur's conjecture also rules out a Diophantine model of $\mathbb{Z}$ in any $\mathbb{Q}^k$.
+- Over number-field rings of integers: Koymans–Pagano (JAMS, 2026) prove $\mathbb{Z}$ Diophantine in $\mathcal{O}_K$ for every number field $K$, completing the Mazur–Rubin program unconditionally; Alpöge, Bhargava, Ho and Shnidman give another route. $\mathbb{Q}$ is a field, outside that class.
+
+(The history here follows section 1.1 of OpenAI's manuscript, which cites each result; I checked the bibliographic data against it.)
+
+## The three 2026 routes
+
+OpenAI (family 004, 62 pages). For each nonconstant $f$ an effectively generated sequence of finite tests, each answerable by finitely many rational-solvability queries, with $f$ having an integer zero iff every test succeeds. If all tests succeed, compactness gives a ring inside an elementary extension of $\mathbb{Q}$ containing a zero; points $T_a = \eta(a)P$ on a rank-one curve attach indices $\eta(a) \in {}^*\mathbb{Z}$; two local comparisons (formal logarithms on a curve and its conjugate) force agreement with the indices at "contact primes", and a height estimate $h(s) \le H\,M(s)^c$ in terms of the contact primes of five fixed points of $\mathbb{P}^1$ makes a nonzero discrepancy $\delta = f(\eta(a))$ impossible. The height bound comes from a family of quaternionic abelian surfaces and modularity. This yields $\mathrm{HTP}(\mathbb{Z}) \le_T \mathrm{HTP}(\mathbb{Q})$, not a Diophantine definition.
+
+Bhargava–Burungale (arXiv:2611.16130). Per the abstract: a Diophantine model of $\mathbb{Z}$ on an elliptic curve defines real intervals with rational endpoints, each containing an integer, and a denominator bound identifies a rational in a short enough interval with that integer. Key inputs: a criterion for square denominators from the Tian–Yuan–Zhang genus-point criterion for congruent-number curves, a height bound from quaternionic abelian surfaces, and Green–Tao prime progressions to define squaring, hence multiplication, in the model. I read the abstract only.
+
+ℤℚ Diophantine Project (Version 23). Three differences of points on curves over $\mathbb{Q}(\sqrt2)$ encode integer labels; two shifts between rational slopes recover the sum of abscissae; a rational weight joins three lists of contact primes and enforces two congruences (a cubic Pell identity and a comparison with a polynomial in the input); a comparison at the prime 193 forces the indices into a range where two height inequalities exclude a nonzero discrepancy. The new inputs of Version 23 are a split-contact height theorem (V23.6) and an internal proof (V23.2) of the simultaneous-point assertion credited to Bhargava and Burungale, from published results of Tian, Yuan and Zhang (Asian J. Math. 2017) and Stevenhagen's form of the Rédei matrix (2022); witnesses are built with the Châtelet-surface theorem of Colliot-Thélène, Sansuc and Swinnerton-Dyer (1987). The project's own source audit says the quantified local arguments, the descent, the specialization theorem, multiplicities, weak approximation and the order of choices still require mathematical review.
+
+## What the Lean proof covers
+
+From src/README.md, the proof of $\mathbb{Z}$ Diophantine in $\mathbb{Q}$ runs:
+
+1. Height. The effective abc theorem of openai/math (`OAI.NumberTheory.ABC.Effective`) at $\delta = 1/11$ gives the cutoff $3^T$, $T = 2^{2^{3 \cdot 2^{41\,600\,000}}}$; HeightBound proves a six-contact height estimate with multiplier $m = 4T$.
+2. Sign. For squarefree $\ell \equiv 11 \pmod{12}$, $E_\ell : y^2 = x(x-\ell)(x+3\ell)$ has root number $-1$, from modularity, a twisted functional equation and two calibration curves ($\ell = 959, 1139$).
+3. Poles. Vanishing at $s = 1$ and OpenAI's `BSD.RADCOM.independent` give a point of infinite order; a 2-descent gives `PoleCompleteness`. No Cassels–Tate hypothesis.
+4. Assembly. The single polynomial, from the height bound, `PoleCompleteness` and a slope representation proved with Green–Tao.
+5. Corollaries: Mazur and the reduction from $\mathbb{Z}$ to $\mathbb{Q}$.
+6. DPRM: Cameron Freer's proof, ported as 55 modules, with a proof that the two polynomial codings are many-one equivalent.
+
+Bounds of the Lean polynomial: at most 292,890,231,498 variables, total degree at most $D = T^{65\,536}$, coefficients at most $2^D$. The manuscript's original bounds (292,890,231,905 variables, degree below $2\uparrow\uparrow7$, coefficients below $2\uparrow\uparrow8$) are a separate frozen Lean target that the README lists as unproved, and the explicit quartics are not formalized.
+
+Scale, from the run: 1,434 project modules (1,373 from the Deicyde fork byte for byte, the corollaries, the reduction and the 55 DPRM modules), 500,640 declarations reachable from the bounded theorem, 666 project modules containing reachable constants, and 18,248 reachable constants from project sources.
+
+## What results.txt says
+
+The run (built 2026-12-23 04:35–04:43 UTC, verified by 04:57 UTC; Lean 4.34.1, Mathlib d13f23b7, openai/math 25d68c07, con-leche from Lean 4.37.0 in verified mode):
+
+- the three challenge files compile on their own with exactly one message each, the `sorry` warning for the open proof;
+- `#print axioms` for `headline_bounded`, `conjecture_false`, `rationals_of_integers`, `integers_undecidable` and `rationals_undecidable`: propext, Classical.choice, Quot.sound;
+- con-leche on the solution alone accepts 490,153 declarations; with `--compare`, each challenge is reported as "1 axioms justified by the solution" and its theorem as "justified by the solution";
+- the six lines "Admitted: … use of the sorryAx axiom" and "invalid: … has another type" are the negative controls of `NEGATIVE=1`: verify.sh hands the checker two wrong solutions per challenge, the challenge itself (rejected for `sorryAx`) and a theorem of type `True` under the same name (rejected for its type). All six were turned down, which is the expected result, not a failure;
+- the dependency graph matches the recorded digests, and no `sorryAx` or Cassels–Tate assumption occurs in it;
+- not run: the export-based comparison (lean4export). No CI job builds the proof; CI only checks sources, statements and digests.
+
+## Independent check
+
+None known. Andrew Sutherland's MIT page lists replays for abc, Beal, BSD and the Riemann results, not for this project (read 2026-12-24). google-deepmind/formal-conjectures has no file for Hilbert's tenth problem over $\mathbb{Q}$ or for Mazur's conjecture: its HilbertProblems folder has problems 5, 7 and 17. The project credits list many AI-assisted reviews; the README states that the manuscript and its AI-assisted reviews are distinct from independent human peer review.
+
+## Who announced it
+
+The owner's Grok X scan reports a post by Jack McCarthy and Elliot Glazer announcing the unconditional Lean proof (post not checked; X cannot be read from here). The repository confirms the roles: Elliot Glazer maintains the upstream project and manuscript, and Jack McCarthy (GitHub Deicyde) maintained the Lean fork and integrated the root-number proof, verification package and explicit bounds; the fork's credits record extensive use of Claude Code under his account.
+
+</Level>
+
+<Level id="lean">
+
+The Hilbert 10 challenge (comparator/Hilbert10Q.lean) imports three Mathlib modules and nothing else. Polynomials are coded as lists of terms; the proof is `sorry` by design, and con-leche checks a separate solution against this file.
+
+```lean
+namespace ZInQ.Hilbert10
+
+open MvPolynomial
+
+/-- A list of terms. The term `((a, b), v)` stands for `(a - b) * X v₁ * ⋯ * X vₖ`;
+repeated indices give powers. -/
+abbrev PolynomialCode := List ((ℕ × ℕ) × List ℕ)
+
+noncomputable def codeVariable (n k : ℕ) : MvPolynomial (Fin n) ℤ :=
+  if h : k < n then X ⟨k, h⟩ else 0
+
+noncomputable def decodePolynomial (n : ℕ) (c : PolynomialCode) : MvPolynomial (Fin n) ℤ :=
+  (c.map fun t => C ((t.1.1 : ℤ) - t.1.2) * (t.2.map (codeVariable n)).prod).sum
+
+def decodeCode (k : ℕ) : PolynomialCode :=
+  (Encodable.decode (α := PolynomialCode) k).getD []
+
+/-- The integer polynomial named by `(n, k)` has a zero in `ℚⁿ`. -/
+def RatCodeSolvable (a : ℕ × ℕ) : Prop :=
+  ∃ x : Fin a.1 → ℚ, eval₂ (Int.castRingHom ℚ) x (decodePolynomial a.1 (decodeCode a.2)) = 0
+
+theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable := by
+  sorry
+
+end ZInQ.Hilbert10
+```
+
+Every list of terms has a number, and every integer polynomial in $n$ variables is named by some pair $(n, k)$, so `RatCodeSolvable` is rational solvability of all integer polynomials; `ComputablePred` is Mathlib's notion of a decidable predicate.
+
+The Mazur challenge (comparator/Mazur.lean):
+
+```lean
+namespace ZInQ.Mazur
+
+def rationalPoints {n : ℕ} (S : Finset (MvPolynomial (Fin n) ℚ)) : Set (Fin n → ℝ) :=
+  {x | ∃ y : Fin n → ℚ, (∀ p ∈ S, MvPolynomial.eval y p = 0) ∧ ∀ i, (y i : ℝ) = x i}
+
+def MazurConjecture : Prop :=
+  ∀ (n : ℕ) (S : Finset (MvPolynomial (Fin n) ℚ)),
+    Finite (ConnectedComponents (closure (rationalPoints S)))
+
+theorem conjecture_false : ¬ MazurConjecture := by
+  sorry
+
+end ZInQ.Mazur
+```
+
+The bounded statement (comparator/challenge.lean) asks for one polynomial over ℤ in at most `maxVariables` variables, with degree and coefficients bounded, whose rational zeros project onto ℤ:
+
+```lean
+def BoundedHeadline (maxVariables maxDegree maxAbsCoefficient : ℕ) : Prop :=
+  ∃ n : ℕ, n + 1 ≤ maxVariables ∧ ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
+    P.totalDegree ≤ maxDegree ∧
+    (∀ a : Fin (n + 1) →₀ ℕ, (P.coeff a).natAbs ≤ maxAbsCoefficient) ∧
+    ∀ q : ℚ,
+      (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔
+        ∃ z : ℤ, (z : ℚ) = q
+
+-- in ZInQ.Bounds
+def maxVariables : ℕ := 292890231498
+noncomputable def maxDegree : ℕ := referenceDegree 41600000
+noncomputable def maxAbsCoefficient : ℕ := referenceCoefficient 41600000
+```
+
+with `referenceDegree j = (2 ^ (2 ^ (3 * 2 ^ j))) ^ 65536` and `referenceCoefficient j = 2 ^ referenceDegree j`.
+
+## The solution's top level
+
+From comparator/solution.lean, which does not import the challenges (the modules of src/ repeat their definitions with the same text, which a script checks):
+
+```lean
+namespace ZInQ.Mazur
+theorem conjecture_false : ¬ MazurConjecture :=
+  conjecture_false_of_headline ZInQ.Bridge.headline
+end ZInQ.Mazur
+
+namespace ZInQ.Hilbert10
+/-- A negative answer to Hilbert's tenth problem over `ℤ` gives one over `ℚ`. -/
+theorem rationals_of_integers : Hilbert10Z → Hilbert10Q :=
+  rationals_of_integers_of_headline ZInQ.Bridge.headline
+
+theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable :=
+  rationals_of_integers integers_undecidable
+end ZInQ.Hilbert10
+```
+
+and the bounded theorem applies the construction at the threshold fixed by OpenAI's effective abc cutoff:
+
+```lean
+theorem headline_at {t : ℕ} (ht : 2 ^ 2 ^ 4624 ≤ t)
+    (hK : OAI.NumberTheory.ABC.Effective.cutoff (1 / 11) = 3 ^ t) :
+    BoundedHeadline 292890231498 (t ^ 65536) (2 ^ (t ^ 65536))
+```
+
+The Mazur corollary (src/Corollaries/Mazur.lean) is the classical argument: the first coordinate of a rational zero is an integer, the set of points with integer first coordinate is closed in $\mathbb{R}^{n+1}$ (via Mathlib's `Int.isClosedEmbedding_coe_real`), so the first coordinate is a continuous map from the closure to the discrete space ℤ; it factors through `ConnectedComponents` and is onto ℤ, so the components cannot be finite.
+
+## What the project checked
+
+Per scripts/lean/results.txt (2026-12-23): a fresh build of the 1,434 modules with no network and no `sorry`; the challenges compiled apart; con-leche in verified mode on the solution and with `--compare` against each challenge, all accepted; standard axioms only; the six negative controls rejected; the declaration graph of the bounded theorem re-extracted and matched against recorded digests. The export comparison was not run, and nobody outside the project has replayed the build.
+
+In the map below, gray nodes are in Mathlib, blue ones are definitions of the challenge files, green ones are theorems (including the two openai/math results the proof uses), the star is the Hilbert 10 challenge, and pink marks what Lean does not cover or what is still missing. Click a node to see its explanation.
+
+<LeanGraph client:visible data={graph} />
+
+</Level>
+
+</Levels>

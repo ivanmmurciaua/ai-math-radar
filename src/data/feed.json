@@ -1495,6 +1495,20 @@
     "addedBy": "claude"
   },
   {
+    "id": "56d911cfe68d",
+    "date": "2026-12-22",
+    "problems": [
+      "hilbert10-q"
+    ],
+    "source": "github",
+    "url": "https://github.com/elliotglazer/diophantine-z-q",
+    "title": "Z is Diophantine in Q, with a Lean proof (Glazer, Brox and contributors)",
+    "summary": "The Z-in-Q Diophantine Project releases Version 23: an explicit 138-variable quartic defining Z in Q (manuscript) and a Lean proof, with comparator challenges, that Hilbert's tenth problem over Q has a negative answer and Mazur's conjecture is false; it uses OpenAI's effective abc and BSD results. The project's own check passes; no independent replay yet.",
+    "signal": "formalization",
+    "riskDelta": 0,
+    "addedBy": "claude"
+  },
+  {
     "id": "86fafa981339",
     "date": "2026-12-21",
     "problems": [
@@ -9181,6 +9195,20 @@
     "addedBy": "claude"
   },
   {
+    "id": "060538fc6421",
+    "date": "2026-11-12",
+    "problems": [
+      "hilbert10-q"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.16130",
+    "title": "Bhargava and Burungale: a Diophantine definition of Z in Q",
+    "summary": "Manjul Bhargava and Ashay Burungale claim that Z is Diophantine in Q, by a polynomial of degree at most four, building a Diophantine model of Z on an elliptic curve; inspired by OpenAI's approach but not relying on its 2-converse results. A human-written route to the same theorem; manuscript, abstract read.",
+    "signal": "breakthrough",
+    "riskDelta": 0,
+    "addedBy": "claude"
+  },
+  {
     "id": "45f9e68b5547",
     "date": "2026-11-11",
     "problems": [],
@@ -9464,6 +9492,20 @@
     "title": "New repository google-research/dream-rsi: The code for DREAM-RSI: Recursive Self-Improvement Through Evolving Worlds (ICLR2027).",
     "summary": "Created 2026-10-06, main language Python. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
     "signal": "noise",
+    "addedBy": "claude"
+  },
+  {
+    "id": "511ab46f2f52",
+    "date": "2026-10-06",
+    "problems": [
+      "hilbert10-q"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-4",
+    "title": "OpenAI's family 4: Hilbert's tenth problem over Q has a negative answer",
+    "summary": "A 62-page OpenAI manuscript (2026-10-06) claims there is no algorithm deciding whether a polynomial equation has a rational solution, by a reduction through finite tests, with no Diophantine definition of Z and no Lean. Missed by the tracker; found while writing the Hilbert 10 over Q page.",
+    "signal": "breakthrough",
+    "riskDelta": 0,
     "addedBy": "claude"
   },
   {
