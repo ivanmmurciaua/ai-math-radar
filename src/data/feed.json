@@ -1,5 +1,295 @@
 [
   {
+    "id": "e79af1451caf",
+    "date": "2026-12-24",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38008",
+    "title": "$p$-adic Hodge-theoretic multiple zeta values",
+    "summary": "Fix an odd prime $p$. We construct $p$-adic Hodge-theoretic analogs of multiple zeta values in Fontaine's $p$-adic period ring $\\mathbb{B}_{\\mathrm{cris}}^+$. These values reduce to Furusho's values under a canonical projection, and their Galois and Frobenius actions can be described in terms of the values of Wojtkowiak and Deligne, respectively. We further prove that the $p$-adic Hodge-theoretic…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dccbee48c7e3",
+    "date": "2026-12-24",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38018",
+    "title": "Reusable-Input Two-Round MPC with Input-Succinct Communication from LWE",
+    "summary": "We study reusable simultaneous-message and succinct secure computation (reusable SMS) in the multiparty setting, where one server holds a long input and each of $n$ clients holds a short input. The parties encode their inputs once and then evaluate many polynomial-size computations over the same inputs, with input communication essentially independent of the server's input length. We make two…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a78c514982c2",
+    "date": "2026-12-24",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38035",
+    "title": "Strictly convex counterexamples to the Schiffer and Berenstein conjectures in every dimension",
+    "summary": "We disprove the Schiffer, Pompeiu and Berenstein conjectures in every dimension $n\\ge2$. For each $n$ we construct a bounded strictly convex domain in $\\mathbb{R}^n$ with real-analytic boundary, which is not a ball and admits a nonconstant Neumann eigenfunction that is constant on the boundary. A separate construction gives a domain with the same geometric properties admitting a sign-changing…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6ef5969bef1e",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38104",
+    "title": "Infinitely many Williams numbers",
+    "summary": "We prove that for some absolute $c>0$ and every sufficiently large $T$, at least $T^c$ squarefree composites $n\\le T$ have an odd number of prime factors and satisfy $p^2-1\\mid n-p$ for every prime $p\\mid n$. In particular $p-1\\mid n-1$ and $p+1\\mid n+1$ simultaneously. This answers a question of H.~C. Williams and gives infinitely many Carmichael numbers of order two. We can require all these…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4b246af490a1",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38129",
+    "title": "Large values of Rankin-Selberg $L$-functions on the critical line",
+    "summary": "We establish an unconditional large value of Rankin-Selberg $L$-function associated with a fixed Hecke-Maass cusp form for $\\mathrm{SL}_2(\\mathbb{Z})$ on the critical line. The bound is on the same exponential scale as that of de la Bret\\`eche and Tenenbaum for the Riemann zeta function, with an explicit leading constant. As a consequence, we obtain a dichotomy between large values of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "557e74e6e941",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38276",
+    "title": "The ratios conjecture for the Riemann zeta function",
+    "summary": "Assuming the Riemann hypothesis, we verify the leading asymptotic of the ratios conjecture for the moment of two over two factors of the Riemann zeta function, provided that the shifts in denominator are real and sufficiently large. This follows the work of Bui, Florea, and Keating on the analogous problem over function fields, as well as that of Bui, Florea, and Heycock on the negative moments…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c85f11cb474d",
+    "date": "2026-12-24",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38433",
+    "title": "Modeling, analysis, and simulation of indoor radon transport under different ventilation strategies",
+    "summary": "We develop and analyze a mathematical framework for modeling indoor radon transport under different ventilation strategies, including passive ventilation through do-nothing boundary conditions, and investigate its behavior numerically. Indoor airflow is described by the stationary incompressible Navier-Stokes equations, coupled with an advection-diffusion-reaction equation for radon transport.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8b0f79a3d350",
+    "date": "2026-12-24",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38802",
+    "title": "Digital Adiabatic Doping of the Fermi-Hubbard Model",
+    "summary": "Preparing low-entropy states of the doped Fermi-Hubbard model remains a longstanding challenge, hindering access to the competing orders relevant to high-$T_c$ cuprates. Digital quantum simulation offers a programmable and potentially fault-tolerant path into this low-energy regime. Here, using the Derby-Klassen compact encoding, we develop a digital adiabatic protocol for doping a half-filled…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5d8d731daeb5",
+    "date": "2026-12-24",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38921",
+    "title": "Fluid-Structure interaction for a fully deformable Viscoelastic Shell: Well-posedness in critical Besov spaces",
+    "summary": "We develop a functional framework in $L^p$-based (Besov) spaces for the interaction between a three-dimensional incompressible viscous fluid and a viscoelastic shell forming the entire boundary of the fluid domain. The system couples the Navier-Stokes equations in a moving domain with a structurally damped fourth-order shell equation driven by the normal fluid traction. We establish resolvent…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "959a18b97477",
+    "date": "2026-12-24",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38961",
+    "title": "All-Pairs LCA in DAGs in Matrix Multiplication Time",
+    "summary": "A lowest common ancestor (LCA) of two vertices $u$ and $v$ of a directed acyclic graph (DAG) is a common ancestor of $u$ and $v$ that reaches no other common ancestor of $u$ and $v$. In the All-Pairs LCA problem, one is given an $n$-vertex DAG and must find an LCA of every pair of vertices, or report that the pair has no common ancestor. The All-Pairs LCA problem has been studied for over two…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a99540ae8393",
+    "date": "2026-12-24",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38985",
+    "title": "Global regularity for 3D compressible Navier-Stokes equations with arbitrarily large radial data: removing the upper bound on the BD viscosity exponent",
+    "summary": "We completely resolve the problem of global existence of strong solutions with arbitrarily large radially symmetric initial data for the three-dimensional compressible Navier-Stokes equations with power-law viscosity coefficients satisfying the Bresch-Desjardins (BD) entropy relation throughout the entire physically admissible range of viscosity exponents. More precisely, for viscosity…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5fb675c5bf14",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann",
+      "bsd",
+      "beal"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39031",
+    "title": "The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\\\"oge and OpenAI",
+    "summary": "The recently announced proofs of the extended Riemann hypothesis by Alp\\\"oge and collaborators and by OpenAI measure placed tensors by geometric functionals and need one arithmetic estimate for one such functional. We study what the geometric axioms give, how the two theories are connected, and what OpenAI's proofs of several conjectures have in common. Without the sum law, the axioms imply the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c65f5773ff7a",
+    "date": "2026-12-24",
+    "problems": [
+      "vp-vnp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39306",
+    "title": "Border determinantal complexity of the three by three permanent",
+    "summary": "We give a candidate proof that the border determinantal complexity of the three by three permanent over the complex numbers is seven. The key assertion is that no six by six pencil of linear forms in the nine entries and a padding variable $t$ can have $t^3$ times the permanent as its first nonzero determinant coefficient, up to a scalar, at any finite order. An inverse column defines…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0b57ce82174b",
+    "date": "2026-12-24",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39425",
+    "title": "$(\\frac32-\\varepsilon)$-Approximate Poly Scheduling is NP-Hard",
+    "summary": "In this note, we show that Polyamorous Scheduling does not admit a polynomial-time $(\\frac32-\\varepsilon)$-approximation for any $\\varepsilon > 0$ unless P = NP even when restricted to bipartite graphs.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "71f17b98bf33",
+    "date": "2026-12-24",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39467",
+    "title": "The Lorentzian Hodge Conjecture",
+    "summary": "We introduce Lorentzian currents and prove that the Hodge Conjecture holds precisely when every Lorentzian current of rational class is a weak limit of rational algebraic cycles in that class. The proof combines Demailly's equivalent version of the Hodge Conjecture for currents with uniform stability of the mixed Hodge-Riemann relations near powers of K\\\"ahler forms.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ab6f60242715",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39589",
+    "title": "Champions of the Riemann zeta function",
+    "summary": "A zeta champion is a local maximum $t>0$ of $|\\zeta(1/2+it)|$ at which the value exceeds every earlier value. Assuming the Riemann Hypothesis, we compute the complete list of zeta champions with $t<2^{59}\\approx 5.76\\cdot 10^{17}$. There are 237 of them, the largest being $|\\zeta(1/2+it)|=1423.4498\\ldots$ at $t\\approx 3.78\\cdot 10^{17}$. We compare the size and the number of the champions with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8b71ed24a021",
+    "date": "2026-12-24",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39746",
+    "title": "An asymptotically tight bound on the defect in the list version of Hadwiger's conjecture",
+    "summary": "A coloring has defect at most $d$ if each vertex has at most $d$ neighbors of its own color. For an integer $t\\ge2$, let $\\lambda(t)$ be the least integer $d$ such that every $K_{t+1}$-minor-free graph has a $t$-coloring of defect at most $d$. Define $\\lambda_\\ell(t)$ analogously, requiring each vertex to receive a color from an arbitrary list of $t$ colors assigned to it. Clearly,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8aa64ed97e1b",
+    "date": "2026-12-24",
+    "problems": [
+      "hodge"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.39762",
+    "title": "The order of the top Hodge class on $\\mathscr A_g$ and $\\mathscr M_g$",
+    "summary": "For $g\\geq2$, we show that pullback along the Torelli morphism $\\tau_g:\\mathscr M_g\\rightarrow\\mathscr A_g$ in characteristic 0 halves the order of every positive power of the top Hodge class $\\lambda_g$. More precisely, for $i\\geq 1$ let $n_i$ be the greatest common divisor of $p^{2i}-1$ over all primes $p>2i+1$. We prove that for every $m\\geq 1$, $\\lambda_g^m$ has order $n_g$ on $\\mathscr A_g$…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e98ff9959502",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38135",
+    "title": "Massively Collaborative Mathematics in the AI Era: Open Communities as a Path to the Frontier",
+    "summary": "AI now writes formal proofs, and laboratories and single experts have proved major theorems with it. What can people prove together with AI? Our Goldbach is an open community in which anyone can take part with an AI system of their own, a proof checker alone decides which proofs to accept, and a public library lets others build on them. In its first 27 days more than 1,200 accounts took part. Our…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7ad9b4beabbe",
+    "date": "2026-12-24",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/1607.07643",
+    "title": "Global well-posedness of the two-dimensional Navier-Stokes-Maxwell system in the energy space",
+    "summary": "For the incompressible Navier--Stokes--Maxwell system, the energy inequality alone gives insufficient compactness to identify the Lorentz force in a weak limit. We prove global well-posedness on $\\R^2$ for arbitrary finite-energy data, with three-component fields and Ohm's law $\\vect{j}=\\vect{E}+\\vect{u}\\times\\vect{B}$. The unique energy solution satisfies the Leray--Hopf conditions and the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3252399c9d33",
+    "date": "2026-12-24",
+    "problems": [
+      "riemann",
+      "twin-primes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.37453",
+    "title": "Beurling's Uniqueness Conjecture: When It Fails and When It Holds",
+    "summary": "Beurling conjectured that one can recognize the ordinary primes by counting their products up to $x$ with an error of $o(\\log x)$. We disprove this conjecture. We construct a system $\\mathcal{P}^*$ of generalized primes by deleting $2$ from the ordinary primes and replacing a sparse sequence of odd primes by their square roots. Each of the associated generalized integers has a unique…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "52d4edf421b0",
+    "date": "2026-12-24",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2301.11761",
+    "title": "Real-weighted general factors on subcubic graphs",
+    "summary": "General factors generalize the concept of graph matchings and have been extensively studied in combinatorial optimization. Given a graph $G$ where each vertex $v$ is assigned a set $\\pi(v)$ of feasible degrees (called a degree constraint), the general factor problem seeks a (spanning) subgraph $F$ of $G$ such that $deg_F(v) \\in \\pi(v)$ for all $v$ of $G$. When all degree constraints are symmetric…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "a7183f9ed0d6",
     "date": "2026-12-23",
     "problems": [
@@ -367,6 +657,45 @@
     "summary": "\"2, leaning on OpenAI's unrefereed omega = 9/4 (eth); 000187 a worst-to-average reduction for 3SUM (eth). Not watched but notable: 000193 an explicit non-sofic hyperbolic group (bears on the \"More problems on the watch list\" decision), 000178 graph isomorphism in n^O(log n) (still quasipolynomial), 000140 a T^5 Aaronson–Ambainis bound (the conjecture was already proved, arXiv 2611.09773).\" — Reviewed by two Claude subagents on 2026-12-23 (READMEs and Lean read; Lean grepped, 0 sorry or axiom; nothing compiled or replayed): Anthropic's 222 rough research notes, public since about 2026-12-22, CC0/MIT, not peer reviewed. No note claims an attack on a deployed or standardized scheme; no gauge moves. Page edits filed in this PR (P vs NP notes 000139 and 000163, LP notes 000168 and 000219, smooth 4D note 000142). Context only: 000138 refutes the pseudorandom-codes and permuted-puzzles conjectures and distinguishes noisy scrambled AG-code keys, explicitly not Classic McEliece (code-based); 000011 reviews the Bitcoin P-521 plus SHRINCS upgrade proposal behind libp521 and secp521r1 (ecdlp); 000094 and 000095 prove idealized quantum security for the sponge and quantum collision memory bounds (sha-3, sha-256); 000183 says the 6-clique hypothesis fails if omega",
     "signal": "discussion",
     "addedBy": "user"
+  },
+  {
+    "id": "020d991596f9",
+    "date": "2026-12-23",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3559",
+    "title": "One-Wayness of the Sponge in the Quantum Advice Model",
+    "summary": "The sponge construction underlies SHA-3 and SHAKE. Its long-term reuse allows adversaries to preprocess the public permutation before a target is known. We study the one-wayness of the sponge when an unbounded preprocessing stage produces an arbitrary $S$-qubit advice state and the online stage uses at most $T$ quantum queries to the permutation and its inverse. The challenge is the image of a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "73419fdb67eb",
+    "date": "2026-12-23",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3556",
+    "title": "RaCSS: A Rank-CVE Signature Scheme",
+    "summary": "The rank metric represents a promising foundation for post-quantum cryptography, presenting smaller public keys than the Hamming metric at comparable signature sizes. We revisit the rank-metric analogue of the CVE (Cayrel-V\\'eron-El Yousfi Alaoui) identification scheme and adapt it into a competitive signature scheme, RaCSS. Starting from a $5$-pass zero-knowledge identification protocol whose…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2922de29fcec",
+    "date": "2026-12-23",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3555",
+    "title": "Succinct and Adaptive Attribute-Based Encryption for Circuits from Learning with Errors and Witness Encryption",
+    "summary": "Attribute-based encryption (ABE) is one of the central notions that emerged in cryptography in the last 20 years. Two challenging properties to achieve simultaneously in ABE for circuits are adaptive security and succinctness, where the lengths of ciphertexts and decryption keys are independent of the attribute length and policy size. Previously, achieving both properties for general circuits…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "7cde24ccb82c",
