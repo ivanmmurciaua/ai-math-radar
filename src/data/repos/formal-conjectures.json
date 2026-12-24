@@ -1,7 +1,7 @@
 {
   "repo": "google-deepmind/formal-conjectures",
   "sha": "5f2098d5aa4410777edbbc2d49b5b8671eec7835",
-  "fetchedAt": "2026-12-24T08:24:45.634Z",
+  "fetchedAt": "2026-12-24T14:03:32.552Z",
   "license": "Apache-2.0",
   "problems": {
     "riemann": [

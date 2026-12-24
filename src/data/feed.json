@@ -292,6 +292,33 @@
     "addedBy": "claude"
   },
   {
+    "id": "f4a04a5f62e9",
+    "date": "2026-12-24",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "inbox",
+    "url": "https://zfnd.org/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/",
+    "title": "Just a moment...",
+    "summary": "From Grok's X scan (post not checked, per Grok; the page sits behind a browser challenge and was not read): the Zcash Foundation reportedly urges holders of ZEC in FROST multisig wallets to move funds and developers to stop new FROST deployments, because the first planned post-quantum upgrade is not expected to support spending from those keys, citing the NSA advisory. A migration notice, not a break; context for elliptic-curve migration.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "842787fe9376",
+    "date": "2026-12-24",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "x",
+    "url": "https://x.com/zksync/status/2135730612216434953",
+    "title": "Post on X by @zksync",
+    "summary": "From Grok's X scan (post not checked, per Grok): ZKsync says hash-based post-quantum proofs are live on mainnet for ZKsync Era and Prividium, alongside the existing system, brought forward after the Ethereum Foundation's BN254 warning. Context for the BN254 variant (migration away from it); no gauge move.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "a7183f9ed0d6",
     "date": "2026-12-23",
     "problems": [
