@@ -1,5 +1,227 @@
 [
   {
+    "id": "9177397fd6b5",
+    "date": "2026-12-25",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40065",
+    "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+    "summary": "The OpenID Foundation (OIDF) and its Connect Working Group began active work on post-quantum (PQ) migration in 2026, following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC 10024). Most of the debate concerns interoperability and crypto agility; quantitative data on the cost of migration remains scarce. We measure that cost at three layers: JWS…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "49fc06d403b5",
+    "date": "2026-12-25",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40211",
+    "title": "On the coarse Hadwiger conjecture and Scott's conjecture",
+    "summary": "We present proofs, found by GPT-6.3 Astra, of the following two results. 1. For every graph $H$, there is a constant $c_H$ such that for every $d$, the class of graphs that exclude $H$ as a $d$-fat minor has Assouad-Nagata dimension at most $c_H$. This proves the non-uniform version of the coarse Hadwiger conjecture. Our follow-up paper will present the proof of the absolute bound of $2$ using a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "eba88428e9d9",
+    "date": "2026-12-25",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40263",
+    "title": "Don't Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography",
+    "summary": "Fault-tolerant quantum computers running Shor's algorithm threaten widely deployed RSA and elliptic-curve cryptography. Migrating affected software to post-quantum cryptography requires identifying which source occurrences need modification and which can be dismissed. We propose SOVA-Q, a neuro-symbolic triage method that separates semantic review from dismissal authority: heuristics and large…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "71ad35a7968d",
+    "date": "2026-12-25",
+    "problems": [
+      "factoring-rsa",
+      "chacha20"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40402",
+    "title": "TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report",
+    "summary": "Ransomware and credential-stealing malware leave their most useful evidence in RAM: injected code, the ciphers they load, live keys and session tokens. Existing tools each answer one part of the question, and large language models (LLMs) that could write the incident report are both prone to unsupported claims and exposed to prompt injection through the evidence itself. We present TriageGuard, a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "810ff75f5692",
+    "date": "2026-12-25",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40447",
+    "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
+    "summary": "Quantum computers can predict the behavior of nature in regimes where classical simulation appears intractable. The challenge is to verify the underlying computation using a classical proof supplied by the quantum computer itself. Mahadev (SIAM J. Comput. 2022) established that a classical verifier can verify any BQP computation by exchanging four classical messages with a single quantum prover.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9923ec9d2b48",
+    "date": "2026-12-25",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40845",
+    "title": "Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy",
+    "summary": "In the Stable Roommates problem, every agent ranks a subset of the other agents, and a matching is stable if no two agents prefer each other to their assigned partners. We study the problem of deciding whether an instance admits $c$ stable matchings that are pairwise edge-disjoint, that is, no two agents are partners in more than one of them. For the bipartite version, Stable Marriage, Ganesh et…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "75130a858bd6",
+    "date": "2026-12-25",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.40865",
+    "title": "Orbital Stability and an Explicit Asymptotic Shift Formula for Isentropic Navier-Stokes Shocks of Arbitrary Strength under Large Perturbations",
+    "summary": "We study the stability and long-time position of viscous shocks of arbitrary strength for the one-dimensional isentropic Navier-Stokes equations. We prove global orbital stability for $H^1$ perturbations with sufficiently small relative mechanical energy modulo translations. The initial specific volume is bounded above and away from zero. Once the shock and the upper bound are fixed, the energy…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bd19dabfe3ba",
+    "date": "2026-12-25",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41129",
+    "title": "Large-Time Behavior and Incompressible Limit of Global Strong Solutions to the Two-Dimensional Full Compressible Navier-Stokes Equations with Large Bulk Viscosity and Far-Field Vacuum",
+    "summary": "We consider the Cauchy problem for the two-dimensional full compressible Navier-Stokes equations with vacuum far-field density. For arbitrarily large initial data, we establish the global existence, uniqueness, and large-time behavior of strong solutions, provided that the bulk viscosity coefficient is sufficiently large. With the shear viscosity and the initial data fixed, we prove that, as the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b686ea6dfddd",
+    "date": "2026-12-25",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41296",
+    "title": "There is silence in the primes",
+    "summary": "We propose a quantum-measurement approach to the zeros of the Riemann zeta function and Dirichlet $L$ functions, in which arithmetic information is encoded in the detector rather than in the Hamiltonian. The universal reference dynamics is generated by the Berry--Keating dilation Hamiltonian, while normalizable arithmetic detectors exhibit dark spectral points that coincide exactly with the zeros…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "921375060db4",
+    "date": "2026-12-25",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41354",
+    "title": "Criteria for the quasi-Riemann hypothesis for automorphic $L$-functions",
+    "summary": "We study the quasi-Riemann hypothesis (QRH), a zero-free half-plane $\\operatorname{Re}s>\\Theta$ with some $\\Theta<1$, for automorphic $L$-functions $L(s,\\pi)$ of degree $\\ge2$. Our main result is a matrix-valued criterion for QRH based on Rankin--Selberg theory. For pairwise non-isomorphic cuspidal $\\pi_1,\\dots,\\pi_m$, the coefficients of the $L(s,\\pi_i\\times\\tilde\\pi_j)$ at each unramified prime…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "73fdeefdf917",
+    "date": "2026-12-25",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41357",
+    "title": "The self-consistent rho: vector meson scattering at large $N$",
+    "summary": "We extend the bootstrap program for large $N$ QCD to the scattering of rho mesons, particles of spin one and the lightest mesons above the Goldstone-boson pions. In contrast with pion scattering, mesons of all quantum numbers appear as intermediate states. Moreover, the exchanges of the rho and of the pion violate, by themselves, the Regge behavior required of the full amplitude, which forces…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ce5ebdbe5b12",
+    "date": "2026-12-25",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41302",
+    "title": "Asymptotics of Norms of Random Rectangular Matrices",
+    "summary": "Let $A$ be an $m\\times n$ random matrix with i.i.d.\\ centered entries, and suppose that $m/n\\to\\gamma\\in(0,\\infty)$. We study the expected operator norm of $A$ from $\\ell_r^n$ to $\\ell_{s_*}^m$, where $s_*$ is the H\\\"older conjugate of $s$. For Gaussian entries, we determine the exact leading constant for every $1<r,s\\leq\\infty$ and every $\\gamma\\in(0,\\infty)$. When $1<\\min(r,s)<2$, we obtain a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "70e9d4d21a50",
+    "date": "2026-12-25",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41445",
+    "title": "Theory and applications of Hardy-space resultants",
+    "summary": "We extend the polynomial resultant to pairs of functions in the Hardy space of the disk. We show how to read the locations and multiplicities of common zeros from finite matrices of Taylor coefficients and determine which classical laws carry over. We apply the theory in six fields, from stability theory to control, and characterize the singular values attainable in a rational control problem. We…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1b2b684d522a",
+    "date": "2026-12-25",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2404.05081",
+    "title": "Ratios conjecture of quadratic Hecke $L$-functions of prime-related moduli",
+    "summary": "Using the method of multiple Dirichlet series, we develop L-functions ratios conjecture with one shift in both the numerator and denominator in certain ranges for quadratic families of Dirichlet and Hecke L-functions of primerelated moduli of imaginary quadratic number fields of class number one under the generalized Riemann hypothesis. As corollaries, we evaluate asymptotically the first moment…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c1fbff222d13",
+    "date": "2026-12-25",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2404.16199",
+    "title": "Creative telescoping and generating functions of multiple zeta values",
+    "summary": "We give a uniform technique to obtain many special value identities of multiple zeta values, as long as the repeating blocks have length $1$, where the generating functions can be written as hypergeometric series. Creative telescoping gives recurrences in the generating variables, and analytic conditions determine the periodic functions that arise in their solutions. We recover several known…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a40e6527fba0",
+    "date": "2026-12-25",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2511.00063",
+    "title": "The local existence and uniqueness of strong solutions for Cauchy problem of three-dimensional inhomogeneous incompressible Navier-Stokes-Vlasov equations",
+    "summary": "In this paper, we study the local existence and uniqueness of strong solutions for Cauchy problem of three-dimensional inhomogeneous incompressible Navier-Stokes-Vlasov equations, which are influenced by Young-Pil Choi, Bongsuk Kwon [London Mathematical Society 28 (2015), pp. 3309-3336]\\cite{12L}. As for the global well-posedness of the solution of the inhomogeneous incompressible…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f8e0c69ba9b8",
+    "date": "2026-12-25",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.07980",
+    "title": "Solving Linear Programs in the Matrix Multiplication Time",
+    "summary": "We give a randomized algorithm for feasible bounded-box linear programs with $n$ variables and $d\\le n$ linearly independent equality constraints. For additive accuracy $\\epsilon$, its expected running time is $( \\sqrt{\\mathrm{nnz}(A)nd} + d^\\omega) \\mathrm{poly}\\log(1/\\epsilon)$, where $\\omega=9/4$ is the matrix multiplication exponent. This answers the matrix-multiplication-time open question…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "e79af1451caf",
     "date": "2026-12-24",
     "problems": [
@@ -740,6 +962,58 @@
     "signal": "progress",
     "riskDelta": 0,
     "addedBy": "claude"
+  },
+  {
+    "id": "c758764749d3",
+    "date": "2026-12-23",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3587",
+    "title": "Implications of Anthropic's Quantum Advances to Noncyclotomic Binomial Field Lattices",
+    "summary": "We compare Anthropic's quantum lattice techniques for power-of-two cyclotomic Ring-LWE and for a previously proposed twist Order-LWE construction in the same-degree noncyclotomic binomial field ${\\mathbf K}_d={\\mathbb Q}[X]/(X^d+234)$, with $d$ a power of two and polynomial order $R={\\mathbb Z}[\\alpha]$, where $\\alpha^d=-234$. For Anthropic's module-lattice decoder, cyclotomic scalar isometries…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8518f0e71694",
+    "date": "2026-12-23",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3574",
+    "title": "Attaching Edges In The Supersingular Isogeny Spine",
+    "summary": "The spine of the supersingular $\\ell$-isogeny graph in characteristic $p$ is the subgraph on the $j$-invariants in $\\mathbb{F}_p$. Besides the edges coming from $\\mathbb{F}_p$-rational isogenies it contains new edges, which exist only over $\\mathbb{F}_{p^2}$, and Hedayat, Arpin and Scheidler asked which new edges join different components of the rational part of the spine. We show that new edges…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d16bf0358b8c",
+    "date": "2026-12-23",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3573",
+    "title": "Decomposed SIS and LWE are False for Quasi-Polynomial Moduli",
+    "summary": "Many recent works have shown how to build advanced cryptographic primitives from the decomposed short integer solution (decomposed SIS) and decomposed learning with errors (decomposed LWE) assumptions. In this work, we show that both assumptions are false with a quasi-polynomial modulus. We give an explicit polynomial-time attack that breaks both assumptions and the schemes that rely on them. As…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fc3c34d0d876",
+    "date": "2026-12-23",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3569",
+    "title": "Rep8: Streamlined representation of Curve25519's large prime-order subgroup",
+    "summary": "Groups of order hℓ, where h ∈ {4,8} and ℓ is a large prime, naturally appear in elliptic-curve cryptography using Montgomery curves or (twisted) Edwards curves. For example, the rational points on the widely used Curve25519 elliptic curve are a group of order 8ℓ. This paper revisits the design space of encoding mechanisms for the order-ℓ subgroups of these elliptic-curve groups. In particular,…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "7cde24ccb82c",
