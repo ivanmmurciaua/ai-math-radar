@@ -332,8 +332,8 @@ interface Row {
 }
 const ROWS: Row[] = [
   {
-    id: 'sfs', label: 'Semi-free-start collision (practical)', steps: 42, total: 64, color: AMBER, kind: 'SHA-256, 42 of 64 steps',
-    detail: 'Jeremy Benisek (arXiv:2612.35824, December 2026, manuscript) found a semi-free-start colliding pair for 42-round SHA-256 in minutes on one GPU, after 39 steps by Li, Liu and Wang (2024). Semi-free-start means the attacker may pick the starting chaining value, which a real hash call never allows.',
+    id: 'sfs', label: 'Semi-free-start collision (practical)', steps: 43, total: 64, color: AMBER, kind: 'SHA-256, 43 of 64 steps',
+    detail: 'Zhao, Wang, Hu, Zhang and Wang (ePrint 2026/3415, December 2026, preprint) give a practical semi-free-start collision for 43-step SHA-256, a step past Jeremy Benisek\'s 42-round pair (arXiv:2612.35824) and Li, Liu and Wang\'s 39 steps (2024). Semi-free-start means the attacker may pick the starting chaining value, which a real hash call never allows.',
     cite: 'Li, Liu, Wang, New Records in Collision Attacks on SHA-2, EUROCRYPT 2024 (ePrint 2024/349)', url: 'https://eprint.iacr.org/2024/349',
   },
   {
