@@ -774,5 +774,45 @@
       "vp-vnp": 100,
       "yang-mills": 35
     }
+  },
+  {
+    "date": "2026-12-26",
+    "value": 45,
+    "gauges": {
+      "abc": 90,
+      "aes": 3,
+      "arithmetic-2026": 85,
+      "beal": 90,
+      "bsd": 90,
+      "chacha20": 3,
+      "code-based": 40,
+      "collatz": 8,
+      "ecdlp": 70,
+      "eth": 100,
+      "factoring-rsa": 55,
+      "goldbach": 4,
+      "hadwiger": 100,
+      "hawk": 100,
+      "hilbert10-q": 85,
+      "hodge": 18,
+      "invariant-subspace": 100,
+      "isogenies": 20,
+      "lattices": 30,
+      "linear-programming": 80,
+      "matrix-multiplication": 90,
+      "navier-stokes": 100,
+      "p-vs-np": 10,
+      "pairings": 85,
+      "poincare": 100,
+      "riemann": 100,
+      "schanuel": 90,
+      "sha-256": 5,
+      "sha-3": 3,
+      "smooth-poincare-4d": 95,
+      "twin-primes": 6,
+      "unique-games": 85,
+      "vp-vnp": 100,
+      "yang-mills": 35
+    }
   }
 ]
