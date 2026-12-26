@@ -332,9 +332,9 @@ interface Row {
 }
 const ROWS: Row[] = [
   {
-    id: 'sfs', label: 'Semi-free-start collision (practical)', steps: 43, total: 64, color: AMBER, kind: 'SHA-256, 43 of 64 steps',
-    detail: 'Zhao, Wang, Hu, Zhang and Wang (ePrint 2026/3415, December 2026, preprint) give a practical semi-free-start collision for 43-step SHA-256, a step past Jeremy Benisek\'s 42-round pair (arXiv:2612.35824) and Li, Liu and Wang\'s 39 steps (2024). Semi-free-start means the attacker may pick the starting chaining value, which a real hash call never allows.',
-    cite: 'Li, Liu, Wang, New Records in Collision Attacks on SHA-2, EUROCRYPT 2024 (ePrint 2024/349)', url: 'https://eprint.iacr.org/2024/349',
+    id: 'sfs', label: 'Semi-free-start collision (practical)', steps: 45, total: 64, color: AMBER, kind: 'SHA-256, 45 of 64 steps',
+    detail: 'Yuan, Lu, Liu and Yu (ePrint 2026/3586, December 2026, preliminary version) report a practical semi-free-start collision for 45-step SHA-256, past the 43 steps of Zhao, Wang, Hu, Zhang and Wang (ePrint 2026/3415, the same month) and Li, Liu and Wang\'s 39 steps (2024). Semi-free-start means the attacker may pick the starting chaining value, which a real hash call never allows.',
+    cite: 'Yuan, Lu, Liu, Yu, Practical Semi-Free-Start Collisions on Step-Reduced SHA-2 (ePrint 2026/3586, preliminary version)', url: 'https://eprint.iacr.org/2026/3586',
   },
   {
     id: 'pre', label: 'Preimage attack (not practical)', steps: 42, total: 64, color: BLUE, kind: 'SHA-256, 42 of 64 steps',

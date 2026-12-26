@@ -8,9 +8,10 @@
     "source": "inbox",
     "url": "https://eprint.iacr.org/2026/3415",
     "title": "The First Practical Semi-Free-Start Collision on 43-Step SHA-256",
-    "summary": "Zhao, Wang, Hu, Zhang and Wang: first practical semi-free-start collisions for 40-step and 43-step SHA-256 (received 2026-12-16, revised 2026-12-23; preprint). Missed while the tracker was down; SHA-256 page updated, gauge stays 5.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Zhao, Wang, Hu, Zhang and Wang (ePrint 2026/3415, preprint) give the first practical semi-free-start collisions for 40-step and 43-step SHA-256: the attacker picks the starting state, which a real hash call never allows. Overtaken within a week by a 45-step claim (ePrint 2026/3586). The full 64 steps are untouched.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "d9b9c1be5ee8",
@@ -20,10 +21,10 @@
     ],
     "source": "inbox",
     "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
-    "title": "Making Sense of Anthropic&#39;s Crypto Dump — Symbolic Software",
-    "summary": "Symbolic Software reviews Anthropic's 222 crypto-notes and lists ten applied notes whose Lean results do not give the security the titles suggest (e.g. 000007 ML-DSA reductions slower than attacks, 000003 constant-time code leaking on Apple M2); says some pure-math and complexity notes check out. None of the notes the site cites (000139, 000142, 000163, 000168, 000219) is among the ten.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Making Sense of Anthropic's Crypto Dump — Symbolic Software",
+    "summary": "Symbolic Software, a cryptography consultancy, reviews Anthropic's 222 crypto-notes and argues that several applied notes do not deliver the security their titles suggest, for example quantum ML-DSA reductions that cost more than attacking ML-DSA directly. It says some pure-math and complexity notes check out. A useful critique, not a new result on lattices.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "3396bd3e635f",
@@ -31,10 +32,10 @@
     "problems": [],
     "source": "inbox",
     "url": "https://github.com/agerko1729/smale13",
-    "title": "GitHub - agerko1729/smale13: Planar polynomial limit cycles and Smale&#39;s thirteenth problem. Manuscript and Lean 4 proof.",
-    "summary": "Alex Gerko: manuscript and Lean 4 proof that planar polynomial fields can have superpolynomially many nested limit cycles (d^(c sqrt(log log d))), a negative answer to Smale's 13th problem; a larger export includes real-root counterexamples to a real tau conjecture. The repo says the checks are local, with no journal submission or independent review. Post by Lech Mazur on X not checked, per Grok. Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "GitHub - agerko1729/smale13: Planar polynomial limit cycles and Smale's thirteenth problem. Manuscript and Lean 4 proof.",
+    "summary": "A manuscript and Lean 4 proof in Alex Gerko's repository (the manuscript has no byline) claim that planar polynomial vector fields can have more nested limit cycles than any fixed power of the degree, a negative answer to the uniform bound asked for in Smale's 13th problem. The repository says the checks are local and claims no independent review. Not on the watch list.",
+    "signal": "formalization",
+    "addedBy": "claude"
   },
   {
     "id": "3307aadad89b",
@@ -45,23 +46,23 @@
     "source": "inbox",
     "url": "https://github.com/agerko1729/zilber-pink",
     "title": "GitHub - agerko1729/zilber-pink: Lean proofs of special cases and reductions of Zilber–Pink for integral variations of pure Hodge structure. The general conjecture remains unproved here. Includes a conditional, unrefereed manuscript.",
-    "summary": "Alex Gerko: Lean proofs of special cases and reductions of Zilber-Pink for integral variations of pure Hodge structure; the repo says the general conjecture remains unproved and includes a conditional, unrefereed manuscript.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Lean proofs of special cases and reductions of Zilber–Pink for integral variations of pure Hodge structure. The repository says the general conjecture remains unproved there; its unrefereed manuscript, written with Codex, is conditional and relies on three OpenAI preprints.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "23b3f715453b",
     "date": "2026-12-26",
     "problems": [
-      "pairings",
-      "ecdlp"
+      "pairings"
     ],
     "source": "x",
     "url": "https://x.com/odin_free/status/2136444190103896394",
     "title": "Post on X by @odin_free",
-    "summary": "Odin reports 3.6 bits off BLS12-381 in 3 days on Yukon's CurveSmash, to 87 bits (post not checked, per Grok; the CurveSmash results table renders by JavaScript and was not read). No gauge move.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "A post reports a gain of 3.6 bits on BLS12-381 in Yukon's CurveSmash challenge, down to 87 bits. The post and the results table could not be read, so this is unconfirmed; it would sit close to the roughly 2^85 already on the page from ePrint 2026/3546.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "9177397fd6b5",
@@ -85,9 +86,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.40211",
     "title": "On the coarse Hadwiger conjecture and Scott's conjecture",
-    "summary": "We present proofs, found by GPT-6.3 Astra, of the following two results. 1. For every graph $H$, there is a constant $c_H$ such that for every $d$, the class of graphs that exclude $H$ as a $d$-fat minor has Assouad-Nagata dimension at most $c_H$. This proves the non-uniform version of the coarse Hadwiger conjecture. Our follow-up paper will present the proof of the absolute bound of $2$ using a…",
-    "signal": "discussion",
-    "addedBy": "claude"
+    "summary": "Bartosz Walczak presents proofs, found by GPT-6.3 Astra, of the non-uniform version of the coarse Hadwiger conjecture and of a relaxed form of Scott's conjecture (manuscript). The coarse conjecture is a large-scale relative of Hadwiger's, so this does not change the status of the original, which is disproved.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "eba88428e9d9",
@@ -276,13 +278,14 @@
     "id": "f8e0c69ba9b8",
     "date": "2026-12-25",
     "problems": [
-      "matrix-multiplication"
+      "matrix-multiplication",
+      "linear-programming"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2611.07980",
     "title": "Solving Linear Programs in the Matrix Multiplication Time",
-    "summary": "We give a randomized algorithm for feasible bounded-box linear programs with $n$ variables and $d\\le n$ linearly independent equality constraints. For additive accuracy $\\epsilon$, its expected running time is $( \\sqrt{\\mathrm{nnz}(A)nd} + d^\\omega) \\mathrm{poly}\\log(1/\\epsilon)$, where $\\omega=9/4$ is the matrix multiplication exponent. This answers the matrix-multiplication-time open question…",
-    "signal": "discussion",
+    "summary": "Zhao Song gives a randomized algorithm for bounded linear programs whose running time is governed by matrix multiplication, taking the 2026 claim ω = 9/4 as given (revised 2026-12-24). It uses that value and does not test it, and it is not a strongly polynomial algorithm, so neither page changes.",
+    "signal": "noise",
     "addedBy": "claude"
   },
   {
@@ -585,24 +588,23 @@
     ],
     "source": "inbox",
     "url": "https://zfnd.org/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/",
-    "title": "Just a moment...",
-    "summary": "From Grok's X scan (post not checked, per Grok; the page sits behind a browser challenge and was not read): the Zcash Foundation reportedly urges holders of ZEC in FROST multisig wallets to move funds and developers to stop new FROST deployments, because the first planned post-quantum upgrade is not expected to support spending from those keys, citing the NSA advisory. A migration notice, not a break; context for elliptic-curve migration.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Zcash Foundation on FROST multisig wallets (page not readable)",
+    "summary": "The Zcash Foundation reportedly asks holders to move funds out of FROST multisig wallets because the first planned post-quantum upgrade may not support them. The page refuses automated readers and was not read. A migration notice, not a break.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "842787fe9376",
     "date": "2026-12-24",
     "problems": [
-      "pairings",
-      "ecdlp"
+      "pairings"
     ],
     "source": "x",
     "url": "https://x.com/zksync/status/2135730612216434953",
     "title": "Post on X by @zksync",
-    "summary": "From Grok's X scan (post not checked, per Grok): ZKsync says hash-based post-quantum proofs are live on mainnet for ZKsync Era and Prividium, alongside the existing system, brought forward after the Ethereum Foundation's BN254 warning. Context for the BN254 variant (migration away from it); no gauge move.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "ZKsync reportedly has hash-based post-quantum proofs live on mainnet, brought forward after the Ethereum Foundation's BN254 warning (post not read). Migration news, not cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "208aa60c7ec8",
@@ -613,9 +615,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3618",
     "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
-    "summary": "Practical bootstrapping for fully homomorphic encryption relies on ring or module LWE. Plain LWE, the assumption of FrodoKEM, is the natural fallback should that structure ever be exploited, but it has no practical bootstrapping, and the price of this fallback is unknown. We carry to plain LWE the error refresh recently proposed for FHEW/TFHE: after a modulus switch, the rounded error of a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Chartier and Lemou build a practical noise refresh for fully homomorphic encryption on plain LWE, without the ring structure that faster schemes use. A construction that relies on lattice hardness plus new circular assumptions; it attacks nothing.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b6acbcb03ebc",
@@ -626,9 +628,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3617",
     "title": "Adaptively-Secure Weighted Threshold Encryption",
-    "summary": "Threshold cryptography is a standard paradigm for distributing trust in cryptography. In a weighted threshold encryption scheme, the secret key for a public-key encryption scheme is distributed across a group of users. Each user is additionally associated with a weight. Thereafter, anyone can encrypt a message to the group with a target threshold $t$. Any quorum of users whose total weight is at…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A threshold encryption scheme with weighted users, secure against adaptive corruption, built from witness encryption and the hardness of LWE. It uses the lattice assumption and says nothing new about it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "654d9f4a83ad",
@@ -639,37 +641,63 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3614",
     "title": "A QROM security proof of (a variant of) SQIsign",
-    "summary": "SQIsign is a compact isogeny-based signature scheme and a third-round candidate in NIST's additional-signatures standardization process. Its classical security proof relies on the $2$-soundness of the underlying $\\Sigma$-protocol, and rewinding the adversary to produce a contradiction. However, such rewinding cannot be carried out on quantum adversaries in general, and $2$-soundness does not…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Aardal, Basso, De Feo, Gupte and Patranabis prove a modified version of the SQIsign signature secure against quantum attackers in the quantum random oracle model, under an assumption on the isogeny problem. It strengthens the case for the design but does not change how hard the underlying problem is.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "b92ab89a27c6",
     "date": "2026-12-24",
     "problems": [
-      "ecdlp",
       "pairings"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3611",
     "title": "NADIR: Practical Two-Pairing zk-SNARKs with Proofs of Two $\\mathbb{G}_1$ Elements and One Field Element",
-    "summary": "We present NADIR, a publicly verifiable zk-SNARK for square rank\\mbox{-}1 constraint systems (SR1CS). A proof consists of two $\\mathbb{G}_1$ elements and one field element and requires only two pairings to verify. On BLS12\\mbox{-}381, proofs take 128 bytes, compared with 192 bytes for Groth16, 176 bytes for Polymath, and 160 bytes for PARI. On BN254, NADIR takes 96 bytes and the others take 128…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "NADIR is a pairing-based zk-SNARK with 128-byte proofs on BLS12-381 and 96-byte proofs on BN254, checked with two pairings. It builds on these curves and is not an attack on them.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7a03d63438be",
     "date": "2026-12-24",
     "problems": [
-      "factoring-rsa",
       "isogenies"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3610",
     "title": "Compact SQIsign Verification for Post-Quantum Firmware Updates on Arm Cortex-M33 and Cortex-M4 Microcontrollers",
-    "summary": "Firmware updates in IoT networks are typically authenticated with RSA or ECC signatures, which a sufficiently capable quantum computer running Shor's algorithm can break. We present compact post-quantum digital signature verifier implementations for IoT firmware updates based on SQIsign 3.0 (NIST level I, 83-byte public key, 200-byte signature), allowing low-cost microcontrollers to verify…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Compact SQIsign verifiers for small Arm microcontrollers, using up to 88% less flash than the reference code. An implementation paper; no cryptanalysis.",
+    "signal": "noise",
+    "addedBy": "claude"
+  },
+  {
+    "id": "9544241178be",
+    "date": "2026-12-23",
+    "problems": [
+      "sha-256"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3595",
+    "title": "New Collision Attacks on SHA-512",
+    "summary": "Yuan and Yu give the first practical collisions from the standard starting value for 37-step and 38-step SHA-512 (previously 36), with concrete pairs, and lower the 39-step attack to 2^93 compressions. SHA-512 has 80 steps, so the full function is far from reach.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
+  },
+  {
+    "id": "d7f732a6e676",
+    "date": "2026-12-23",
+    "problems": [
+      "sha-256"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3586",
+    "title": "Practical Semi-Free-Start Collisions on Step-Reduced SHA-2 (Preliminary Version)",
+    "summary": "Yuan, Lu, Liu and Yu report concrete semi-free-start colliding pairs for SHA-256 at 41, 42, 44 and 45 steps and for SHA-512 at 41 to 44 steps, a new high of 45 of 64 steps for SHA-256. Preliminary: algorithms and costs are left to a full version. The attacker picks the starting state, so the real hash is not affected.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "a7183f9ed0d6",
@@ -1103,9 +1131,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3587",
     "title": "Implications of Anthropic's Quantum Advances to Noncyclotomic Binomial Field Lattices",
-    "summary": "We compare Anthropic's quantum lattice techniques for power-of-two cyclotomic Ring-LWE and for a previously proposed twist Order-LWE construction in the same-degree noncyclotomic binomial field ${\\mathbf K}_d={\\mathbb Q}[X]/(X^d+234)$, with $d$ a power of two and polynomial order $R={\\mathbb Z}[\\alpha]$, where $\\alpha^d=-234$. For Anthropic's module-lattice decoder, cyclotomic scalar isometries…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Jutla and Lin show why Anthropic's 2026 quantum lattice techniques do not carry over directly to one non-cyclotomic number field, and note that a different decoding algorithm is not ruled out. Useful context for choosing fields; ML-KEM and ML-DSA are unaffected.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "8518f0e71694",
@@ -1116,9 +1144,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3574",
     "title": "Attaching Edges In The Supersingular Isogeny Spine",
-    "summary": "The spine of the supersingular $\\ell$-isogeny graph in characteristic $p$ is the subgraph on the $j$-invariants in $\\mathbb{F}_p$. Besides the edges coming from $\\mathbb{F}_p$-rational isogenies it contains new edges, which exist only over $\\mathbb{F}_{p^2}$, and Hedayat, Arpin and Scheidler asked which new edges join different components of the rational part of the spine. We show that new edges…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Adam Shokokani describes which extra edges join separate parts of the F_p-subgraph (the \"spine\") of supersingular isogeny graphs, in terms of a class group. Structural mathematics; the abstract claims no attack.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "d16bf0358b8c",
@@ -1129,9 +1157,10 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3573",
     "title": "Decomposed SIS and LWE are False for Quasi-Polynomial Moduli",
-    "summary": "Many recent works have shown how to build advanced cryptographic primitives from the decomposed short integer solution (decomposed SIS) and decomposed learning with errors (decomposed LWE) assumptions. In this work, we show that both assumptions are false with a quasi-polynomial modulus. We give an explicit polynomial-time attack that breaks both assumptions and the schemes that rely on them. As…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hsieh, Srinivasan, Wee and Wu give a polynomial-time attack that breaks the \"decomposed\" variants of SIS and LWE at quasi-polynomial moduli, together with the advanced schemes built on them (preprint). These are newer, stronger assumptions: the abstract claims nothing against standard LWE or SIS, on which ML-KEM and ML-DSA are modelled.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "fc3c34d0d876",
@@ -1142,9 +1171,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3569",
     "title": "Rep8: Streamlined representation of Curve25519's large prime-order subgroup",
-    "summary": "Groups of order hℓ, where h ∈ {4,8} and ℓ is a large prime, naturally appear in elliptic-curve cryptography using Montgomery curves or (twisted) Edwards curves. For example, the rational points on the widely used Curve25519 elliptic curve are a group of order 8ℓ. This paper revisits the design space of encoding mechanisms for the order-ℓ subgroups of these elliptic-curve groups. In particular,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Rep8 is a way to encode points in the prime-order subgroup of Curve25519. An engineering paper on representation, not on the difficulty of the discrete log.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1ec3bbacf67e",
@@ -1155,24 +1184,24 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3599",
     "title": "On the Power of Indistinguishability Obfuscation, One-Way Functions, and Worst-Case Hardness",
-    "summary": "Shmueli and Zhandry (CRYPTO 2025) gave the first construction of one-shot signatures in the standard model from subexponentially secure indistinguishability obfuscation (iO) and one-way functions (OWFs), together with polynomially secure learning with errors (LWE) with a subexponential modulus-to-noise ratio. They left open whether one-shot signatures can be constructed from iO and generic…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "A construction of one-shot quantum signatures that replaces an LWE assumption with a worst-case assumption on sampling claws. It does not study how hard lattice problems are.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "1a6957608d5a",
     "date": "2026-12-23",
     "problems": [
-      "factoring-rsa",
-      "ecdlp",
-      "pairings"
+      "pairings",
+      "ecdlp"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3598",
     "title": "BN254 Below 68 Bits",
-    "summary": "The pairing-friendly elliptic curve BN254 secures much of Ethereum's zero-knowledge and pairing infrastructure, including rollup state-root bridges, Groth16 privacy pools, KZG data-availability layers, and aggregate signatures. Originally designed for 128-bit security, BN254 has seen its classical safety margin steadily eroded by the Tower Number Field Sieve, most recently to roughly 78 bits in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Raullen Chai and Xinxin Fan (ePrint 2026/3598, preprint) lower the one-time precomputation against the pairing curve BN254 to 67.8 bits of elliptic-curve work, using a twelve-fold symmetry of the curve. They estimate $200M to $360M on custom chips to build the table, which would then allow forged proofs within hours to days, and say mainnet contracts remain secure today. Not independently checked, and no full-size run is reported in the abstract.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "7cde24ccb82c",
@@ -2886,13 +2915,16 @@
   {
     "id": "7ce5239169bd",
     "date": "2026-12-18",
-    "problems": [],
+    "problems": [
+      "factoring-rsa"
+    ],
     "source": "google-blog",
     "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
     "title": "Mathematical proof discovery with Gemini",
-    "summary": "Google Research post of 2026-12-18 on proof discovery with Gemini. The page renders by JavaScript and its RSS item has no text, so it was not read; left unrated for a manual read.",
-    "signal": "discussion",
-    "addedBy": "claude"
+    "summary": "Google's Cogentic system (Gemini 4) reports results on several open problems. Two concern factoring: a randomized algorithm proved to run in time L[1/3, 105], matching the number field sieve's exponent without unproven assumptions, and a deterministic subexponential one. The constant is far too large for real keys, the papers were generated without human interaction beyond the prompt, and no independent check was found.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "790401cc8545",
@@ -2932,6 +2964,20 @@
     "summary": "An essay arguing that the 2026 AI-and-Lean results breaking old speed barriers (matrix multiplication and others) are galactic: correct but useless at real sizes. Commentary, no new result.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "fdc1bb0ac636",
+    "date": "2026-12-17",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3425",
+    "title": "Meet-in-the-Middle Preimage and Key-Recovery Attacks on AES",
+    "summary": "Qin and Dong claim single-key key-recovery attacks on 13 of 14 rounds of AES-256 (about 2^250.2 time) and 10 of 12 rounds of AES-192, plus preimage attacks on full-round AES-192 and AES-256 used as a hash function (about 2^120.5, against 2^128 generic). All are far from practical, and encryption with full AES is not broken (preprint).",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "cbf1ea3176dc",
