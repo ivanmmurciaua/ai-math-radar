@@ -23,7 +23,7 @@
     "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
     "title": "Making Sense of Anthropic's Crypto Dump — Symbolic Software",
     "summary": "Symbolic Software, a cryptography consultancy, reviews Anthropic's 222 crypto-notes and argues that several applied notes do not deliver the security their titles suggest, for example quantum ML-DSA reductions that cost more than attacking ML-DSA directly. It says some pure-math and complexity notes check out. A useful critique, not a new result on lattices.",
-    "signal": "noise",
+    "signal": "discussion",
     "addedBy": "claude"
   },
   {
@@ -61,7 +61,7 @@
     "url": "https://x.com/odin_free/status/2136444190103896394",
     "title": "Post on X by @odin_free",
     "summary": "A post reports a gain of 3.6 bits on BLS12-381 in Yukon's CurveSmash challenge, down to 87 bits. The post and the results table could not be read, so this is unconfirmed; it would sit close to the roughly 2^85 already on the page from ePrint 2026/3546.",
-    "signal": "noise",
+    "signal": "discussion",
     "addedBy": "claude"
   },
   {
