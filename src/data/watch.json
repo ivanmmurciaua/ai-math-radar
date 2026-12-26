@@ -334,7 +334,11 @@
       "sha-256 preimage",
       "cryptanalysis of sha-256",
       "sha-2 collision",
-      "reduced-round sha-256"
+      "reduced-round sha-256",
+      "semi-free-start",
+      "step-reduced sha",
+      "collision attacks on sha",
+      "sha-512 collision"
     ],
     "arxiv": "ti:\"SHA-256\" OR ti:SHA256",
     "tier": 1,
@@ -350,7 +354,10 @@
       "aes key recovery",
       "attack on aes",
       "reduced-round aes",
-      "related-key attack on aes"
+      "related-key attack on aes",
+      "attacks on aes",
+      "rounds of aes",
+      "round aes"
     ],
     "arxiv": "ti:AES AND (ti:attack OR ti:cryptanalysis)",
     "tier": 1,
