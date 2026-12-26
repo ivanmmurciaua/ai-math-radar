@@ -118,8 +118,8 @@ watchFor:
     variants: ["P-384 (secp384r1)", "P-521 (secp521r1)"]
     variantTo: {"P-384 (secp384r1)": 75, "P-521 (secp521r1)": 75}
   - inference: "BN254's weakness is real and specific to it."
-    label: "BN254 method published"
-    waitShort: "method published"
+    label: "BN254 method checked"
+    waitShort: "an independent check"
     to: 70
     because:
       - text: "Ethereum Foundation warning, signed by Justin Drake and Antonio Sanso (2026-12-06)"
@@ -137,7 +137,10 @@ watchFor:
       - text: "Tim Ruffing on X: no sign the BN254 break is related to the attack disclosed to the US government; BN254 was broken in public (ePrint 2026/2831, CurveSmash) (2026-12-12)"
         level: C
         url: "https://x.com/real_or_random/status/2131880626420629772"
-    awaiting: "the method published and checked"
+      - text: "Chai and Fan, ePrint 2026/3598: BN254 precomputation at 67.8 bits, about $200M to $360M on custom chips; no practical risk today, they say (2026-12-23; manuscript, unchecked)"
+        level: A
+        url: "https://eprint.iacr.org/2026/3598"
+    awaiting: "the published method (ePrint 2026/3598) checked independently, or a full-size BN254 run"
     then: "BN254 to 100, broken"
     variants: ["BN254 (alt_bn128)"]
     variantTo: {"BN254 (alt_bn128)": 100}
@@ -177,7 +180,7 @@ watchFor:
 variants:
   - name: "BN254 (alt_bn128)"
     usedIn: "zk-SNARKs: Ethereum precompiles, Groth16, Tornado Cash, RAILGUN, Privacy Pools, rollups and bridges"
-    security: "about 100 bits after exTNFS (IETF draft), before 2026"
+    security: "67.8 bits of one-time precomputation (ePrint 2026/3598, manuscript, unchecked); about 100 bits in the IETF draft before 2026"
     status: open
     risk: 85
     note: "Ethereum Foundation (2026-12-06): treat as insecure even against classical attackers. A pairing-friendly curve; the weak side may be its pairing, not plain ECDLP."
