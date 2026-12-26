@@ -1,7 +1,7 @@
 {
   "repo": "google-deepmind/formal-conjectures",
-  "sha": "15bd5c6c7ce128f62e04c2862108ca4358e4c0e3",
-  "fetchedAt": "2026-12-25T14:00:14.137Z",
+  "sha": "685248b9d6c7d694d8f07fa39723ebd7d4c32768",
+  "fetchedAt": "2026-12-26T13:25:07.972Z",
   "license": "Apache-2.0",
   "problems": {
     "riemann": [
@@ -10,21 +10,21 @@
         "status": "solved",
         "proof": "https://github.com/leanprover-community/riemann-hypothesis",
         "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/RiemannHypothesis.lean#L57"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/RiemannHypothesis.lean#L57"
       },
       {
         "theorem": "generalized_riemann_hypothesis",
         "status": "solved",
         "proof": "https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L54",
         "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/RiemannHypothesis.lean#L85"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/RiemannHypothesis.lean#L85"
       },
       {
         "theorem": "extended_riemann_hypothesis",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/RiemannHypothesis.lean#L123"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/RiemannHypothesis.lean#L123"
       }
     ],
     "p-vs-np": [
@@ -33,7 +33,7 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/PvsNP.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/PvsNP.lean#L48"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/PvsNP.lean#L48"
       }
     ],
     "bsd": [
@@ -42,28 +42,28 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/BSD.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/BSD.lean#L157"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/BSD.lean#L157"
       },
       {
         "theorem": "strongBSD",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/BSD.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/BSD.lean#L162"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/BSD.lean#L162"
       },
       {
         "theorem": "weakBSD",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/BSD.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/BSD.lean#L180"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/BSD.lean#L180"
       },
       {
         "theorem": "strongBSD",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/BSD.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/BSD.lean#L185"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/BSD.lean#L185"
       }
     ],
     "navier-stokes": [
@@ -72,28 +72,28 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/NavierStokes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/NavierStokes.lean#L307"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/NavierStokes.lean#L307"
       },
       {
         "theorem": "navier_stokes_existence_and_smoothness_periodic",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/NavierStokes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/NavierStokes.lean#L314"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/NavierStokes.lean#L314"
       },
       {
         "theorem": "navier_stokes_breakdown_R3",
         "status": "solved",
         "proof": "https://github.com/openai/NavierStokesAndEuler/commit/8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538",
         "file": "FormalConjectures/Millennium/NavierStokes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/NavierStokes.lean#L326"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/NavierStokes.lean#L326"
       },
       {
         "theorem": "navier_stokes_breakdown_periodic",
         "status": "solved",
         "proof": "https://github.com/openai/NavierStokesAndEuler/commit/8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538",
         "file": "FormalConjectures/Millennium/NavierStokes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/NavierStokes.lean#L341"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/NavierStokes.lean#L341"
       }
     ],
     "poincare": [
@@ -102,28 +102,28 @@
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L57"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L57"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_known_cases",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L108"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L108"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_dimension_four",
         "status": "solved",
         "proof": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean#L71",
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L119"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L119"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_other_cases",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L126"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L126"
       }
     ],
     "collatz": [
@@ -132,77 +132,77 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L77"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L77"
       },
       {
         "theorem": "collatz_conjecture_of_le_two_pow_71",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L85"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L85"
       },
       {
         "theorem": "two_pow_71_lt_iterate",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L94"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L94"
       },
       {
         "theorem": "exists_pos_hasLogTimeDensity",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000013",
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L128"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L128"
       },
       {
         "theorem": "hasLogTimeDensity_163",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043",
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L138"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L138"
       },
       {
         "theorem": "hasLogTimeDensity_116",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043",
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L149"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L149"
       },
       {
         "theorem": "le_period_collatzShortcut",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L165"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L165"
       },
       {
         "theorem": "diophantine_terminal",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-15-000008",
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L200"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L200"
       },
       {
         "theorem": "not_isMCycle_of_le_91_of_barina",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-15-000008",
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L213"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L213"
       },
       {
         "theorem": "not_isMCycle_101",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L225"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L225"
       },
       {
         "theorem": "no_nontrivial_collatz_cycles",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/CollatzConjecture.lean#L233"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/CollatzConjecture.lean#L233"
       }
     ],
     "goldbach": [
@@ -211,21 +211,21 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/GoldbachConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L39"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L39"
       },
       {
         "theorem": "extended_goldbach",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/GoldbachConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L55"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L55"
       },
       {
         "theorem": "ternaryGoldbach",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/GoldbachConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L76"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L76"
       }
     ],
     "twin-primes": [
@@ -234,21 +234,21 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/TwinPrimes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/TwinPrimes.lean#L36"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/TwinPrimes.lean#L36"
       },
       {
         "theorem": "twin_primes.variants.chen",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/TwinPrimes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/TwinPrimes.lean#L48"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/TwinPrimes.lean#L48"
       },
       {
         "theorem": "twin_primes.variants.bounded_gaps",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/TwinPrimes.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/TwinPrimes.lean#L61"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/TwinPrimes.lean#L61"
       }
     ],
     "factoring-rsa": [
@@ -257,7 +257,7 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/IntegerFactorization.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/IntegerFactorization.lean#L51"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/IntegerFactorization.lean#L51"
       }
     ],
     "invariant-subspace": [
@@ -266,35 +266,35 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L47"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L47"
       },
       {
         "theorem": "Invariant_subspace_problem_finite_dimensional",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L60"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L60"
       },
       {
         "theorem": "Invariant_subspace_problem_non_separable",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L99"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L99"
       },
       {
         "theorem": "Invariant_subspace_problem_normal_operator",
         "status": "solved",
         "proof": "https://github.com/baobingzhang/jsp-000024-lomonosov-lean/blob/8b43adc9781d70deb3d23bcdf38ec6195683669b/InvariantSubspaceLomonosov.lean#L422-L424",
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L134"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L134"
       },
       {
         "theorem": "Invariant_subspace_problem_l1",
         "status": "solved",
         "proof": "https://github.com/zblore/fc-read-l1/blob/57ceaa0ecdea86e90d82c1fd241c17e3bdb93e2d/ReadL1/Main.lean#L24-L27",
         "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L149"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean#L149"
       }
     ],
     "smooth-poincare-4d": [
@@ -303,28 +303,28 @@
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L57"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L57"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_known_cases",
         "status": "solved",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L108"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L108"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_dimension_four",
         "status": "solved",
         "proof": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean#L71",
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L119"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L119"
       },
       {
         "theorem": "poincare_conjecture.variants.smooth_other_cases",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Millennium/Poincare.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Millennium/Poincare.lean#L126"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Millennium/Poincare.lean#L126"
       }
     ],
     "beal": [
@@ -333,35 +333,35 @@
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/Wikipedia/BealConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/BealConjecture.lean#L38"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/BealConjecture.lean#L38"
       },
       {
         "theorem": "beal_conjecture.variants.eleven_eleven_five_residual",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000059",
         "file": "FormalConjectures/Wikipedia/BealConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/BealConjecture.lean#L53"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/BealConjecture.lean#L53"
       },
       {
         "theorem": "beal_conjecture.variants.seventeen_seventeen_five",
         "status": "solved",
         "proof": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000016",
         "file": "FormalConjectures/Wikipedia/BealConjecture.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/Wikipedia/BealConjecture.lean#L68"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Wikipedia/BealConjecture.lean#L68"
       },
       {
         "theorem": "erdos_364",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/ErdosProblems/364.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/ErdosProblems/364.lean#L44"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/364.lean#L44"
       },
       {
         "theorem": "erdos_364.variants.strong",
         "status": "open",
         "proof": null,
         "file": "FormalConjectures/ErdosProblems/364.lean",
-        "url": "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/ErdosProblems/364.lean#L55"
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/364.lean#L55"
       }
     ]
   }
