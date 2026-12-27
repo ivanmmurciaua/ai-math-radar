@@ -91,6 +91,17 @@
     "riskDelta": 0
   },
   {
+    "id": "18a9dacc84ca",
+    "date": "2026-12-27",
+    "problems": [],
+    "source": "inbox",
+    "url": "https://github.com/KaarelKurik/mandelbrot-mlc",
+    "title": "GitHub - KaarelKurik/mandelbrot-mlc: A Lean 4 proof that the Mandelbrot set is locally connected",
+    "summary": "Kaarel Kurik: Lean 4 proof that the Mandelbrot set is locally connected (MLC), stated with Mathlib alone (`mandelbrot_locallyConnected`, no hypotheses), standard axioms, comparator accepted by Lean's kernel, nanoda and con-ron (2026-12-25). It began as a check of Manvir Jaswal's preprint (mid-December, AI-assisted per Grok); one cited theorem (Dudko-Lyubich Theorem B) is replaced by the formalizers' own argument; statements written by Claude agents; the README says no human expert has reviewed it. Not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "f004149e4f57",
     "date": "2026-12-26",
     "problems": [
