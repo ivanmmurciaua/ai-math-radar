@@ -1,35 +1,35 @@
 {
-  "fetched": "2026-12-26",
+  "fetched": "2026-12-27",
   "curves": {
     "ecdlp-36": {
       "track": "prime",
       "bits": 36,
       "effective": 18,
-      "solves": 1989
+      "solves": 1995
     },
     "ecdlp-52": {
       "track": "prime",
       "bits": 52,
       "effective": 26,
-      "solves": 755
+      "solves": 761
     },
     "ecdlp-64": {
       "track": "prime",
       "bits": 64,
       "effective": 32,
-      "solves": 308
+      "solves": 314
     },
     "ecdlp-80": {
       "track": "prime",
       "bits": 80,
       "effective": 40,
-      "solves": 173
+      "solves": 178
     },
     "ecdlp-96": {
       "track": "prime",
       "bits": 96,
       "effective": 48,
-      "solves": 24
+      "solves": 25
     },
     "eccp-109": {
       "track": "prime",
@@ -125,67 +125,67 @@
       "track": "pairing",
       "bits": 36,
       "effective": 18,
-      "solves": 238
+      "solves": 242
     },
     "ss-52": {
       "track": "pairing",
       "bits": 52,
       "effective": 26,
-      "solves": 210
+      "solves": 214
     },
     "ss-68": {
       "track": "pairing",
       "bits": 60,
       "effective": 30,
-      "solves": 43
+      "solves": 46
     },
     "ss-128": {
       "track": "pairing",
       "bits": 126,
       "effective": 34,
-      "solves": 102
+      "solves": 106
     },
     "char3-97": {
       "track": "pairing",
       "bits": 151,
       "effective": 40,
-      "solves": 12
+      "solves": 14
     },
     "ss-192": {
       "track": "pairing",
       "bits": 190,
       "effective": 42,
-      "solves": 49
+      "solves": 50
     },
     "char3-163": {
       "track": "pairing",
       "bits": 259,
       "effective": 44,
-      "solves": 13
+      "solves": 15
     },
     "ss-224": {
       "track": "pairing",
       "bits": 222,
       "effective": 46,
-      "solves": 17
+      "solves": 19
     },
     "bn-96": {
       "track": "pairing",
       "bits": 96,
       "effective": 47,
-      "solves": 18
+      "solves": 19
     },
     "ss-256": {
       "track": "pairing",
       "bits": 254,
       "effective": 49,
-      "solves": 14
+      "solves": 15
     },
     "mnt4-126": {
       "track": "pairing",
       "bits": 126,
       "effective": 52,
-      "solves": 52
+      "solves": 56
     },
     "mnt6-124": {
       "track": "pairing",
@@ -197,7 +197,7 @@
       "track": "pairing",
       "bits": 318,
       "effective": 55,
-      "solves": 7
+      "solves": 10
     },
     "cp3-240": {
       "track": "pairing",

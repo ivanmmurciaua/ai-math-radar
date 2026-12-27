@@ -1,5 +1,89 @@
 [
   {
+    "id": "84132013e437",
+    "date": "2026-12-27",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "inbox",
+    "url": "https://shivakintali.github.io/papers/NEXP.pdf",
+    "title": "shivakintali.github.io",
+    "summary": "Shiva Kintali's homepage lists \"NEXP is not equal to TC0. NSUBEXP is not equal to NC1\" (single author, AI-assisted per his page; manuscript, no venue). Per Grok, Lech Mazur reports a partial Lean formalization of lemmas, main theorems unverified (post not checked). A major claim if it holds: no unconditional TC0 lower bound for NEXP was known. Does not settle P vs NP.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "fd757e8c657a",
+    "date": "2026-12-27",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "inbox",
+    "url": "https://github.com/gbotrel/papers",
+    "title": "GitHub - gbotrel/papers",
+    "summary": "Gautam Botrel posts two preprints (ePrint pending, 2026-12-26): uniform DLP-to-CDH reductions from Maurer-Wolf's L[1/2] to heuristic L[1/3], and subgroup CDH in finite fields at L_r[1/2] with no divisor assumption on r-1. Reductions and a finite-field subgroup result; per Grok he says deployed 128-bit curves (BLS12-381, BN254, secp256k1) stay practically unaffected (post not checked). No gauge move.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "f7a4c441fc04",
+    "date": "2026-12-27",
+    "problems": [],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.38673",
+    "title": "A complete disproof of the inhomogeneous Duffin-Schaeffer conjecture",
+    "summary": "Manuel Hauke-Treuer: a complete disproof of the inhomogeneous Duffin-Schaeffer conjecture (Ramirez's analogue of the Koukoulopoulos-Maynard theorem), for every non-zero inhomogeneous parameter (2026-12-23). Not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "fd89bff1da52",
+    "date": "2026-12-27",
+    "problems": [],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.22767",
+    "title": "The Three-Body Problem is Computationally Hard",
+    "summary": "Ilan Doron-Arad and Elchanan Mossel: the three-body problem is PSPACE-hard to approximate in general (2026-12-14). Per Grok the proof is AI-assisted and Lean-verified (post not checked; the abstract does not say). Not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "0c1856d9691c",
+    "date": "2026-12-27",
+    "problems": [],
+    "source": "inbox",
+    "url": "https://github.com/Siddhartha-Mahajan/suranyi-lean",
+    "title": "GitHub - Siddhartha-Mahajan/suranyi-lean",
+    "summary": "Siddhartha Mahajan: Lean 4 proof of Suranyi's conjecture (only nontrivial solution of a!b! = n! is 6!7! = 10!), stated as formal-conjectures' Erdos373 suranyi variant, no sorry, standard axioms, Comparator config; archived by Palomar. Not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "5972cb6280c4",
+    "date": "2026-12-27",
+    "problems": [],
+    "source": "inbox",
+    "url": "https://github.com/AccelerateHumanity/open-math-swarm/tree/main/results/Lassak-1989",
+    "title": "open-math-swarm/results/Lassak-1989 at main · AccelerateHumanity/open-math-swarm",
+    "summary": "open-math-swarm: a claimed counterexample to Lassak's 1989 conjecture on convex bodies (Problem 15 of arXiv:2611.21947), checked in Lean 4 per the repo; per Grok found by a Claude overnight run (post not checked). Not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "c0d1bc1878ea",
+    "date": "2026-12-27",
+    "problems": [
+      "bsd"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-387",
+    "title": "New family 387: The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
+    "summary": "For every abelian variety A over a number field K, the Taylor series of $L(A/K,s)$ at 1 begins in degree $\\mathrm{rank}\\,A(K)$ with the coefficient predicted by Birch and Swinnerton-Dyer. Periods, heights and the integral Selmer complex define a volume in synthetic arithmetic cohomology. Comparison with the Euler product gives the coefficient’s absolute value. Cancellation in sums of Frobenius…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
     "id": "f004149e4f57",
     "date": "2026-12-26",
     "problems": [
@@ -287,6 +371,98 @@
     "summary": "Zhao Song gives a randomized algorithm for bounded linear programs whose running time is governed by matrix multiplication, taking the 2026 claim ω = 9/4 as given (revised 2026-12-24). It uses that value and does not test it, and it is not a strongly polynomial algorithm, so neither page changes.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "ea961b94b2e7",
+    "date": "2026-12-25",
+    "problems": [
+      "bsd"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "title": "openai/math · New Results Added",
+    "summary": "*The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields* (family 387). For every abelian variety over a number field, we prove that the leading coefficient of its L-function at 1 is exactly the value predicted by Birch and Swinnerton-Dyer. The order of vanishing equals the Mordell–Weil rank.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "5c7db0dfb389",
+    "date": "2026-12-25",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3633",
+    "title": "How to Guess in Key-Recovery Attacks",
+    "summary": "Key-recovery attacks prepend or append rounds to a distinguisher, and the recovery cost often determines how many rounds an attack covers. Designing it raises two questions. The first is which key bits to guess. Recent work answers it automatically for attacks that sum a statistic over the data, such as integral and linear attacks, but not for differential and impossible-differential attacks,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7f8a84dddeef",
+    "date": "2026-12-25",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3637",
+    "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
+    "summary": "In the standardization and concrete parameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses routinely treat self-target assumptions (SelfTargetMSIS and BimodalSelfTargetMSIS) as asymptotically equivalent to MSIS and Module-LWE (MLWE). However, this asymptotic viewpoint obscures a severe concrete security gap:…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "93039e40e3a3",
+    "date": "2026-12-25",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3636",
+    "title": "Two-Scalar Signatures from DDH in the Standard Model",
+    "summary": "We construct a stateless signature scheme whose signatures consist of only two scalars, based on the Decisional Diffie--Hellman (DDH) assumption and without bilinear pairings or random oracles. For every polynomial bound $Q$ on the number of signing queries, the scheme is existentially unforgeable under adaptive chosen-message attacks, and for suitable parameters, the loss in DDH advantage is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cc58461dc931",
+    "date": "2026-12-25",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3635",
+    "title": "Improved Preimage Attacks on 4- and 5-Round SHA-3: Combining Internal Differentials with Linear Structures",
+    "summary": "Internal differential cryptanalysis has recently advanced preimage attacks on round-reduced SHA-3, yet existing attacks remain limited by first-round degree-of-freedom shortages on the forward side and by either extra post-matching message blocks or quadratic digest constraints on the backward side. In this paper, we present improved preimage attacks on 4- and 5-round SHA3-224, SHA3-256, and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "14db4ad60025",
+    "date": "2026-12-25",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3634",
+    "title": "Low-Space Quantum Circuits for Binary Elliptic-Curve Discrete Logarithms",
+    "summary": "Solving the elliptic-curve discrete logarithm problem (ECDLP) with Shor's algorithm is a central benchmark of quantum cryptanalysis, where logical qubit width is a key early hardware bottleneck. Over binary elliptic curves ($\\F_{2^n}$), we focus on lowering the logical workspace of end-to-end circuits based on Fermat/Itoh--Tsujii inversion, which have previously remained wide. We develop a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "62f4ed220eca",
+    "date": "2026-12-25",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3632",
+    "title": "Predicate Inner Product Functional Encryption from Ring Learning with Errors",
+    "summary": "Functional encryption (FE) enables fine-grained access control over encrypted data, allowing a user to compute specific functions of a plaintext while learning nothing beyond the intended output. In this work, we propose ring-LWE (RLWE)-based constructions of predicate encryption (PE) and predicate inner-product functional encryption (P-IPFE) by adapting the LWE-based constructions of Wang et al.…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "e79af1451caf",
@@ -1202,6 +1378,32 @@
     "signal": "progress",
     "addedBy": "claude",
     "riskDelta": 0
+  },
+  {
+    "id": "5ab1ec3e894b",
+    "date": "2026-12-23",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3596",
+    "title": "Performance Analysis of Additional Signatures for Post-Quantum Cryptography",
+    "summary": "At present, three main post-quantum digital signature methods have evolved: ML-DSA (FIPS 204), SLH-DSA (FIPS 205), and FN-DSA (FIPS 206). These assessments normally involve understanding the balance between key-generation, signing, and verification times and public-key and signature sizes. While the lattice approaches of ML-DSA and FN-DSA and the hash-based approach of SLH-DSA provide some…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c23ec5eda8fd",
+    "date": "2026-12-23",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3558",
+    "title": "Proving Integral Divisibility from Cipher Structure",
+    "summary": "In integral cryptanalysis, a zero-sum property means that the number of times a chosen Boolean function of the output bits equals $1$ over an input structure is divisible by $2$. We use cipher structure to prove divisibility by higher powers of $2$ and study how input choices affect the data complexity and round coverage of integral distinguishers. We strengthen the classical 3- and 4-round AES…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "7cde24ccb82c",
