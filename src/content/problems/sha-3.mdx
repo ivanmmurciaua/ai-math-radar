@@ -7,13 +7,13 @@ status: open
 verification: none
 breakRisk: 3
 riskNote: "No attack on the full 24 rounds beats the generic bounds. Practical collisions reach 5 rounds (SHA3-256) and 6 rounds (SHAKE128, short digest), about a quarter of the rounds, though the count keeps creeping up."
-riskDetail: "No attack on the full 24 rounds beats the generic bounds (2^128 collisions and 2^256 preimages for SHA3-256). The best results I read are practical collisions on 5-round SHA3-224/256 and SHAKE128 (Guo et al., 2019) and a 2026 preprint with a practical collision on 6-round SHAKE128 with a 160-bit digest (Tu et al., ePrint 2026/2107), plus theoretical attacks on up to 6 rounds (ePrint 2026/3041). That is about a quarter of the rounds, and the Keccak team itself lists the contest records at 5 to 6 rounds. I found no 2026 cryptanalysis breakthrough: the two 2026 items in the daily feed (ePrint 2026/3086 and 2026/3089) are engineering papers on hardware, not attacks. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and none has anything on SHA-3. Low is not zero: the 2026 preprints show the round counts still creeping up."
+riskDetail: "Update 2026-12-27 (gauge unchanged): Lin, Cui, Qin and Dong (ePrint 2026/3635, preprint, abstract read) improve preimage attacks on 4 and 5 rounds, to about 2^141.31 and 2^161.49 for SHA3-256 against the generic 2^256, and give the first one on 5-round SHA3-384 (2^290.97). Theoretical, and 5 of 24 rounds is where preimage attacks already stood. No attack on the full 24 rounds beats the generic bounds (2^128 collisions and 2^256 preimages for SHA3-256). The best results I read are practical collisions on 5-round SHA3-224/256 and SHAKE128 (Guo et al., 2019) and a 2026 preprint with a practical collision on 6-round SHAKE128 with a 160-bit digest (Tu et al., ePrint 2026/2107), plus theoretical attacks on up to 6 rounds (ePrint 2026/3041). That is about a quarter of the rounds, and the Keccak team itself lists the contest records at 5 to 6 rounds. I found no 2026 cryptanalysis breakthrough: the two 2026 items in the daily feed (ePrint 2026/3086 and 2026/3089) are engineering papers on hardware, not attacks. I checked google-deepmind/formal-conjectures, openai/math and anthropics/formal-math and none has anything on SHA-3. Low is not zero: the 2026 preprints show the round counts still creeping up."
 variants:
   - name: "SHA3-256"
     usedIn: "General-purpose hash, ML-KEM H function"
     security: "256-bit output; 2^128 collisions, 2^256 preimages"
     risk: 3
-    note: "Practical collisions only to 5 rounds; the 2026 6-round work gives near-collisions."
+    note: "Practical collisions only to 5 rounds; the 2026 6-round work gives near-collisions. Theoretical preimages on 5 rounds at 2^161.49 (ePrint 2026/3635)."
     source: "https://doi.org/10.6028/NIST.FIPS.202"
   - name: "SHA3-512"
     usedIn: "ML-KEM G function, high-margin hashing"
@@ -54,6 +54,8 @@ sources:
     url: "https://eprint.iacr.org/2026/2107"
   - label: "Zhang, Hou and Liu, Internal Differential Collision Attacks against Round-Reduced SHA-3 (ePrint 2026/3041, abstract read)"
     url: "https://eprint.iacr.org/2026/3041"
+  - label: "Lin, Cui, Qin and Dong, Improved Preimage Attacks on 4- and 5-Round SHA-3 (ePrint 2026/3635, abstract read)"
+    url: "https://eprint.iacr.org/2026/3635"
   - label: "Gligoroski, Beyond the Event Horizon of Keccak (ePrint 2026/2671, abstract read; it explores the capacity barrier, not a break)"
     url: "https://eprint.iacr.org/2026/2671"
   - label: "NIST, FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (August 2024; the SHA-3/SHAKE use read from the PDF)"
@@ -105,6 +107,8 @@ timeline:
     text: "NIST publishes the initial public draft of SP 800-185 Rev. 1 (cSHAKE, KMAC, TupleHash, ParallelHash), adding a streaming mode with INIT, ABSORB and SQUEEZE. The single-call interfaces are described as equivalent to the previous version; the page announces comments through 2026-12-07."
   - date: "2026"
     text: "Lv, Liu, Li and Sun (ePrint 2026/2998, TOSC 2026) show that feed-forward sponge variants do not necessarily resist collisions better than the standard sponge, with reduced-round Keccak-p attacks that in several cases reach more rounds or lower complexity than the best known on the matching SHA-3 instances. Those variants are not SHA-3 itself."
+  - date: "2026-12-25"
+    text: "Lin, Cui, Qin and Dong (ePrint 2026/3635, preprint) lower the cost of preimages on 4- and 5-round SHA-3, to 2^161.49 for 5-round SHA3-256, and give the first preimage attack on 5-round SHA3-384 (2^290.97). Far from practical, and 5 of 24 rounds."
 tags: ["hash function", "cryptography", "sponge", "SHAKE", "post-quantum", "FIPS 202", "collision", "Keccak"]
 ---
 import Sha3Viz from '../../components/viz/Sha3Viz.tsx';
@@ -193,7 +197,7 @@ Attacks on round-reduced Keccak are measured in rounds of the 24. I only list nu
 - Practical collisions, 5 rounds: Guo, Liao, Liu, Liu, Qiao and Song (J. Cryptology 2019) give real colliding pairs for 5-round SHAKE128, SHA3-224 and SHA3-256, and for three Keccak contest instances, one with 6 rounds. They say the work is still far from threatening the full 24 rounds.
 - Practical collision, 6 rounds: the 2026 preprint by Tu, Song, Wu, Guo, Weng and Xing (ePrint 2026/2107) reports the first classical practical collision on 6-round SHAKE128 with a digest of $d = 160$ bits, total cost about $2^{47.82}$, where the previous known attack was theoretical at about $2^{123.5}$. For the real SHA3-224 and SHA3-256 it reports only 6-round near-collisions, where 4 and 6 digest bits differ. It also reports practical collisions on 4 and 5 rounds of SHAKE256 with the full 512-bit digest. This is a preprint I read as an abstract, not peer reviewed.
 - Theoretical collisions: Zhang, Hou and Liu (ePrint 2026/3041) claim the best theoretical collision attacks on nine instances, including 5-round SHA3-384 (up from 4) and the first collision attacks on 4, 5 and 6 rounds of SHAKE256. No colliding messages are given.
-- Preimages: the Keccak team lists a 5-round preimage as the contest record (Lin, Yu, Dong, Wu and Shen, October 2025), against a deliberately small target, an 80-bit truncated output of a capacity-160 instance. I did not find a verified preimage number for SHA3-256 and give none.
+- Preimages: the Keccak team lists a 5-round preimage as the contest record (Lin, Yu, Dong, Wu and Shen, October 2025), against a deliberately small target, an 80-bit truncated output of a capacity-160 instance. For the standard functions, Lin, Cui, Qin and Dong (ePrint 2026/3635, December 2026, preprint, abstract read) claim the best theoretical preimage attacks: $2^{125.31}$, $2^{141.31}$ and $2^{214.57}$ on 4 rounds of SHA3-224, SHA3-256 and SHA3-384, and $2^{141.12}$, $2^{161.49}$ and $2^{290.97}$ on 5 rounds. The generic costs are $2^{224}$, $2^{256}$ and $2^{384}$, so these beat brute force on reduced rounds but none can be run.
 
 Round counts are an imperfect yardstick, and the attacks above use different instances and shortened digests, so they are not comparable with each other. They show that the margin is large (the best practical collisions cover about a quarter of the rounds) and also that the number keeps creeping up, 5 in 2019 and 6 in 2026 for SHAKE128 with a short digest.
 

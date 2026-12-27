@@ -7,10 +7,11 @@
     ],
     "source": "inbox",
     "url": "https://shivakintali.github.io/papers/NEXP.pdf",
-    "title": "shivakintali.github.io",
-    "summary": "Shiva Kintali's homepage lists \"NEXP is not equal to TC0. NSUBEXP is not equal to NC1\" (single author, AI-assisted per his page; manuscript, no venue). Per Grok, Lech Mazur reports a partial Lean formalization of lemmas, main theorems unverified (post not checked). A major claim if it holds: no unconditional TC0 lower bound for NEXP was known. Does not settle P vs NP.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Kintali: NEXP is not equal to TC0. NSUBEXP is not equal to NC1",
+    "summary": "Shiva Kintali (manuscript, 2026-12-25, written with AI help) claims that some NEXP problems have no polynomial-size constant-depth threshold circuits, and a similar bound for NC1. Either would be a major step in circuit complexity, but neither main theorem has been checked independently or in Lean. It does not settle P vs NP.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "fd757e8c657a",
@@ -21,10 +22,11 @@
     ],
     "source": "inbox",
     "url": "https://github.com/gbotrel/papers",
-    "title": "GitHub - gbotrel/papers",
-    "summary": "Gautam Botrel posts two preprints (ePrint pending, 2026-12-26): uniform DLP-to-CDH reductions from Maurer-Wolf's L[1/2] to heuristic L[1/3], and subgroup CDH in finite fields at L_r[1/2] with no divisor assumption on r-1. Reductions and a finite-field subgroup result; per Grok he says deployed 128-bit curves (BLS12-381, BN254, secp256k1) stay practically unaffected (post not checked). No gauge move.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Botrel: two preprints on Diffie–Hellman and discrete logs (gbotrel/papers)",
+    "summary": "Two manuscripts by Gautam Botrel (December 2026, ePrint pending). One turns any Diffie–Hellman solver into a discrete-log solver in heuristic L[1/3] time. The other claims Diffie–Hellman in finite-field subgroups, which include pairing target groups, in L_r[1/2] time, so a larger embedding degree would not help. Asymptotic claims, not independently checked; they are not an attack on elliptic-curve groups such as secp256k1.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f7a4c441fc04",
@@ -33,9 +35,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.38673",
     "title": "A complete disproof of the inhomogeneous Duffin-Schaeffer conjecture",
-    "summary": "Manuel Hauke-Treuer: a complete disproof of the inhomogeneous Duffin-Schaeffer conjecture (Ramirez's analogue of the Koukoulopoulos-Maynard theorem), for every non-zero inhomogeneous parameter (2026-12-23). Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Manuel Hauke-Treuer (10-page preprint) shows that the version of the Duffin–Schaeffer conjecture with a shifted target fails for every nonzero shift. The original, unshifted statement remains a theorem of Koukoulopoulos and Maynard. Not on our watch list.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "fd89bff1da52",
@@ -44,9 +47,10 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.22767",
     "title": "The Three-Body Problem is Computationally Hard",
-    "summary": "Ilan Doron-Arad and Elchanan Mossel: the three-body problem is PSPACE-hard to approximate in general (2026-12-14). Per Grok the proof is AI-assisted and Lean-verified (post not checked; the abstract does not say). Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Ilan Doron-Arad and Elchanan Mossel show that predicting three bodies under gravity is, in general, as hard as any problem solvable with polynomial memory, even to approximate the distances. The abstract says the main proof was found using AI and the result was formally verified in Lean; we did not check the Lean code. Not on our watch list.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "0c1856d9691c",
@@ -54,10 +58,11 @@
     "problems": [],
     "source": "inbox",
     "url": "https://github.com/Siddhartha-Mahajan/suranyi-lean",
-    "title": "GitHub - Siddhartha-Mahajan/suranyi-lean",
-    "summary": "Siddhartha Mahajan: Lean 4 proof of Suranyi's conjecture (only nontrivial solution of a!b! = n! is 6!7! = 10!), stated as formal-conjectures' Erdos373 suranyi variant, no sorry, standard axioms, Comparator config; archived by Palomar. Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "suranyi-lean: a Lean proof of Surányi’s conjecture",
+    "summary": "Siddhartha Mahajan posts a Lean 4 proof that 6!·7! = 10! is the only nontrivial way to write a factorial as a product of two factorials, using the formal-conjectures statement. The README reports no sorry and standard axioms only, mostly AI-written, building on openai/math modules, with no independent human review. The wider Erdős Problem 373 is not settled.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "5972cb6280c4",
@@ -65,10 +70,11 @@
     "problems": [],
     "source": "inbox",
     "url": "https://github.com/AccelerateHumanity/open-math-swarm/tree/main/results/Lassak-1989",
-    "title": "open-math-swarm/results/Lassak-1989 at main · AccelerateHumanity/open-math-swarm",
-    "summary": "open-math-swarm: a claimed counterexample to Lassak's 1989 conjecture on convex bodies (Problem 15 of arXiv:2611.21947), checked in Lean 4 per the repo; per Grok found by a Claude overnight run (post not checked). Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "open-math-swarm: a counterexample to Lassak’s 1989 conjecture",
+    "summary": "The repository gives a symmetric solid with eight corners that breaks a 1989 conjecture of Lassak on how well tetrahedra approximate symmetric convex bodies, and reports a Lean 4 proof of the disproof. Written by Claude and reviewed only by other AI agents; no mathematician has reviewed it yet. Not on our watch list.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "c0d1bc1878ea",
@@ -79,9 +85,10 @@
     "source": "openai-math",
     "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-387",
     "title": "New family 387: The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
-    "summary": "For every abelian variety A over a number field K, the Taylor series of $L(A/K,s)$ at 1 begins in degree $\\mathrm{rank}\\,A(K)$ with the coefficient predicted by Birch and Swinnerton-Dyer. Periods, heights and the integral Selmer complex define a volume in synthetic arithmetic cohomology. Comparison with the Euler product gives the coefficient’s absolute value. Cancellation in sums of Frobenius…",
+    "summary": "OpenAI claims the full Birch and Swinnerton-Dyer formula, not only the rank part: for every abelian variety over a number field, the first nonzero coefficient of the L-function at 1 is the predicted one. Eight manuscripts dated 2026-12-25, with Lean statements that include the formal-conjectures version for elliptic curves over Q. No independent replay found yet, and not refereed.",
     "signal": "breakthrough",
-    "addedBy": "action"
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f004149e4f57",
@@ -107,7 +114,7 @@
     "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
     "title": "Making Sense of Anthropic's Crypto Dump — Symbolic Software",
     "summary": "Symbolic Software, a cryptography consultancy, reviews Anthropic's 222 crypto-notes and argues that several applied notes do not deliver the security their titles suggest, for example quantum ML-DSA reductions that cost more than attacking ML-DSA directly. It says some pure-math and complexity notes check out. A useful critique, not a new result on lattices.",
-    "signal": "discussion",
+    "signal": "noise",
     "addedBy": "claude"
   },
   {
@@ -144,8 +151,8 @@
     "source": "x",
     "url": "https://x.com/odin_free/status/2136444190103896394",
     "title": "Post on X by @odin_free",
-    "summary": "A post reports a gain of 3.6 bits on BLS12-381 in Yukon's CurveSmash challenge, down to 87 bits. The post and the results table could not be read, so this is unconfirmed; it would sit close to the roughly 2^85 already on the page from ePrint 2026/3546.",
-    "signal": "discussion",
+    "summary": "The post could not be read. A CurveSmash submission by the same author (Layr-Labs/curvesma.sh pull request 7526) claims about 2^84.6 for BLS12-381 pairing inversion and 2^87.9 for discrete logs in G1, each with about 199 TiB of memory per node. It was closed without being promoted and rests on stated heuristics; the level is the 2^85 already on the page.",
+    "signal": "noise",
     "addedBy": "claude"
   },
   {
@@ -394,9 +401,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3633",
     "title": "How to Guess in Key-Recovery Attacks",
-    "summary": "Key-recovery attacks prepend or append rounds to a distinguisher, and the recovery cost often determines how many rounds an attack covers. Designing it raises two questions. The first is which key bits to guess. Recent work answers it automatically for attacks that sum a statistic over the data, such as integral and linear attacks, but not for differential and impossible-differential attacks,…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hosein Hadipour presents AutoKR, a tool that plans the key-recovery part of attacks on block ciphers and finds errors in three recent attacks on the ciphers PRESENT and ARADI. For AES it only reproduces the fastest known integral attack on 6 rounds, so nothing changes there.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7f8a84dddeef",
@@ -407,22 +414,20 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3637",
     "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
-    "summary": "In the standardization and concrete parameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses routinely treat self-target assumptions (SelfTargetMSIS and BimodalSelfTargetMSIS) as asymptotically equivalent to MSIS and Module-LWE (MLWE). However, this asymptotic viewpoint obscures a severe concrete security gap:…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Zihan Liu gives tighter security proofs that link signature schemes such as ML-DSA to the lattice problem MLWE in a quantum model, removing a quadratic loss. This supports the design; it is not an attack on lattices.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "93039e40e3a3",
     "date": "2026-12-25",
-    "problems": [
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3636",
     "title": "Two-Scalar Signatures from DDH in the Standard Model",
-    "summary": "We construct a stateless signature scheme whose signatures consist of only two scalars, based on the Decisional Diffie--Hellman (DDH) assumption and without bilinear pairings or random oracles. For every polynomial bound $Q$ on the number of signing queries, the scheme is existentially unforgeable under adaptive chosen-message attacks, and for suitable parameters, the loss in DDH advantage is…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Bacho, Kiltz and Nishaburi build a signature scheme with two-number signatures from a standard Diffie–Hellman assumption, without pairings or random oracles. A construction, not an attack; it was tagged to pairings only because it avoids them.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "cc58461dc931",
@@ -433,23 +438,24 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3635",
     "title": "Improved Preimage Attacks on 4- and 5-Round SHA-3: Combining Internal Differentials with Linear Structures",
-    "summary": "Internal differential cryptanalysis has recently advanced preimage attacks on round-reduced SHA-3, yet existing attacks remain limited by first-round degree-of-freedom shortages on the forward side and by either extra post-matching message blocks or quadratic digest constraints on the backward side. In this paper, we present improved preimage attacks on 4- and 5-round SHA3-224, SHA3-256, and…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Lin, Cui, Qin and Dong lower the cost of finding an input for a given hash on reduced SHA-3: about 2^141 for 4 rounds and 2^161 for 5 rounds of SHA3-256, and the first such attack on 5-round SHA3-384 (about 2^291). All of this is far beyond practical reach, and the real function has 24 rounds.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "14db4ad60025",
     "date": "2026-12-25",
     "problems": [
-      "factoring-rsa",
       "ecdlp"
     ],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3634",
     "title": "Low-Space Quantum Circuits for Binary Elliptic-Curve Discrete Logarithms",
-    "summary": "Solving the elliptic-curve discrete logarithm problem (ECDLP) with Shor's algorithm is a central benchmark of quantum cryptanalysis, where logical qubit width is a key early hardware bottleneck. Over binary elliptic curves ($\\F_{2^n}$), we focus on lowering the logical workspace of end-to-end circuits based on Fermat/Itoh--Tsujii inversion, which have previously remained wide. We develop a…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Tang, Yu, Wang and Qiu design smaller quantum circuits for discrete logs on binary elliptic curves: 945 to 1,178 logical qubits for NIST B-233, against 1,437 before, at the cost of more gates. Binary curves are not the prime-field curves used by Bitcoin or most of the web, and no such quantum computer exists.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "62f4ed220eca",
@@ -460,9 +466,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3632",
     "title": "Predicate Inner Product Functional Encryption from Ring Learning with Errors",
-    "summary": "Functional encryption (FE) enables fine-grained access control over encrypted data, allowing a user to compute specific functions of a plaintext while learning nothing beyond the intended output. In this work, we propose ring-LWE (RLWE)-based constructions of predicate encryption (PE) and predicate inner-product functional encryption (P-IPFE) by adapting the LWE-based constructions of Wang et al.…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Dowerah, Dutta and Raza build functional encryption, which reveals only a chosen function of encrypted data, from the ring version of the lattice problem LWE. It uses lattice hardness and does not attack it.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "e79af1451caf",
@@ -1388,9 +1394,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3596",
     "title": "Performance Analysis of Additional Signatures for Post-Quantum Cryptography",
-    "summary": "At present, three main post-quantum digital signature methods have evolved: ML-DSA (FIPS 204), SLH-DSA (FIPS 205), and FN-DSA (FIPS 206). These assessments normally involve understanding the balance between key-generation, signing, and verification times and public-key and signature sizes. While the lattice approaches of ML-DSA and FN-DSA and the hash-based approach of SLH-DSA provide some…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "William Buchanan benchmarks 293 configurations of post-quantum signatures, including the isogeny scheme SQIsign, on a Windows cloud machine. Speed measurements only; nothing about the security of isogenies.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "c23ec5eda8fd",
@@ -1401,9 +1407,9 @@
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3558",
     "title": "Proving Integral Divisibility from Cipher Structure",
-    "summary": "In integral cryptanalysis, a zero-sum property means that the number of times a chosen Boolean function of the output bits equals $1$ over an input structure is divisible by $2$. We use cipher structure to prove divisibility by higher powers of $2$ and study how input choices affect the data complexity and round coverage of integral distinguishers. We strengthen the classical 3- and 4-round AES…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hadipour and Leander prove stronger counting patterns for 3 and 4 rounds of AES, for every key. These sharpen known distinguishers but do not reach more rounds of AES, which has at least 10.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "7cde24ccb82c",

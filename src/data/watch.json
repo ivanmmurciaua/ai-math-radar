@@ -71,7 +71,7 @@
     "symbol": "L(E, 1)",
     "status": "claimed",
     "verification": "lean-verified",
-    "note": "openai/math family 386 (2026-12-19): rank = order of vanishing for every curve over Q (Wiles's Clay statement), Lean proof replayed by Sutherland (MIT), statement identical to formal-conjectures. Not refereed; full formula open.",
+    "note": "openai/math family 386 (2026-12-19): rank = order of vanishing for every curve over Q (Wiles's Clay statement), Lean proof replayed by Sutherland (MIT), statement identical to formal-conjectures. Not refereed. Full formula claimed 2026-12-25 (family 387, Lean per OpenAI), no independent replay found.",
     "formalConjectures": [
       "FormalConjectures/Millennium/BSD.lean"
     ]

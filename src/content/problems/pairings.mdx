@@ -47,9 +47,9 @@ watchFor:
     variants: ["BN254 (alt_bn128)"]
     variantTo: {"BN254 (alt_bn128)": 100}
   - inference: "BLS12-381 is not affected so far."
-    label: "BLS12-381 named"
-    waitShort: "a named warning"
-    to: 85
+    label: "BLS12-381 method checked"
+    waitShort: "an independent check"
+    to: 100
     because:
       - text: "The Ethereum Foundation warning names only BN254 and says Ethereum L1, which uses BLS12-381, is not at risk (2026-12-06)"
         level: B
@@ -64,10 +64,10 @@ watchFor:
       - text: "Botrel, ePrint 2026/3546: unconditional cube-root discrete log in pairing target groups; about 2^85 time and storage for BLS12-381, against about 2^126 (2026-12-22; manuscript, not yet checked)"
         level: A
         url: "https://eprint.iacr.org/2026/3546"
-    awaiting: "a warning naming BLS12-381"
-    then: "BLS12-381 to 85"
+    awaiting: "Botrel's 2^85 method (ePrint 2026/3546) checked independently, or a full-size BLS12-381 run (a paper naming BLS12-381, the previous wait, arrived on 2026-12-23 and moved it to 85)"
+    then: "BLS12-381 to 100, broken"
     variants: ["BLS12-381"]
-    variantTo: {"BLS12-381": 85}
+    variantTo: {"BLS12-381": 100}
 variants:
   - name: "BN254 (alt_bn128)"
     usedIn: "Ethereum precompiles (EIP-197), Groth16 verification"
@@ -92,6 +92,8 @@ sources:
     url: "https://eprint.iacr.org/2026/3598"
   - label: "Botrel, Twisted Towers: Fully Costed Special Tower NFS Attacks on BLS12-381 and BN254, ePrint 2026/2831 (2026-11-08, revised 2026-12-02; abstract read)"
     url: "https://eprint.iacr.org/2026/2831"
+  - label: "Botrel, Uniform L[1/3] Reductions from Discrete Logarithms to Diffie–Hellman, and Subexponential Subgroup Diffie–Hellman in Finite Fields (December 2026, manuscripts, ePrint pending; abstracts read)"
+    url: "https://github.com/gbotrel/papers"
   - label: "Anthropic and OpenAI, Joint statement on recent advances in cryptography (2026-12-05)"
     url: "https://www.anthropic.com/news/joint-statement-cryptography"
   - label: "Ethereum Foundation (Justin Drake, Antonio Sanso), A security warning about the BN254 curve (2026-12-06)"
@@ -163,6 +165,8 @@ timeline:
     text: "Gautam Botrel posts ePrint 2026/3546, an unconditional cube-root discrete-log algorithm for pairing target groups: about 2^85 time and storage for BLS12-381 instead of about 2^126, and an r^(1/4) online phase after r^(1/2) precomputation for BLS12, BN and BLS24. A manuscript, not yet checked; BLS12-381 raised from 50 to 85."
   - date: "2026-12-23"
     text: "Chai and Fan post ePrint 2026/3598 (preprint): BN254's one-time precomputation falls to 67.8 bits, an estimated $200M to $360M on custom chips, after which proofs could be forged in hours to days. They say mainnet contracts remain secure today. Not independently checked; the gauge stays at 85."
+  - date: "2026-12-26"
+    text: "Botrel posts two more manuscripts (github.com/gbotrel/papers, ePrint pending): a heuristic L[1/3] reduction from discrete logs to Diffie-Hellman, and Diffie-Hellman in finite-field subgroups, pairing target groups included, in L_r[1/2] time whatever the embedding degree. Asymptotic claims, not independently checked; no gauge change."
 tags: ["pairings", "BLS12-381", "BN254", "BLS signatures", "Groth16", "KZG", "zk-SNARKs", "Weil pairing", "Shor", "post-quantum"]
 ---
 import PairingsViz from '../../components/viz/PairingsViz.tsx';
