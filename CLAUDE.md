@@ -98,6 +98,7 @@ A static site that explains the big math problems, solved and open, at four leve
 - Decide: Related-problem links between pages (ECDLP ↔ pairings ↔ isogenies, ETH ↔ P vs NP, Goldbach ↔ twin primes).
 - Decide: CI checks, dead-link checker for sources and a nested-link check for cards.
 - Decide: Anonymath.ai as a source, a new venue for anonymous AI-generated results checked by an AI model (guest post on Tao's blog, 2026-12-08): read its listing daily if it offers machine-readable data.
+- Decide: Mandelbrot local connectivity (MLC) on the watch list and a page: KaarelKurik/mandelbrot-mlc (2026-12-25) proves it in Lean from Jaswal's AI-assisted preprint, accepted by three checkers, no human expert review.
 - Decide: Our own local Lean replay (Comparator) for claims cert-machine has not replayed, run by the local agent.
 
 ## Deferred
