@@ -47,9 +47,9 @@ watchFor:
     variants: ["BN254 (alt_bn128)"]
     variantTo: {"BN254 (alt_bn128)": 100}
   - inference: "BLS12-381 is not affected so far."
-    label: "BLS12-381 named"
-    waitShort: "a named warning"
-    to: 85
+    label: "BLS12-381 method checked"
+    waitShort: "an independent check"
+    to: 100
     because:
       - text: "The Ethereum Foundation warning names only BN254 and says Ethereum L1, which uses BLS12-381, is not at risk (2026-12-06)"
         level: B
@@ -64,10 +64,10 @@ watchFor:
       - text: "Botrel, ePrint 2026/3546: unconditional cube-root discrete log in pairing target groups; about 2^85 time and storage for BLS12-381, against about 2^126 (2026-12-22; manuscript, not yet checked)"
         level: A
         url: "https://eprint.iacr.org/2026/3546"
-    awaiting: "a warning naming BLS12-381"
-    then: "BLS12-381 to 85"
+    awaiting: "Botrel's 2^85 method (ePrint 2026/3546) checked independently, or a full-size BLS12-381 run (a paper naming BLS12-381, the previous wait, arrived on 2026-12-23 and moved it to 85)"
+    then: "BLS12-381 to 100, broken"
     variants: ["BLS12-381"]
-    variantTo: {"BLS12-381": 85}
+    variantTo: {"BLS12-381": 100}
 variants:
   - name: "BN254 (alt_bn128)"
     usedIn: "Ethereum precompiles (EIP-197), Groth16 verification"
