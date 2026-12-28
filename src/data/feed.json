@@ -1,5 +1,29 @@
 [
   {
+    "id": "b43c99ee7011",
+    "date": "2026-12-28",
+    "problems": [],
+    "source": "x",
+    "url": "https://x.com/jacobbudnitz/status/2137300753970770166",
+    "title": "Post on X by @jacobbudnitz",
+    "summary": "Jacob Budnitz reports more than 500 new proofs and about 50 disproofs of published conjectures (Erdős problems, graph theory, combinatorics, packing, logic) made by AI in under 25 days on donated compute, some in Lean (post not checked, per Grok; no list or repository found, little independent checking). Not tied to a watched problem.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
+    "id": "46302fa29c81",
+    "date": "2026-12-28",
+    "problems": [
+      "beal"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Wikipedia/BealConjecture.lean#L45",
+    "title": "formal-conjectures marks beal_conjecture as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement beal_conjecture (Wikipedia/BealConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
     "id": "7ae5d5093d75",
     "date": "2026-12-27",
     "problems": [
