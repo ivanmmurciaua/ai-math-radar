@@ -10,4 +10,3 @@ Examples (lines starting with `<!--` are ignored):
 
 ## Pending
 
-- https://x.com/jacobbudnitz/status/2137300753970770166 Jacob Budnitz reports more than 500 new proofs and about 50 disproofs of published conjectures (Erdős problems, graph theory, combinatorics, packing, logic) made by AI in under 25 days on donated compute, some in Lean (post not checked, per Grok; no list or repository found, little independent checking). Not tied to a watched problem.
