@@ -1,5 +1,20 @@
 [
   {
+    "id": "7ae5d5093d75",
+    "date": "2026-12-27",
+    "problems": [
+      "ecdlp",
+      "factoring-rsa"
+    ],
+    "source": "industry",
+    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "title": "Google DeepMind: dedicated cryptanalysis safeguards for Gemini",
+    "summary": "Google will stop two Gemini models, Carbon and Neon, from helping to break widely used cryptography, and is tightening its usage policy to match. It says recent progress shows some widespread schemes are less secure than previously thought, pointing to the US agencies’ 2 December advisory. It names no scheme and reports no finding of its own, so no gauge moves.",
+    "signal": "progress",
+    "addedBy": "claude",
+    "riskDelta": 0
+  },
+  {
     "id": "84132013e437",
     "date": "2026-12-27",
     "problems": [
@@ -96,10 +111,11 @@
     "problems": [],
     "source": "inbox",
     "url": "https://github.com/KaarelKurik/mandelbrot-mlc",
-    "title": "GitHub - KaarelKurik/mandelbrot-mlc: A Lean 4 proof that the Mandelbrot set is locally connected",
-    "summary": "Kaarel Kurik: Lean 4 proof that the Mandelbrot set is locally connected (MLC), stated with Mathlib alone (`mandelbrot_locallyConnected`, no hypotheses), standard axioms, comparator accepted by Lean's kernel, nanoda and con-ron (2026-12-25). It began as a check of Manvir Jaswal's preprint (mid-December, AI-assisted per Grok); one cited theorem (Dudko-Lyubich Theorem B) is replaced by the formalizers' own argument; statements written by Claude agents; the README says no human expert has reviewed it. Not on the watch list.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "title": "Kurik: a Lean proof that the Mandelbrot set is locally connected (MLC)",
+    "summary": "Kaarel Kurik posts a Lean 4 proof of the MLC conjecture: the Mandelbrot set is locally connected, a central open question about it. The README says Lean’s kernel and two other checkers accept it with standard axioms only. It grew out of a check of a preprint by Manvir Jaswal; AI agents wrote the statements and proofs, and no human expert review is recorded. Not on our watch list.",
+    "signal": "formalization",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "f004149e4f57",
@@ -2562,16 +2578,14 @@
   {
     "id": "47f1d727de03",
     "date": "2026-12-21",
-    "problems": [
-      "ecdlp",
-      "pairings"
-    ],
+    "problems": [],
     "source": "eprint",
     "url": "https://eprint.iacr.org/2026/3510",
     "title": "Two-Sided Full-Round Erasure on Poseidon2: Collision, Preimage, Gröbner-Basis, and Fiat-Shamir Correlation Intractability Attacks on Poseidon2-256, Poseidon2-64, and Poseidon2-31",
-    "summary": "We identify a general zero-degree-of-freedom algebraic weakness in the block-circulant external linear layer $M_E = P_k \\otimes M_4 = (I_k + \\mathbf{1}_k\\mathbf{1}_k^\\top) \\otimes M_4$ of Poseidon2 across all widths $t = 4k \\ge 8$ (and $t = 2$ with $M_E = P_2$) over any prime field $\\mathbb{F}_p$ with $\\gcd(\\alpha, p-1) = 1$: (1) Single-Block Binomial Erasure ($t \\in \\{2, 8\\}$, Theorem 1A),…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Chucheng Xiang (preprint) skips some rounds when attacking Poseidon2, a hash function used in zero-knowledge proofs. By the author’s own figures the gains are small: about one or two extra rounds, at costs near 2^126 to 2^128 for collisions. The author’s repository does not claim a practical break of a deployed version, and we found no independent review. It is not about elliptic curves or pairings.",
+    "signal": "noise",
+    "addedBy": "claude",
+    "riskDelta": 0
   },
   {
     "id": "3beff228a566",
