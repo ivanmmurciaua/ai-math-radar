@@ -2560,6 +2560,20 @@
     "addedBy": "claude"
   },
   {
+    "id": "47f1d727de03",
+    "date": "2026-12-21",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3510",
+    "title": "Two-Sided Full-Round Erasure on Poseidon2: Collision, Preimage, Gröbner-Basis, and Fiat-Shamir Correlation Intractability Attacks on Poseidon2-256, Poseidon2-64, and Poseidon2-31",
+    "summary": "We identify a general zero-degree-of-freedom algebraic weakness in the block-circulant external linear layer $M_E = P_k \\otimes M_4 = (I_k + \\mathbf{1}_k\\mathbf{1}_k^\\top) \\otimes M_4$ of Poseidon2 across all widths $t = 4k \\ge 8$ (and $t = 2$ with $M_E = P_2$) over any prime field $\\mathbb{F}_p$ with $\\gcd(\\alpha, p-1) = 1$: (1) Single-Block Binomial Erasure ($t \\in \\{2, 8\\}$, Theorem 1A),…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "3beff228a566",
     "date": "2026-12-20",
     "problems": [
