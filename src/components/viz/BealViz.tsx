@@ -173,7 +173,7 @@ function SearchView({ preset }: { preset: Preset }) {
       <p style={S.cap}>
         {allow2
           ? 'Every pink line is a coprime solution with an exponent 2. Wikipedia lists ten such solutions known; the five small ones show up with bases up to 130 and exponents up to 9. Fermat–Catalan says the list is finite; Beal says none of them can have all exponents at least 3.'
-          : 'With every exponent at least 3, no line is pink: each sum found has a prime dividing all three bases. That is what Beal conjectured in 1993 and what OpenAI claims to have proved in Lean. A search can only check a finite window, so this is evidence, not proof.'}
+          : 'With every exponent at least 3, no line is pink: each sum found has a prime dividing all three bases. That is what Beal conjectured in 1993 and what OpenAI proved in Lean in 2026. A search can only check a finite window, so this is evidence, not proof.'}
       </p>
     </div>
   );
@@ -351,8 +351,8 @@ const STEPS: Step[] = [
   },
   {
     name: 'formal-conjectures',
-    state: 'no',
-    what: 'Google DeepMind’s file still tags beal_conjecture as research open (read 2026-12-16).',
+    state: 'yes',
+    what: 'Since 2026-12-28 Google DeepMind’s file tags beal_conjecture as research solved. It links a port of OpenAI’s own Lean proof, registered at Palomar, not a second proof.',
     adds: 'An outside curator accepting the proof and linking it, as it did for the smooth 4D Poincaré claim.',
   },
   {
@@ -381,7 +381,7 @@ function LadderView({ preset }: { preset: Preset }) {
     <div>
       <Says
         see="A staircase of six checks, from the papers to formal peer review. Green is done, pink is not done yet."
-        tryThis="Click the Lean proof step, then formal-conjectures. The computer check is done and was repeated at MIT; the outside acceptance is still missing."
+        tryThis="Click the Lean proof step, then formal-conjectures. The computer check is done and was repeated at MIT, and the list of open problems now says solved; peer review is still missing."
       />
       <div role="list" style={S.ladder}>
         {STEPS.map((st, i) => (

@@ -1,6 +1,6 @@
 {
   "title": "Birch and Swinnerton-Dyer: problem map",
-  "note": "Map of the statements in google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean, read 2026-12-20) and in openai/math's ComparatorChallenges for family 386 (commit 25d68c071b48), with Mathlib's L-function of a Weierstrass curve. Green nodes and the star are proved in OpenAI's Lean and replayed by Andrew Sutherland (MIT, 2026-12-20, 48 of 48 checks); formal-conjectures still marks weakBSD and strongBSD research open. Family 387 (2026-12-25) also claims Rat.strongBSD in Lean, with no independent replay found by 2026-12-27. Not an extracted Lean project: OpenAI's internal lemmas are not shown.",
+  "note": "Map of the statements in google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean, read 2026-12-20) and in openai/math's ComparatorChallenges for family 386 (commit 25d68c071b48), with Mathlib's L-function of a Weierstrass curve. Green nodes and the star are proved in OpenAI's Lean and replayed by Andrew Sutherland (MIT, 2026-12-20, 48 of 48 checks); formal-conjectures still marks weakBSD and strongBSD research open. Family 387 (2026-12-25) also proves Rat.strongBSD in Lean, replayed by Sutherland with two author patches (2026-12-29, 88 of 88 checks). Not an extracted Lean project: OpenAI's internal lemmas are not shown.",
   "nodes": [
     {
       "id": "weier",
@@ -142,9 +142,9 @@
     },
     {
       "id": "strongq",
-      "label": "Rat.strongBSD (not replayed)",
-      "kind": "gap",
-      "plain": "The leading-coefficient formula for every elliptic curve over Q. OpenAI claims a Lean proof of this form (family 387, 2026-12-25, FCStrongBSD.lean), but no independent replay was found by 2026-12-27, so it stays marked as a gap here. Still sorry in formal-conjectures. Rank equality and finite Ш, two of its parts, are in Lean and replayed.",
+      "label": "Rat.strongBSD (full formula)",
+      "kind": "theorem",
+      "plain": "The leading-coefficient formula for every elliptic curve over Q. OpenAI has a Lean proof of this form (family 387, 2026-12-25, FCStrongBSD.lean). Sutherland replayed it by 2026-12-29 and every check passes, on the published commit plus two author patches that let the kernel finish within memory. Still sorry and research open in formal-conjectures, and not refereed.",
       "ref": "WeierstrassCurve.Affine.Rat.strongBSD"
     },
     {

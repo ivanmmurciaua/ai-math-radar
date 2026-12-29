@@ -207,7 +207,7 @@
       "id": "beal",
       "label": "Beal (gcd form)",
       "kind": "main",
-      "plain": "The Comparator statement, word for word the one in google-deepmind/formal-conjectures (still tagged research open there): for nonzero bases and exponents above 2, A^x + B^y = C^z forces gcd(A, B, C) > 1. Replayed by Sutherland (MIT) with every check passing. Not peer reviewed.",
+      "plain": "The Comparator statement, word for word the one in google-deepmind/formal-conjectures (tagged research solved there since 2026-12-28): for nonzero bases and exponents above 2, A^x + B^y = C^z forces gcd(A, B, C) > 1. Replayed by Sutherland (MIT) with every check passing. Not peer reviewed.",
       "lean": "def bealConjecture : Prop := ∀ {A B C x y z : ℕ},\n    A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →\n    A^x + B^y = C^z → 1 < Finset.gcd {A, B, C} id\n\ntheorem beal_conjecture : bealConjecture",
       "ref": "BealConjecture.beal_conjecture"
     },
