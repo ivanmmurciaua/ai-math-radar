@@ -26,6 +26,671 @@
     "addedBy": "claude"
   },
   {
+    "id": "e5c350434b3a",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41580",
+    "title": "Inertial manifolds for higher-order equations on the circle and the Navier-Stokes equations on the sphere",
+    "summary": "For every $n \\geq 2$, we consider the equation $u_t + (-\\partial_x^2)^n u + f(u, \\partial_x u, \\dots, \\partial_x^{2n-1} u) = 0$ on $\\mathbb{T}$, with $f$ smooth and an absorbing ball in $H^{2n}$, and the Navier-Stokes equations on the two-sphere with Hodge viscosity and a stationary $L^2$ body force. For each of the two equations and for every sufficiently large $N$, we construct a positively…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "88397bee7786",
+    "date": "2026-12-29",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41825",
+    "title": "Atomic Bilateral Flow Contracts and Offline-Attenuatable Capabilities for Cross-Domain Agent Workflows",
+    "summary": "Stateless LLM agent protocols orchestrate data transfers across tools run by distinct organizations, exposing three escalating security regimes: (I) containing an untrusted or prompt-injected relay when peers act honestly, (II) adjudicating post-execution repudiation disputes without trusting mutable logs, and (III) enforcing atomic fairness when a peer or witness actively deviates mid-exchange.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "bf396ac6dce0",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41878",
+    "title": "Global justification of the hydrostatic limit for two-dimensional compressible flows with large initial data",
+    "summary": "This article establishes the global hydrostatic limit of the two-dimensional compressible Navier-Stokes equations. It is shown that, for smooth matched initial data, the solution converges strongly to the solution of the two-dimensional compressible primitive equations. Importantly, no smallness of the initial data is assumed.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d0484ac75d5a",
+    "date": "2026-12-29",
+    "problems": [
+      "sha-256"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41972",
+    "title": "A Semi-Free-Start Collision for 45-Round SHA-256",
+    "summary": "We exhibit a practical, bit-exact semi-free-start (SFS) collision for the SHA-256 compression function reduced to its first 45 rounds, using the unmodified NIST FIPS 180-4 round function, message schedule, round constants K[0..44], and final Davies-Meyer feed-forward addition: two distinct 512-bit message blocks M1 != M2 and one common 256-bit chaining value CV producing the identical 256-bit…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e4df50155549",
+    "date": "2026-12-29",
+    "problems": [
+      "pairings"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42084",
+    "title": "Limits of the Directed Abelian Sandpile on a Cylinder",
+    "summary": "We investigate the algebraic limits of directed Abelian sandpile groups on cylindrical lattices with longitudinal depth $n$ and transverse circumference $L$. Using a polynomial-module representation, we construct compatible longitudinal projections and embeddings together with transverse repetition and folding homomorphisms. The transverse direct limits admit a dynamical interpretation as…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9bf448d8f38b",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann",
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42136",
+    "title": "Computed values of the Riemann zeta function on the critical line larger than the previously published maximum",
+    "summary": "The largest published value of Hardy's function $|Z(t)|=|\\zeta(\\frac{1}{2}+it)|$ known to us is due to Tihanyi, Kov\\'acs, and Kov\\'acs: $|Z(t)|\\approx 16874.202$ at $t\\approx 3.106788336290840\\times 10^{32}$. We report twenty-two larger sample values of $|Z(t)|$, each a grid maximum of $|Z|$ in a short interval about a lattice candidate. The largest is $|Z|\\approx 28994.307$ at…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a885c0b6674b",
+    "date": "2026-12-29",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42170",
+    "title": "Bootstrapping Lattice Yang-Mills Theory in Hamiltonian Formalism",
+    "summary": "We develop a systematic bootstrap framework for lattice Yang-Mills theory in the Hamiltonian formalism. Working directly on the infinite spatial lattice without truncating the local Hilbert space, we combine Hamiltonian loop equations and Gauss-law constraints with positivity conditions, including ground-state and spatial reflection positivity. A key ingredient is a set of reduction identities…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b43dcb69f2a2",
+    "date": "2026-12-29",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42816",
+    "title": "Watching Systems on Interval Graphs: A Quasi-Polynomial-Time Algorithm",
+    "summary": "Graph identification problems have received considerable attention because of their applications in several areas such as fault diagnosis, network monitoring, and system verification. One fundamental concept in this field is that of identifying codes, where a selected subset of vertices allows every vertex to be uniquely distinguished through its closed neighborhood. In this paper, we consider…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c39867a4e993",
+    "date": "2026-12-29",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43068",
+    "title": "Quantum Indifferentiability of the Sponge and Duplex Constructions",
+    "summary": "The sponge construction of Bertoni et al. builds a hash function of any input and output length from a single public permutation, and it is the basis of the SHA-3 standard. Bertoni et al. (Eurocrypt '08) showed that the sponge on a random permutation is indifferentiable from a random oracle. The related Duplex construction (Bertoni et al., SAC '11) returns an output after every input block, and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "792c6fec64ee",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43090",
+    "title": "On the Limitations of the Montgomery-Odlyzko Method for the Riemann Zeta Function",
+    "summary": "Assuming the Riemann hypothesis, we prove that the Montgomery-Odlyzko method cannot find consecutive pairs of non-trivial zeros of the Riemann $\\zeta$ function separated by at most $0.508157$ times the average gap or at least $3.021323$ times the average gap.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "097b356a4db6",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43133",
+    "title": "Sharp uniqueness of finite-energy weak solutions to the 2-D compressible Navier-Stokes equations",
+    "summary": "We prove the uniqueness of finite-energy weak solutions $(\\rho,m)\\in C([0,T];C^\\alpha(\\mathbb R^2)) \\times C([0,T];L^2(\\mathbb R^2;\\mathbb R^2))$ to the 2--D compressible Navier--Stokes equations without vacuum. The heart of the proof lies in establishing a regularity lifting mechanism for finite-energy weak solutions. First, we establish refined local kinetic energy estimates and parabolic…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "888640d845d5",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43787",
+    "title": "Non-existence of Classical Solutions in Inhomogeneous Sobolev Spaces for the Compressible Navier-Stokes Equations",
+    "summary": "We establish the non-existence of classical solutions in the inhomogeneous Sobolev class for the compressible Navier-Stokes system when the initial density has compact support. For both isentropic and non-heat-conducting flow, we construct smooth non-symmetric initial data and prove that such data admits no solution in \\begin{equation*} \\rho,u\\in C([0,T];H^m(\\mathbb{R}^n),\\qquad u\\in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ab808d54263f",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43941",
+    "title": "A Fewer-Zeta-Zeros Proof of an Explicit Mertens Lower Bound for Lean Using the Riemann Hypothesis",
+    "summary": "To make the explicit Mertens lower bound of Bordignon, Johnston, and Starichkova practical to verify in Lean, we develop a proof using substantially fewer individually located zeta zeros than a modeled direct formalization of their argument. Under the Riemann hypothesis we prove the bound for the sum of reciprocals of primes strictly below any real cutoff above one trillion. Retaining the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9a16ece53826",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44054",
+    "title": "A regularity criterion on moving annuli for the axisymmetric Navier--Stokes equations",
+    "summary": "We establish a regularity criterion on moving annuli for the three-dimensional axisymmetric Navier-Stokes equations with swirl. For $H^2$ initial velocity and bounded initial circulation, we prove global regularity if $\\Gamma=ru^\\theta$ satisfies…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4a0156b9683d",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44114",
+    "title": "Murmurations of quadratic twists of modular $L$-functions",
+    "summary": "In this paper, we evaluate the murmuration density for the family of quadratic twists of modular $L$-functions under the generalized Riemann hypothesis.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b634ec5d2416",
+    "date": "2026-12-29",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44298",
+    "title": "A Note on One-Shot Signatures",
+    "summary": "One-shot signatures (OSS) are a powerful and uniquely quantum cryptographic primitive which allows anyone, given common reference string, to come up with a public verification key $\\mathsf{pk}$ and a secret signing state $|\\mathsf{sk}\\rangle$. With the secret signing state, one can produce the signature of any one message, but no more. In a recent breakthrough work, Shmueli and Zhandry (CRYPTO…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d86c15ab9895",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44436",
+    "title": "An Optimality Criterion for Equi-Difference Conflict-Avoiding Codes of Odd Length and Weight Three",
+    "summary": "Conflict-avoiding codes schedule asynchronous transmissions without feedback. A code of length $L$ and weight $w$ guarantees each of up to $w$ simultaneously active users at least one successful transmission in every $L$ consecutive slots. For odd $L$, multiplication by $2$ induces a permutation of the nonzero residues modulo $L$, taken up to sign. We determine the maximum size of weight-3 codes…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1601ad62ab89",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44562",
+    "title": "Minkowski dimensions of boundary singular point set of 3D Navier--Stokes equations at half-space or bounded $C^{1,1}$ domain at most are one",
+    "summary": "In this paper, we study the upper-bound of Minkowski (upper-box counting) dimensions of boundary singular set of suitable weak solutions to three-dimensional Navier--Stokes equations. We first establish some sort of weighted integrability for the gradient of pressure. With the help of weighted estimates on pressures, in the half space case, we prove the upper-bound of Minkowski dimensions of…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "504a58804f63",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44669",
+    "title": "Incompressible Navier-Stokes/Cahn-Hilliard system with density-weighted free energy: global weak solutions",
+    "summary": "We consider a Navier--Stokes/Cahn--Hilliard system describing the evolution of a nonhomogeneous incompressible binary fluid mixture. The model is based on the free energy proposed by Lowengrub and Truskinovsky, where both the interfacial gradient term and the logarithmic double-well potential are weighted by the density. We establish the existence of global weak solutions in three-dimensional…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3f87a11327c2",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44791",
+    "title": "Macroscopic Lorentz estimates with application to the Navier-Stokes limit of 3D exterior kinetic gas flows",
+    "summary": "Consider a rarefied gas in the exterior of a smooth obstacle $\\Omega\\subset\\mathbb{R}^3$, with the flow driven by a small tangential wall velocity and at rest in the far field. For small mean-free paths, we construct a unique nonnegative solution to the Boltzmann equation and prove its convergence to the corresponding Navier-Stokes flow in $L^{p}(\\Omega^c\\times \\mathbb{R}^3)$, for $3<p\\leq 6,$ as…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0550a495130f",
+    "date": "2026-12-29",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.44965",
+    "title": "Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026",
+    "summary": "Estimates of the quantum resources needed to break 256-bit elliptic curves fell sharply in 2026, but the headline figures mix logical and physical qubits, secp256k1 and NIST P-256, single-shot and expected runtimes, and different error-correction stacks. We re-cost 20 circuit variants from 11 studies (2017-2026) under one fault-tolerant model with three surface-code stacks, the most aggressive…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d7e9cdb4c881",
+    "date": "2026-12-29",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45071",
+    "title": "Beyond the Error Weight: Sequential Monte Carlo Lower Bounds on HQC's Decoding Failure Rate",
+    "summary": "At the target decoding failure rates (DFRs) of $2^{-127}$, $2^{-192}$, and $2^{-256}$ for Hamming Quasi-Cyclic (HQC, v5.1), direct Monte Carlo simulation cannot observe a failure. We develop a sequential Monte Carlo (SMC) method on finite fixed-weight spaces that guides particles through increasing decoder-margin thresholds, tests terminal failures with the reference decoder on fresh uniform…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0de9c74b75dd",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45167",
+    "title": "Why Physics Did Not Prove the Riemann Hypothesis: Lessons from 2026. Research Outlook",
+    "summary": "The Riemann hypothesis was proved in November and December 2026 in three Lean developments. We ask how the techniques of these proofs can be used in physics, with two aims: the design of a second proof by physical arguments, in the style of the earlier attempts or along new lines, and the derivation of results in physics that need not be related to the hypothesis. We review the proofs and the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0a0e1abc1be2",
+    "date": "2026-12-29",
+    "problems": [
+      "twin-primes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45187",
+    "title": "Limit Points of Normalised Prime Gaps Under the Elliott-Halberstam Conjecture",
+    "summary": "Assume the Elliott-Halberstam conjecture. For $0 \\le a<b$ and all sufficiently large $X$, a positive proportion of primes $p \\in (X,2X]$ satisfy $a\\log p < p^+-p< b\\log p$, where $p^+$ is the next prime after $p$. Therefore, every non-negative real number is a limit point of the normalised gaps between consecutive primes, answering a question of Erd\\H{o}s (1955) under this hypothesis. We adapt…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b6cf5c39b2db",
+    "date": "2026-12-29",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41472",
+    "title": "Phases of $Z(N)$ and $U(1)$ lattice gauge theories in 2+1 dimensions: spectra, string tensions, monopoles, vortices and confinement",
+    "summary": "We determine various physical properties of $Z(N > 4)$ lattice gauge theories in 3 dimensions, working directly in the lattice gauge theory rather than in the dual spin model. We calculate the mass spectrum and the confining string tension in the confining phase and show that the approach to the $U(1)$ theory is very rapid. For the lowest values of $N$ we fit the critical exponents that govern…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "dabc3066c110",
+    "date": "2026-12-29",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.41766",
+    "title": "Reconfigurable Keccak Implementation in 65nm for Post-Quantum Applications",
+    "summary": "As Post-Quantum Cryptography (PQC) is now being widely deployed to counter quantum threats, its computational complexity poses significant challenges for efficient hardware implementation, especially for resource-constrained edge platforms. Cryptographic hashing, particularly SHA-3 and SHAKE, based on the Keccak-f[1600] permutation, is a key component of most PQC schemes and contributes…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3994ecb6460a",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42309",
+    "title": "Long-time instability and sharp stabilization of the implicit midpoint method for the two-dimensional Navier-Stokes equations",
+    "summary": "We investigate the long-time behavior of the implicit midpoint method applied to the two-dimensional Navier-Stokes equations. We ask: is the gradient of the approximate velocity bounded in $L^2$ for all sufficiently small time steps? We give a negative answer to this question raised by Barrio Sanchez, Trenchea, and Pei in the case when the force is evaluated at the midpoints. Moreover, on the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "73440c1eb7dc",
+    "date": "2026-12-29",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.42441",
+    "title": "Quasi-linear Fourier Transforms for Solvable Groups and for $SL_2(\\F_q)$",
+    "summary": "The discrete Fourier transform (DFT) of a finite group $G$ of order $n$ maps an element of the group algebra $\\C[G]$ to its images under a full set of irreducible matrix representations of $G$. For abelian groups it can be computed with $O(n\\log n)$ arithmetic operations. For general groups the best known bound is $O(n^{\\omega/2+\\epsilon})$, where $\\omega$ is the exponent of matrix…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e42fb9d1e073",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43461",
+    "title": "Random attractors and upper semicontinuity for the stochastic fractional Nernst-Planck-Navier-Stokes system with multiplicative white noise",
+    "summary": "In this paper, we consider the 3D stochastic fractional Nernst-Planck-Navier-Stokes system driven by multiplicative white noise on the periodic domain. We first establish the global well-posedness of solutions for $\\alpha\\geq\\frac54$. Then, by deriving several uniform estimates and constructing random absorbing sets, we prove the existence of random attractors in $H^1\\times H^1\\times H^1$.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d4578b403d84",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45055",
+    "title": "Forward and time-reversed path laws for the two-dimensional stochastic Navier-Stokes equations",
+    "summary": "We study time reversal $u(t)\\mapsto u(T-t)$ for the two-dimensional stochastic Navier-Stokes equations on $\\mathbb{T}^2$. The additive Hilbert-Schmidt noise acts independently on Fourier modes indexed by a symmetric set of wave vectors. We prove that the forward and reversed path laws are mutually singular whenever two forced wave vectors are nonparallel and have different lengths. This holds for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "19f2aa991ac0",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2308.06180",
+    "title": "Nonlinear asymptotic stability of compressible vortex sheets with viscosity effects",
+    "summary": "Planar vortex sheets are violently unstable in three-dimensional compressible Euler flow. We study the stabilizing effect of viscosity through the associated shear layers of the isentropic Navier-Stokes equations on $\\mathbb T^2\\times\\mathbb R$. We prove the nonlinear asymptotic stability for any prescribed tangential velocity jump, assuming a sufficiently broad initial layer and small…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0a8df8d42cd9",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2404.11298",
+    "title": "Nonlinear stability of the planar helical flow at high Reynolds numbers",
+    "summary": "In this paper, we study the nonlinear stability of the three dimensional (3-D) planar helical flow $(\\delta^2\\sin(m_0 y),\\delta^2\\cos(m_0 y),0)$ on the torus $\\mathbb{T}^3=\\{(x_1,x_2,y)\\big|x_1,x_2\\in \\mathbb{T}_{2\\pi}, y\\in \\mathbb{T}_{2\\pi \\delta}, \\delta\\geq1\\}$ at high Reynolds numbers $Re$. We prove that if the initial velocity $U_0$ satisfies…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "723fd8dddbd2",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2508.16967",
+    "title": "Quadratic character sums with multiplicative coefficients",
+    "summary": "For fundamental discriminants $X<|d|\\le2X$ we study quadratic character sums with completely multiplicative signs. Fix $0<\\delta<1/100$ and $N\\ge\\exp((\\log X)^{1/2+\\delta})$. We bound the largest positive sum from below for $N\\le X^{2/3-\\delta}$ unconditionally and for $N\\le X^{1-\\delta}$ under the generalized Riemann hypothesis (GRH). A weighted first moment gives both bounds. On square…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "86381ddf2eda",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2509.07651",
+    "title": "Large quadratic character sums",
+    "summary": "Assuming the generalized Riemann hypothesis, we establish lower bounds for quadratic Dirichlet character sums of prescribed length $x$ as the fundamental discriminant varies in $(X,2X]$. For short sums we obtain a lower bound in terms of smooth numbers. For longer sums we obtain an exponential gain over $\\sqrt x$ up to and including $x=\\sqrt X$. We use a first moment of the character sum with a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0a69deba16af",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2509.20192",
+    "title": "Large quadratic character sums with multiplicative coefficients",
+    "summary": "Assume the generalized Riemann hypothesis for Dirichlet $L$-functions. Let $f$ be a completely multiplicative function taking values in $\\{-1,1\\}$. For every fixed $0<c<\\sqrt{2}$ and all sufficiently large $X$, we prove that $ \\max_{\\substack{X<p\\le 2X\\\\ p\\equiv 1\\pmod 4}} \\sum_{n\\le x}f(n)\\left(\\frac{n}{p}\\right) \\ge \\sqrt{x}\\exp\\!\\left( c\\sqrt{\\frac{\\log(X/x)\\,\\log_3(X/x)}{\\log_2(X/x)}}\\right)…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "77f9d0d53bfb",
+    "date": "2026-12-29",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2512.03124",
+    "title": "The Complexity of the Ordered Covering Problem",
+    "summary": "The Ordered Covering Problem asks for a sequence of hyperedges that covers a set of weighted labels at minimum total cost. Each hyperedge pays an exponential cost in the weight of the labels it covers for the first time, so the order of the hyperedges determines the total cost. The problem was motivated by protein structure determination from interatomic distances, and its computational…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "64e7ff7fe343",
+    "date": "2026-12-29",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2602.09302",
+    "title": "A Theory for Probabilistic Polynomial-Time Reasoning",
+    "summary": "In this work, we propose a new bounded arithmetic theory, denoted $APX_1$, designed to formalize a broad class of probabilistic arguments commonly used in theoretical computer science. Under plausible assumptions, $APX_1$ is strictly weaker than previously proposed frameworks, such as the theory $APC_1$ introduced in the seminal work of Jerabek (2007). From a computational standpoint, $APX_1$ is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "854567cfd120",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2602.15394",
+    "title": "A Regularized Framework and Admissible Solutions for Liquid-Vapor Phase Transitions in Steady Compressible Flows",
+    "summary": "We investigate the well-posedness of the periodic boundary value problem for the steady compressible isentropic Navier-Stokes system under the van der Waals equation of state. The main difficulty arises from the non-monotonicity of the pressure, which induces liquid-vapor phase transitions and consequently leads to both physical instabilities and mathematical non-uniqueness of solutions. It is…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "842114477680",
+    "date": "2026-12-29",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2603.00673",
+    "title": "Rational zeta series proofs of Zagier's formula on multiple zeta values and Murakami's formula on multiple $t$-values",
+    "summary": "Let $l\\ge 1$ be an integer. For any multiple index $\\mathbf{s}=(s_1,\\ldots,s_l)\\in\\mathbb{Z}_{\\geq 1}^l$ with $s_l>1$, the multiple zeta value (MZV for short) is defined by \\begin{align*}\\zeta(s_1,\\ldots,s_l):=\\sum_{1\\leq k_1<\\ldots<k_l}\\frac{1}{k_1^{s_1}\\cdots k_l^{s_l}}\\end{align*} and the multiple $t$-value is defined by \\begin{align*}t(s_1,\\ldots,s_l):=\\sum_{1\\leq…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "811144469041",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.20670",
+    "title": "Global spherically symmetric strong solutions to the isothermal compressible Navier-Stokes equations with degenerate viscosities and far-field vacuum",
+    "summary": "We establish the global existence and uniqueness of spherically symmetric strong solutions with large initial data to the 3D compressible Navier-Stokes equations with density-dependent degenerate viscosities $\\mu(\\rho)=\\rho^\\delta$ and $\\lambda(\\rho)=2(\\delta-1)\\rho^\\delta$ on the exterior domain $\\{|x|\\ge a\\}$ ($a>0$) with far-field vacuum. For $\\frac56<\\delta<1$, we obtain global strong…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "41c318cb5938",
+    "date": "2026-12-29",
+    "problems": [
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.02726",
+    "title": "The Complexity of Unweighted Clique Homology and Persistence",
+    "summary": "We develop two techniques for studying homology and persistence in unweighted clique complexes. First, for sums of local rank-one projectors from a fixed finite family of rational directions, we use relative homology and filling estimates to realize the Hamiltonian kernel as clique homology and preserve an inverse-polynomial gap above the kernel. Second, when squared vertex weights have rational…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "418350cc718d",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.15773",
+    "title": "Large values of quadratic character sums",
+    "summary": "Let $\\chi_d$ be the primitive quadratic character associated with a fundamental discriminant $d$. Under the generalized Riemann hypothesis we give lower bounds for the largest positive sums of lengths $x$ and $|d|/x$ over $X<|d|\\le 2X$. We normalize each sum by the square root of its length. For $\\exp\\{(\\log X)^{1/2+\\varepsilon}\\}<x\\le\\sqrt X$ with fixed $0<\\varepsilon<1/2$, both maxima are at…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ec071578c01b",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2609.11027",
+    "title": "Vanishing viscosity limit for the two-dimensional chemotaxis-Navier-Stokes system with logarithmic sensitivity",
+    "summary": "Aerobic bacteria in suspension can swim against oxygen gradients and accumulate near the air-water interface, where fluid motion redistributes cells and dissolved oxygen due to the interaction, as observed by Tuval et al. in 2005. Motivated by the physical behaviors, in this paper we consider the chemotaxis-Navier-Stokes system with logarithmic sensitivity in the two-dimensional half-space, with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3a67063afb1e",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2610.13898",
+    "title": "The Inviscid Limit in Uniformly Local Yudovich Spaces",
+    "summary": "We consider solutions to the two-dimensional Navier-Stokes and Euler equations with the velocity in $L^{\\infty}(\\mathbb{R}^2)$ and the vorticity in the uniformly local Yudovich space $Y^{\\theta}_{ul}(\\mathbb{R}^2)$. We show that if $\\theta$ grows sufficiently slowly, then for every $T>0$, solutions of the Navier-Stokes equation converge to solutions of the Euler equation in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e768d0f6a41c",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.11389",
+    "title": "Smooth approximations to character sums and zeta sums",
+    "summary": "We study the approximation of character sums and zeta sums by sums over integers with no prime factor exceeding $Y_C(x,q)=(\\log q+(\\log x)^2)(\\log_2 q)^C$. Let $\\chi$ be a nonprincipal Dirichlet character modulo $q$. Assume the Riemann hypothesis for $L(s,\\chi)$ and take $q^{a/(\\log_2q)^D}\\le x\\le q$, where $0<a\\le1$, $C>0$ and $0\\le D<C/2$. Writing $y=Y_C(x,q)$, we prove that…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "70748fb1f48e",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.41359",
+    "title": "A Liouville theorem for steady Navier-Stokes flows in the upper half-plane",
+    "summary": "We study steady incompressible Navier-Stokes flows in the upper half-plane with nonzero constant boundary velocity. We prove that every solution with finite Dirichlet integral is the corresponding constant flow. The proof distinguishes outflow, inflow, and tangential boundary velocities. In the outflow case, a vorticity identity yields a weighted estimate and then square integrability of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "d0ec5a7bdae1",
+    "date": "2026-12-29",
+    "problems": [
+      "hadwiger"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.06348",
+    "title": "Toadwidth and the Complexity of Counting Temporal Homomorphisms",
+    "summary": "A temporal homomorphism maps vertices and edge events of a simple graph pattern into a timestamped host, respecting prescribed equalities and a partial order on time classes. We study weak and strict counting, parameterized by the full pattern. A host-stretch realization of classical order-polynomial reciprocity makes the two variants equivalent by counting Turing reductions that keep the exact…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ad846fc4ace4",
+    "date": "2026-12-29",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.06352",
+    "title": "On the arithmetic of integral points on elliptic curves",
+    "summary": "In this article, we study cubic covers of elliptic curves with a rational point of order two by genus-two curves, ramified above a single rational point. We construct their arithmetic Galois closures and determine the ranks of the Jacobians of the twists arising from an explicit version of the Chevalley-Weil descent theorem. Then, we apply the uniform Mordell-Lang theorem for curves in order to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "23ac7389ca39",
+    "date": "2026-12-29",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.06353",
+    "title": "Lang conjecture on the number of integral points for some families of elliptic curves",
+    "summary": "In this article, we apply a theorem of Han-Luo-Yu establishing the uniform Mordell-Lang conjecture for semiabelian varieties to derive bounds for the number of integral points on elliptic curves. In particular, for certain families of elliptic curves, including the Legendre family, we obtain bounds of the form predicted by Lang's conjecture.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9ce6bfe28ca7",
+    "date": "2026-12-29",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.28292",
+    "title": "Weighted Triangle-Free 2-Matchings",
+    "summary": "A simple $2$-matching is a collection of vertex-disjoint paths and cycles. In 1984, Hartvigsen gave a polynomial-time algorithm for finding a triangle-free $2$-matching of maximum cardinality and conjectured that the weighted problem can also be solved in polynomial time. We prove this conjecture for arbitrary simple graphs. We also find a maximum-weight triangle-free $2$-factor or decide that…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0a1e89437c28",
+    "date": "2026-12-29",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2503.02931",
+    "title": "Relativistic Navier-Stokes description of the quark-gluon plasma radial flow",
+    "summary": "Using relativistic Navier-Stokes in the well-posed Bemfica-Disconzi-Noronha-Kovtun (BDNK) formulation, with a QCD equation of state and transport coefficients, we perform simulations that describe the radial flow in central Pb-Pb collisions measured at the LHC, providing a proof of principle for its viability in heavy-ion phenomenology. We identify causal frames that retain the Landau-frame…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "b43c99ee7011",
     "date": "2026-12-28",
     "problems": [],
