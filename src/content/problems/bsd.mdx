@@ -1,13 +1,13 @@
 ---
 title: "Birch and Swinnerton-Dyer Conjecture"
-short: "Does an elliptic curve have infinitely many rational points exactly when its L-function vanishes at 1? On 19 December 2026 OpenAI posted a Lean proof that rank equals the order of vanishing for every curve over Q, and an MIT replay accepted it. On 25 December it claimed the full leading-coefficient formula too, not yet replayed."
+short: "Does an elliptic curve have infinitely many rational points exactly when its L-function vanishes at 1? On 19 December 2026 OpenAI posted a Lean proof that rank equals the order of vanishing for every curve over Q, and an MIT replay accepted it. On 25 December it claimed the full leading-coefficient formula too, and its Lean proof has now passed an MIT replay."
 kind: millennium
 area: "Number theory / elliptic curves"
 status: claimed
 verification: lean-verified
 breakRisk: 90
-riskNote: "2026-12-27: OpenAI's Lean proof of the rank part over Q (the Clay statement) passes an MIT replay, 48 of 48 checks. Its full formula (family 387, 2026-12-25) is claimed, not replayed. Nothing refereed, so 90."
-riskDetail: "Update 2026-12-27 (gauge unchanged at 90). On 2026-12-25 OpenAI posted family 387, eight manuscripts that claim the full formula: for every abelian variety over a number field, the L-function at s = 1 vanishes to order the rank and its first nonzero Taylor coefficient is the one BSD predicts. OpenAI's scope document (lean/docs/387.md) says Lean proves it, both for abelian varieties over number fields (NumberFieldBSD.lean) and for elliptic curves over Q, the latter also in the formal-conjectures form (FCStrongBSD.lean). I read the challenge files through an automated page reader, not the proofs: the StrongBSD predicate there is the one in formal-conjectures, but I did not compare the definitions behind bsdQuotient line by line. I found no independent replay: Sutherland's page, last updated 2026-12-24 04:33 UTC, covers family 386 only (his 48 checks were rerun on 2026-12-24 and pass again). So the full formula over Q goes from open at 40 to claimed at 85, and to 90 only with a replay. The page gauge follows the Clay statement, the rank part, whose evidence has not changed. The same day OpenAI corrected one sentence, a generator count in the proof of Proposition 18.3 of the December 19 paper on finiteness of Sha; the theorem is unchanged. formal-conjectures still tags all four BSD statements research open (read 2026-12-27). What follows was written on 2026-12-20, before family 387. OpenAI's family 386 (released 2026-12-19) claims the rank part of BSD for every elliptic curve over Q: rank E(Q) equals the order of vanishing of L(E, s) at s = 1. I label it lean-verified, keep the status at claimed, and set the gauge at 90, the cap this site uses for a replayed, audited Lean proof that nobody has refereed (as for Beal and abc). Why this is the headline: Wiles's official Clay description states the Millennium problem as exactly this, L(C, s) = c(s - 1)^r + ... with c different from 0 and r the rank, and puts the leading-coefficient formula with Sha, the regulator and the local factors in Remark 1 as a refined version. So OpenAI's phrase 'resolves BSD in its Millennium Prize formulation' matches the text of Wiles's description; whether Clay itself would treat it as solved is a separate question that only Clay can answer, under its own rules, which I did not check. Why lean-verified: Andrew Sutherland (MIT, with Claude Code; page updated 2026-12-20 06:33 UTC) exported the proofs of the five comparator challenges at openai/math commit 25d68c071b48 (19,775 modules, about 2.3 million code lines) and rechecked them on isolated machines with comparator, two --compare checks and four more kernels (Lean paranoid, nanoda, con-leche, con-ron): 48 of 48 checks pass, with only propext, Classical.choice and Quot.sound. He also extracted the Riemann hypothesis for elliptic curves from the BSD proof as a sixth challenge, which passes too. The statement: Sutherland reports that the BSD challenge is word for word the theorem WeierstrassCurve.Affine.Rat.weakBSD of google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean at its latest change, 2026-12-15), with the same WeakBSD and HasMeromorphicContinuation; he compared source texts and did not compile formal-conjectures. I compared the two files myself on 2026-12-20 and agree: the two definitions and the theorem match, and the L-series is Mathlib's WeierstrassCurve.LSeries (all Euler factors, minimal models). Omitting finitely many Euler factors, as Wiles does, does not change the order at s = 1. Why not 100: there is no referee and no expert account of the 896-page manuscript; the manuscript builds on other unrefereed OpenAI preprints (the October Selmer converse, the extended Riemann hypothesis for Dedekind zeta functions, arithmetic tensor geometry), although the Lean proof is checked from Mathlib up and does not depend on them being refereed; and formal-conjectures still tags weakBSD over Q as research open (read 2026-12-20). What stays open: the leading-coefficient formula over Q in general. OpenAI's history says the rank result leaves it undetermined, and its October manuscripts (family 2, no Lean) give the formula only when some Selmer corank is 0 or 1. Finiteness of Sha for every curve over Q, which that formula needs, is now in Lean (ShaFiniteness, replayed), and Sha is claimed finite for every abelian variety over a number field (ShaAV, replayed). Over global function fields the full formula for abelian varieties is in Lean and replayed (FunctionFieldBSD), but that is the function-field analogue, not the Clay problem. The Riemann hypothesis for the symmetric powers is manuscript only."
+riskNote: "2026-12-29: OpenAI's Lean proofs of the rank part over Q (the Clay statement) and of the full formula (family 387) both pass MIT replays. Nothing is refereed and formal-conjectures still says open, so 90."
+riskDetail: "Update 2026-12-29 (gauge unchanged at 90; both full-formula variants from 85 to 90). The replay this page was waiting for exists. Andrew Sutherland (MIT; page last updated 2026-12-29 06:46 UTC) checked the eleven Lean challenges of family 387, among them FCStrongBSD.lean (the full formula over Q in the formal-conjectures form) and NumberFieldBSD.lean (abelian varieties over number fields): 88 of 88 checks pass, with only propext, Classical.choice and Quot.sound permitted. One important detail: for nine of the eleven challenges, these two included, what passed is not the published commit (0364b3e06d1c) but that commit plus two patches from the authors. On the published version Lean's kernel needed more memory than the machines had (up to 1.5 TB; a 4 TB attempt was stopped), which gave no verdict; Sutherland says this was not a rejection. The patches change six files of the solution (31 lines added, 12 removed) and no challenge file, and the public repository did not have them when the page was written. Sutherland also says that the checks do not settle whether the statements say what the papers claim. The page gauge follows the rank part, which waits for acceptance: formal-conjectures still tags all four BSD statements research open (read 2026-12-29). I read most of that page through an automated reader, not the logs. Update 2026-12-27 (gauge unchanged at 90). On 2026-12-25 OpenAI posted family 387, eight manuscripts that claim the full formula: for every abelian variety over a number field, the L-function at s = 1 vanishes to order the rank and its first nonzero Taylor coefficient is the one BSD predicts. OpenAI's scope document (lean/docs/387.md) says Lean proves it, both for abelian varieties over number fields (NumberFieldBSD.lean) and for elliptic curves over Q, the latter also in the formal-conjectures form (FCStrongBSD.lean). I read the challenge files through an automated page reader, not the proofs: the StrongBSD predicate there is the one in formal-conjectures, but I did not compare the definitions behind bsdQuotient line by line. I found no independent replay: Sutherland's page, last updated 2026-12-24 04:33 UTC, covers family 386 only (his 48 checks were rerun on 2026-12-24 and pass again). So the full formula over Q goes from open at 40 to claimed at 85, and to 90 only with a replay. The page gauge follows the Clay statement, the rank part, whose evidence has not changed. The same day OpenAI corrected one sentence, a generator count in the proof of Proposition 18.3 of the December 19 paper on finiteness of Sha; the theorem is unchanged. formal-conjectures still tags all four BSD statements research open (read 2026-12-27). What follows was written on 2026-12-20, before family 387. OpenAI's family 386 (released 2026-12-19) claims the rank part of BSD for every elliptic curve over Q: rank E(Q) equals the order of vanishing of L(E, s) at s = 1. I label it lean-verified, keep the status at claimed, and set the gauge at 90, the cap this site uses for a replayed, audited Lean proof that nobody has refereed (as for Beal and abc). Why this is the headline: Wiles's official Clay description states the Millennium problem as exactly this, L(C, s) = c(s - 1)^r + ... with c different from 0 and r the rank, and puts the leading-coefficient formula with Sha, the regulator and the local factors in Remark 1 as a refined version. So OpenAI's phrase 'resolves BSD in its Millennium Prize formulation' matches the text of Wiles's description; whether Clay itself would treat it as solved is a separate question that only Clay can answer, under its own rules, which I did not check. Why lean-verified: Andrew Sutherland (MIT, with Claude Code; page updated 2026-12-20 06:33 UTC) exported the proofs of the five comparator challenges at openai/math commit 25d68c071b48 (19,775 modules, about 2.3 million code lines) and rechecked them on isolated machines with comparator, two --compare checks and four more kernels (Lean paranoid, nanoda, con-leche, con-ron): 48 of 48 checks pass, with only propext, Classical.choice and Quot.sound. He also extracted the Riemann hypothesis for elliptic curves from the BSD proof as a sixth challenge, which passes too. The statement: Sutherland reports that the BSD challenge is word for word the theorem WeierstrassCurve.Affine.Rat.weakBSD of google-deepmind/formal-conjectures (FormalConjectures/Millennium/BSD.lean at its latest change, 2026-12-15), with the same WeakBSD and HasMeromorphicContinuation; he compared source texts and did not compile formal-conjectures. I compared the two files myself on 2026-12-20 and agree: the two definitions and the theorem match, and the L-series is Mathlib's WeierstrassCurve.LSeries (all Euler factors, minimal models). Omitting finitely many Euler factors, as Wiles does, does not change the order at s = 1. Why not 100: there is no referee and no expert account of the 896-page manuscript; the manuscript builds on other unrefereed OpenAI preprints (the October Selmer converse, the extended Riemann hypothesis for Dedekind zeta functions, arithmetic tensor geometry), although the Lean proof is checked from Mathlib up and does not depend on them being refereed; and formal-conjectures still tags weakBSD over Q as research open (read 2026-12-20). What stays open: the leading-coefficient formula over Q in general. OpenAI's history says the rank result leaves it undetermined, and its October manuscripts (family 2, no Lean) give the formula only when some Selmer corank is 0 or 1. Finiteness of Sha for every curve over Q, which that formula needs, is now in Lean (ShaFiniteness, replayed), and Sha is claimed finite for every abelian variety over a number field (ShaAV, replayed). Over global function fields the full formula for abelian varieties is in Lean and replayed (FunctionFieldBSD), but that is the function-field analogue, not the Clay problem. The Riemann hypothesis for the symmetric powers is manuscript only."
 watchFor:
   - inference: "OpenAI's Lean proof of the rank part of BSD over Q is accepted as a proof of the Clay statement"
     label: "Rank part accepted"
@@ -22,7 +22,7 @@ watchFor:
         url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
         stance: "for"
         level: "A"
-      - text: "formal-conjectures still tags weakBSD over Q as research open (read 2026-12-20), and no refereed paper or expert account of the 896-page manuscript exists."
+      - text: "formal-conjectures still tags weakBSD over Q as research open (read 2026-12-29), and no refereed paper or expert account of the 896-page manuscript exists."
         url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"
         stance: "against"
         level: "B"
@@ -31,34 +31,6 @@ watchFor:
     variants: ["Rank part over Q (Clay statement)"]
     variantTo:
       "Rank part over Q (Clay statement)": 100
-  - inference: "OpenAI's Lean proof of the full formula (family 387) will pass an independent replay, as the rank part did"
-    label: "Full formula replayed"
-    waitShort: "a replay of family 387"
-    to: 90
-    because:
-      - text: "OpenAI, family 387 (2026-12-25): eight manuscripts and Lean challenges for the full formula, over Q (FCStrongBSD.lean, formal-conjectures' predicate) and for abelian varieties over number fields."
-        url: "https://github.com/openai/math/blob/main/lean/docs/387.md"
-        stance: "for"
-        level: "A"
-      - text: "Sutherland's replay page (updated 2026-12-24) covers family 386 only; no replay of family 387 found on 2026-12-27."
-        url: "https://math.mit.edu/~drew/openai-bsd"
-        stance: "against"
-        level: "B"
-      - text: "Sha is finite for every curve over Q in Lean (ShaFiniteness, replayed), one ingredient of the formula."
-        url: "https://math.mit.edu/~drew/openai-bsd/"
-        stance: "for"
-        level: "A"
-      - text: "Family 2 (October 2026, manuscript, no Lean) claims the full formula when some Selmer corank is 0 or 1, which now means rank 0 or 1."
-        url: "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
-        stance: "for"
-        level: "A"
-        indirect: true
-    awaiting: "An independent replay (Sutherland, cert-machine or another) of OpenAI's FCStrongBSD.lean and NumberFieldBSD.lean challenges"
-    then: "Both full-formula variants to 90; the page gauge stays at 90 until the rank part is accepted"
-    variants: ["Full formula over Q, every curve", "Full formula, abelian varieties over number fields"]
-    variantTo:
-      "Full formula over Q, every curve": 90
-      "Full formula, abelian varieties over number fields": 90
   - inference: "The Lean statement turns out weaker than the Clay statement, through a wrong definition behind Mathlib's L-series"
     label: "Statement flaw"
     waitShort: "a flaw in the statement"
@@ -101,18 +73,18 @@ variants:
     source: "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
   - name: "Full formula over Q, every curve"
     usedIn: "FCStrongBSD.lean (Rat.strongBSD of formal-conjectures); Remark 1 of Wiles's Clay description"
-    security: "Lean per OpenAI, not replayed"
+    security: "Lean, replayed (with two patches)"
     status: "claimed"
-    risk: 85
-    note: "Raised from 40 on 2026-12-27: claimed by OpenAI's family 387 (2026-12-25) with a Lean proof of the formal-conjectures form. No independent replay found, not refereed."
-    source: "https://github.com/openai/math/blob/main/lean/docs/387.md"
+    risk: 90
+    note: "Raised from 85 on 2026-12-29: Sutherland's replay passes, on OpenAI's published commit plus two author patches for kernel memory. Not refereed; formal-conjectures still open."
+    source: "https://math.mit.edu/~drew/full-bsd"
   - name: "Full formula, abelian varieties over number fields"
     usedIn: "NumberFieldBSD.lean (birchSwinnertonDyer, openai/math family 387)"
-    security: "Lean per OpenAI, not replayed"
+    security: "Lean, replayed (with two patches)"
     status: "claimed"
-    risk: 85
-    note: "Rank, finite Sha and leading coefficient for every abelian variety over a number field. Statement and definitions written by OpenAI. No independent replay found, not refereed."
-    source: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NumberFieldBSD.lean"
+    risk: 90
+    note: "Raised from 85 on 2026-12-29: Sutherland's replay passes, with the same two patches. Rank, finite Sha and leading coefficient. Statement and definitions written by OpenAI. Not refereed."
+    source: "https://math.mit.edu/~drew/full-bsd"
   - name: "Abelian varieties over function fields"
     usedIn: "FunctionFieldBSD.lean (Comparator.birch_swinnerton_dyer)"
     security: "Lean, replayed"
@@ -146,6 +118,8 @@ sources:
     url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BSD.lean"
   - label: "Andrew Sutherland (MIT), Lean exports of OpenAI's proofs of weak BSD and related results (updated 2026-12-20 06:33 UTC; 48 of 48 checks pass)"
     url: "https://math.mit.edu/~drew/openai-bsd/"
+  - label: "Andrew Sutherland (MIT), Lean verification of the BSD and Sato–Tate conjectures for abelian varieties over number fields (updated 2026-12-29 06:46 UTC; 88 of 88 checks pass; most of the page read, not the logs)"
+    url: "https://math.mit.edu/~drew/full-bsd"
   - label: "openai/math, family 387 (2026-12-25): The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields (family summary read)"
     url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-387"
   - label: "openai/math, lean/docs/387.md: scope of the Lean formalization of family 387"
@@ -236,7 +210,9 @@ timeline:
   - date: "2026-12-20"
     text: "Andrew Sutherland (MIT) replays the five challenges and an extracted elliptic Riemann hypothesis: 48 of 48 checks pass, standard axioms only, 19,775 modules. The BSD statement is word for word formal-conjectures' Rat.weakBSD, which is still tagged research open."
   - date: "2026-12-25"
-    text: "OpenAI posts family 387: eight manuscripts claiming the full formula, leading coefficient included, for every abelian variety over a number field, with Lean proofs per its scope document, among them the formal-conjectures form of strong BSD over Q. No independent replay found by 2026-12-27; not refereed."
+    text: "OpenAI posts family 387: eight manuscripts claiming the full formula, leading coefficient included, for every abelian variety over a number field, with Lean proofs per its scope document, among them the formal-conjectures form of strong BSD over Q. Not refereed."
+  - date: "2026-12-29"
+    text: "Andrew Sutherland (MIT) replays the eleven Lean challenges of family 387: 88 of 88 checks pass, nine of the challenges with two author patches that let Lean's kernel finish within memory. The full formula over Q and over number fields is now replayed, still not refereed."
 tags: ["BSD", "elliptic curves", "L-functions", "Selmer groups", "Tate-Shafarevich", "Tate conjecture", "Millennium Prize", "Lean 4", "openai/math", "independent replay"]
 ---
 import BsdViz from '../../components/viz/BsdViz.tsx';
@@ -271,7 +247,7 @@ The conjecture says this is no accident. A single number built from all those pr
 
 Since the 1980s it was known to hold when the answer is 0 or 1. <SeeIt tab="known" preset="rank1" /> Whether it always holds is one of the seven Millennium Prize problems, with a prize of 1 million USD.
 
-In December 2026 OpenAI posted what it says is a proof that the number always matches the count of independent points, for every such curve, and a computer proof checker (Lean) accepted it. A mathematician at MIT re-ran the checker on separate machines and every check passed. <SeeIt tab="known" preset="open" /> That is a very strong sign, but no human expert has yet read and refereed the 896-page paper, so we still call it a claim. Six days later OpenAI claimed the "even more details" part too, an exact formula for the size of the first nonzero piece. That second claim also comes with a computer-checked proof, but we have not found anyone outside OpenAI who has re-run it yet. <SeeIt tab="known" preset="formula">see the second claim</SeeIt>
+In December 2026 OpenAI posted what it says is a proof that the number always matches the count of independent points, for every such curve, and a computer proof checker (Lean) accepted it. A mathematician at MIT re-ran the checker on separate machines and every check passed. <SeeIt tab="known" preset="open" /> That is a very strong sign, but no human expert has yet read and refereed the 896-page paper, so we still call it a claim. Six days later OpenAI claimed the "even more details" part too, an exact formula for the size of the first nonzero piece. That second claim also comes with a computer-checked proof, and by 29 December the same MIT mathematician had re-run that one as well, after two small fixes from the authors so that the checker did not run out of memory. Every check passed. <SeeIt tab="known" preset="formula">see the second claim</SeeIt>
 
 </Level>
 
@@ -306,7 +282,7 @@ That is the plot in the first tab: against $\log\log X$ the logarithm of the pro
 
 What was known before December 2026. For curves over $\mathbb{Q}$ with analytic rank 0 or 1, Gross-Zagier (1986) and Kolyvagin (1989), with modularity of all curves over $\mathbb{Q}$ (2001), give the rank part. Bhargava and coauthors then show it holds for a large share of all curves. For analytic rank 2 or more, no single curve was known to satisfy it.
 
-What changed. On 19 December 2026 OpenAI posted a claimed proof of the rank part for every curve over $\mathbb{Q}$ (openai/math family 386), with a Lean proof of exactly the formal-conjectures statement. On 20 December Andrew Sutherland (MIT) rechecked it with comparator, two comparison checks and four more independent kernels: every check passed. <SeeIt tab="known" preset="open" /> Which part is the prize problem? Wiles's official Clay description states the Millennium problem as the rank part: $L(E, s) = c(s-1)^r + \dots$ with $c \ne 0$ and $r$ the rank. The leading-coefficient formula is his "Remark 1", a refined version. The December 19 papers left that refined version undetermined in general. On 25 December OpenAI claimed it as well (family 387), for every elliptic curve over $\mathbb{Q}$ and more generally for every abelian variety over a number field, with Lean proofs that we have not seen replayed by anyone else. <SeeIt tab="known" preset="formula" /> We know of no referee report on either set of papers, so this site lists the rank part as Lean verified but not settled, and the full formula as claimed.
+What changed. On 19 December 2026 OpenAI posted a claimed proof of the rank part for every curve over $\mathbb{Q}$ (openai/math family 386), with a Lean proof of exactly the formal-conjectures statement. On 20 December Andrew Sutherland (MIT) rechecked it with comparator, two comparison checks and four more independent kernels: every check passed. <SeeIt tab="known" preset="open" /> Which part is the prize problem? Wiles's official Clay description states the Millennium problem as the rank part: $L(E, s) = c(s-1)^r + \dots$ with $c \ne 0$ and $r$ the rank. The leading-coefficient formula is his "Remark 1", a refined version. The December 19 papers left that refined version undetermined in general. On 25 December OpenAI claimed it as well (family 387), for every elliptic curve over $\mathbb{Q}$ and more generally for every abelian variety over a number field, and by 29 December Sutherland had replayed those Lean proofs too, with two author patches. <SeeIt tab="known" preset="formula" /> We know of no referee report on either set of papers, so this site lists both the rank part and the full formula as Lean verified but not settled.
 
 </Level>
 
@@ -361,7 +337,9 @@ Eight manuscripts dated 25 December 2026 claim the leading coefficient as well. 
 
 What the Lean covers, per lean/docs/387.md: the formula for abelian varieties over number fields (NumberFieldBSD.lean), and for elliptic curves over $\mathbb{Q}$ twice, for a global minimal equation (StrongBSD.lean) and in the formal-conjectures form (FCStrongBSD.lean), which takes finite generation of $E(\mathbb{Q})$ as a hypothesis. For the Artin twists Lean has the order, not the leading coefficient.
 
-Verification level: claimed, with a Lean proof that nobody outside OpenAI is known to have replayed. Sutherland's page (last updated 2026-12-24) covers family 386 only. The same day OpenAI corrected a generator count in the proof of Proposition 18.3 of its December 19 paper on Ш, without changing the theorem.
+Independent replay. Andrew Sutherland (MIT; page updated 2026-12-29 06:46 UTC) checked the eleven challenges of scope document 387 with eight checks each: 88 of 88 pass. FCStrongBSD.lean rests on 15,695 modules (about 3.1 million lines) and NumberFieldBSD.lean on 12,858 (about 2.6 million). At the published commit 0364b3e06d1c, Lean's kernel could not finish nine of the eleven, these two included: they needed more memory than machines of up to 1.5 TB had, and a 4 TB attempt was stopped. That is a missing verdict, not a rejection. Two patches from the authors, 31 lines added and 12 removed in six solution files and none in the challenge files, let it finish. The verdicts for those nine are on the patched source, which was not in the public repository when the page was written. The two others, the Riemann hypothesis for elliptic curves and monodromy independence, passed as published. Sato–Tate, Kato's main conjecture and a prescribed-Ш theorem are among the challenges that pass.
+
+Verification level: Lean verified, status claimed. Sutherland notes that whether the statements say what the papers claim is a separate question. FCStrongBSD.lean uses the formal-conjectures form; the definitions in NumberFieldBSD.lean are OpenAI's own and I did not audit them. On 25 December OpenAI also corrected a generator count in the proof of Proposition 18.3 of its December 19 paper on Ш, without changing the theorem.
 
 ## October 2026: the full formula in low Selmer corank (family 2)
 
@@ -378,7 +356,7 @@ Two other papers of November 2026 (abstracts read): Wan, Xiang and Xu claim the 
 
 ## What stays open
 
-- An independent check of the leading-coefficient formula. Until 25 December 2026 no claim covered it for curves of rank 2 or more; family 387 now claims it for every curve over $\mathbb{Q}$, but no replay or referee report was found on 27 December, and formal-conjectures still marks `Rat.strongBSD` research open.
+- Acceptance of the leading-coefficient formula. Until 25 December 2026 no claim covered it for curves of rank 2 or more; family 387 now claims it for every curve over $\mathbb{Q}$ and its Lean proof is replayed, but there is no referee report, and formal-conjectures still marks `Rat.strongBSD` research open (read 2026-12-29).
 - For abelian varieties over number fields: global meromorphic continuation and the functional equation of the L-function in general, and the integral equivariant Tamagawa number conjecture. OpenAI lists these as open. The BSD formula itself is claimed there by family 387.
 - Acceptance. Kernel checking settles that the Lean proof proves the Lean statement; it does not replace a human account of why it works. No referee report or expert write-up exists yet.
 
@@ -434,15 +412,15 @@ ComparatorChallenges/FCStrongBSD.lean says it is adapted from formal-conjectures
 theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E
 ```
 
-in the namespace `WeierstrassCurve.Affine.Rat`, with the `StrongBSD` predicate shown above. NumberFieldBSD.lean states `birchSwinnertonDyer` for abelian varieties over a number field: finitely generated points, finite Ш, order of vanishing equal to the rank, and the leading coefficient equal to one positive number computed from the arithmetic data. Its definitions (Ш, Néron model, local data) are written in the file by OpenAI. As in every challenge file, the statement ends in `sorry` and the proof is elsewhere in the repository; I did not build it, and I know of no replay.
+in the namespace `WeierstrassCurve.Affine.Rat`, with the `StrongBSD` predicate shown above. NumberFieldBSD.lean states `birchSwinnertonDyer` for abelian varieties over a number field: finitely generated points, finite Ш, order of vanishing equal to the rank, and the leading coefficient equal to one positive number computed from the arithmetic data. Its definitions (Ш, Néron model, local data) are written in the file by OpenAI. As in every challenge file, the statement ends in `sorry` and the proof is elsewhere in the repository; I did not build it. Sutherland replayed both, with two author patches to the solution files (2026-12-29, 88 of 88 checks over the eleven challenges of the family).
 
 ## What is not formalised
 
-In formal-conjectures itself, `Rat.strongBSD` is still `sorry` (read 2026-12-27); OpenAI's Lean proof of that form lives in its own repository. In family 387, Lean gives the order of Artin twists but not their leading coefficients. The symmetric powers in the Riemann hypothesis paper and the Tate conjecture beyond surfaces over finite fields are outside OpenAI's Lean scope for family 386.
+In formal-conjectures itself, `Rat.strongBSD` is still `sorry` (read 2026-12-29); OpenAI's Lean proof of that form lives in its own repository. In family 387, Lean gives the order of Artin twists but not their leading coefficients. The symmetric powers in the Riemann hypothesis paper and the Tate conjecture beyond surfaces over finite fields are outside OpenAI's Lean scope for family 386.
 
 ## How to read the graph
 
-Gray nodes are in Mathlib. Blue nodes are definitions in formal-conjectures, its support library or the challenge files. The yellow star is `Rat.weakBSD`, the Clay statement, proved in Lean by OpenAI; green nodes are its companions in family 386, all replayed by Sutherland. The pink octagons are what is still missing: a replay of the full formula over ℚ (OpenAI claims a Lean proof), Lean for the October low-corank papers, and peer review. Click a node for an explanation.
+Gray nodes are in Mathlib. Blue nodes are definitions in formal-conjectures, its support library or the challenge files. The yellow star is `Rat.weakBSD`, the Clay statement, proved in Lean by OpenAI; green nodes are its companions in family 386 and the full formula over ℚ from family 387, all replayed by Sutherland. The pink octagons are what is still missing: Lean for the October low-corank papers, and peer review. Click a node for an explanation.
 
 <LeanGraph client:visible data={graph} />
 

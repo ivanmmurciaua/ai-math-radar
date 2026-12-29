@@ -1,14 +1,40 @@
 [
   {
+    "id": "c0a6b19092b3",
+    "date": "2026-12-29",
+    "problems": [
+      "bsd"
+    ],
+    "source": "web",
+    "url": "https://math.mit.edu/~drew/full-bsd",
+    "title": "Sutherland (MIT) replays OpenAI's Lean proof of the full BSD formula",
+    "summary": "Andrew Sutherland rechecked the eleven Lean challenges of OpenAI's family 387, including the full Birch and Swinnerton-Dyer formula over Q and over number fields: 88 of 88 checks pass. Nine of them pass on the published code plus two small author patches, because Lean's kernel ran out of memory without them. Not peer reviewed; the page gauge stays at 90 and the full-formula variants rise to 90.",
+    "signal": "formalization",
+    "addedBy": "claude"
+  },
+  {
+    "id": "0cb90d323118",
+    "date": "2026-12-29",
+    "problems": [
+      "riemann"
+    ],
+    "source": "web",
+    "url": "https://math.mit.edu/~drew/gln",
+    "title": "Lean proofs of Langlands reciprocity for GLn and related results, replay in progress",
+    "summary": "Sutherland is checking constantterm/gln, an 18-million-line Lean library whose theorems are labelled Langlands reciprocity for GLn, a grand Riemann hypothesis, Ramanujan–Selberg and the section conjecture. At the last update (2026-12-29) 4 of 8 checks had passed, 2 were running and 2 gave no verdict because the export is too large; nothing was rejected. The page warns that the checks do not say whether the statements mean what their names suggest.",
+    "signal": "formalization",
+    "addedBy": "claude"
+  },
+  {
     "id": "b43c99ee7011",
     "date": "2026-12-28",
     "problems": [],
     "source": "x",
     "url": "https://x.com/jacobbudnitz/status/2137300753970770166",
     "title": "Post on X by @jacobbudnitz",
-    "summary": "Jacob Budnitz reports more than 500 new proofs and about 50 disproofs of published conjectures (Erdős problems, graph theory, combinatorics, packing, logic) made by AI in under 25 days on donated compute, some in Lean (post not checked, per Grok; no list or repository found, little independent checking). Not tied to a watched problem.",
-    "signal": "discussion",
-    "addedBy": "user"
+    "summary": "Jacob Budnitz reports more than 500 new proofs and about 50 disproofs of published conjectures made by AI in under 25 days, some in Lean. The post was not read here (relayed by Grok) and no public list was found; the author's website refused our reader. A GitHub issue under that name presents only two results (Erdős #778(ii), with a Lean audit, and a packing of 354 unit squares), so the bulk claim stays unsupported.",
+    "signal": "noise",
+    "addedBy": "claude"
   },
   {
     "id": "46302fa29c81",
@@ -19,9 +45,10 @@
     "source": "formal-conjectures",
     "url": "https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Wikipedia/BealConjecture.lean#L45",
     "title": "formal-conjectures marks beal_conjecture as solved, with a formal proof",
-    "summary": "Google DeepMind's formal-conjectures lists the Lean statement beal_conjecture (Wikipedia/BealConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279",
+    "summary": "Google DeepMind's formal-conjectures now lists Beal's conjecture as solved (2026-12-28). It links a port of OpenAI's own Lean proof to a newer Lean version, registered at Palomar, so this is outside acceptance of a proof already replayed at MIT, not a second proof. Still not peer reviewed.",
     "signal": "formalization",
-    "addedBy": "action"
+    "addedBy": "claude",
+    "riskDelta": 10
   },
   {
     "id": "7ae5d5093d75",
@@ -140,6 +167,19 @@
     "signal": "formalization",
     "addedBy": "claude",
     "riskDelta": 0
+  },
+  {
+    "id": "7f352c38a2fb",
+    "date": "2026-12-26",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "web",
+    "url": "https://web.stanford.edu/~qren18/blog/s4pc/index.html",
+    "title": "Qiuyu Ren's diary on OpenAI's disproof of the smooth 4D Poincaré conjecture",
+    "summary": "Qiuyu Ren (Stanford), who works on the Khovanov-type invariants used in the claim, is reading OpenAI's proof in public, in seven posts from 5 to 26 December. Ren is convinced that a disproof exists because the Lean proof checks, but has not verified the human-readable Khovanov argument. It is the closest reading by a specialist found so far, not an endorsement of the paper.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "f004149e4f57",

@@ -456,14 +456,14 @@ const ROWS: { label: string; cells: [Cell, Cell] }[] = [
     label: 'Rank 2 or higher',
     cells: [
       { tone: 'lean', head: 'rank = order of vanishing', text: 'OpenAI family 386 (2026-12-19) claims rank = order of vanishing for every curve over Q, with a Lean proof of exactly the formal-conjectures statement Rat.weakBSD. Andrew Sutherland (MIT, 2026-12-20) rechecked it with comparator, two comparison checks and four more kernels: 48 of 48 checks pass, standard axioms only. No referee yet; formal-conjectures still tags it research open. Before December 2026 no curve of analytic rank 2 or more was known to satisfy it.' },
-      { tone: 'claimed', head: 'full formula', text: 'Claimed by OpenAI on 2026-12-25 (family 387) for every curve over Q, with a Lean proof that nobody outside OpenAI is known to have replayed (checked 2026-12-27). Its December 19 papers had left the leading coefficient undetermined.' },
+      { tone: 'lean', head: 'full formula', text: 'Claimed by OpenAI on 2026-12-25 (family 387) for every curve over Q. Sutherland (MIT, 2026-12-29) replayed the Lean proof, with two author patches so that the kernel did not run out of memory: every check passes. Not refereed. Its December 19 papers had left the leading coefficient undetermined.' },
     ],
   },
   {
     label: 'Every curve over Q',
     cells: [
       { tone: 'lean', head: 'rank part (the Clay statement)', text: 'This is the Millennium problem as Wiles states it for Clay: L(E, s) = c(s − 1)^r + … with c ≠ 0 and r the rank. Claimed by OpenAI with a replayed Lean proof (family 386). Finiteness of Ш for every curve also has a replayed Lean proof (ShaFiniteness), and for every abelian variety over a number field (ShaAV, replayed).' },
-      { tone: 'claimed', head: 'leading coefficient (Remark 1)', text: 'Wiles lists it as a refined version in Remark 1. OpenAI’s family 387 (2026-12-25) claims it, with Lean for the formal-conjectures form (Rat.strongBSD) and for abelian varieties over number fields. No independent replay found by 2026-12-27, no referee; formal-conjectures still marks it research open.' },
+      { tone: 'lean', head: 'leading coefficient (Remark 1)', text: 'Wiles lists it as a refined version in Remark 1. OpenAI’s family 387 (2026-12-25) claims it, with Lean for the formal-conjectures form (Rat.strongBSD) and for abelian varieties over number fields. Both are replayed by Sutherland (2026-12-29), with two author patches to the solution files. No referee; formal-conjectures still marks it research open.' },
     ],
   },
   {
@@ -490,7 +490,7 @@ function KnownView({ preset: req }: { preset: Preset }) {
     <div>
       <Says
         see="A scoreboard of what is known. Green cells are proved and refereed, blue cells are 2026 claims with a Lean proof that an independent replay accepted, amber cells are claims that are manuscripts only or whose Lean proof nobody outside has replayed."
-        tryThis="Click the green cell for curves with one independent point, then the blue cell for two or more: that is the December 2026 claim. Then click the amber formula cell next to it: the exact leading coefficient, claimed on 25 December and not yet replayed."
+        tryThis="Click the green cell for curves with one independent point, then the blue cell for two or more: that is the December 2026 claim. Then click the formula cell next to it: the exact leading coefficient, claimed on 25 December and replayed by the 29th."
       />
       <div style={S.stats}>
         {(Object.keys(TONE) as Tone[]).filter((t) => ROWS.some((r) => r.cells.some((c) => c.tone === t))).map((t) => (

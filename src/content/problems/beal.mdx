@@ -1,40 +1,14 @@
 ---
 title: "Beal's conjecture"
-short: "Add two perfect powers, all exponents at least 3, and land on a third power: must the three bases share a prime? Fermat's Last Theorem is the case of equal exponents. On 14 December 2026 OpenAI posted a Lean proof, and an MIT replay accepted it."
+short: "Add two perfect powers, all exponents at least 3, and land on a third power: must the three bases share a prime? Fermat's Last Theorem is the case of equal exponents. On 14 December 2026 OpenAI posted a Lean proof, an MIT replay accepted it, and on 28 December formal-conjectures marked it solved."
 kind: famous
 area: "Number theory / Diophantine"
-status: claimed
+status: solved
 verification: lean-verified
-breakRisk: 90
-riskNote: "OpenAI's Lean proof of Beal (family 385) passes every check of Sutherland's MIT replay, and its statement is word for word the formal-conjectures one. No peer review, the Lean proof differs from the paper, and DeepMind still says open."
-riskDetail: "OpenAI's family 385 (2026-12-14) claims Beal's conjecture in full, and Fermat's Last Theorem as the case of equal exponents. I label it lean-verified and keep the status at claimed, with the gauge at the 90 cap for a replayed, audited Lean proof that nobody has refereed. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code; page last updated 2026-12-15) built the 925 modules (176,218 lines of Lean) behind the two challenges at openai/math commit d8a83e95f278, replayed every module with Lean's kernel and with lean4lean, and ran lake comparator, the standalone Comparator, nanoda, con-leche, con-ron and Lean's paranoid kernel on the exports: every check passes, and both theorems depend only on propext, Classical.choice and Quot.sound. The statement checked is the challenge file Beal.lean, and Sutherland reports that it has the same text as the declaration in google-deepmind/formal-conjectures (he compared the source text, he did not compile one against the other). I compared the two files myself on 2026-12-16: the definition bealConjecture and the theorem beal_conjecture are identical, so the statement is the standard one. Why not 100: there is no referee and no human-readable account experts have checked; OpenAI's scope note says the Lean proof differs from the proof in the paper, so the 45-page manuscript is not what was machine-checked; the Lean proof relies on large finite computations carried out by Lean's kernel (Sutherland's first export run exhausted the memory of a 192-core machine and had to be restarted one checker at a time); and formal-conjectures still tags beal_conjecture as research open when read on 2026-12-16. Sutherland also notes that his checks do not settle whether the statements say what the papers claim; for Beal the comparison with formal-conjectures covers that. Fermat's Last Theorem was already a theorem (Wiles, Taylor–Wiles 1995), so the new Lean proof of it does not move anything here. The Erdős–Mollin–Walsh result of the same family is manuscript only: the Lean formalization does not cover it, so it sits as a variant capped below 85."
+breakRisk: 100
+riskNote: "2026-12-29: solved in Lean. OpenAI's proof passes every check of an MIT replay, and Google DeepMind's formal-conjectures marked Beal solved on 28 December. The paper is still not refereed."
+riskDetail: "Raised from 90 to 100, and from claimed to solved, on 2026-12-29. This page was waiting for formal-conjectures to mark Beal solved with a proof link, and it did so on 2026-12-28 (pull request #10589): beal_conjecture is now tagged research solved, with a Lean proof registered at Palomar (PALOMAR-2026-12-19-000279). Two limits. The registered proof is not a second proof: Mark Prizmic ported OpenAI's Lean development to Lean 4.35.0, and the registry record says the port's author did not write the original proof, and the commit that marks Beal solved comes from an account of the same name as the port's repository. The evidence that the proof is valid is still Andrew Sutherland's MIT replay of 2026-12-15; what is new is that the project that maintains the statement accepts it as settled. And solved here means Lean verified, not peer reviewed: no refereed paper or expert account exists, and the Beal Prize asks for a refereed proof. The Erdős–Mollin–Walsh variant is not in Lean and does not move. What follows was written on 2026-12-16, when formal-conjectures still said open. OpenAI's family 385 (2026-12-14) claims Beal's conjecture in full, and Fermat's Last Theorem as the case of equal exponents. I label it lean-verified and keep the status at claimed, with the gauge at the 90 cap for a replayed, audited Lean proof that nobody has refereed. Why lean-verified: Andrew Sutherland (MIT, checks run with Claude Code; page last updated 2026-12-15) built the 925 modules (176,218 lines of Lean) behind the two challenges at openai/math commit d8a83e95f278, replayed every module with Lean's kernel and with lean4lean, and ran lake comparator, the standalone Comparator, nanoda, con-leche, con-ron and Lean's paranoid kernel on the exports: every check passes, and both theorems depend only on propext, Classical.choice and Quot.sound. The statement checked is the challenge file Beal.lean, and Sutherland reports that it has the same text as the declaration in google-deepmind/formal-conjectures (he compared the source text, he did not compile one against the other). I compared the two files myself on 2026-12-16: the definition bealConjecture and the theorem beal_conjecture are identical, so the statement is the standard one. Why not 100: there is no referee and no human-readable account experts have checked; OpenAI's scope note says the Lean proof differs from the proof in the paper, so the 45-page manuscript is not what was machine-checked; the Lean proof relies on large finite computations carried out by Lean's kernel (Sutherland's first export run exhausted the memory of a 192-core machine and had to be restarted one checker at a time); and formal-conjectures still tags beal_conjecture as research open when read on 2026-12-16. Sutherland also notes that his checks do not settle whether the statements say what the papers claim; for Beal the comparison with formal-conjectures covers that. Fermat's Last Theorem was already a theorem (Wiles, Taylor–Wiles 1995), so the new Lean proof of it does not move anything here. The Erdős–Mollin–Walsh result of the same family is manuscript only: the Lean formalization does not cover it, so it sits as a variant capped below 85."
 watchFor:
-  - inference: "OpenAI's Lean proof of Beal is accepted by the community as a proof of the conjecture"
-    label: "Beal accepted"
-    waitShort: "formal-conjectures: solved"
-    to: 100
-    because:
-      - text: "Sutherland's replay (2026-12-15): Beal and FermatLastTheorem pass every check, 925 of 925 modules replayed by two kernels, standard axioms only."
-        url: "https://math.mit.edu/~drew/beal/"
-        stance: "for"
-        level: "A"
-      - text: "The Beal.lean challenge has the same text as BealConjecture.lean in google-deepmind/formal-conjectures (Sutherland's comparison, and ours on 2026-12-16)."
-        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
-        stance: "for"
-        level: "A"
-      - text: "formal-conjectures still tags beal_conjecture as research open (read 2026-12-16), and no refereed paper or expert account exists."
-        url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
-        stance: "against"
-        level: "B"
-      - text: "OpenAI's scope note: the Lean proof differs from the proof in the first paper, so the manuscript's argument is not the one machine-checked."
-        url: "https://github.com/openai/math/blob/main/lean/docs/385.md"
-        stance: "against"
-        level: "B"
-    awaiting: "formal-conjectures marks Beal solved with a proof link, or a certifying body or the AMS prize committee accepts it, or a refereed account appears"
-    then: "Gauge to 100 and status to solved"
-    variants: ["Beal's conjecture (gcd form)"]
-    variantTo:
-      "Beal's conjecture (gcd form)": 100
   - inference: "The Erdős–Mollin–Walsh proof is as solid as the Beal one"
     label: "Erdős–Mollin–Walsh in Lean"
     waitShort: "a replayed Lean proof"
@@ -49,7 +23,7 @@ watchFor:
         stance: "against"
         level: "B"
     awaiting: "A Lean proof of the statement of Erdős problem 364 in formal-conjectures, replayed independently, or a refereed version of the paper"
-    then: "Erdős–Mollin–Walsh variant to 90; the page gauge stays at 90"
+    then: "Erdős–Mollin–Walsh variant to 90; the page gauge does not change"
     variants: ["Erdős–Mollin–Walsh (no three consecutive powerful)"]
     variantTo:
       "Erdős–Mollin–Walsh (no three consecutive powerful)": 90
@@ -57,9 +31,9 @@ variants:
   - name: "Beal's conjecture (gcd form)"
     usedIn: "Beal.lean (BealConjecture.beal_conjecture, openai/math family 385)"
     security: "statement identical to formal-conjectures"
-    status: "claimed"
-    risk: 90
-    note: "Lean proof replayed by Sutherland, all checks pass. Not peer reviewed; the Lean proof differs from the paper; formal-conjectures still open."
+    status: "solved"
+    risk: 100
+    note: "Lean proof replayed by Sutherland, all checks pass; formal-conjectures marks it solved since 2026-12-28. Not peer reviewed; the Lean proof differs from the paper."
     source: "https://math.mit.edu/~drew/beal/"
   - name: "Erdős–Mollin–Walsh (no three consecutive powerful)"
     usedIn: "Second manuscript of family 385; Erdős problem 364 in formal-conjectures"
@@ -110,8 +84,10 @@ sources:
     url: "https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Main.lean"
   - label: "Andrew Sutherland (MIT), Beal's conjecture and Fermat's Last Theorem: verification status (2026-12-15)"
     url: "https://math.mit.edu/~drew/beal/"
-  - label: "google-deepmind/formal-conjectures: BealConjecture.lean (Beal marked research open)"
+  - label: "google-deepmind/formal-conjectures: BealConjecture.lean (Beal marked research solved since 2026-12-28)"
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean"
+  - label: "Palomar registry, PALOMAR-2026-12-19-000279: Beal's conjecture, a port by Mark Prizmic of OpenAI's Lean proof to Lean 4.35.0 (registry record read; not built here)"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279"
   - label: "google-deepmind/formal-conjectures: Erdős problem 364 (no three consecutive powerful numbers, research open)"
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/364.lean"
   - label: "google-deepmind/formal-conjectures: FermatCatalanConjecture.lean"
@@ -143,6 +119,8 @@ timeline:
     text: "Andrew Sutherland (MIT) replays the Lean proof: 925 modules, every check passes for Beal and for Fermat's Last Theorem, standard axioms only, and the Beal statement matches formal-conjectures."
   - date: "2026-12-16"
     text: "google-deepmind/formal-conjectures still tags Beal and Erdős problem 364 as research open."
+  - date: "2026-12-28"
+    text: "formal-conjectures marks beal_conjecture as research solved, linking a port of OpenAI's Lean proof registered at Palomar. No refereed account exists."
 tags: ["Beal conjecture", "Fermat's Last Theorem", "Fermat–Catalan", "powerful numbers", "Erdős–Mollin–Walsh", "Diophantine", "Lean 4"]
 ---
 import BealViz from '../../components/viz/BealViz.tsx';
@@ -173,7 +151,7 @@ Why "at least 3"? With a square allowed, the rule breaks: $2^5 + 7^2 = 3^4$, tha
 
 A cousin of this problem is about powerful numbers: numbers where every prime appears at least twice, like 8 = 2 × 2 × 2 or 9 = 3 × 3. 8 and 9 sit next to each other. So do 288 and 289. But nobody has ever found three powerful numbers in a row, and Erdős, Mollin and Walsh guessed you never will. <SeeIt tab="powerful" preset="pairs" />
 
-On 14 December 2026 OpenAI posted proofs of both guesses. The Beal proof is written in Lean, a computer language that checks every step, and a mathematician at MIT, Andrew Sutherland, ran several checkers on it: they all said yes. The proof about powerful numbers is only on paper so far. Nobody has refereed either one yet. So: a machine-checked claim, very strong, not yet read and accepted by people. <SeeIt tab="ladder" preset="lean" />
+On 14 December 2026 OpenAI posted proofs of both guesses. The Beal proof is written in Lean, a computer language that checks every step, and a mathematician at MIT, Andrew Sutherland, ran several checkers on it: they all said yes. The proof about powerful numbers is only on paper so far. On 28 December the Google DeepMind project that keeps a list of open problems in Lean marked Beal as solved. Nobody has refereed either paper yet. So: Beal is proved as far as the computer can check, but experts have not yet published an account of why the proof works. <SeeIt tab="ladder" preset="lean" />
 
 </Level>
 
@@ -215,7 +193,7 @@ OpenAI added family 385 to its openai/math repository: four manuscripts, buildin
 - The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions (187 pages).
 - Two technical papers on the height inequalities used by both.
 
-The Lean formalization proves Beal and Fermat's Last Theorem, and nothing else of the family. Andrew Sutherland at MIT rebuilt it and ran a battery of independent checkers; all pass. The Lean statement of Beal is, word for word, the one in Google DeepMind's formal-conjectures, which still marks it as open. <SeeIt tab="ladder" preset="fc" />
+The Lean formalization proves Beal and Fermat's Last Theorem, and nothing else of the family. Andrew Sutherland at MIT rebuilt it and ran a battery of independent checkers; all pass. The Lean statement of Beal is, word for word, the one in Google DeepMind's formal-conjectures, which marks it as solved since 28 December. <SeeIt tab="ladder" preset="fc" />
 
 ## The prize
 
@@ -301,7 +279,7 @@ theorem beal_conjecture : bealConjecture := by
 end BealConjecture
 ```
 
-`Finset.gcd {A, B, C} id` is the gcd of the three bases; asking it to exceed 1 is asking for a common prime. In google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BealConjecture.lean) the same two declarations carry the attribute `@[category research open, AMS 11]`.
+`Finset.gcd {A, B, C} id` is the gcd of the three bases; asking it to exceed 1 is asking for a common prime. In google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BealConjecture.lean) the same two declarations are the source of this text. Since 2026-12-28 the theorem there carries the attribute `category research solved` and a `formal_proof` link to a Palomar entry, a port of OpenAI's proof to Lean 4.35.0; in the file itself it still ends in `sorry`, because the proof lives elsewhere.
 
 The Fermat challenge uses Mathlib's own statement, so there is nothing to audit beyond Mathlib:
 
