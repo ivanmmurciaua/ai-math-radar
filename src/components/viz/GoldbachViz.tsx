@@ -367,7 +367,7 @@ function AlphaView({ preset }: { preset: Preset }) {
         <li>Numerical check: every even n up to 4·10^18 (Oliveira e Silva, Herzog, Pardi, 2014; peer reviewed, computation).</li>
         <li>Almost all even numbers are a sum of two primes; exceptions at most C·N^(1−c) below N (Montgomery–Vaughan, 1975; peer reviewed).</li>
         <li>Chen (1973): every large even number is a prime plus a number with at most two prime factors (peer reviewed).</li>
-        <li>Ternary Goldbach for odd numbers (Helfgott; arXiv preprints, widely accepted, not yet in a journal per formal-conjectures).</li>
+        <li>Ternary Goldbach for odd numbers (Helfgott; arXiv preprints, widely accepted; a Lean proof by a different route, Glazer, December 2026).</li>
         <li>2026 Chen-type exponents 1.699998, 1.745928, 1.9996 (arXiv manuscripts, not peer reviewed).</li>
         <li>Binary Goldbach for all even n: open.</li>
       </ol>

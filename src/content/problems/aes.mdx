@@ -32,6 +32,8 @@ year:
 solvers: []
 leanGraph: aes
 sources:
+  - label: "Hou, Tang and Dong, Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES (arXiv:2612.46496, manuscript, abstract read)"
+    url: "https://arxiv.org/abs/2612.46496"
   - label: "NIST, FIPS 197: Advanced Encryption Standard (AES), updated edition, the specification and the Appendix B example"
     url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
   - label: "NIST CSRC: FIPS 197 publication page"
@@ -93,6 +95,8 @@ timeline:
     text: "ePrint 2026/2636 analyzes the AES Key Wrap modes of NIST SP 800-38F and recommends changes. It concerns the mode, not the AES block cipher."
   - date: "2026-12-17"
     text: "Qin and Dong post ePrint 2026/3425 (preprint): single-key key recovery on 13 of 14 rounds of AES-256 at about 2^250.2, and preimage attacks on full-round AES-192 and AES-256 used as a hash at about 2^120.5 instead of 2^128. None is practical, and encryption with full AES is not broken."
+  - date: "2026-12-29"
+    text: "Hou, Tang and Dong (arXiv:2612.46496, manuscript) give practical chosen-key distinguishers for full 14-round AES-256 (2^36) and full 12-round AES-192 (2^40), and a free-start collision on 12-round AES-256 in MMO/DM hashing modes. The attacker picks the key, so this says nothing against encryption under a secret key."
 tags: ["block cipher", "symmetric", "FIPS 197", "wide trail", "biclique", "Grover"]
 ---
 import AesViz from '../../components/viz/AesViz.tsx';

@@ -7,7 +7,7 @@ status: open
 verification: none
 breakRisk: 4
 riskNote: "No credible route to the binary conjecture. Best results (Chen's theorem and three unreviewed December 2026 manuscripts on Chen-type exponents) stop well short of the exponent 1 that Goldbach needs."
-riskDetail: "I found no credible route to the binary conjecture. The strongest results stop short of it: Chen's theorem (a prime plus a number with at most two prime factors), almost-all results, and three arXiv manuscripts from 1 to 3 December 2026 on Chen-type exponents (1.699998, 1.745928, 1.9996), which are not peer reviewed and do not touch the exponent 1 that Goldbach needs. The ternary version is a different, weaker statement. I checked google-deepmind/formal-conjectures (the binary statement is research open with a sorry body), openai/math (only Ostmann's inverse Goldbach conjecture, a related structural result) and anthropics/formal-math (nothing on this problem)."
+riskDetail: "I found no credible route to the binary conjecture. The strongest results stop short of it: Chen's theorem (a prime plus a number with at most two prime factors), almost-all results, and three arXiv manuscripts from 1 to 3 December 2026 on Chen-type exponents (1.699998, 1.745928, 1.9996), which are not peer reviewed and do not touch the exponent 1 that Goldbach needs. The ternary version is a different, weaker statement; it now has a Lean proof (Glazer, December 2026), which does not move this gauge. I checked google-deepmind/formal-conjectures (the binary statement is research open with a sorry body), openai/math (only Ostmann's inverse Goldbach conjecture, a related structural result) and anthropics/formal-math (nothing on this problem)."
 year:
   posed: 1742
 solvers: []
@@ -19,6 +19,12 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GoldbachConjecture.lean"
   - label: "Helfgott, The ternary Goldbach conjecture is true (arXiv:1312.7748, abstract read)"
     url: "https://arxiv.org/abs/1312.7748"
+  - label: "elliotglazer/ternary-goldbach: Lean 4 proof of the ternary conjecture (README and final statement read, not compiled here)"
+    url: "https://github.com/elliotglazer/ternary-goldbach"
+  - label: "Palomar registry, PALOMAR-2026-12-19-000074: record of that proof (read)"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000074&version=1"
+  - label: "Pintz, On Goldbach numbers in short intervals (arXiv:2612.46954)"
+    url: "https://arxiv.org/abs/2612.46954"
   - label: "Oliveira e Silva, Herzog, Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10^18 (Math. Comp. 83, 2014; DOI 10.1090/S0025-5718-2013-02787-1, summary from search result)"
     url: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
   - label: "Guo, Li, Luo, Shen, Yan, An explicit threshold for (1+1.70) in Goldbach's problem and a bound for all even integers (arXiv:2612.04463, abstract read)"
@@ -39,13 +45,15 @@ timeline:
   - date: "1975"
     text: "Montgomery and Vaughan show that the even numbers below N that are not a sum of two primes number at most C·N^(1−c)."
   - date: "2013"
-    text: "Helfgott posts preprints proving the ternary conjecture for all odd numbers above 5 (arXiv:1312.7748, December 2013). formal-conjectures says it is not yet in a peer-reviewed journal but generally accepted."
+    text: "Helfgott posts preprints proving the ternary conjecture for all odd numbers above 5 (arXiv:1312.7748, December 2013), generally accepted."
   - date: "2014"
     text: "Oliveira e Silva, Herzog and Pardi finish the check of every even number up to 4·10^18 (published online in November 2013, print year 2014)."
   - date: "2026-09-24"
     text: "OpenAI posts a proof of Ostmann's inverse Goldbach conjecture (no finite modification of the primes is a sumset A+B with both sets having at least two elements), with a linked Lean formalisation. A related structural result, not Goldbach."
   - date: "2026-12"
     text: "Three arXiv manuscripts on Chen-type '1+α' results appear within three days (2612.02559, 2612.04463, 2612.04863). None proves the binary conjecture."
+  - date: "2026-12-19"
+    text: "The Palomar registry records Elliot Glazer's Lean 4 proof of the ternary conjecture, checked with two independent kernels; google-deepmind/formal-conjectures links it by 30 December. The binary conjecture is untouched."
 tags: ["primes", "circle method", "sieve theory", "Chen's theorem", "computer verification"]
 ---
 import GoldbachViz from '../../components/viz/GoldbachViz.tsx';
@@ -77,7 +85,7 @@ But "never failed so far" is not a proof. Nobody knows how to show it works for 
 
 Write $r(n)$ for the number of ways to write an even $n$ as $p + q$ with primes $p \le q$ (unordered pairs, so $r(100) = 6$; if you count ordered pairs it is 12). The strong, or binary, conjecture says $r(n) \ge 1$ for every even $n \ge 4$.
 
-There is also a weak, or ternary, version: every odd number greater than 5 is a sum of three primes (repeats allowed). It is called weak because the binary version implies it, not the other way round. The ternary version is now accepted as proved, by Helfgott (2013 preprints, arXiv:1312.7748). Per the formal-conjectures repository his solution had not yet appeared in a peer-reviewed journal, though it is generally accepted.
+There is also a weak, or ternary, version: every odd number greater than 5 is a sum of three primes (repeats allowed). It is called weak because the binary version implies it, not the other way round. The ternary version is now accepted as proved, by Helfgott (2013 preprints, arXiv:1312.7748). In December 2026 it also got a Lean proof, by Elliot Glazer, which takes a different route and relies on the 2026 Lean proofs of the Riemann hypothesis and its generalization to Dirichlet characters.
 
 Why people believe the binary version: the Goldbach comet in the second tab. <SeeIt tab="comet" preset="wide" /> Count the pairs for each even $n$ and the dots rise with $n$, in clear bands. A heuristic by Hardy and Littlewood predicts the bands: it says $r(n)$ is roughly
 
@@ -104,7 +112,9 @@ Binary (strong): for all even $n \ge 4$, there are primes $p, q$ with $n = p + q
 ## What is proved
 
 - Ternary, large $n$: Vinogradov (1937), circle method plus exponential sums over primes, for all sufficiently large odd $n$.
-- Ternary, all $n$: Helfgott, arXiv:1312.7748 (submitted 30 December 2013, v2 17 January 2014; circle method, large sieve, improved minor-arc estimate). The arXiv page lists no journal reference; formal-conjectures marks it "research solved" with the note that it is "not published in a peer-reviewed journal yet" and "generally accepted". I did not find, in the sources I opened, a final publication status; treat it as an accepted preprint.
+- Ternary, all $n$: Helfgott, arXiv:1312.7748 (submitted 30 December 2013, v2 17 January 2014; circle method, large sieve, improved minor-arc estimate). The arXiv page lists no journal reference, and I did not find a final publication status in the sources I opened; treat it as an accepted preprint.
+- Ternary, all $n$, in Lean 4: Elliot Glazer, `elliotglazer/ternary-goldbach`. Per its README the result is unconditional, uses only the three standard axioms, and splits at $1.32 \cdot 10^{14}$: a certified computation below, and one uniform Fourier estimate above that uses OpenAI's Lean proofs of RH and of GRH for primitive Dirichlet characters. Registered as PALOMAR-2026-12-19-000074, with checks by the con-ron and nanoda kernels. I read the README, the final statement and the registry record, and did not compile it.
+- Short intervals: Pintz (arXiv:2612.46954, 29 December 2026, manuscript) deduces from RH that for large $x$ at least 2.8% of the even numbers in $[x, x + C\log^2 x]$ are sums of two primes, for a constant $C$ that is not computed.
 - Almost all even $n$: Chudakov, van der Corput and Estermann (1937–1938, via Vinogradov's method). Quantitative form, Montgomery–Vaughan (Acta Arith. 27, 1975): the number of even $n \le N$ that are not a sum of two primes is at most $C N^{1-c}$ for positive constants $c, C$.
 - Chen (Scientia Sinica 16, 1973): every sufficiently large even $N$ is $p + P_2$, where $P_2$ is a number with at most two prime factors. Sieve methods (a weighted sieve) cannot separate "one prime factor" from "two" because of the parity problem; that is why this is where sieves stop.
 - Numerical: Oliveira e Silva, Herzog and Pardi (Math. Comp. 83(288), 2014): every even $n \le 4 \cdot 10^{18}$, with an independent double check up to $4 \cdot 10^{17}$ per Wikipedia. From a result of Ramaré and Saouter this also gives the ternary conjecture up to $8.37 \cdot 10^{26}$ (as stated in the search summary of the paper). I found no peer-reviewed bound beyond $4 \cdot 10^{18}$; a 2025 preprint on Preprints.org claims one and I did not check it.
@@ -135,16 +145,16 @@ Sieves detect numbers with few prime factors but cannot tell one factor from two
 
 <Level id="lean">
 
-Formal statements exist, formal proofs do not. google-deepmind/formal-conjectures has `FormalConjectures/Wikipedia/GoldbachConjecture.lean`, which I read, with two theorems, both with a `sorry` body:
+The binary conjecture has a formal statement and no proof; the ternary one has both. google-deepmind/formal-conjectures has `FormalConjectures/Wikipedia/GoldbachConjecture.lean`, which I read, with two theorems, both with a `sorry` body:
 
 - `GoldbachConjecture.goldbach`: for all natural numbers `n`, `2 < n`, `Even n` implies there are `p q` with `Prime p`, `Prime q` and `n = p + q`. Tagged `research open`.
-- `TernaryGoldbachConjecture.ternaryGoldbach`: for `n` with `5 < n` and `Odd n`, there are `p q r` prime with `n = p + q + r`. Tagged `research solved`, with the comment that Helfgott's solution is not yet in a peer-reviewed journal but seems generally accepted. The Lean proof is still `sorry`: "solved" refers to the paper, not to Lean.
+- `TernaryGoldbachConjecture.ternaryGoldbach`: for `n` with `5 < n` and `Odd n`, there are `p q r` prime with `n = p + q + r`. Tagged `research solved`, crediting Helfgott for the theorem and, since December 2026, linking Glazer's Lean proof in the Palomar registry. The body in this file is still `sorry`, because the proof lives in its own repository.
 
-So the binary conjecture is formalised as an open problem, and the ternary one is formalised as a solved problem whose proof has not been turned into Lean. Neither Mathlib nor, as far as I found, any project has the circle method or Chen's theorem formalised at this depth.
+Glazer's final theorem, `ternary_goldbach`, says the same thing: for every odd `n` with `5 < n` there are primes `p q r` with `p + q + r = n`. It has no extra hypothesis, but it stands on OpenAI's Lean proofs of RH and GRH, so it is only as good as those. As far as I found, Chen's theorem is not formalised in full.
 
 Two Lean claims from 2026 are nearby. arXiv:2612.04863 says its main theorem is verified in Lean 4 relative to cited published results (so the cited analytic inputs are assumed, and only the argument from them is checked); I did not inspect that code. OpenAI's Ostmann result links a Lean formalisation, whose `sorry` and axiom status I did not audit. Neither touches the binary conjecture.
 
-In the map below, blue nodes are definitions or statements, green ones are results on paper (or computation) that are not in Lean, and pink ones are what would need to be proved. Click a node for its explanation.
+In the map below, blue nodes are definitions or statements, green ones are proved results or computations (each node says whether it is in Lean), and pink ones are what would need to be proved. Click a node for its explanation.
 
 <LeanGraph client:visible data={graph} />
 
