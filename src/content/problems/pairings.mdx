@@ -88,6 +88,8 @@ year:
 solvers: []
 leanGraph: pairings
 sources:
+  - label: "EIP-8560: Temporarily Disable Attester Slashings (Last Call, deadline 2027-01-06); listed for Glamsterdam in EIP-7773"
+    url: "https://eips.ethereum.org/EIPS/eip-8560"
   - label: "Chai and Fan, BN254 Below 68 Bits, ePrint 2026/3598 (2026-12-23, preprint; abstract read)"
     url: "https://eprint.iacr.org/2026/3598"
   - label: "Botrel, Twisted Towers: Fully Costed Special Tower NFS Attacks on BLS12-381 and BN254, ePrint 2026/2831 (2026-11-08, revised 2026-12-02; abstract read)"
@@ -167,6 +169,8 @@ timeline:
     text: "Chai and Fan post ePrint 2026/3598 (preprint): BN254's one-time precomputation falls to 67.8 bits, an estimated $200M to $360M on custom chips, after which proofs could be forged in hours to days. They say mainnet contracts remain secure today. Not independently checked; the gauge stays at 85."
   - date: "2026-12-26"
     text: "Botrel posts two more manuscripts (github.com/gbotrel/papers, ePrint pending): a heuristic L[1/3] reduction from discrete logs to Diffie-Hellman, and Diffie-Hellman in finite-field subgroups, pairing target groups included, in L_r[1/2] time whatever the embedding degree. Asymptotic claims, not independently checked; no gauge change."
+  - date: "2026-12-16"
+    text: "EIP-8560 (Flaig, Del Fante, Potuz) proposes a soft fork that ignores attester slashings on Ethereum from mainnet epoch 501248 until the Izar upgrade, when validators stop signing with BLS: one key recovered for an aggregate public key could slash up to 131,072 validators. It cites cryptanalytic progress or a quantum computer, names no attack, is in Last Call until 2027-01-06 and was scheduled for Glamsterdam on 2026-12-28."
 tags: ["pairings", "BLS12-381", "BN254", "BLS signatures", "Groth16", "KZG", "zk-SNARKs", "Weil pairing", "Shor", "post-quantum"]
 ---
 import PairingsViz from '../../components/viz/PairingsViz.tsx';
