@@ -1,5 +1,333 @@
 [
   {
+    "id": "10bd3e4ff0e9",
+    "date": "2026-12-30",
+    "problems": [
+      "beal"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45399",
+    "title": "The generalized Fermat equation $x^4+y^5=z^p$",
+    "summary": "We prove that the equation $x^4+y^5=z^{11}$ has no solution in pairwise coprime nonzero integers. For every prime $p\\ge 7$ we also prove that $x^4+y^5=z^p$ has no such solution with $3\\nmid yz$ and $11\\nmid x$, and, if $p\\ne19$, none with $3\\nmid z$ and $19\\nmid xy$. No conjecture is assumed. Neither this equation nor the wider signature $(2,5,p)$ appears among the solved cases in two recent…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "69418d993efa",
+    "date": "2026-12-30",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45404",
+    "title": "Strongly polynomial combinatorial reductions for weighted general factors and valuated jump system intersection",
+    "summary": "We reduce the weighted general factor problem on $n$-vertex multigraphs with real weights and integer capacities to $O(n^2)$ weighted $f$-factor calls, giving a strongly polynomial combinatorial algorithm. For a valuated jump system in dimension $n$ and a sponge, we reduce optimization over their intersection to $O(n^2)$ parity optimization problems on the same system, given feasible parities in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4563c06934e4",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45772",
+    "title": "Large time behavior of weak solutions to the inhomogeneous Navier-Stokes-Vlasov equations on the three-dimensional torus",
+    "summary": "We study the inhomogeneous incompressible Navier--Stokes--Vlasov equations with constant drag coefficient on the three-dimensional torus. When the fluid density is sufficiently close to a positive constant in $L^\\infty$, and both the initial modulated energy and velocity perturbation are appropriately small, we construct a global finite-energy weak solution whose modulated energy time decays…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "94a6ba9ba1ab",
+    "date": "2026-12-30",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45897",
+    "title": "Minimum Degree Orderings in Linear Space and Conditionally Optimal Time",
+    "summary": "The minimum degree algorithm is one of the oldest algorithms for ordering sparse symmetric matrices for Cholesky factorization. Heggernes, Eisenstat, Kumfert, and Pothen proved that standard implementations take $O(n^2 m)$ time and $O(m + n)$ space. Cummings, Fahrbach, and Fatehpuria implemented it in $O(nm)$ time and $O(n^2)$ space and proved the time is conditionally optimal under the strong…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f54a3a091bee",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46340",
+    "title": "Critical Concentration Wedges and Conditional Energy Closure in Axisymmetric Navier--Stokes Estimates",
+    "summary": "We investigate how spatial concentration of the azimuthal velocity affects a priori energy estimates for the three-dimensional axisymmetric Navier-Stokes equations with swirl. We study a concentration regime, called the critical wedge, determined at each time by the inequalities $\\|v_\\varphi\\|_{L^s}>A$, $\\|v_\\varphi\\|_{L^s}<c_0\\|v_\\varphi\\|_{L^\\infty}$, where $A,c_0>0$ are prescribed parameters…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e7d02905a228",
+    "date": "2026-12-30",
+    "problems": [
+      "ecdlp",
+      "pairings"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46407",
+    "title": "Anonymous Authorization and Multilevel Delegation for Autonomous Agents",
+    "summary": "When delegating tasks, autonomous agents must grant only permissions they hold and conserve a shared budget across branches. To protect privacy, an independent service must validate the prior grant, check each delegation's scope and budget allocation, and bind the verified attributes to new grants without learning balances or permissions. AnonDel supports anonymous multilevel delegation with…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3cedd2753937",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46460",
+    "title": "Qualitative Properties of a Nonlinear Fluid-Structure Interaction Model on Nonsmooth Domains",
+    "summary": "In this work we provide new qualitative well-posedness results for a well known, nonlinear fluid-structure model. This fluid-structure interaction (FSI) constitutes a coupled parabolic-hyperbolic system. (Each of these PDE components evolves on its own distinct geometry.) The coupling between these two distinct PDE dynamics occurs across a boundary interface that is assumed to be merely…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "41ff75c8bc76",
+    "date": "2026-12-30",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46484",
+    "title": "The Miyazawa homotopy four-sphere is standard",
+    "summary": "We prove that the double cover of $S^4$ branched over the zero-twist, one-roll spin of the pretzel knot $P(-2,3,7)$ is diffeomorphic to $S^4$. We read the roll from two slopes on a torus collar and triangulate the cover. A computer-assisted reduction and a separate move certificate identify it with the standard sphere. The map exchanging sheets is topologically isotopic to the identity and has…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "5979715f0378",
+    "date": "2026-12-30",
+    "problems": [
+      "aes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46496",
+    "title": "Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES",
+    "summary": "Rebound attack is one of the most powerful cryptanalytic tool on \\aes under the chosen-key setting. While guess-and-determine (GnD) rebound technique has recently advanced key-committing attack on \\aesgcm and collision attack on {\\sf AES-DM}, high-round inbound systems still suffer from dense non-linear cycles, severe backtracking excess in the GnD solver of Bouillaguet, Derbez, and Fouque. In…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ad3422db802f",
+    "date": "2026-12-30",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46628",
+    "title": "Enumerative Galois theory via uniform Bombieri-Lang",
+    "summary": "We count monic irreducible polynomials of degree $n$ in $\\mathbb{Z}[x]$ with coefficients in $[-H,H]$ and Galois group different from $S_n$. For every $n\\ge6$ we prove the bound $\\ll_n H^{\\lceil n/2\\rceil+1}$, improving on the previous bounds of Anderson et al. and of Entin. For any primitive Galois group other than $A_n$ and $S_n$, we obtain the bound $\\ll_n H^7$. For a given group $G\\le S_n$,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7fc2fc6421b2",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46815",
+    "title": "Global classical solution to the Cauchy problem of the two-dimensional Keller-Segel-Navier-Stokes system",
+    "summary": "The Keller-Segel-Navier-Stokes system \\begin{align}\\label{abs-ksns} \\begin{cases} \\partial_t n+u\\cdot\\nabla n=\\Delta n-\\nabla\\cdot(n\\nabla c), \\partial_t c+u\\cdot\\nabla c=\\Delta c-c+n, \\partial_t u+(u\\cdot\\nabla)u=\\Delta u-\\nabla p+n\\nabla\\phi, \\nabla\\cdot u=0, \\end{cases} \\tag{$\\star$} \\end{align} is considered in $\\mathbb{R}^2$ with $\\phi\\in W^{2,\\infty}(\\mathbb{R}^2)$. When the second equation…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "83fa03c7439a",
+    "date": "2026-12-30",
+    "problems": [
+      "riemann",
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46954",
+    "title": "On Goldbach numbers in short intervals",
+    "summary": "We show that the recent proof of the Riemann Hypothesis for the zeta function implies that for a sufficiently large $x$ and $C$ at least 2.8\\% of the even numbers are the sums of two primes in every interval of type $\\bigl[x, x + C \\log^2 x\\bigr]$.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "093056a8e383",
+    "date": "2026-12-30",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.46974",
+    "title": "Subquadratic Time Matrix Multiplication Data Structures Beyond the Dual Exponent, with Applications",
+    "summary": "In the matrix multiplication data structure problem, we preprocess an $N\\times D$ matrix $X$ and a $D\\times N$ matrix $Y$, then answer each query $(i,j)$ with $(XY)[i,j]$. A solution is nontrivial if it has preprocessing time $O(N^{2-\\varepsilon})$ and query time $O(D^{1-\\varepsilon})$ for a constant $\\varepsilon>0$. Alman and Vassilevska Williams gave the first nontrivial solution, for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2b19c9ca6a25",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47107",
+    "title": "Anisotropic planetary fluids",
+    "summary": "We develop mathematical models of planetary fluids based on rational continuum mechanics. To incorporate the direction-dependent viscosity effects observed in shallow geophysical flows without relying on ad hoc modifications to the Navier-Stokes system, we model the fluid as a material continuum with an effective local symmetry group given by $O_n(3) = \\{R \\in O(3) \\mid Rn = n \\}$, the stabilizer…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a37d67a11a87",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47120",
+    "title": "Global solutions of time-fractional Navier-Stokes equations in three, four and five dimensions",
+    "summary": "We use our Brownian-time approach to study the incompressible time-fractional Navier-Stokes partial integro-differential equation (PIDE). At order $1/2$ the Brownian-time Brownian motion density occurs in the integrals for both the initial velocity and convection. For $0<\\beta<1$ the corresponding inverse-stable-time kernel gives the smoothing estimates we use at the critical orders. We place the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f5a34da1b23b",
+    "date": "2026-12-30",
+    "problems": [
+      "p-vs-np"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47140",
+    "title": "Maximum Rectilinear and Pseudolinear Crossing Numbers: Complexity, Separation, and Coordinate Bounds",
+    "summary": "The maximum rectilinear crossing number of a graph is the maximum number of edge crossings over all its straight-line drawings. We prove that the corresponding decision problem is $\\exists\\mathbb{R}$-complete, even on connected $2$-degenerate $N$-vertex graphs of girth at least $N^{1/2-\\varepsilon}$ for any fixed rational $\\varepsilon>0$. The analogous problem for pseudolinear drawings, whose…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "ae2dc3b7e251",
+    "date": "2026-12-30",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2611.08108",
+    "title": "End-to-End Post-Quantum Authentication of IoT Data on Ethereum with Stateful Hash-Based Signatures",
+    "summary": "IoT devices deployed today will still be signing records when quantum computers may break their signatures. We study post-quantum authentication of IoT data on Ethereum from the device to the contract. We present, to our knowledge, the first Ethereum verifier for the standardized hash-based signatures LMS and HSS that passes the RFC 8554 and RFC 9858 test vectors and prove the authenticity of the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "221e265d4aaa",
+    "date": "2026-12-30",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45545",
+    "title": "How coalescence arrests pressure growth in a random energy ensemble",
+    "summary": "How much pressure can an extra block of disorder generate after trajectories have begun to merge? We compare two ensembles with exactly the same initial degeneracies and single-trajectory score distributions. In one, independent coin tosses drive each distinct initial class. In the other, the shortened $3x+1$ map reads the same binary digits on every trajectory. At fixed positive inverse…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "4c267886bc5e",
+    "date": "2026-12-30",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45546",
+    "title": "Positive pressure after the Shannon entropy density vanishes in a coalescing system",
+    "summary": "A uniform sample of a coalescing system can miss the trajectories that determine its pressure. We prove this for $2^L$ residues of the shortened $3x+1$ map driven by common binary digits. After $L+\\lfloor\\tau L\\rfloor$ steps the Shannon entropy per initial bit of the affine classes vanishes at and above $\\tau_c=\\log 3/\\log(4/3)$, while exponentially many classes survive for $\\tau<2\\tau_c$. For…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "05c4bf47c527",
+    "date": "2026-12-30",
+    "problems": [
+      "code-based",
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.45669",
+    "title": "List decoding binary LDPC codes up to capacity in subexponential time",
+    "summary": "We show that Gallager's LDPC codes can be list decoded up to capacity in $2^{O(n/\\sqrt{\\log n})}$ time. In fact, any binary code whose parity checks have at most $(\\log n)^{O(1)}$ ones can be list decoded in $(L+1)\\cdot 2^{O(n(\\log\\log n)^2/\\sqrt{\\log n})}$ time, where $L$ is the list size. To the best of our knowledge, this is the first algorithm to list decode any binary code up to capacity in…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "61d581310493",
+    "date": "2026-12-30",
+    "problems": [
+      "eth"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2602.22330",
+    "title": "The unbearable hardness of deciding about magic",
+    "summary": "Identifying the boundary between classical and quantum computation is a central challenge in physics and quantum information theory. In multi-qubit systems, entanglement and magic are the key resources underlying genuinely quantum behaviour. While entanglement is well characterized, magic, which is essential for universal quantum computation, remains comparatively poorly understood. Here we show…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "83e565edf126",
+    "date": "2026-12-30",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.14219",
+    "title": "An eta-product derivation of the level-8 Ap\\'ery limit",
+    "summary": "We give an independent eta-product derivation of the level-8 Ap\\'ery limit lim B_n^{(8)}/s_n = (7/32) zeta(3), where s_n = sum_{k=0}^n C(n,k)^2 C(2k,n)^2 and B_n^{(8)} is the rational companion sequence satisfying the same cubic recurrence with initial values B_0^{(8)}=0, B_1^{(8)}=1. This value was identified numerically by Almkvist-van Straten-Zudilin and was proved by Golyshev via Beukers's…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f1ec8e6127a4",
+    "date": "2026-12-30",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.22891",
+    "title": "On a generalized incompressible model in two dimensions",
+    "summary": "We analyze a generalized incompressible model proposed by Ohkitani [19]. This model is based on the observation that the two-dimensional Burgers' equation can be related to the incompressible Navier-Stokes equations by rotating the velocity gradient by 90 degrees. We present several results with initial data in $H^{3}$. First of all, we examine the inviscid model and show the existence and…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "8ee97cd3c002",
+    "date": "2026-12-30",
+    "problems": [
+      "lattices"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.22645",
+    "title": "Obscura-PQ: Security Analysis and On-Chain Verification of a Lattice-Based Linkable Ring Signature on the Algorand Blockchain",
+    "summary": "Privacy-preserving protocols on public blockchains leave permanent cryptographic records. When these rest on discrete-logarithm assumptions, a future quantum adversary could analyze them retroactively and trace transactions to their origins. We investigate whether a lattice-based linkable ring signature can be verified natively by a smart contract within the computational constraints of a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7a23d3b94ee1",
+    "date": "2026-12-30",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "formal-conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/fb21991c527f37d34031704005b62fe51914917b/FormalConjectures/Wikipedia/GoldbachConjecture.lean#L76",
+    "title": "formal-conjectures marks ternaryGoldbach as solved, with a formal proof",
+    "summary": "Google DeepMind's formal-conjectures lists the Lean statement ternaryGoldbach (Wikipedia/GoldbachConjecture.lean) as solved and links a Lean proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000074&version=1",
+    "signal": "formalization",
+    "addedBy": "action"
+  },
+  {
     "id": "c0a6b19092b3",
     "date": "2026-12-29",
     "problems": [
@@ -11105,5 +11433,16 @@
     "summary": "Lean proofs found by AlphaProof Nexus with prose versions, covering Erdős problems, OEIS conjectures and Stacks Project lemmas. None of the watched problems is named.",
     "signal": "formalization",
     "addedBy": "claude"
+  },
+  {
+    "id": "c2e765c2306c",
+    "date": "2022-10-11",
+    "problems": [],
+    "source": "github",
+    "url": "https://github.com/google-research/last",
+    "title": "New repository google-research/last: A JAX library for building lattice-based speech transducer models",
+    "summary": "Created 2022-10-11, main language Python. Not yet rated: read its README for the result and its Lean status (sorry, axioms).",
+    "signal": "discussion",
+    "addedBy": "action"
   }
 ]
