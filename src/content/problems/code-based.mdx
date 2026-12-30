@@ -50,6 +50,10 @@ year:
 solvers: []
 leanGraph: code-based
 sources:
+  - label: "Zhang and Fang, Beyond the Error Weight: Sequential Monte Carlo Lower Bounds on HQC's Decoding Failure Rate (arXiv:2612.45071, manuscript, abstract read)"
+    url: "https://arxiv.org/abs/2612.45071"
+  - label: "Silas, List decoding binary LDPC codes up to capacity in subexponential time (arXiv:2612.45669, manuscript, abstract read)"
+    url: "https://arxiv.org/abs/2612.45669"
   - label: "Ghoshal, Ishai, Jain, Sun, Quasipolynomial Cryptanalysis of the McEliece Cryptosystem (or: PIR Meets McEliece), ePrint 2026/1630, received 2026-08-07, revised 2026-08-27 (abstract read)"
     url: "https://eprint.iacr.org/2026/1630"
   - label: "Weis, Improving GIJS Key Recovery for Classic McEliece, ePrint 2026/1984 (abstract read)"
@@ -111,6 +115,8 @@ timeline:
     text: "An IETF draft notes that FIPS 207, the planned HQC standard, has not been published, not even as an initial public draft."
   - date: "2026-12-07"
     text: "MiniMax reports (arXiv:2612.11484) that an internal AI model solved 94 public TII McEliece challenge instances, 55 of them for the first time. These are challenge sizes; the report says no standardized or production cryptography is affected."
+  - date: "2026-12-28"
+    text: "Zhang and Fang (arXiv:2612.45071, manuscript) give statistical lower bounds on HQC v5.1's decoding failure rate above its targets: about 2^-121.4, 2^-172.7 and 2^-229.5 against 2^-127, 2^-192 and 2^-256, lower still for weak keys. A thinner margin for the failure-rate assumption of HQC's CCA security, not a key recovery. The same week, Silas (arXiv:2612.45669) list-decodes LDPC codes with polylog-weight parity checks in subexponential time, using the counting behind the 2026 ETH refutation; that weight is far below the checks of deployed MDPC schemes."
 tags: ["post-quantum", "McEliece", "Classic McEliece", "HQC", "Goppa codes", "syndrome decoding", "KEM"]
 ---
 import CodeBasedViz from '../../components/viz/CodeBasedViz.tsx';

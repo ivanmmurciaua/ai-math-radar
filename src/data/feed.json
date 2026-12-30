@@ -106,9 +106,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.46496",
     "title": "Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES",
-    "summary": "Rebound attack is one of the most powerful cryptanalytic tool on \\aes under the chosen-key setting. While guess-and-determine (GnD) rebound technique has recently advanced key-committing attack on \\aesgcm and collision attack on {\\sf AES-DM}, high-round inbound systems still suffer from dense non-linear cycles, severe backtracking excess in the GnD solver of Bouillaguet, Derbez, and Fouque. In…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Hou, Tang and Dong embed meet-in-the-middle inside guess-and-determine rebound attacks and report practical chosen-key distinguishers for full 14-round AES-256 (2^36, down from 2^88) and full 12-round AES-192 (2^40), plus a free-start collision on 12-round AES-256 in MMO/DM hashing modes. In the chosen-key setting the attacker picks the key, so encryption under a secret key is not affected; no gauge moves.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "ad3422db802f",
@@ -245,9 +245,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.45669",
     "title": "List decoding binary LDPC codes up to capacity in subexponential time",
-    "summary": "We show that Gallager's LDPC codes can be list decoded up to capacity in $2^{O(n/\\sqrt{\\log n})}$ time. In fact, any binary code whose parity checks have at most $(\\log n)^{O(1)}$ ones can be list decoded in $(L+1)\\cdot 2^{O(n(\\log\\log n)^2/\\sqrt{\\log n})}$ time, where $L$ is the list size. To the best of our knowledge, this is the first algorithm to list decode any binary code up to capacity in…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Silas list-decodes Gallager's LDPC codes up to capacity in time 2^O(n/sqrt(log n)), using the counting techniques of OpenAI's 2026 ETH refutation; the bound needs parity checks with polylog(n) ones, much sparser than deployed MDPC schemes. Also gives subexponential syndrome decoding of LDPC codes and learning sparse parities with constant noise. Manuscript.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "61d581310493",
@@ -380,9 +380,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.41972",
     "title": "A Semi-Free-Start Collision for 45-Round SHA-256",
-    "summary": "We exhibit a practical, bit-exact semi-free-start (SFS) collision for the SHA-256 compression function reduced to its first 45 rounds, using the unmodified NIST FIPS 180-4 round function, message schedule, round constants K[0..44], and final Davies-Meyer feed-forward addition: two distinct 512-bit message blocks M1 != M2 and one common 256-bit chaining value CV producing the identical 256-bit…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Jeremy Benisek (with the HashSmash collective) exhibits a bit-exact semi-free-start collision for SHA-256 reduced to 45 rounds, with the unmodified FIPS 180-4 round function, found on one consumer GPU. A second 45-round pair after ePrint 2026/3586, so the record stays at 45 of 64; the attacker still chooses the chaining value. Manuscript, not checked here.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "e4df50155549",
@@ -588,15 +588,14 @@
     "id": "0550a495130f",
     "date": "2026-12-29",
     "problems": [
-      "factoring-rsa",
       "ecdlp"
     ],
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.44965",
     "title": "Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026",
-    "summary": "Estimates of the quantum resources needed to break 256-bit elliptic curves fell sharply in 2026, but the headline figures mix logical and physical qubits, secp256k1 and NIST P-256, single-shot and expected runtimes, and different error-correction stacks. We re-cost 20 circuit variants from 11 studies (2017-2026) under one fault-tolerant model with three surface-code stacks, the most aggressive…",
+    "summary": "Karagiannis re-costs 20 quantum circuits for 256-bit elliptic curves from 11 studies (2017-2026) under one fault-tolerant model. Google's under-500,000-physical-qubit figure fits only with leaner layouts or budgets than his default; fewer logical qubits do not mean fewer physical ones; and P-256 needs about the same physical qubits as secp256k1. A cost comparison, not a new attack.",
     "signal": "discussion",
-    "addedBy": "action"
+    "addedBy": "claude"
   },
   {
     "id": "d7e9cdb4c881",
@@ -607,9 +606,9 @@
     "source": "arxiv",
     "url": "https://arxiv.org/abs/2612.45071",
     "title": "Beyond the Error Weight: Sequential Monte Carlo Lower Bounds on HQC's Decoding Failure Rate",
-    "summary": "At the target decoding failure rates (DFRs) of $2^{-127}$, $2^{-192}$, and $2^{-256}$ for Hamming Quasi-Cyclic (HQC, v5.1), direct Monte Carlo simulation cannot observe a failure. We develop a sequential Monte Carlo (SMC) method on finite fixed-weight spaces that guides particles through increasing decoder-margin thresholds, tests terminal failures with the reference decoder on fresh uniform…",
-    "signal": "discussion",
-    "addedBy": "action"
+    "summary": "Zhang and Fang use sequential Monte Carlo to certify lower bounds on HQC v5.1's decoding failure rate above its targets: about 2^-121.4, 2^-172.7 and 2^-229.5 against 2^-127, 2^-192 and 2^-256, and lower for weak keys or ciphertexts. A thinner margin for the failure-rate assumption behind HQC's CCA security, not a key recovery. Manuscript.",
+    "signal": "progress",
+    "addedBy": "claude"
   },
   {
     "id": "0de9c74b75dd",

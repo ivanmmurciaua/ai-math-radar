@@ -38,6 +38,8 @@ year:
 solvers: []
 leanGraph: sha-256
 sources:
+  - label: "Benisek, A Semi-Free-Start Collision for 45-Round SHA-256 (arXiv:2612.41972, manuscript, abstract read)"
+    url: "https://arxiv.org/abs/2612.41972"
   - label: "NIST, FIPS 180-4: Secure Hash Standard (SHS), the definition of SHA-256"
     url: "https://doi.org/10.6028/NIST.FIPS.180-4"
   - label: "Li, Liu and Wang, New Records in Collision Attacks on SHA-2, EUROCRYPT 2024 (ePrint 2024/349, abstract read)"
@@ -99,6 +101,8 @@ timeline:
     text: "Zhao, Wang, Hu, Zhang and Wang revise ePrint 2026/3415 (received 2026-12-16): the first practical semi-free-start collisions for 40-step and 43-step SHA-256; 21 steps of the 64 remain."
   - date: "2026-12-23"
     text: "Yuan, Lu, Liu and Yu post ePrint 2026/3586, a preliminary report with concrete semi-free-start collisions for SHA-256 up to 45 steps and SHA-512 up to 44; 19 steps of SHA-256 remain. The same day, Yuan and Yu (ePrint 2026/3595) claim practical 37- and 38-step collisions on SHA-512 from the standard starting value."
+  - date: "2026-12-25"
+    text: "Jeremy Benisek posts a bit-exact semi-free-start collision for 45-round SHA-256 (arXiv:2612.41972, manuscript), found on one consumer GPU: a second 45-round pair after ePrint 2026/3586, so the record stays at 45 of 64."
 tags: ["hash function", "cryptography", "collision", "preimage", "birthday bound", "Merkle-Damgard", "Bitcoin"]
 ---
 import Sha256Viz from '../../components/viz/Sha256Viz.tsx';
