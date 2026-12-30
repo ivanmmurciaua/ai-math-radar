@@ -1,6 +1,6 @@
 {
   "title": "Goldbach Conjecture: problem map",
-  "note": "Map of the problem. The statements come from google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/GoldbachConjecture.lean), where both are stated with a sorry body: they are formal statements, not formal proofs. Pink nodes are what remains to be proved.",
+  "note": "Map of the problem. The statements come from google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/GoldbachConjecture.lean), where both are stated with a sorry body. The ternary one is proved in Lean in a separate repository (Glazer, 2026); the binary one is not proved anywhere. Pink nodes are what remains to be proved.",
   "nodes": [
     {
       "id": "prime",
@@ -20,8 +20,8 @@
       "id": "tern_stmt",
       "label": "ternaryGoldbach",
       "kind": "def",
-      "plain": "The weak (ternary) statement: every odd n greater than 5 is a sum of three primes, repeats allowed. formal-conjectures tags it research solved and notes that Helfgott's solution is not yet in a peer-reviewed journal but is generally accepted. The Lean body is still sorry: the proof is on paper, not in Lean.",
-      "lean": "@[category research solved, AMS 11]\ntheorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :\n    ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by\n  sorry"
+      "plain": "The weak (ternary) statement: every odd n greater than 5 is a sum of three primes, repeats allowed. formal-conjectures tags it research solved, credits Helfgott and links Elliot Glazer's Lean proof. The body in that file is still sorry because the proof lives in its own repository.",
+      "lean": "@[category research solved, AMS 11, formal_proof using lean4 at \"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000074&version=1\"]\ntheorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :\n    ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by\n  sorry"
     },
     {
       "id": "vino",
@@ -33,7 +33,13 @@
       "id": "helf",
       "label": "Helfgott (2013)",
       "kind": "theorem",
-      "plain": "Closes the gap to all odd numbers above 5, using the circle method, the large sieve and an improved minor-arc estimate. arXiv 1312.7748; per formal-conjectures not yet published in a journal, though generally accepted. Not in Lean."
+      "plain": "Closes the gap to all odd numbers above 5, using the circle method, the large sieve and an improved minor-arc estimate. arXiv 1312.7748, generally accepted. This argument is on paper; the Lean proof by Glazer takes a different route."
+    },
+    {
+      "id": "glazer",
+      "label": "Glazer (Lean, 2026)",
+      "kind": "theorem",
+      "plain": "A Lean 4 proof that every odd number above 5 is a sum of three primes (elliotglazer/ternary-goldbach). Its README reports only the three standard axioms; it uses a certified computation up to 1.32·10^14 and OpenAI's Lean proofs of RH and GRH above. The Palomar registry records checks with two kernels. We did not compile it."
     },
     {
       "id": "verif",
@@ -83,6 +89,8 @@
     { "from": "prime", "to": "tern_stmt" },
     { "from": "vino", "to": "helf" },
     { "from": "helf", "to": "tern_stmt" },
+    { "from": "prime", "to": "glazer" },
+    { "from": "glazer", "to": "tern_stmt" },
     { "from": "prime", "to": "ostmann" },
     { "from": "chen", "to": "alpha2026" },
     { "from": "prime", "to": "chen" },
