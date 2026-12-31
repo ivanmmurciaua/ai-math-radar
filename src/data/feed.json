@@ -1,5 +1,265 @@
 [
   {
+    "id": "e72daf9e5391",
+    "date": "2026-12-31",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47210",
+    "title": "A Polynomial Time Algorithm for Minimizing Submodular Functions on Modular Lattices",
+    "summary": "In this paper, we consider the minimization problem of submodular functions on products of modular lattices. We present a strongly polynomial time algorithm for this problem, extending the result by Fujishige et al. on polynomial solvability of minimizing submodular functions on diamonds. Our algorithm combines the ellipsoid method of Gr\\\"{o}tschel, Lov{\\'{a}}sz, and Schrijver and a subroutine to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cefb612605da",
+    "date": "2026-12-31",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47245",
+    "title": "Practical code-based cryptosystems with a search-to-decision reduction",
+    "summary": "Search-to-decision reductions guarantee that the decisional problems underlying IND-CPA security are as hard as the search problems targeted by attacks. Alekhnovich's cryptosystem, whose security relies solely on decoding random linear codes, enjoys such a reduction, but its known variants require more than 15MB for public key plus ciphertext. Structured schemes such as HQC are compact but lose…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "670b2b77dd8b",
+    "date": "2026-12-31",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47246",
+    "title": "Tautologies, the liar, and powers of two in a Goldbach-type {\\L}ukasiewicz matrix",
+    "summary": "In \"{\\L}ukasiewicz's Logics and Prime Numbers\" A. S. Karpenko characterises primes, prime powers, even and odd numbers by finite logical matrices of {\\L}ukasiewicz type, and proposes a matrix whose tautologies should exist exactly for even numbers that are sums of two primes, leaving the sufficiency direction open. We answer the question. Under its literal reading the proposed matrix has a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2ba0fe77be78",
+    "date": "2026-12-31",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47247",
+    "title": "Multiplication is Definable from Addition and Collatz Reachability",
+    "summary": "The Collatz map sends $n$ to $n/2$ when $n$ is even and to $3n+1$ when $n$ is odd. The Collatz reachability relation $R(x,y)$ holds when $x$ reaches $y$ through iteration of the map. The Collatz Conjecture, open since the 1930s, states that every positive integer reaches $1$ through iteration of the Collatz map. Since 1972, mathematicians have produced undecidability results about Collatz-like…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f093bb42a66f",
+    "date": "2026-12-31",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47261",
+    "title": "Reverse mathematics and the Birch and Swinnerton-Dyer conjecture",
+    "summary": "For a fixed elliptic curve over $\\mathbb{Q}$, the Birch and Swinnerton-Dyer conjecture admits purely first-order arithmetical formulations, under explicit computation and descent conventions. With uniformly correct procedures for central derivatives and canonical heights fixed, the rank equality has a $\\Pi^0_2$ form. The witnessed finiteness assertion for the Tate-Shafarevich group has a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "18b6160cf456",
+    "date": "2026-12-31",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47454",
+    "title": "Same Hardware, New Trust: Towards Post-Quantum Secure Boot with U-Boot",
+    "summary": "Cryptographically relevant quantum computers pose a new threat of private key extraction in RSA-based firmware authentication. Although post quantum cryptography (PQC) is proposed as a mitigation to address this threat, adapting such PQC techniques into immutable classical Boot ROMs of embedded controllers is challenging. We implement and evaluate ML-DSA-65 kernel authentication in U-Boot for…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6431cb9c918e",
+    "date": "2026-12-31",
+    "problems": [
+      "aes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47703",
+    "title": "Meet-in-the-Middle Preimage and Key-Recovery Attacks on AES",
+    "summary": "We present meet-in-the-middle preimage and single-key key-recovery attacks on AES and Rijndael-256-256. The constructions combine multi-round bijective initial structures, nonlinear Red relations, zero-Blue or equal-input cancellations, and explicit guess-and-determine enumerations. For AES hashing, we reach full 12-round AES-192 ($2^{120.4}$), full 14-round AES-256 ($2^{120.6}$ in DM/MMO with a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "78c84a32be5c",
+    "date": "2026-12-31",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47742",
+    "title": "Practical-Memory Algebraic Preimage Analysis of 6- and 7-Round SHA3-384 and 6-Round SHA3-512",
+    "summary": "Existing preimage constructions on round-reduced NIST FIPS~202 SHA3-384 and SHA3-512 either reach at most 4 rounds with modest memory or extend to 6--9 rounds via high-degree polynomial evaluation at the expense of uninstantiable memory ($2^{104.2}$ to $2^{320}$ bits). In this paper, we present practical-memory algebraic preimage evaluations for 6- and 7-round SHA3-384 and 6-round SHA3-512.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "68cd7f65c649",
+    "date": "2026-12-31",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48048",
+    "title": "High-order strong-coupling analysis of $i\\phi^3$ quantum field theory",
+    "summary": "This paper extends an earlier strong-coupling analysis of the massless parity-time-symmetric $ig\\phi^3$ quantum field theory. In the earlier study the strong-coupling diagrams contributing to the ground-state energy in one-dimensional spacetime were calculated to fourth order in powers of $1/g$. In the current study, by automating the generation and evaluation of strong-coupling diagrams, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "2c27f14754cd",
+    "date": "2026-12-31",
+    "problems": [
+      "bsd"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48326",
+    "title": "The Parity Conjecture for semistable genus-$2$ Jacobians",
+    "summary": "Consider a semistable curve $C$ of genus $2$ over a number field $F$ and let $A$ denote its Jacobian. Dokchitser and Maistret proved the parity conjecture for $A$ assuming finiteness of the Tate-Shafarevich group and good ordinary reduction of $C$ at all places above $2$. Reinterpreting one of their local formulas in terms of a Brauer class, we remove the second assumption. Combined with the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f6584bd9fb1d",
+    "date": "2026-12-31",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48427",
+    "title": "The mass gap from the nonlinear thermodynamic Bethe ansatz",
+    "summary": "We propose an alternative way of deriving exact mass-coupling relations in integrably perturbed conformal field theories. The usual approach is to couple an external field to a conserved charge and study the resulting linear Bethe ansatz equation in the large-field limit. Here we expand the nonlinear thermodynamic Bethe ansatz (TBA) equation analytically at small volume. Comparing the energy…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "faf3ee4f3563",
+    "date": "2026-12-31",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48616",
+    "title": "Dual Cascade Flux Laws for the Stochastic Charney-Hasegawa-Mima Equation",
+    "summary": "We study dual-cascade flux laws for the stochastic Charney-Hasegawa-Mima equation on periodic domains with a fixed deformation wavenumber. Under a weak anomalous dissipation assumption, we rigorously establish averaged third-order flux laws for families of stationary martingale solutions, uniformly over the two inertial ranges as the dissipation parameters vanish. For the direct cascade, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "66aa97658e46",
+    "date": "2026-12-31",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48714",
+    "title": "Totient values in short intervals",
+    "summary": "We show that there is a constant $C>0$ such that, for every large $X$, the interval $[X,X+X^{1/2}(\\log X)^C]$ contains a totient value (an integer that belongs to the image of the Euler totient function). This resolves a problem posed by Igor Shparlinski and gives a gap length as small as what is known under the Riemann hypothesis about gaps between primes, apart from the power of logarithm. We…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "157ebd647c47",
+    "date": "2026-12-31",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48920",
+    "title": "Frobenius deformations of Ramanujan's $\\frac1\\pi $-series",
+    "summary": "We evaluate the zeroth-, second-, and third-order Frobenius deformations of the 36 Ramanujan-type series for $\\frac1\\pi$ tabulated by Cohen and Guillera. We handle the series at Hecke levels 2, 3, and 4 with the Guillera-Rogers method and the Epstein zeta functions. For Hecke level 1, we construct a cubic WZ transfer and identify the resulting period on the branched cover $Y^2=E_4$ with the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "97e6174e10b8",
+    "date": "2026-12-31",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47507",
+    "title": "Collatz survivor histories as a random walk with a wall",
+    "summary": "The multiplicative-survivor ensemble of the Collatz map is, exactly, the law of a random walk with geometric steps killed at the origin. This identification yields a closed theory of the ensemble. Its survival function obeys an exact one-step flow, which in Hopf--Cole variables is a lattice analogue of Polchinski's equation, and the conditioned history law is an explicit Markov chain. The…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "72b00e1b4ae6",
+    "date": "2026-12-31",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.47644",
+    "title": "Stability of invariant measures for the stochastic Navier-Stokes equations in unbounded domains",
+    "summary": "In this paper, we investigate the stability of invariant measures for the two-dimensional stochastic Navier-Stokes equations driven by additive or multiplicative noise in an unbounded channel. The main difficulty arises from the non-compactness of Sobolev embeddings in unbounded domains and the limited availability of uniform higher-order moment estimates for solutions driven by multiplicative…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6cbda5ca9129",
+    "date": "2026-12-31",
+    "problems": [
+      "abc"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2503.14510",
+    "title": "Inter-universal Teichm\\\"uller theory and explicit Diophantine results over the rational numbers. I",
+    "summary": "We refine the log-volume estimates of Mochizuki, Fesenko, Hoshi, Minamide, and Porowski in their $\\mu_6$-version of inter-universal Teichm\\\"uller theory. Let $a,b,c$ be nonzero coprime integers with $a+b=c$ and $|abc| > 2$. For the associated Frey--Hellegouarch curve over $\\mathbb{Q}$, we combine bounds from several auxiliary primes to obtain…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "3ea28634e6b1",
+    "date": "2026-12-31",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2505.01866",
+    "title": "PQS-BFL: A Post-Quantum Secure Blockchain-Based Federated Learning Framework",
+    "summary": "Federated learning (FL) enables collaborative model training without centralizing raw data, yet classical client authentication schemes such as RSA and ECDSA are vulnerable to quantum attacks. We present PQS-BFL (Post-Quantum Secure Blockchain-Based Federated Learning), a framework that authenticates client model updates with NIST FIPS 204 ML-DSA-65 digital signatures and records per-round update…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "72cde5f64c25",
+    "date": "2026-12-31",
+    "problems": [
+      "beal"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2510.05448",
+    "title": "Inter-universal Teichm\\\"uller theory and explicit Diophantine results over the rational numbers. II",
+    "summary": "We introduce a $2$-torsion version of the initial $\\Theta$-data in inter-universal Teichm\\\"uller theory and apply it to the generalized Fermat equation $x^r+y^s=z^t$. Working over smaller number fields without adjoining the $3$-torsion points can lead to sharper upper bounds for the odd parts of the powers in the equation. Choosing the type of Frey--Hellegouarch curve according to the signature…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f29921ffd794",
+    "date": "2026-12-31",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3714",
+    "title": "Practical-Memory Algebraic Preimage Analysis of 6- and 7-Round SHA3-384 and 6-Round SHA3-512",
+    "summary": "Existing preimage constructions on round-reduced NIST FIPS 202 SHA3-384 and SHA3-512 either reach at most 4 rounds with modest memory or extend to 6--9 rounds via high-degree polynomial evaluation at the expense of uninstantiable memory ($2^{104.2}$ to $2^{320}$ bits). In this paper, we present practical-memory algebraic preimage evaluations for 6- and 7-round SHA3-384 and 6-round SHA3-512.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "10bd3e4ff0e9",
     "date": "2026-12-30",
     "problems": [
@@ -334,6 +594,204 @@
     "summary": "A post reports a CurveSmash result for BLS12-381 fixed-argument pairing inversion at about 83 bits of computation (post not checked, per Grok; no paper linked; the CurveSmash results table renders by JavaScript and was not read). No gauge move.",
     "signal": "discussion",
     "addedBy": "user"
+  },
+  {
+    "id": "a4896682ee90",
+    "date": "2026-12-30",
+    "problems": [
+      "factoring-rsa",
+      "ecdlp",
+      "lattices"
+    ],
+    "source": "industry",
+    "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+    "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+    "summary": "Post on www.nist.gov. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1dc5848c4eff",
+    "date": "2026-12-30",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3677",
+    "title": "Decoding-Enforced Verification in Code-Based Digital Signatures",
+    "summary": "Code-based cryptography is a well-established candidate for post-quantum security, with the McEliece cryptosystem offering decades of resistance against both classical and quantum attacks. However, the design of efficient and secure code-based digital signature schemes remains challenging. Classical constructions such as the Courtois–Finiasz–Sendrier (CFS) scheme rely on decoding random syndromes…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "917a2febbfcb",
+    "date": "2026-12-30",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3711",
+    "title": "Direct-Box Zero-Shell Elliptic Curve Logarithms and Quartic-Jet Crossovers",
+    "summary": "Analytic algorithms by Zhang and Kiltz of 2026 solve prime-field elliptic curve discrete logarithms in subexponential time without smooth orders. Grouping digits into blocks forces repeated passes, keeping crossovers above $6{,}400$ bits on CM curves and $12{,}900$ bits on general curves. We place each digit on one axis of a balanced base-$B$ box along a nodal cubic pencil, collapsing those…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "c7c0e5780234",
+    "date": "2026-12-30",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3704",
+    "title": "Fully Homomorphic Encryption from Ideal-SVP without Assuming Circular Security",
+    "summary": "In the first construction of fully homomorphic encryption (FHE), Gentry (STOC 2009) introduced bootstrapping, a technique for refreshing a ciphertext by homomorphically evaluating the decryption circuit using an encrypted secret key. In applying this technique, Gentry assumed circular security, namely, that publishing an encryption of the secret key under itself preserves security. While Canetti,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "83d062f9c9ca",
+    "date": "2026-12-30",
+    "problems": [
+      "lattices",
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3703",
+    "title": "When SASCA Meets FFT: A Single-Trace Side-Channel Attack on Fixed-Point Falcon FFT",
+    "summary": "While single-trace Soft-Analytical Side-Channel Attacks (SASCA) on the Number Theoretic Transform (NTT) are well studied, Falcon has largely remained unexplored due to its floating-point Fast Fourier Transform (FFT). Recent embedded implementations of Falcon adopt constant-time 64- to 128-bit fixed-point arithmetic, whose single-trace security has not yet been evaluated. Extending SASCA to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f42fe190c10b",
+    "date": "2026-12-30",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3702",
+    "title": "Meet-in-the-Middle Preimage Attacks on Reduced-Round SHA-3 and Xoodyak",
+    "summary": "Following Qin et al.'s meet-in-the-middle (MitM) preimage framework for sponge functions (EUROCRYPT 2023) and its separation of linear and nonlinear bit cancellations (ToSC 2025), prior applications to $\\chi$-based sponge functions have been limited to 4 rounds on full-width Keccak/SHA3-384 and SHA3-512, and to 3 rounds on Xoodyak-XOF. In this paper, targeting full 1600-bit SHA-3 with standard…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "743b88d08b5c",
+    "date": "2026-12-30",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3701",
+    "title": "The Privacy We Lost: On Deniability in FIDO2/WebAuthn",
+    "summary": "Public-key authentication can leave evidence that password authentication does not: a relying party can retain signatures, and an adversary holding its credential database can test a subsequently seized authenticator for service membership. We study these two threats in FIDO2/WebAuthn without changing the authenticator. A modified client replaces each ECDSA signature with an OR-proof of knowledge…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e07511bb09a6",
+    "date": "2026-12-30",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3698",
+    "title": "Practical code-based cryptosystems with a search-to-decision reduction",
+    "summary": "Search-to-decision reductions guarantee that the decisional problems underlying IND-CPA security are as hard as the search problems targeted by attacks. Alekhnovich's cryptosystem, whose security relies solely on decoding random linear codes, enjoys such a reduction, but its known variants require more than 15MB for public key plus ciphertext. Structured schemes such as HQC are compact but lose…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "17191a327cfd",
+    "date": "2026-12-30",
+    "problems": [
+      "aes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3697",
+    "title": "Multi-Depth Frobenius Meet-in-the-Middle Cryptanalysis: Single-Key Recovery on 11-Round AES-192 and Full-Round AES-256",
+    "summary": "In the single-key setting without weak-key or related-key assumptions, the fastest known attacks on full-round AES-192 (12 rounds) and AES-256 (14 rounds) have remained the biclique attacks of Bogdanov, Khovratovich, and Rechberger (ASIACRYPT 2011) at time $2^{189.74}$ and $2^{254.40}$. Recent meet-in-the-middle (MITM) works—from triangulated search (Zhao et al., CRYPTO 2025) to leaf-level…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "55edacbcd611",
+    "date": "2026-12-30",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3695",
+    "title": "Two-Round Lattice-Based Threshold Signatures with Single-Column Dual Simulation",
+    "summary": "Threshold signatures allow any $t$ of $n$ parties to jointly sign under a single verification key, and two-round lattice constructions minimize online latency for post-quantum deployment. For small committees, a central challenge is to keep both signatures and per-signer communication small while proving security under standard lattice assumptions. We present a compact two-round lattice-based…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "45a52f296843",
+    "date": "2026-12-30",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3692",
+    "title": "More efficient circuits for quantum information-set decoding",
+    "summary": "Information-set decoding (ISD) is the fastest attack known against a wide range of code-based cryptosystems. ISD is a large search, similar to a brute-force search against a cipher key; Grover's quantum algorithm reduces the asymptotic cost exponent of ISD by a factor 2. However, several papers have looked more closely at quantum versions of different ISD algorithms, finding considerable quantum…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "79d656f563f7",
+    "date": "2026-12-30",
+    "problems": [
+      "code-based"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3689",
+    "title": "Correlations in HQC Decryption Noise: Weak Keys and Gaps in DFR Models",
+    "summary": "HQC is a code-based key encapsulation mechanism whose IND-CCA2 security requires a negligible decryption failure rate (DFR). Because exact analysis of the decryption noise is intractable, existing DFR bounds are proved in simplified models such as Model~2 of the HQC specification, which treats the noise distribution as invariant under coordinate permutations. We show that Model~2 misses strong…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "50320f1dc74f",
+    "date": "2026-12-30",
+    "problems": [
+      "matrix-multiplication"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3685",
+    "title": "Computing Short Lattice Bases in Matrix Multiplication Time",
+    "summary": "We show that a short basis of the lattice generated by an $n \\times m$ integer matrix $A$ of rank $d$ can be computed deterministically in $\\widetilde{O}(N^{\\omega+o(1)}(\\log n + \\log\\lVert A \\rVert))$ bit operations, where $N = \\max\\{m,n\\}$ and $\\omega$ is the exponent of matrix multiplication, with $\\lVert B^{*} \\rVert \\le \\lVert A^{*} \\rVert$ and $\\lVert B \\rVert \\le d\\lVert A \\rVert$. This…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "cd3bf667ae29",
+    "date": "2026-12-30",
+    "problems": [
+      "lattices"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3669",
+    "title": "Obscura-PQ: Security Analysis and On-Chain Verification of a Lattice-Based Linkable Ring Signature on the Algorand Blockchain",
+    "summary": "Privacy-preserving protocols on public blockchains leave permanent cryptographic records. When these rest on discrete-logarithm assumptions, a future quantum adversary could analyze them retroactively and trace transactions to their origins. We investigate whether a lattice-based linkable ring signature can be verified natively by a smart contract within the computational constraints of a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e7ba1e483e7b",
+    "date": "2026-12-30",
+    "problems": [
+      "ecdlp"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3667",
+    "title": "Trust, but Verify! Proofs of Authorized Data Lineage in Two-layer Exchange-assisted Data Marketplaces",
+    "summary": "Exchange-assisted data marketplaces play a pivotal role in unleashing the economic value of data through a two-layer trading paradigm: in the primary layer, data brokers purchase raw datasets from multiple sellers under the supervision of an exchange; in the secondary layer, brokers process these datasets into value-added data products (e.g., analytics or APIs) for potential buyers. However, a…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "c0a6b19092b3",
@@ -1146,6 +1604,46 @@
     "riskDelta": 0
   },
   {
+    "id": "4fd5a8659b13",
+    "date": "2026-12-27",
+    "problems": [
+      "twin-primes"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3659",
+    "title": "Bounded Gaps Between Primes: An Upper Bound of 152",
+    "summary": "Let $p_n$ be the $n$th prime and set $H_1:=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$. Zhang [Zha14] proved $H_1<7\\times 10^7$. Polymath8a [Pol14a] proved $H_1\\le4680$. Maynard [May15] proved $H_1\\le600$. Polymath8b [Pol14b] proved $H_1\\le246$. Stadlmann [Sta26] proved $H_1\\le240$. Song and Yue [SY26a] proved $H_1\\le236$. Axiom [CHL+26] reported $H_1\\le212$. OpenAI [Ope26] reported $H_1\\le186$. Sharifi…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6e6ac929a7a6",
+    "date": "2026-12-27",
+    "problems": [
+      "sha-256"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3658",
+    "title": "First Practical Semi-Free-Start Collision Attacks on SHA-512 up to 45 Steps (Preliminary Version)",
+    "summary": "SHA-512 is a widely deployed NIST-standardized cryptographic hash function based on an 80-step Davies-Meyer compression function operating on 64-bit words. In this paper, we present five practical semi-free-start (SFS) collisions on step-reduced SHA-512, reaching up to 45 steps for the first time (one each for 40, 43, and 45 steps, and two structurally distinct pairs for 44 steps). Each colliding…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f5cdf6c922c1",
+    "date": "2026-12-27",
+    "problems": [
+      "lattices",
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3657",
+    "title": "Glapoty and gt-Pegasis: Gram Matrix Methods for Constant-Time-Friendly Ideal-to-Isogeny Translation with Short Chains",
+    "summary": "Many isogeny-based schemes perform computations with ideals in a quaternion algebra and then translate them into isogenies. For an input ideal $I$, recent algorithms such as Qlapoti, Qlapoti+ and Qlapoty seek ideals $I_1,I_2$ equivalent to $I$ satisfying $\\mathrm{nrd}(I_1)+\\mathrm{nrd}(I_2)=2^e$, where $\\mathrm{nrd}$ is the reduced norm and $e$ is the length of the isogeny chain. These algorithms…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "7f352c38a2fb",
     "date": "2026-12-26",
     "problems": [
@@ -1222,6 +1720,32 @@
     "summary": "The post could not be read. A CurveSmash submission by the same author (Layr-Labs/curvesma.sh pull request 7526) claims about 2^84.6 for BLS12-381 pairing inversion and 2^87.9 for discrete logs in G1, each with about 199 TiB of memory per node. It was closed without being promoted and rests on stated heuristics; the level is the 2^85 already on the page.",
     "signal": "noise",
     "addedBy": "claude"
+  },
+  {
+    "id": "5c426073d13c",
+    "date": "2026-12-26",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3652",
+    "title": "Subexponential Subgroup Diffie–Hellman in Finite Fields",
+    "summary": "Multiplicative subgroups of prime order $r$ inside a finite field $\\mathbb{F}_q^\\times$ inherit the ambient field's addition law: summing a generator over quadratic exponents forms a Gauss sum that isolates the Square Diffie–Hellman value $g^{s^2}$, and hence the Computational Diffie–Hellman (CDH) value $g^{ab}$, without discrete logarithms. Without divisibility assumptions on $r - 1$, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f7ba22b4359d",
+    "date": "2026-12-26",
+    "problems": [
+      "pairings"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3651",
+    "title": "Uniform $L[1/3]$ Reductions from Discrete Logarithms to Diffie–Hellman",
+    "summary": "In a cyclic group $G$ of prime order $r$, non-uniform reductions solve the Discrete Logarithm Problem (DLP) in polynomial time from a Computational Diffie–Hellman (CDH) oracle using precomputed advice specifying a smooth auxiliary algebraic group over $\\mathbb{F}_r$. Without advice depending on $r$, all previously known uniform reductions for general prime-order groups required subexponential…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "9177397fd6b5",
