@@ -6,8 +6,8 @@ area: "Cryptography / block ciphers"
 status: open
 verification: none
 breakRisk: 3
-riskNote: "No full-cipher attack is near practical: the best saves a factor of about 4 on AES-128, and the 2026 7-round result is reduced-round and paper-only, so the break risk stays at 3."
-riskDetail: "Update 2026-12-26: Qin and Dong (ePrint 2026/3425, received 2026-12-17, preprint, abstract read) claim single-key key recovery on 13 of 14 rounds of AES-256 at about 2^250.2 time with 2^127 known plaintexts, and on 10 of 12 rounds of AES-192 at about 2^184.6. They also claim preimage attacks on full-round AES-192 and AES-256 used as a hash (Davies-Meyer and MMO modes) at about 2^120.5, against 2^128 for a generic search on a 128-bit output. The margin of AES-256 in rounds is thinner on paper, but every cost is astronomically far from practical and full AES as a cipher is not broken, so the gauge stays at 3. Before that: No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and Three further 2026 ePrint papers (2026/1549, 2026/1039, 2026/1865) are also reduced-round and the first two state or imply no threat to the full cipher; I could not find an independent check of the 7-round key-recovery claim, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
+riskNote: "No full-cipher attack is near practical. A December 2026 preprint claims 2^251.5 to 2^253.5 on full AES-256, slightly under the 2011 biclique's 2^254.4: a paper-only gain, so the break risk stays at 3."
+riskDetail: "Update 2026-12-31 (gauge unchanged): Wei, Wei, Zhang and Cheng (ePrint 2026/3697, preprint, abstract read) claim the first structural single-key attack on all 14 rounds of AES-256 since the 2011 biclique, at 2^251.5 to 2^252.5 with 63.2% success, or 2^252.5 to 2^253.5 with 86.5%, against 2^254.4 for the biclique, and an attack on 11 of 12 rounds of AES-192 at 2^189.08. Brute force on AES-256 costs 2^256, so the gain over trying every key is a factor of roughly 6 to 23, with no practical meaning, and nobody has checked it independently that I know of. Update 2026-12-26: Qin and Dong (ePrint 2026/3425, received 2026-12-17, preprint, abstract read) claim single-key key recovery on 13 of 14 rounds of AES-256 at about 2^250.2 time with 2^127 known plaintexts, and on 10 of 12 rounds of AES-192 at about 2^184.6. They also claim preimage attacks on full-round AES-192 and AES-256 used as a hash (Davies-Meyer and MMO modes) at about 2^120.5, against 2^128 for a generic search on a 128-bit output. The margin of AES-256 in rounds is thinner on paper, but every cost is astronomically far from practical and full AES as a cipher is not broken, so the gauge stays at 3. Before that: No attack on the full cipher is anywhere near practical. The best key-recovery result on full AES-128 (biclique, 2011) costs about 2^126.1 operations against 2^128 for brute force, a factor of about 4. The 2^99.5 attack on AES-256 only works if the attacker may query the cipher under related keys, which normal use does not allow. Practical attacks exist only on versions with fewer rounds. Nothing proves AES secure, so the number is not zero, and 2026 brought one real result: Anthropic (Nasr and Carlini, July 2026, found autonomously by Claude Mythos Preview) improved the best attack on 7 rounds of AES-128, out of 10, from about 2^99 to between 2^89.3 and 2^91.4 time at the same 2^105 chosen plaintexts, a speedup of 200 to 800 times. It is a reduced-round, impractical, paper-only result that the authors themselves say does not break the full cipher, and Three further 2026 ePrint papers (2026/1549, 2026/1039, 2026/1865) are also reduced-round and the first two state or imply no threat to the full cipher; I could not find an independent check of the 7-round key-recovery claim, so I kept the break risk at 3. I found nothing on AES in openai/math, anthropics/formal-math, google-deepmind/formal-conjectures or IACR ePrint; the 2026 ePrint paper on AES Key Wrap is about a mode built on AES, not about the cipher."
 variants:
   - name: "AES-128"
     usedIn: "TLS, disk encryption, most deployments"
@@ -19,19 +19,21 @@ variants:
     usedIn: "Less common; allowed alongside 128 and 256 by NIST"
     security: "192-bit key"
     risk: 2
-    note: "Biclique at 2^189.7 and related-key attacks only; Anthropic's 2026 result is on AES-128. A December 2026 preprint attacks 10 of 12 rounds at 2^184.6 (ePrint 2026/3425)."
+    note: "Best full attack: biclique, 2^189.7 (related-key attacks aside). December 2026 preprints reach 10 of 12 rounds at 2^184.6 (ePrint 2026/3425) and 11 at 2^189.08 (ePrint 2026/3697)."
     source: "https://eprint.iacr.org/2011/449"
   - name: "AES-256"
     usedIn: "Long-lived secrets, many cautious deployments"
     security: "256-bit key; Grover about 2^128 sequential steps"
     risk: 2
-    note: "The 2^99.5 related-key attack needs related keys, which normal use does not allow; single-key biclique is 2^254.4. A December 2026 preprint reaches 13 of 14 rounds at 2^250.2 (ePrint 2026/3425)."
+    note: "The 2^99.5 attack needs related keys, not allowed in normal use. Single key: biclique 2^254.4, and a December 2026 preprint claims 2^251.5 to 2^253.5 on all 14 rounds (ePrint 2026/3697)."
     source: "https://eprint.iacr.org/2009/317"
 year:
   posed: 2001
 solvers: []
 leanGraph: aes
 sources:
+  - label: "Wei, Wei, Zhang and Cheng, Multi-Depth Frobenius Meet-in-the-Middle Cryptanalysis: Single-Key Recovery on 11-Round AES-192 and Full-Round AES-256 (ePrint 2026/3697, preprint, abstract read)"
+    url: "https://eprint.iacr.org/2026/3697"
   - label: "Hou, Tang and Dong, Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES (arXiv:2612.46496, manuscript, abstract read)"
     url: "https://arxiv.org/abs/2612.46496"
   - label: "NIST, FIPS 197: Advanced Encryption Standard (AES), updated edition, the specification and the Appendix B example"
@@ -97,6 +99,8 @@ timeline:
     text: "Qin and Dong post ePrint 2026/3425 (preprint): single-key key recovery on 13 of 14 rounds of AES-256 at about 2^250.2, and preimage attacks on full-round AES-192 and AES-256 used as a hash at about 2^120.5 instead of 2^128. None is practical, and encryption with full AES is not broken."
   - date: "2026-12-29"
     text: "Hou, Tang and Dong (arXiv:2612.46496, manuscript) give practical chosen-key distinguishers for full 14-round AES-256 (2^36) and full 12-round AES-192 (2^40), and a free-start collision on 12-round AES-256 in MMO/DM hashing modes. The attacker picks the key, so this says nothing against encryption under a secret key."
+  - date: "2026-12-30"
+    text: "Wei, Wei, Zhang and Cheng post ePrint 2026/3697 (preprint): a claimed single-key attack on full 14-round AES-256 at 2^251.5 to 2^253.5, depending on the success rate, just under the 2011 biclique's 2^254.4, and one on 11 of 12 rounds of AES-192 at 2^189.08. Not practical and not independently checked."
 tags: ["block cipher", "symmetric", "FIPS 197", "wide trail", "biclique", "Grover"]
 ---
 import AesViz from '../../components/viz/AesViz.tsx';
@@ -172,6 +176,8 @@ Reduced-round results are how cryptanalysts measure the safety margin. The table
 
 A December 2026 preprint goes further in rounds, at a cost close to brute force. Qin and Dong (ePrint 2026/3425, abstract read) claim single-key key recovery on 13 of the 14 rounds of AES-256 with $2^{250.2}$ time, $2^{127}$ known plaintexts and $2^{212.4}$ blocks of memory, and on 10 of the 12 rounds of AES-192 with $2^{184.6}$ time. They also claim preimages for full-round AES-192 and AES-256 turned into a hash function by the Davies–Meyer or Matyas–Meyer–Oseas construction, in about $2^{120.5}$ time where a generic search on a 128-bit output costs $2^{128}$. That last result concerns hashing, not encryption.
 
+Days later, Wei, Wei, Zhang and Cheng (ePrint 2026/3697, preprint, abstract read) claimed a single-key attack on all 14 rounds of AES-256: $2^{251.5}$ to $2^{252.5}$ time with 63.2% success, or $2^{252.5}$ to $2^{253.5}$ with 86.5%, just below the biclique figure in the table above. They also claim 11 of the 12 rounds of AES-192 at $2^{189.08}$. If it holds it is a new record on paper for the full cipher, and it changes nothing in practice: the saving over trying every key is a small factor on a cost of about $2^{250}$.
+
 Three other 2026 ePrint papers, read at the abstract level only, fit the same reduced-round picture:
 
 | Paper | Rounds | What the abstract states |
@@ -198,7 +204,7 @@ Grover's algorithm searches $N$ keys in about $\sqrt{N}$ evaluations, so a $k$-b
 
 ## Status
 
-No AES break is known, and no proof of security exists or is expected, because AES is a fixed function, not a function family with an asymptotic security definition. Trust comes from design arguments and from 25 years of public analysis. Rumors of AI breaking AES in late 2026 have no basis for the full cipher: what exists is the set of reduced-round results above, the hashing-mode preimages of ePrint 2026/3425 and the Key Wrap paper about a mode. I found no practical attack on AES encryption with its full 10, 12 or 14 rounds in the 2026 AI math repositories, the daily feed or the ePrint listing.
+No AES break is known, and no proof of security exists or is expected, because AES is a fixed function, not a function family with an asymptotic security definition. Trust comes from design arguments and from 25 years of public analysis. Rumors of AI breaking AES in late 2026 have no basis for the full cipher: what exists is the set of reduced-round results above, a preprint that shaves a small factor off the biclique cost on AES-256 (ePrint 2026/3697), the hashing-mode preimages of ePrint 2026/3425 and the Key Wrap paper about a mode. I found no practical attack on AES encryption with its full 10, 12 or 14 rounds in the 2026 AI math repositories, the daily feed or the ePrint listing.
   </Level>
 
   <Level id="lean">

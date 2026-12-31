@@ -25,6 +25,14 @@ watchFor:
       - text: "Anthropic's Usage Policy, effective 2026-12-08, bars using Claude to develop new methods to break widely deployed cryptography; it names no scheme, so RSA is still not singled out"
         level: B
         url: "https://www.anthropic.com/legal/aup"
+      - text: "US joint statement lists DSA, old Diffie-Hellman groups, pairings and most prime curves for accelerated migration; RSA is not on the list (2026-12-30)"
+        level: B
+        stance: against
+        url: "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+      - text: "NIST keeps RSA with 2048 bits or more acceptable through 2028, the same dates as P-384, while curves under 384 bits are deprecated now (2026-12-30)"
+        level: B
+        stance: against
+        url: "https://csrc.nist.gov/projects/crypto-transitions"
     awaiting: "a primary source naming RSA-2048 or RSA-3072, or a published method"
     then: "RSA-2048 and RSA-3072 to 75 (85 with a published method)"
     variants: ["RSA-2048", "RSA-3072"]
@@ -77,8 +85,8 @@ variants:
     security: "128-bit (SP 800-57)"
     status: open
     risk: 55
-    note: "Same exposure as RSA-2048 to unnamed weaknesses and to the 2030/2035 deadlines."
-    source: "https://csrc.nist.gov/pubs/ir/8547/final"
+    note: "Same exposure as RSA-2048. NIST now deprecates RSA after 2028 and plans to disallow it after 2032 (2026-12-30), instead of the older 2030 and 2035 dates."
+    source: "https://csrc.nist.gov/projects/crypto-transitions"
   - name: "RSA-4096"
     usedIn: "Largest modulus in the CNSA 1.0 profile"
     security: "between 128 and 192 bits (SP 800-57)"
@@ -91,6 +99,10 @@ year:
 solvers: []
 leanGraph: factoring-rsa
 sources:
+  - label: "NIST, Cryptographic Algorithm Transitions (updated 2026-12-30): RSA deprecated after 2028, disallowed after 2032"
+    url: "https://csrc.nist.gov/projects/crypto-transitions"
+  - label: "ODNI, ONCD, NSA, CISA and NIST, USG Follow-Up Joint Statement on Post Quantum Cryptography (2026-12-30): RSA not listed"
+    url: "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
   - label: "Anthropic and OpenAI, Joint statement on recent advances in cryptography (2026-12-05)"
     url: "https://www.anthropic.com/news/joint-statement-cryptography"
   - label: "PQCVisualizer (Valens Research): interactive comparison of post-quantum signature and ML-KEM sizes (external tool)"
@@ -176,6 +188,8 @@ timeline:
     text: "Joint statement by eight tech companies (including Anthropic, Google, Microsoft, OpenAI and Cloudflare) urging migration to NIST post-quantum cryptography as soon as possible; no break published."
   - date: "2026-12-05"
     text: "Anthropic and OpenAI confirm weaknesses in the mathematics of some internet cryptography, without naming algorithms."
+  - date: "2026-12-30"
+    text: "NIST moves up its calendar: RSA is deprecated after 2028 and planned to be disallowed after 2032. A US joint statement the same day names the algorithms to replace first, and RSA is not among them."
 tags: ["RSA", "factoring", "number field sieve", "Shor", "cryptography", "GPU", "AI-assisted", "Lean 4"]
 ---
 import FactoringViz from '../../components/viz/FactoringViz.tsx';
