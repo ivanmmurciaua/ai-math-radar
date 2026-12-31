@@ -977,7 +977,7 @@
   },
   {
     "date": "2026-12-31",
-    "value": 45,
+    "value": 46,
     "gauges": {
       "abc": 90,
       "aes": 3,
@@ -987,7 +987,7 @@
       "chacha20": 3,
       "code-based": 40,
       "collatz": 8,
-      "ecdlp": 70,
+      "ecdlp": 85,
       "eth": 100,
       "factoring-rsa": 55,
       "goldbach": 4,
