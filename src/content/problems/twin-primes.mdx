@@ -1,13 +1,13 @@
 ---
 title: "Twin primes"
-short: "Are there infinitely many primes p with p + 2 also prime? Gaps are now bounded (246 for sure, 186 and 176 claimed in 2026), but 2 is out of reach."
+short: "Are there infinitely many primes p with p + 2 also prime? Gaps are now bounded (246 for sure, 186 down to 152 claimed in 2026), but 2 is out of reach."
 kind: famous
 area: "Number theory / primes"
 status: open
 verification: none
 breakRisk: 6
-riskNote: "The 2026 bounds on prime gaps (186, 176) are real progress but not peer reviewed, and the parity barrier blocks the last step from a few hundred to 2. I see no credible route to the twin prime conjecture itself."
-riskDetail: "I found no credible route to gap 2. The unconditional record that is peer reviewed is 246 (Polymath8b, 2014). In 2026 OpenAI posted 186 (30 August, Lean proof conditional on three explicit axioms, not peer reviewed) and Song and Yue posted 176 (arXiv:2612.03693, 324 pages, not peer reviewed), plus several 212 to 240 reports. These are real, fast progress, but they all push the same sieve method, which cannot reach 2: even assuming the generalized Elliott–Halberstam conjecture the method stops at 6, because of the parity barrier. I did not raise the number above single digits for the bound race, since going from 176 to 2 needs a new idea, not another optimisation. I checked google-deepmind/formal-conjectures (the statement is research open with a sorry body), openai/math (only family 26 on large prime gaps, a different question, and family 7 on Chowla-type correlations; the 186 result lives in the separate repository openai/PrimeGaps186) and anthropics/formal-math (nothing on this problem)."
+riskNote: "The 2026 bounds on prime gaps (186 down to 152) are real progress but not peer reviewed, and the parity barrier blocks the last step from a few hundred to 2. I see no credible route to the twin prime conjecture itself."
+riskDetail: "I found no credible route to gap 2. The unconditional record that is peer reviewed is 246 (Polymath8b, 2014). In 2026 OpenAI posted 186 (30 August, Lean proof conditional on three explicit axioms, not peer reviewed) and Song and Yue posted 176 (arXiv:2612.03693, 324 pages, not peer reviewed) and then a series down to 152 (ePrint 2026/3659, manuscript), plus several 212 to 240 reports. These are real, fast progress, but they all push the same sieve method, which cannot reach 2: even assuming the generalized Elliott–Halberstam conjecture the method stops at 6, because of the parity barrier. I did not raise the number above single digits for the bound race, since going from 152 to 2 needs a new idea, not another optimisation. I checked google-deepmind/formal-conjectures (the statement is research open with a sorry body), openai/math (only family 26 on large prime gaps, a different question, and family 7 on Chowla-type correlations; the 186 result lives in the separate repository openai/PrimeGaps186) and anthropics/formal-math (nothing on this problem)."
 year:
   posed: 1849
 solvers: []
@@ -31,6 +31,8 @@ sources:
     url: "https://arxiv.org/abs/2612.03693"
   - label: "Bounded Gaps Between Primes: An Upper Bound of 168 (IACR ePrint 2026/3342; page refused our client, abstract opening read in the ePrint RSS)"
     url: "https://eprint.iacr.org/2026/3342"
+  - label: "Song and Yue, Bounded Gaps Between Primes: An Upper Bound of 152 (ePrint 2026/3659, manuscript, abstract read)"
+    url: "https://eprint.iacr.org/2026/3659"
   - label: "openai/math, family 26: Positive lower density of large prime gaps (related, not twin primes; entry in the snapshot)"
     url: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/026.md"
 timeline:
@@ -54,6 +56,8 @@ timeline:
     text: "Song and Yue post a 324-page arXiv preprint claiming 176 (arXiv:2612.03693). Not peer reviewed."
   - date: "2026-12-13"
     text: "IACR ePrint 2026/3342, \"Bounded Gaps Between Primes: An Upper Bound of 168\", claims 168; IACR's news listing attributes it to Song and Yue. Manuscript only; the ePrint page refused our client, so only the abstract's opening (the list of earlier bounds) was read."
+  - date: "2026-12-27"
+    text: "Song and Yue claim 152 (ePrint 2026/3659), after 168, 162, 158 and 156 in the same series. Manuscripts only; the abstract mentions no formal check."
 tags: ["primes", "sieve theory", "bounded gaps", "Hardy–Littlewood", "Brun", "parity barrier"]
 ---
 import TwinPrimesViz from '../../components/viz/TwinPrimesViz.tsx';
@@ -75,7 +79,7 @@ A prime is a number that only divides evenly by 1 and itself. Most primes are lo
 
 As you go to bigger numbers, primes get rarer, so the twins get rarer too. Still, nobody has found the last pair. The biggest known has nearly 400,000 digits. The twin prime conjecture says that twins never run out: there are infinitely many.
 
-Nobody can prove it. What mathematicians can prove is a weaker thing: that there are infinitely many pairs of primes that are at most some fixed distance apart. In 2013 Yitang Zhang showed that distance can be 70 million. <SeeIt tab="ladder" preset="zhang" /> Within a year others brought it down to 246. In 2026, AI-assisted papers claim 186 and 176. <SeeIt tab="ladder" preset="2026" /> That sounds far from 2, and it is: nobody knows how to get from a few hundred to exactly 2.
+Nobody can prove it. What mathematicians can prove is a weaker thing: that there are infinitely many pairs of primes that are at most some fixed distance apart. In 2013 Yitang Zhang showed that distance can be 70 million. <SeeIt tab="ladder" preset="zhang" /> Within a year others brought it down to 246. In 2026, new papers claim 186, 176 and, by late December, 152. <SeeIt tab="ladder" preset="2026" /> That sounds far from 2, and it is: nobody knows how to get from a few hundred to exactly 2.
 
 The widget above lets you count twin pairs, slide a window of numbers and watch them appear, look at the ladder of the bounds, and see why twin primes are so rare that their reciprocals add up to a finite number. <SeeIt tab="brun" preset="far" />
 

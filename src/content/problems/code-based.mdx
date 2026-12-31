@@ -50,6 +50,10 @@ year:
 solvers: []
 leanGraph: code-based
 sources:
+  - label: "Vedenev, Correlations in HQC Decryption Noise: Weak Keys and Gaps in DFR Models (ePrint 2026/3689, manuscript, abstract read)"
+    url: "https://eprint.iacr.org/2026/3689"
+  - label: "Bernstein, van Hoof, Lange and Richter-Brockmann, More efficient circuits for quantum information-set decoding (ePrint 2026/3692, manuscript, abstract read)"
+    url: "https://eprint.iacr.org/2026/3692"
   - label: "Zhang and Fang, Beyond the Error Weight: Sequential Monte Carlo Lower Bounds on HQC's Decoding Failure Rate (arXiv:2612.45071, manuscript, abstract read)"
     url: "https://arxiv.org/abs/2612.45071"
   - label: "Silas, List decoding binary LDPC codes up to capacity in subexponential time (arXiv:2612.45669, manuscript, abstract read)"
@@ -117,6 +121,8 @@ timeline:
     text: "MiniMax reports (arXiv:2612.11484) that an internal AI model solved 94 public TII McEliece challenge instances, 55 of them for the first time. These are challenge sizes; the report says no standardized or production cryptography is affected."
   - date: "2026-12-28"
     text: "Zhang and Fang (arXiv:2612.45071, manuscript) give statistical lower bounds on HQC v5.1's decoding failure rate above its targets: about 2^-121.4, 2^-172.7 and 2^-229.5 against 2^-127, 2^-192 and 2^-256, lower still for weak keys. A thinner margin for the failure-rate assumption of HQC's CCA security, not a key recovery. The same week, Silas (arXiv:2612.45669) list-decodes LDPC codes with polylog-weight parity checks in subexponential time, using the counting behind the 2026 ETH refutation; that weight is far below the checks of deployed MDPC schemes."
+  - date: "2026-12-30"
+    text: "Vedenev (ePrint 2026/3689, manuscript) explains the gap in HQC's failure rate: the specification's noise model misses strong correlations. His heuristic estimates, 2^-120.4, 2^-172.5 and 2^-225.5, are close to those of Zhang and Fang two days earlier, and come mostly from a class of weak keys. No key recovery is given. The same day, Bernstein, van Hoof, Lange and Richter-Brockmann (ePrint 2026/3692) cut the circuit depth of quantum information-set decoding by orders of magnitude."
 tags: ["post-quantum", "McEliece", "Classic McEliece", "HQC", "Goppa codes", "syndrome decoding", "KEM"]
 ---
 import CodeBasedViz from '../../components/viz/CodeBasedViz.tsx';

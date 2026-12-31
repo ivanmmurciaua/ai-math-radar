@@ -31,13 +31,15 @@ variants:
     usedIn: "SHA-512-based signatures and KDFs, SHA-2 on 64-bit CPUs"
     security: "512-bit output; generic collision bound 2^256"
     risk: 4
-    note: "Reduced-step results only (of 80): practical 37- and 38-step collisions and a 39-step attack at 2^93 (ePrint 2026/3595, Dec 2026, preprint). Largest output of the family."
+    note: "Reduced steps only (of 80): practical collisions at 37 and 38, a 39-step attack at 2^93 (ePrint 2026/3595), semi-free-start pairs up to 45 (ePrint 2026/3658). Largest output of the family."
     source: "https://doi.org/10.6028/NIST.FIPS.180-4"
 year:
   posed: 2001
 solvers: []
 leanGraph: sha-256
 sources:
+  - label: "Luan, Zhang, Chen and Wang, First Practical Semi-Free-Start Collision Attacks on SHA-512 up to 45 Steps (ePrint 2026/3658, preliminary, abstract read)"
+    url: "https://eprint.iacr.org/2026/3658"
   - label: "Benisek, A Semi-Free-Start Collision for 45-Round SHA-256 (arXiv:2612.41972, manuscript, abstract read)"
     url: "https://arxiv.org/abs/2612.41972"
   - label: "NIST, FIPS 180-4: Secure Hash Standard (SHS), the definition of SHA-256"
@@ -103,6 +105,8 @@ timeline:
     text: "Yuan, Lu, Liu and Yu post ePrint 2026/3586, a preliminary report with concrete semi-free-start collisions for SHA-256 up to 45 steps and SHA-512 up to 44; 19 steps of SHA-256 remain. The same day, Yuan and Yu (ePrint 2026/3595) claim practical 37- and 38-step collisions on SHA-512 from the standard starting value."
   - date: "2026-12-25"
     text: "Jeremy Benisek posts a bit-exact semi-free-start collision for 45-round SHA-256 (arXiv:2612.41972, manuscript), found on one consumer GPU: a second 45-round pair after ePrint 2026/3586, so the record stays at 45 of 64."
+  - date: "2026-12-27"
+    text: "Luan, Zhang, Chen and Wang (ePrint 2026/3658, preliminary) give concrete semi-free-start collisions for SHA-512 up to 45 of its 80 steps, one more than ePrint 2026/3586. The attacker picks the starting state; full SHA-512 is untouched."
 tags: ["hash function", "cryptography", "collision", "preimage", "birthday bound", "Merkle-Damgard", "Bitcoin"]
 ---
 import Sha256Viz from '../../components/viz/Sha256Viz.tsx';
