@@ -10,3 +10,4 @@ Examples (lines starting with `<!--` are ignored):
 
 ## Pending
 
+- https://x.com/drakefjustin/status/2138571461627420929 #pairings Justin Drake (Ethereum researcher, personal view, not the EF) urges users of Tornado Cash, RAILGUN and Privacy Pools to withdraw as soon as possible: BN254 is "cooked", one discrete log on the shared trusted setup would allow arbitrary proof forgery, about $500M still exposed, attacks possible within days or weeks (post not checked, per Grok; no paper or method). Opinion-level evidence; the pairings page already waits for an independent check of ePrint 2026/3598. No gauge move.
