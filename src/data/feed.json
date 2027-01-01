@@ -1,5 +1,406 @@
 [
   {
+    "id": "cdaa2d643ed8",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-388",
+    "title": "New family 388: Robust blowup in unforced 3D Navier–Stokes",
+    "summary": "For every positive viscosity, finite-time blowup in the unforced Navier–Stokes equations on ℝ³ persists throughout an open ball of divergence-free H³ initial velocities centered at a smooth, compactly supported field. Moreover, the first singularity occurs at a single point, and its time and location vary continuously under perturbations of the initial velocity. At unit viscosity, one can…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "d244d44c9974",
+    "date": "2027-01-01",
+    "problems": [
+      "riemann"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-389",
+    "title": "New family 389: The arithmetic tensor curve",
+    "summary": "Constructs a geometric analogue for number fields of the base curve of a function field. Proves the Grand Riemann Hypothesis and the Generalized Ramanujan Conjecture for unitary cuspidal representations of GLn in every rank over every number field. Every zero of the completed standard L-function lies on the critical line, with multiplicity equal to the dimension of a harmonic eigenspace. Every…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "1ad89d20c4db",
+    "date": "2027-01-01",
+    "problems": [],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-390",
+    "title": "New family 390: Failure of weak and strong cosmic censorship in vacuum",
+    "summary": "Both conjectures fail on the same open set of smooth, asymptotically flat vacuum data in four spacetime dimensions. Future null infinity ends at finite Bondi time in every direction, and the maximal Cauchy development admits a continuum of conformally inequivalent smooth vacuum extensions.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "0dbdf1004016",
+    "date": "2027-01-01",
+    "problems": [],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-391",
+    "title": "New family 391: Newtonian explosions, computation and the semiclassical limit",
+    "summary": "For any positive masses in two or three dimensions, finite-time escape has positive phase volume starting at six bodies. The threshold for complete superlinear escape is five. For six equal masses with standard Gaussian initial data, the probability of survival to time one is a universal halting probability. In the semiclassical limit the probability of explosion by time one appears at infinity…",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "af5a32778ccf",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49583",
+    "title": "An ill-posedness problem for finite-energy weak solutions of the compressible Navier-Stokes equations under the no-slip boundary condition",
+    "summary": "We establish an ill-posedness result for the isentropic compressible Navier-Stokes equations in the unit disk under the no-slip boundary condition. Suppose that the initial density has distinct one-sided limits at a point where a $C^1$ interface meets the boundary transversely. For every weak solution in the finite-energy framework of Lions and Feireisl, the deformation tensor satisfies…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fc45ce5b2e9e",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49690",
+    "title": "On the well-posedness of 1D isentropic degenerate Navier-Stokes system",
+    "summary": "In this paper, we study the Cauchy problem for the one-dimensional isentropic compressible Navier-Stokes system with degenerate viscosity in the presence of far-field vacuum. First, we show that when the initial density decays slowly at far fields, the system admits a unique global regular solution, improving the previous result in [MR4466662]. Second, we prove that when the initial density…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "f77fb7d283e7",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49709",
+    "title": "Global Strong Solutions to the Cauchy Problem of One-Dimensional Isentropic Compressible Navier-Stokes Equations with Far-Field Vacuum",
+    "summary": "This paper is concerned with the Cauchy problem for the one-dimensional isentropic compressible Navier-Stokes equations with density-dependent viscosity mu(rho) = 1 + rho^beta (beta >= 0) and far-field vacuum. We first prove the global existence and uniqueness of strong solutions without imposing any spatial weights, which extends the result of Liang-Lu [Bound. Value Probl. 2015, Article No. 100…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "976d150c70d2",
+    "date": "2027-01-01",
+    "problems": [
+      "smooth-poincare-4d"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49736",
+    "title": "Standardness of the Dunfield--Gong sphere via square-knot surgery",
+    "summary": "We give an alternative proof that the homotopy four-sphere arising from the specified Dunfield--Gong RBG construction for the census knot $K_G$=18nh_00000601 is diffeomorphic to $S^4$. Our method preserves the original marked surgery identification: we place its dual two-component $R$-link in a three-component $R$-link, pass to a second two-component sublink, and perform an explicit zero-framed…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a482ae0cfc35",
+    "date": "2027-01-01",
+    "problems": [
+      "collatz"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49739",
+    "title": "Proof of a conjecture on $2$-connected subgraphs of all orders",
+    "summary": "Yin and Wu [Discrete Appl. Math. 387 (2026) 129--136] proved that every $2$-connected graph $G$ of order $n$ with $\\delta(G)\\geq n/3+1$ contains a $2$-connected subgraph of order $\\ell$ for each integer $\\ell$ with $4\\leq \\ell\\leq n$. Liu and Ning [Discrete Appl. Math. 399 (2027) 337--345] later showed that the same conclusion holds if $\\delta(G)\\geq n/4+2$. Kashima constructed, for infinitely…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "1f6fe8f598ce",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49930",
+    "title": "Sharp Instantaneous Analyticity Radius for a Three-Dimensional Cheap Navier-Stokes Model",
+    "summary": "We study the radius of analyticity for mild solutions to the three-dimensional cheap Navier-Stokes equations and establish the sharp instantaneous asymptotic behavior of this radius. Using a lower bound on the Fourier transform of initial data, we deduce a sharp upper bound for the analyticity radius and construct an explicit pointwise lower bound for the Fourier transform of mild solutions. The…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fea3a560a9c9",
+    "date": "2027-01-01",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49944",
+    "title": "Toward a proof of the mass gap and confinement in quantum-deformed Yang-Mills theory on a fine $\\mathbb{Z}^3\\times\\mathbb{Z}_\\Gamma$ lattice",
+    "summary": "We ask whether Balaban's constructive approach to lattice Yang-Mills theory, which controls the ultraviolet in a finite volume, can be extended to the mass gap problem in a thermodynamic limit. In the thermal theory on $R^3\\times S^1_L$ it has to stop, because the coupling becomes strong before the gap appears. We therefore add a symmetry-respecting quantum deformation of order $\\hbar^0$, a…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6587c26892c1",
+    "date": "2027-01-01",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49952",
+    "title": "On the $k$-tuples conjecture for sums of two squares",
+    "summary": "We study the $k$-tuples conjecture for sums of two squares: if a finite set $\\mathcal{H}$ of $k$ integers is admissible, meaning that no congruence prevents it, then for infinitely many integers $n$ every $n + h$ with $h \\in \\mathcal{H}$ is a sum of two squares. We show that admissibility is decided by a finite computation at the prime $2$ and at the primes $p \\equiv 3 \\bmod 4$ with $p \\le k/2$,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "7c08bc5cb271",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50022",
+    "title": "Stationary axisymmetric exterior flows around a rotating cylinder with free boundary and contact line",
+    "summary": "This paper studies the stationary axisymmetric Navier-Stokes equations around a rotating infinite cylinder with free boundary and contact line. We consider the general contact angle between 0 and $\\pi$, and the Navier-slip boundary condition is imposed on the rotating cylinder. The fluid domain is unbounded also in the horizontal direction, and we show the existence of steady state when the…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "93d691510952",
+    "date": "2027-01-01",
+    "problems": [
+      "goldbach"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50095",
+    "title": "What Can Banach Space Geometry Tell Us about the Goldbach Problem?",
+    "summary": "Let $\\mathcal E=\\{4,6,8,\\ldots\\}$, let $R(N)$ count ordered pairs of primes with sum $N$, and let $\\pi(x)$ count primes up to $x$. For each $N\\in\\mathcal E$ we construct a real plane $X_N\\subset\\ell_4(\\mathbb Z)$ whose James and von Neumann--Jordan constants satisfy $ J(X_N)^4=J(X_N^*)^4 =4C_{\\mathrm{NJ}}(X_N)^2 =2+6\\sqrt{\\frac{2-t_N}{2+7t_N}}, \\qquad t_N=\\frac{R(N)}{\\pi(N-1)}. $ Either constant…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "823487100b30",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50102",
+    "title": "Critical Besov data and sharp decay for the full compressible Navier-Stokes equations with vacuum",
+    "summary": "We prove local existence and uniqueness of solutions to the three-dimensional full compressible Navier-Stokes equations with interior vacuum and a positive far-field state, without initial compatibility conditions. The density perturbation is assumed to lie in $B^{3/2}_{2,1}$ or $H^1\\cap W^{1,3}$ with Dini continuity in the latter case, the velocity in $B^{1/2}_{2,1}$ and the temperature…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "71225d339def",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50128",
+    "title": "Global existence and boundedness of weak solutions to a 2D self-consistent chemotaxis-Navier-Stokes system with nonlinear diffusion",
+    "summary": "In this paper, we consider an initial-boundary value problem for the self-consistent chemotaxis-Navier-Stokes system with nonlinear diffusion %% \\begin{equation*} \\begin{cases} n_t+u\\cdot \\nabla n=\\Delta n^m-\\nabla \\cdot ( n \\nabla c ) +\\nabla \\cdot ( n\\nabla \\phi ), &x\\in \\Omega ,~t>0,\\\\ c_t+u\\cdot \\nabla c=\\Delta c-c+n,& x\\in \\Omega ,~t>0,\\\\ u_t+\\kappa ( u\\cdot \\nabla ) u+\\nabla P=\\Delta…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6c6397387339",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50247",
+    "title": "A regularity criterion for the 3D Navier-Stokes equations via one directional derivative of the velocity",
+    "summary": "Let $\\frac{2}{p}+\\frac{3}{q}=2$ with $\\frac{3}{2} < q\\leq\\infty$. We prove that a strong solution $\\boldsymbol{u}$ of the 3D incompressible Navier-Stokes equations extends beyond $T$ if $\\partial_3\\boldsymbol{u}\\in L^p(0,T;L^q(\\mathbb{R}^3))$. The criterion is new for $6 < q\\leq\\infty$.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "aae608b6a532",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50333",
+    "title": "Rigidity and flexibility in weak limits of Navier-Stokes flows",
+    "summary": "The weak limit of a sequence of velocities need not determine the limit of the convective fluxes. For the unforced incompressible Navier-Stokes equations at fixed positive viscosity, we ask which fluxes can arise locally from distributional solutions when we prescribe the limits of both velocity and physical pressure. If the pressures converge strongly in $L^1_{\\mathrm{loc}}$, energy…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "a9c1a881731c",
+    "date": "2027-01-01",
+    "problems": [
+      "riemann"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50344",
+    "title": "The XXX chain, Gaudin magnets and Riemann zeros",
+    "summary": "We place a spin at each Riemann zero and ask what the resulting chain can tell us about the zeros themselves. Using the Riemann hypothesis as an external theorem, we take the real zero ordinates as the sites of an inhomogeneous XXX chain. The order of vanishing of the unnormalised spin-one transfer matrix recovers each multiplicity. Exact Bethe states in sectors of increasing spin reversal number…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "66068b7717d8",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50497",
+    "title": "Global well-posedness and decay estimates for the inhomogeneous incompressible Navier-Stokes equations with helical symmetry",
+    "summary": "In the seminal monograph, P. L. Lions [36] established the global existence of finite-energy weak solutions to the inhomogeneous incompressible Navier-Stokes equations, allowing the initial density to vanish. On page 31, at the beginning of Section 2.2, he also raised a question: \"First of all, the uniqueness of weak solutions is completely open in all dimensions. Of course, we expect this to be…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9d6bbeaa5c82",
+    "date": "2027-01-01",
+    "problems": [
+      "riemann",
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50513",
+    "title": "Symbolic Informalization of Lean's Mathlib with Applications to Navier-Stokes and Riemann",
+    "summary": "Symbolic informalization is rule-based translation from formal code to natural language and ordinary mathematical symbolism. It enables human users of proof systems such as Lean and Rocq to understand formal proofs without having to read the code. It can, in particular, help assess whether anything has got \"lost in translation\" in AI-generated formal proofs. This paper builds on the system…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b31a0f48c4b3",
+    "date": "2027-01-01",
+    "problems": [
+      "yang-mills"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50618",
+    "title": "Line and surface defects in the interacting $\\mathrm{O}(N)$ model at finite temperature",
+    "summary": "We consider the interacting $\\mathrm{O}(N)$ model with a line defect or a surface defect in $d=4-\\epsilon$ dimensions. The model has non-trivial fixed points for both the bulk and defect couplings, where it becomes a defect conformal field theory (DCFT). We place these DCFTs on the thermal manifold $\\mathbb{S}^1 \\times \\mathbb{R}^{d-1}$, and calculate the thermal one-point functions of the bulk…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "fefe40829c85",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50661",
+    "title": "Nonuniqueness for the barotropic Navier-Stokes and Navier-Stokes-Fourier systems",
+    "summary": "For the unforced barotropic Navier-Stokes equations with pressure $a\\rho^\\gamma$, $\\gamma>9/8$, we construct global finite-energy weak solutions in $\\mathbb{R}^3$ and on the three-dimensional torus with common initial data and distinct densities and momenta. The local construction covers finite sums of pressure powers and the Navier-Stokes-Fourier system on flat tori and in $\\mathbb{R}^3$. Under…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6d0b1c60bffb",
+    "date": "2027-01-01",
+    "problems": [
+      "linear-programming"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50830",
+    "title": "The Exact 33/32-Approximation Threshold for Bipartite Sum Coloring",
+    "summary": "We settle the approximability of minimum sum coloring on bipartite graphs. A deterministic strongly polynomial algorithm achieves a ratio of $33/32$, and achieving any smaller fixed ratio is NP-hard. The algorithm rounds a fractional $4$-pseudocoloring and uses at most five colors. The integrality gap of this relaxation with respect to the chromatic sum is exactly $33/32$. The same approximation…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "722388ed6dd4",
+    "date": "2027-01-01",
+    "problems": [
+      "sha-3"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50957",
+    "title": "Comparing Hybrid KEM Combiners Across Component Pairs",
+    "summary": "A post-quantum/traditional hybrid KEM $\\Gamma[\\Pi_{\\mathrm{PQ}},\\Pi_{\\mathrm{T}}]$ applies a combiner $\\Gamma$ to a pair of component KEMs, and combiners are compared by what they cost and what they leave to an adversary. Such a comparison is always made at some pair. If changing the pair can reverse which combiner is larger, the comparison is about that pair rather than about the combiners. We…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "e935ae62758d",
+    "date": "2027-01-01",
+    "problems": [
+      "schanuel"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.50980",
+    "title": "The exponential connection and Schanuel's conjecture for power series",
+    "summary": "In this expository paper, we give two proofs of Schanuel's conjecture for power series, first proved by Ax in 1971. Our starting point is the observation that the graph of the exponential function is a horizontal leaf for two different principal connections on $\\mathbb{A}^1\\times\\mathbb{G}_m$. Interchanging the projections changes the structure group from $\\mathbb{G}_m$ to $\\mathbb{G}_a$ while…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9b6434b3ff85",
+    "date": "2027-01-01",
+    "problems": [
+      "arithmetic-2026"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.51098",
+    "title": "Hirose's refinement of Brown's theorem: an exposition",
+    "summary": "In this exposition, we present self-contained proofs of two fundamental results in the theory of multiple zeta values, namely the dimension bound due to Terasoma and Deligne--Goncharov and Brown's theorem on Hoffman indices. Our proofs are based on Hirose's approach and require neither the theory of mixed Tate motives nor even calculus. In particular, we make no use of the iterated integral…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b3bb575cdaf1",
+    "date": "2027-01-01",
+    "problems": [
+      "code-based"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.49872",
+    "title": "From Variational Quantum Eigensolver Theory to Runtime Test Oracles: A Testing Framework for Hybrid Quantum--Classical Software",
+    "summary": "Hybrid quantum-classical (HQC) software must be tested as an integrated system because correctness depends on interactions between quantum circuits, measurements, classical optimisers, and execution throughout optimisation. Testing circuits individually or checking only final objective values can miss faults in these interactions. We present a trace-driven runtime-oracle framework for testing HQC…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "6ccd192a6615",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes",
+      "invariant-subspace"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2606.15168",
+    "title": "Sharp velocity decay and invariant manifolds for the 2D fractional Navier-Stokes equations",
+    "summary": "We characterize the spectrum of the rescaled linearized vorticity operator for the 2D fractional Navier--Stokes equations in polynomially weighted spaces and their invariant subspaces defined by vanishing moments. This allows us to isolate higher-order modes despite the algebraic decay of the fractional heat kernel. Combining the resulting spectral projections with refined semigroup estimates, we…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "9b12908b859e",
+    "date": "2027-01-01",
+    "problems": [
+      "factoring-rsa"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.23785",
+    "title": "A Scenario-Based Evaluation of CRQC+AI Vulnerability Spectrum for TLS 1.3 Cryptographic Dependencies",
+    "summary": "This paper evaluates quantum and AI-accelerated risks to TLS 1.3 cryptographic dependencies under an evidence-tiered model, distinguishing mechanism-backed threats (Shor's algorithm against RSA and ECC) from contingency-backed risks to lattice-based post-quantum cryptography (PQC) and hypothesis-only risks to hash-based and symmetric primitives. We do not identify any known breaks of ML-KEM,…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "b005337df17c",
+    "date": "2027-01-01",
+    "problems": [
+      "navier-stokes"
+    ],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.48902",
+    "title": "Exponential mixing for the 2D Navier-Stokes equation in a bounded domain with localized degenerate noise",
+    "summary": "We study the long-time behavior of the 2D stochastic Navier-Stokes equation in a smooth bounded domain with no-slip boundary conditions. The equation is driven by a class of unbounded noises which includes the classical white-in-time noise as a special case. For any prescribed open subset of the domain, we construct 33 smooth divergence-free vector fields supported in this subset, and establish…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "e72daf9e5391",
     "date": "2026-12-31",
     "problems": [],
@@ -260,6 +661,33 @@
     "summary": "Justin Drake (Ethereum researcher, personal view, not the EF) urges users of Tornado Cash, RAILGUN and Privacy Pools to withdraw as soon as possible: BN254 is \"cooked\", one discrete log on the shared trusted setup would allow arbitrary proof forgery, about $500M still exposed, attacks possible within days or weeks (post not checked, per Grok; no paper or method). Opinion-level evidence; the pairings page already waits for an independent check of ePrint 2026/3598. No gauge move.",
     "signal": "discussion",
     "addedBy": "user"
+  },
+  {
+    "id": "6cf9d39bf9a7",
+    "date": "2026-12-31",
+    "problems": [
+      "riemann",
+      "navier-stokes"
+    ],
+    "source": "openai-math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "title": "openai/math · New Results Added",
+    "summary": "*Robust blowup in unforced 3D Navier–Stokes* (family 388). Paper IV gives a construction of stable finite-time blowup on ℝ³ at every positive viscosity. It uses the results of Papers I–III on vorticity preparation and pressure feedback to sustain a cascade toward a single singular point. Paper V constructs infinitely many stable profiles that repeat up to rotation in rescaled variables.",
+    "signal": "breakthrough",
+    "addedBy": "action"
+  },
+  {
+    "id": "b38e27a313e3",
+    "date": "2026-12-31",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3721",
+    "title": "Qlahoti: Faster Ideal-to-Isogeny Translation via Hurwitz GCDs",
+    "summary": "Ideal-to-isogeny translation is a fundamental building block of isogeny-based protocols. The current state-of-the-art approach is the Qlapoti framework, which finds two quaternion elements in a given ideal and derives two one-dimensional isogenies that can be embedded into a two-dimensional isogeny $\\Phi$ of smooth degree. The target isogeny can then be efficiently evaluated through $\\Phi$.…",
+    "signal": "discussion",
+    "addedBy": "action"
   },
   {
     "id": "10bd3e4ff0e9",
