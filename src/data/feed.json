@@ -1,5 +1,19 @@
 [
   {
+    "id": "2bdd2d20ef36",
+    "date": "2027-01-02",
+    "problems": [
+      "pairings",
+      "ecdlp"
+    ],
+    "source": "web",
+    "url": "https://ecdlp.live/proof/4428",
+    "title": "ecdlp.live: SS-384 broken for the first time",
+    "summary": "SS-384 (382-bit, about 60 effective bits, ~2⁶⁰ NFS) first broken on ecdlp.live by hellkama_eu on 2027-01-02; proof bundle verifiable offline. Not yet rated.",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
     "id": "cdaa2d643ed8",
     "date": "2027-01-01",
     "problems": [
@@ -686,6 +700,32 @@
     "url": "https://eprint.iacr.org/2026/3721",
     "title": "Qlahoti: Faster Ideal-to-Isogeny Translation via Hurwitz GCDs",
     "summary": "Ideal-to-isogeny translation is a fundamental building block of isogeny-based protocols. The current state-of-the-art approach is the Qlapoti framework, which finds two quaternion elements in a given ideal and derives two one-dimensional isogenies that can be embedded into a two-dimensional isogeny $\\Phi$ of smooth degree. The target isogeny can then be efficiently evaluated through $\\Phi$.…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "45aff75f6580",
+    "date": "2026-12-31",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3725",
+    "title": "GI-Qlapoti: Improved Ideal-to-Isogeny Translation with Gaussian Integer Coefficients",
+    "summary": "Translating quaternion ideals into isogenies plays a central role in both key generation and signing in SQIsign. We propose Gaussian Integer Qlapoti (GI-Qlapoti), a faster algorithm for ideal-to-isogeny translation. We generalize Qlapoty's coefficient pair $(\\lambda, \\lambda)$ to $(\\lambda r, \\lambda s)$, where $r$ and $s$ are Gaussian integers. A change of variables reduces the norm equation to…",
+    "signal": "discussion",
+    "addedBy": "action"
+  },
+  {
+    "id": "0b065621a179",
+    "date": "2026-12-31",
+    "problems": [
+      "isogenies"
+    ],
+    "source": "eprint",
+    "url": "https://eprint.iacr.org/2026/3724",
+    "title": "Flapoti: A New Algorithm for Ideal-to-Isogeny Translation with Fixed Ideal",
+    "summary": "Quaternionic ideal-to-isogeny translation is a key building block of SQIsign. In this paper, we propose Flapoti, a new method for ideal-to-isogeny translation that directly uses the smallest equivalent ideal in the input ideal class. Unlike Qlapoti and Qlapoty, which construct two auxiliary equivalent ideals, Flapoti employs this fixed smallest ideal and constructs only one additional equivalent…",
     "signal": "discussion",
     "addedBy": "action"
   },
