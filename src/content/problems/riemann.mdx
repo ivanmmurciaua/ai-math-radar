@@ -7,7 +7,7 @@ status: solved
 verification: lean-verified
 breakRisk: 100
 riskNote: "Updated 2026-12-01: proved by Alpöge as a Lean library, certified correct by the Lean FRO on 2026-11-21. There is no peer-reviewed paper or human-readable account yet."
-riskDetail: "Updated 2026-12-14 (first written 2026-12-01): proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions (theorem LFunction_eq_zero_re_of_isPrimitive), and Google DeepMind's formal-conjectures marked both RH and that GRH as solved on 2026-11-24; the Lean FRO's certification statement names RH. On 2026-12-12 OpenAI added a second, independent route (openai/math family 384): the extended Riemann hypothesis for Dedekind zeta functions, which contains RH and GRH as special cases, with a Lean formalization that Andrew Sutherland (MIT) replayed with no failures; the paper says its method is very different from Alpöge's, so RH now has two Lean-checked proofs from two labs. That does not move the gauge, already at the 100 ceiling, and it does not change what is still missing for the first proof: a peer-reviewed or human-readable account. The OpenAI paper is itself unreviewed, and Sutherland's page says that whether the challenge statements say what the papers claim is a separate question. No decision about the Clay Millennium Prize is known."
+riskDetail: "Update 2027-01-02 (gauge unchanged, already at the ceiling): OpenAI’s family 389 (2026-12-31) claims the Grand Riemann Hypothesis, the same statement for the L-functions of unitary cuspidal representations of GLn over every number field, with Lean proofs that Andrew Sutherland (MIT) replayed on 2027-01-01 with no failures. It is unreviewed and goes far beyond RH. Updated 2026-12-14 (first written 2026-12-01): proved, Lean verified, not yet peer reviewed. On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines that depends directly only on Mathlib. On 21 November the Lean FRO and the Mathlib Initiative certified that both the statement and the proof are correct; the statement is exactly Mathlib’s RiemannHypothesis, checked with two independent tools, and the proof export was accepted by several independent proof checkers. There is no peer-reviewed paper and no complete human-readable account of the proof yet. The same Lean library also proves the generalized RH for primitive Dirichlet L-functions (theorem LFunction_eq_zero_re_of_isPrimitive), and Google DeepMind's formal-conjectures marked both RH and that GRH as solved on 2026-11-24; the Lean FRO's certification statement names RH. On 2026-12-12 OpenAI added a second, independent route (openai/math family 384): the extended Riemann hypothesis for Dedekind zeta functions, which contains RH and GRH as special cases, with a Lean formalization that Andrew Sutherland (MIT) replayed with no failures; the paper says its method is very different from Alpöge's, so RH now has two Lean-checked proofs from two labs. That does not move the gauge, already at the 100 ceiling, and it does not change what is still missing for the first proof: a peer-reviewed or human-readable account. The OpenAI paper is itself unreviewed, and Sutherland's page says that whether the challenge statements say what the papers claim is a separate question. No decision about the Clay Millennium Prize is known."
 year:
   posed: 1859
   solved: 2026
@@ -46,6 +46,12 @@ sources:
     url: "https://github.com/openai/math/blob/main/lean/docs/384.md"
   - label: "Sutherland (MIT), The extended Riemann hypothesis: verification status of OpenAI's Lean proofs (2026-12-12)"
     url: "https://math.mit.edu/~drew/erh/"
+  - label: "openai/math, family 389 (2026-12-31): The arithmetic tensor curve (family summary read)"
+    url: "https://github.com/openai/math/blob/main/CONTENTS.md#family-389"
+  - label: "openai/math, lean/docs/389.md: scope of the Lean formalization of family 389"
+    url: "https://github.com/openai/math/blob/main/lean/docs/389.md"
+  - label: "Sutherland (MIT), Verification files for Lean proofs of the Bloch–Kato conjecture on orders of vanishing, Langlands reciprocity for GLn, and related results (updated 2027-01-01 16:55 UTC; 88 of 88 checks pass)"
+    url: "https://math.mit.edu/~drew/arithmetic-tensor-curve"
   - label: "openai/math, CONTENTS.md (index of families and review status)"
     url: "https://github.com/openai/math/blob/main/CONTENTS.md"
 timeline:
@@ -85,6 +91,10 @@ timeline:
     text: "Andrew Sutherland (MIT, checks run with Claude Code) replays family 384: 1,081 modules built in a sandbox, the challenge files compiled against a pristine Mathlib, standard axioms only, and the Lean kernel and lean4lean accept every module. All checks pass; whether the statements say what the paper claims is left as a separate question."
   - date: "2026-12-14"
     text: "Sutherland reports that the Lean proofs Alpöge sent him for the 41 statements posted on 7 December pass every finished check; the list includes ExtendedRiemannHypothesis, DedekindConjecture and ArtinHolomorphy, a further Lean route alongside OpenAI's family 384 (math.mit.edu/~drew/alpoge-anon-claude). No manuscript yet; whether the statements mean what is intended is left open."
+  - date: "2026-12-31"
+    text: "OpenAI adds family 389, “The arithmetic tensor curve” (papers dated 2026-12-30): it claims the Grand Riemann Hypothesis and the generalized Ramanujan conjecture for GLn over number fields, Langlands reciprocity for GLn and more, with eleven Lean challenges. Not refereed."
+  - date: "2027-01-01"
+    text: "Andrew Sutherland (MIT) replays the eleven challenges of family 389: 88 of 88 checks pass, standard axioms only, 53,886 modules. Whether the statements say what the papers claim is, in his words, a separate question."
 tags: ["zeta function", "prime numbers", "zeros", "Millennium Prize", "Lean 4"]
 ---
 import RiemannViz from '../../components/viz/RiemannViz.tsx';
@@ -221,6 +231,12 @@ How it sits relative to what the page already covers:
 - Dirichlet $L$-functions are the abelian case, so ERH also contains GRH for primitive Dirichlet characters, the statement the Alpöge library already proves. ERH is broader: it covers every number field, not only $\mathbb{Q}$.
 - The method is different. According to the paper, its model is Stepanov's method for counting points on curves over finite fields, in Bombieri's version, with a tensor in place of a single determinant, and it says the argument is "very different" from Alpöge's, even specialized to $\mathbb{Q}$. Alpöge, per the same paper, announced Claude proofs of ERH that had not appeared when it was written, so priority is left open.
 - Status: OpenAI's paper is a manuscript in a repository whose review status is unchecked, with no peer review. The Lean side is covered below.
+
+## Further out: the Grand Riemann Hypothesis (OpenAI, 2026-12-31)
+
+The zeta function and the Dirichlet and Hecke $L$-functions are the case $n = 1$ of a larger family: the $L$-functions attached to cuspidal automorphic representations of $\mathrm{GL}_n$. The Grand Riemann Hypothesis says that their nontrivial zeros lie on the critical line too. OpenAI's family 389, "The arithmetic tensor curve" (papers dated 2026-12-30), claims it for unitary cuspidal representations in every rank over every number field, for the standard and the Rankin–Selberg $L$-functions. It also claims the generalized Ramanujan conjecture, Langlands reciprocity for $\mathrm{GL}_n$ and the Riemann hypothesis for Hasse–Weil $L$-functions.
+
+The scope document lists eleven Lean challenges. Andrew Sutherland (MIT) replayed them on 2027-01-01: 88 of 88 checks pass, with only `propext`, `Classical.choice` and `Quot.sound`. He says that whether the statements match the papers is a separate question. That question weighs more here than for RH: Mathlib states RH itself, while these challenge files define their own automorphic representations, in 328 lines for the Grand Riemann Hypothesis and up to 1,180 for Galois reciprocity. Nothing here is refereed, and I read the scope document and Sutherland's page, not the papers.
 
 ## Why it resisted for so long
 
