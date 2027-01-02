@@ -99,3 +99,6 @@
 
 ## 2026-12-31
 - https://x.com/drakefjustin/status/2138571461627420929 #pairings Justin Drake (Ethereum researcher, personal view, not the EF) urges users of Tornado Cash, RAILGUN and Privacy Pools to withdraw as soon as possible: BN254 is "cooked", one discrete log on the shared trusted setup would allow arbitrary proof forgery, about $500M still exposed, attacks possible within days or weeks (post not checked, per Grok; no paper or method). Opinion-level evidence; the pairings page already waits for an independent check of ePrint 2026/3598. No gauge move.
+
+## 2027-01-02
+- https://arxiv.org/abs/2612.43846 Zichao Dong: a very short, self-contained disproof of Erdős Problem #113 (the Erdős-Simonovits conjecture that ex(n, H) = O(n^{3/2}) exactly for 2-degenerate bipartite H), already disproved by Janzer and by Dong, Gao and Liu; it combines their construction with a first-moment argument the abstract says was discovered by AI (2026-12-27). A shorter proof of a known disproof; not on the watch list.

@@ -43,6 +43,17 @@
     "addedBy": "claude"
   },
   {
+    "id": "a2c3c04d4684",
+    "date": "2027-01-02",
+    "problems": [],
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2612.43846",
+    "title": "A very short disproof of Erdős Problem #113",
+    "summary": "Zichao Dong: a very short, self-contained disproof of Erdős Problem  (the Erdős-Simonovits conjecture that ex(n, H) = O(n^{3/2}) exactly for 2-degenerate bipartite H), already disproved by Janzer and by Dong, Gao and Liu; it combines their construction with a first-moment argument the abstract says was discovered by AI (2026-12-27). A shorter proof of a known disproof; not on the watch list.",
+    "signal": "discussion",
+    "addedBy": "user"
+  },
+  {
     "id": "cdaa2d643ed8",
     "date": "2027-01-01",
     "problems": [
